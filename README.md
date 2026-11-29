@@ -17,37 +17,37 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-11-28`
+### ⚡ Son Güncelleme: `2026-11-29`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-11-28.md`)](reports/2026-11-28.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-11-29.md`)](reports/2026-11-29.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Yapay zeka ekosisteminde güvenlik tehditleri ve tedarik zinciri riskleri artış gösterirken; Hugging Face üzerindeki GGUF modellerine gizlenmiş zararlı yazılımların binlerce kullanıcıyı etkilemesi, platform güvenliğinin acilen yeniden yapılandırılmasını zorunlu kılıyor. Buna karşılık Google'ın DeepCrossAttention mimarisi gibi verimlilik odaklı atılımlar, model eğitim süreçlerini hızlandırarak hesaplama maliyetlerini optimize etmeye devam ediyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde WebAssembly teknolojisinin sınırları gerçek bir Linux çekirdeğinin tarayıcıda çalıştırılmasıyla genişlerken, Rust dili tabanlı tersine mühendislik ve uyumluluk katmanı projeleri (Xbox ve konsol oyun ekosistemlerini Windows'a taşıma çabaları) açık kaynak dünyasının odağında yer alıyor. Ayrıca, tarayıcı sekme yönetimini KubernetesCLUSTER mimarisiyle birleştiren yenilikçi altyapı denemeleri, dağıtık sistem tasarımında sınırların zorlandığını gösteriyor.
-- 🔬 **Yapay Zeka & Araştırma:** Akademik ve pratik yapay zeka araştırmaları, kodlama ajanlarının görsel akıl yürütme becerilerinin geleneksel video modellerinden daha üstün olduğunu ortaya koyarken; delta-ağları ve uzun vadeli iş akışlarını yönetebilen akıllı ajan benchmark'ları ön plana çıkıyor. Bunun yanı sıra, transfer öğrenme ile spektrum adaptasyonu ve zaman serisi tahminleme modellerinin sıfır-atış (zero-shot) performanslarını iyileştirmeye yönelik yeni mimari yaklaşımlar literatürü şekillendiriyor.
+- 🌐 **Sektör & Büyük Olaylar:** Google'ın Gemini kullanımı nedeniyle kullanıcı hesaplarını askıya alması ve yapay zeka modellerinin performansının sessizce düşürülmesinin sabotaj olarak nitelendirilmesi, kurumsal yapay zeka entegrasyonunda güvenilirlik, kota tüketimi ve şeffaflık krizlerini derinleştiriyor.
+- 🛠️ **Yazılım & Açık Kaynak:** GitHub'dan taşınan PocketBase ve C++20 tabanlı Torqwave gibi modern açık kaynaklı projelerin yanı sıra, WordPress sitelerinin yarısından fazlasının Ocak ayına kadar desteği bitecek PHP sürümlerini çalıştırması kritik altyapı ve güvenlik açıklarına dikkat çekiyor.
+- 🔬 **Yapay Zeka & Araştırma:** Kodlama ajanlarının görsel muhakemede video modellerinden daha güçlü olduğunu gösteren çalışmalar ve uzun soluklu iş akışlarını kıyaslayan OS-Omni gibi yeni benchmark'lar, yapay zeka ajanlarının multimodal problem çözme kapasitesinde yeni bir eşiğe ulaştığını kanıtlıyor.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Michael Nielsen took down his book on neural nets](https://neuralnetworksanddeeplearning.com/) | ⭐ 607 | 💬 424 | [Tartışma](https://news.ycombinator.com/item?id=50670757) |
-| `💻 Yazılım & Geliştirme` | [Unkernel: Real Linux kernel, compiled to WebAssembly](https://unkernel.dev) | ⭐ 455 | 💬 119 | [Tartışma](https://news.ycombinator.com/item?id=50674218) |
-| `🤖 AI / ML` | [GPT 6.2 Astra Solves a Historical Mystery](https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical) | ⭐ 479 | 💬 306 | [Tartışma](https://news.ycombinator.com/item?id=50643158) |
-| `🤖 AI / ML` | [Google's DeepCrossAttention achieves comparable model quality up to 3x faster](https://research.google/blog/supercharging-transformer-residual-connections/) | ⭐ 494 | 💬 174 | [Tartışma](https://news.ycombinator.com/item?id=50672565) |
-| `💻 Yazılım & Geliştirme` | [Farewell](https://github.com/p-e-w/heretic/issues/601) | ⭐ 479 | 💬 196 | [Tartışma](https://news.ycombinator.com/item?id=50676672) |
+| `🤖 AI / ML` | [Silently degrading the model's capabilities is sabotage](https://twitter.com/TimSweeneyEpic/status/2126682647862862063) | ⭐ 937 | 💬 366 | [Tartışma](https://news.ycombinator.com/item?id=50678901) |
+| `💻 Yazılım & Geliştirme` | [PocketBase has moved off GitHub](https://github.com/pocketbase/pocketbase/issues/7872) | ⭐ 370 | 💬 179 | [Tartışma](https://news.ycombinator.com/item?id=50682659) |
+| `🤖 AI / ML` | [Google Antigravity ACP using "custom-agent" consumes 4x quota per token](https://github.com/google-antigravity/antigravity-cli/issues/1890) | ⭐ 287 | 💬 129 | [Tartışma](https://news.ycombinator.com/item?id=50686688) |
+| `💻 Yazılım & Geliştirme` | [Torqwave – Open-source C++20/JUCE spectral audio editor and DAW (AGPL-3.0)](https://github.com/BobClawblaw/torqwave) | ⭐ 8 | 💬 3 | [Tartışma](https://news.ycombinator.com/item?id=50667154) |
+| `⚙️ Sistem & Altyapı` | [Elephant in the Server Room: >50% of WordPress Sites Run PHP That's EOL by Jan](https://adamgreenough.net/blog/wordpress-php-versions/) | ⭐ 192 | 💬 89 | [Tartışma](https://news.ycombinator.com/item?id=50683972) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**Marvisak/VIctory**](https://github.com/Marvisak/VIctory) | `Rust` | ⭐ 14,027 | An attempt at running GTA VI on PC |
-| [**erkamyaman/rust-anything**](https://github.com/erkamyaman/rust-anything) | `Rust` | ⭐ 11,038 | Rewrite your app in Rust, piece by piece, checked against the original at every ... |
-| [**xcl-dev/xcl**](https://github.com/xcl-dev/xcl) | `Rust` | ⭐ 8,786 | Xbox Series compatibility layer for Windows - runs console game code natively, r... |
+| [**Marvisak/VIctory**](https://github.com/Marvisak/VIctory) | `Rust` | ⭐ 14,292 | An attempt at running GTA VI on PC |
+| [**erkamyaman/rust-anything**](https://github.com/erkamyaman/rust-anything) | `Rust` | ⭐ 11,407 | Rewrite your app in Rust, piece by piece, checked against the original at every ... |
+| [**xcl-dev/xcl**](https://github.com/xcl-dev/xcl) | `Rust` | ⭐ 8,843 | Xbox Series compatibility layer for Windows - runs console game code natively, r... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability](https://huggingface.co/papers/2611.34051)** `HuggingFace` *(🔺 134 oy · Xichong Zhang, Xixuan Hao vb.)*
+- 🤗 **[Stable Gated DeltaNet-2: Understanding and Mitigating Recurrent State Instability](https://huggingface.co/papers/2611.34051)** `HuggingFace` *(🔺 138 oy · Xichong Zhang, Xixuan Hao vb.)*
   Linear attention offers an efficient solution for long-sequence modeling via linear complexity and fixed-size recurrent states. Gated DeltaNet-2 (GDN-2) introduces independent channel-wise control over erasure and writing, enhancing state-update expressiveness and in-context retrieval, yet it suffers from training failures during long-context training.
 
-- 🤗 **[OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms](https://huggingface.co/papers/2611.34232)** `HuggingFace` *(🔺 113 oy · Hui Shen, Yunta Hsieh vb.)*
+- 🤗 **[OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms](https://huggingface.co/papers/2611.34232)** `HuggingFace` *(🔺 116 oy · Hui Shen, Yunta Hsieh vb.)*
   Computer-using agents are increasingly expected to complete realistic user goals rather than isolated GUI actions. However, existing benchmarks typically isolate web, mobile, or desktop environments, leaving it unclear whether a single generalist agent can execute long-horizon workflows that span multiple operating systems and persistent application states.
 
 - 🤖 **[Spectrum Adaptation of AI-Native Autoencoder Communications with Transfer Learning](https://arxiv.org/abs/2611.34942v1)** `cs.NI` *(Yazarlar: Yalin E. Sagduyu, Tugba Erpek)*
@@ -57,13 +57,13 @@
   *📅 Yayın: 2026-11-25* — In this paper, we prove that, unless P=NP, no polynomial-time algorithm can find a tokeniser whose objective is within any constant factor of the optimum, meaning that tokenisation is not in the APX complexity class. We prove this for direct and bottom-up tokenisation, under both a compression or unigram log-likelihood objectives, and for binary or larger alphabets.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-11-29 Raporu](reports/2026-11-29.md)
 - [📅 2026-11-28 Raporu](reports/2026-11-28.md)
 - [📅 2026-11-27 Raporu](reports/2026-11-27.md)
 - [📅 2026-11-26 Raporu](reports/2026-11-26.md)
 - [📅 2026-11-25 Raporu](reports/2026-11-25.md)
 - [📅 2026-11-24 Raporu](reports/2026-11-24.md)
 - [📅 2026-11-22 Raporu](reports/2026-11-22.md)
-- [📅 2026-11-21 Raporu](reports/2026-11-21.md)
 <!-- LATEST_REPORT_END -->
 
 ---
