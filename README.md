@@ -17,53 +17,53 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-11-30`
+### ⚡ Son Güncelleme: `2026-12-02`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-11-30.md`)](reports/2026-11-30.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-02.md`)](reports/2026-12-02.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** NVIDIA ekran kartları için temiz odada geliştirilen açık kaynaklı Rust tabanlı çekirdek sürücüsü gibi yenilikler donanım ekosisteminde şeffaflığı artırırken, halka açık veritabanlarında sızdırılan milyarlarca kimlik bilgisi kurumsal siber güvenlik önlemlerinin aciliyetini gözler önüne seriyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştiriciler performansı artırmak için kritik fonksiyonları Rust diline uyarlamaya odaklanırken, yapay zeka ağırlıklarını doğrudan kod olarak üreten modeller ve ağırlık uzayı programlama teknikleri yazılım otomasyonunda yeni ufuklar açıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Dünya-aksiyon modelleri, uzun vadeli etkileşim benchmark'ları ve robotik manipülasyon için geliştirilen gör-anla-yap (vision-language-action) mimarileri, yapay zekanın fiziksel dünyadaki kararlarını daha güvenilir ve akıllı hale getiriyor.
+- 🌐 **Sektör & Büyük Olaylar:** Amazon'un maliyet etkin yeni açık ağırlıklı modeli ve Claude ile GPT arasındaki önbellekleme maliyeti tartışmaları, yapay zeka pazarında ekonomik verimlilik ve model optimizasyonunun en kritik rekabet alanı haline geldiğini gösteriyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Hızlı tip denetleyicisi Ty 1.0 ve performans odaklı Rust/C tabanlı modern araçlar, yazılım geliştiricilerin büyük veri ve donanım uyumluluğu süreçlerinde maksimum hız ve düşük maliyeti hedeflediğini ortaya koyuyor.
+- 🔬 **Yapay Zeka & Araştırma:** Çok modlu ajanlar, robotik manipülasyon modelleri ve video muhakemesini geliştiren yeni nesil algoritmalar, yapay zekanın dijital dünyadan fiziksel ve dinamik ortamlara güvenle entegre edilmesi için hızla evrildiğini kanıtlıyor.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Nvdriver is a clean-room, open-source Rust Linux kernel driver for Nvidia GPUs](https://github.com/QuixiAI/nvdriver) | ⭐ 480 | 💬 264 | [Tartışma](https://news.ycombinator.com/item?id=50698903) |
-| `🤖 AI / ML` | [People report Claude sabotages any ML-related projects/tasks](https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/) | ⭐ 862 | 💬 274 | [Tartışma](https://news.ycombinator.com/item?id=50698797) |
-| `🤖 AI / ML` | [I built an LLM where Gemini 4 wrote the initial weights as code (97% of bytes)](https://weights-as-code.pages.dev/) | ⭐ 374 | 💬 124 | [Tartışma](https://news.ycombinator.com/item?id=50699217) |
-| `🛡️ Güvenlik` | [Post-quantum encryption adoption](https://radar.cloudflare.com/post-quantum) | ⭐ 399 | 💬 208 | [Tartışma](https://news.ycombinator.com/item?id=50693569) |
-| `🤖 AI / ML` | [Claude and I found a dwarf planet candidate](https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate) | ⭐ 491 | 💬 182 | [Tartışma](https://news.ycombinator.com/item?id=50693649) |
+| `🤖 AI / ML` | [Amazon Ergo: A fast, cost-effective open-weights model](https://www.aboutamazon.com/amazon-ergo) | ⭐ 911 | 💬 385 | [Tartışma](https://news.ycombinator.com/item?id=50718402) |
+| `💻 Yazılım & Geliştirme` | [Ty 1.0: Fast Python type checker and language server](https://astral.sh/blog/ty-1.0) | ⭐ 417 | 💬 104 | [Tartışma](https://news.ycombinator.com/item?id=50717444) |
+| `🤖 AI / ML` | [Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses](https://www.requesty.ai/blog/claude-5-minute-prompt-cache) | ⭐ 330 | 💬 141 | [Tartışma](https://news.ycombinator.com/item?id=50717029) |
+| `💻 Yazılım & Geliştirme` | [C++ needs to catch up](https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast) | ⭐ 311 | 💬 325 | [Tartışma](https://news.ycombinator.com/item?id=50712143) |
+| `⚙️ Sistem & Altyapı` | [ATProto's private data protocol is now in beta](https://atproto.com/blog/the-spaces-public-beta-is-now-live) | ⭐ 216 | 💬 94 | [Tartışma](https://news.ycombinator.com/item?id=50719485) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**Marvisak/VIctory**](https://github.com/Marvisak/VIctory) | `Rust` | ⭐ 14,566 | An attempt at running GTA VI on PC |
-| [**trustno1-coder/VIctory-NVIDIA**](https://github.com/trustno1-coder/VIctory-NVIDIA) | `Rust` | ⭐ 10,626 | VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X a... |
-| [**xcl-dev/xcl**](https://github.com/xcl-dev/xcl) | `Rust` | ⭐ 8,909 | Xbox Series compatibility layer for Windows - runs console game code natively, r... |
+| [**xcl-dev/xcl**](https://github.com/xcl-dev/xcl) | `Rust` | ⭐ 8,962 | Xbox Series compatibility layer for Windows - runs console game code natively, r... |
+| [**4lwayz/portwatch-vi**](https://github.com/4lwayz/portwatch-vi) | `JavaScript` | ⭐ 8,076 | Does GTA VI run on PC yet? A live tracker of community recompilation and emulati... |
+| [**EL4CTEO/fast-anything**](https://github.com/EL4CTEO/fast-anything) | `Rust` | ⭐ 5,326 | Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[EponaX: Recipes for Training and Deploying World-Action Models in the Real World](https://huggingface.co/papers/2611.35081)** `HuggingFace` *(🔺 105 oy · Mingxiao Li, Zhijian Shu vb.)*
-  World-action models promise to turn predictive scene representations directly into driving decisions. Deploying these models on real vehicles requires processing multi-camera context and long-horizon dynamics within the onboard computation budget. The planner must also retrieve the right evidence as its trajectory hypothesis evolves.
+- 🤗 **[When Does Temporal Grounding Help Video Reasoning?](https://huggingface.co/papers/2611.37452)** `HuggingFace` *(🔺 69 oy · Yan Shu, Thomas De Min vb.)*
+  Temporally Grounded Reasoning (TGR) models first predict the video spans that support their answer, and then answer the question. Whether the answer actually depends on these spans is still unclear, and existing benchmarks were not designed to measure this dependence, which we call grounding reliance.
 
-- 🤗 **[LongWM-Bench: Benchmarking Persistent and Navigable Worlds over Long-Horizon Interaction](https://huggingface.co/papers/2611.36088)** `HuggingFace` *(🔺 57 oy · Jiaming Wang, Yufei Chen vb.)*
-  Short-term visual quality and action following offer limited evidence of whether an interactive world model remains reliable during extended use. We introduce LongWM-Bench, a benchmark of 300 tasks with target rollout durations of 60-180 seconds.
+- 🤗 **[Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation](https://huggingface.co/papers/2611.41909)** `HuggingFace` *(🔺 53 oy · Xu He, Runqi Wang vb.)*
+  Streaming interactive video generation enables users to dynamically guide evolving video narratives through successive text instructions. However, existing causal video diffusion models often struggle with implausible cross-event transitions and repetitive within-event behaviors, lacking explicit semantic reasoning and long-horizon planning.
 
-- 🤖 **[MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](https://arxiv.org/abs/2611.37957v1)** `cs.AI` *(Yazarlar: Sohee Yang, Selcuk Gun, Nora Kassner vb.)*
+- 🤖 **[MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](https://arxiv.org/abs/2611.37957v1)** `cs.AI` *(Referans Arşiv)* *(Yazarlar: Sohee Yang, Selcuk Gun, Nora Kassner vb.)*
   *📅 Yayın: 2026-11-27* — As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they ordinarily use tools and communicate.
 
-- 🤖 **[Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments](https://arxiv.org/abs/2611.37955v1)** `cs.AI` *(Yazarlar: Anqi Li, Yijia Weng, Yang You vb.)*
+- 🤖 **[Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments](https://arxiv.org/abs/2611.37955v1)** `cs.AI` *(Referans Arşiv)* *(Yazarlar: Anqi Li, Yijia Weng, Yang You vb.)*
   *📅 Yayın: 2026-11-27* — A robot in a household faces heterogeneous uncertainty: unknown object locations, unstated arrangement preferences, and a housemate who might move things by unclear habits. Such settings require planning that is grounded in imagination: driven not only by the observed state, but also by beliefs about task-relevant unknowns.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-02 Raporu](reports/2026-12-02.md)
 - [📅 2026-11-30 Raporu](reports/2026-11-30.md)
 - [📅 2026-11-29 Raporu](reports/2026-11-29.md)
 - [📅 2026-11-28 Raporu](reports/2026-11-28.md)
 - [📅 2026-11-27 Raporu](reports/2026-11-27.md)
 - [📅 2026-11-26 Raporu](reports/2026-11-26.md)
 - [📅 2026-11-25 Raporu](reports/2026-11-25.md)
-- [📅 2026-11-24 Raporu](reports/2026-11-24.md)
 <!-- LATEST_REPORT_END -->
 
 ---
