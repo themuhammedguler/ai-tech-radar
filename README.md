@@ -17,53 +17,53 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-02`
+### ⚡ Son Güncelleme: `2026-12-03`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-02.md`)](reports/2026-12-02.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-03.md`)](reports/2026-12-03.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Amazon'un maliyet etkin yeni açık ağırlıklı modeli ve Claude ile GPT arasındaki önbellekleme maliyeti tartışmaları, yapay zeka pazarında ekonomik verimlilik ve model optimizasyonunun en kritik rekabet alanı haline geldiğini gösteriyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Hızlı tip denetleyicisi Ty 1.0 ve performans odaklı Rust/C tabanlı modern araçlar, yazılım geliştiricilerin büyük veri ve donanım uyumluluğu süreçlerinde maksimum hız ve düşük maliyeti hedeflediğini ortaya koyuyor.
-- 🔬 **Yapay Zeka & Araştırma:** Çok modlu ajanlar, robotik manipülasyon modelleri ve video muhakemesini geliştiren yeni nesil algoritmalar, yapay zekanın dijital dünyadan fiziksel ve dinamik ortamlara güvenle entegre edilmesi için hızla evrildiğini kanıtlıyor.
+- 🌐 **Sektör & Büyük Olaylar:** NSA'nın acil post-kuantum kriptografiye geçiş çağrısı ve Nvidia ile SpaceX'in uzay tabanlı veri merkezleri kurma ortaklığı, küresel siber güvenlik ve altyapı stratejilerinin kuantum ve uzay çağının gereksinimlerine göre kökten yeniden şekillendiğini gösteriyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Yapay zeka ajanlarının kod yazım süreçleri için optimize edilen "Truss" dili ve GPU tabanlı PDF görüntüleyici "Pryzmera" gibi yenilikler, yazılım geliştirme ekosisteminin tamamen yapay zeka odaklı ve donanım hızlandırmalı araçlara evrildiğini kanıtlıyor.
+- 🔬 **Yapay Zeka & Araştırma:** Bilgisayar kullanımı için topraklanmış politika öğrenimi ve gerçek dünyadaki oyun geliştirme yeteneklerini ölçen yeni benchmarklar, yapay zeka modellerinin statik metin işleme aşamasını geride bırakarak karmaşık ve dinamik ortamlarda ajan bazlı görev icra etme kapasitesine odaklandığını ortaya koyuyor.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Amazon Ergo: A fast, cost-effective open-weights model](https://www.aboutamazon.com/amazon-ergo) | ⭐ 911 | 💬 385 | [Tartışma](https://news.ycombinator.com/item?id=50718402) |
-| `💻 Yazılım & Geliştirme` | [Ty 1.0: Fast Python type checker and language server](https://astral.sh/blog/ty-1.0) | ⭐ 417 | 💬 104 | [Tartışma](https://news.ycombinator.com/item?id=50717444) |
-| `🤖 AI / ML` | [Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses](https://www.requesty.ai/blog/claude-5-minute-prompt-cache) | ⭐ 330 | 💬 141 | [Tartışma](https://news.ycombinator.com/item?id=50717029) |
-| `💻 Yazılım & Geliştirme` | [C++ needs to catch up](https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast) | ⭐ 311 | 💬 325 | [Tartışma](https://news.ycombinator.com/item?id=50712143) |
-| `⚙️ Sistem & Altyapı` | [ATProto's private data protocol is now in beta](https://atproto.com/blog/the-spaces-public-beta-is-now-live) | ⭐ 216 | 💬 94 | [Tartışma](https://news.ycombinator.com/item?id=50719485) |
+| `⚙️ Sistem & Altyapı` | [NSA advises immediate transition to post-quantum cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) | ⭐ 1906 | 💬 926 | [Tartışma](https://news.ycombinator.com/item?id=50730738) |
+| `🤖 AI / ML` | [Anthropic and OpenAI should release their secret internal models](https://www.dwarkesh.com/p/no-internal-external-gap) | ⭐ 657 | 💬 417 | [Tartışma](https://news.ycombinator.com/item?id=50735572) |
+| `🤖 AI / ML` | [Nvidia partners with SpaceX to launch datacenters into space](https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880) | ⭐ 395 | 💬 1130 | [Tartışma](https://news.ycombinator.com/item?id=50730556) |
+| `🤖 AI / ML` | [Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html) | ⭐ 627 | 💬 146 | [Tartışma](https://news.ycombinator.com/item?id=50736464) |
+| `🤖 AI / ML` | [Truss: A programming language optimized for agent-written software](https://github.com/finiteloop/truss) | ⭐ 117 | 💬 84 | [Tartışma](https://news.ycombinator.com/item?id=50733838) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**xcl-dev/xcl**](https://github.com/xcl-dev/xcl) | `Rust` | ⭐ 8,962 | Xbox Series compatibility layer for Windows - runs console game code natively, r... |
-| [**4lwayz/portwatch-vi**](https://github.com/4lwayz/portwatch-vi) | `JavaScript` | ⭐ 8,076 | Does GTA VI run on PC yet? A live tracker of community recompilation and emulati... |
-| [**EL4CTEO/fast-anything**](https://github.com/EL4CTEO/fast-anything) | `Rust` | ⭐ 5,326 | Don't rewrite it in Rust. Rewrite the 5% that's slow: profile your app, port the... |
+| [**xcl-dev/xcl**](https://github.com/xcl-dev/xcl) | `Rust` | ⭐ 9,068 | Xbox Series compatibility layer for Windows - runs console game code natively, r... |
+| [**4lwayz/portwatch-vi**](https://github.com/4lwayz/portwatch-vi) | `JavaScript` | ⭐ 8,210 | Does GTA VI run on PC yet? A live tracker of community recompilation and emulati... |
+| [**QuixiAI/nvdriver**](https://github.com/QuixiAI/nvdriver) | `Rust` | ⭐ 5,809 | Açıklama bulunamadı. |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[When Does Temporal Grounding Help Video Reasoning?](https://huggingface.co/papers/2611.37452)** `HuggingFace` *(🔺 69 oy · Yan Shu, Thomas De Min vb.)*
-  Temporally Grounded Reasoning (TGR) models first predict the video spans that support their answer, and then answer the question. Whether the answer actually depends on these spans is still unclear, and existing benchmarks were not designed to measure this dependence, which we call grounding reliance.
+- 🤗 **[Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model](https://huggingface.co/papers/2612.03216)** `HuggingFace` *(🔺 44 oy · Yiqian Zhang, Xiangzhao Hao vb.)*
+  Pretrained Vision-Language Models (VLMs) have demonstrated remarkable capabilities in visual understanding, yet extending these established foundations to image generation within Unified Multimodal Models (UMMs) remains challenging.
 
-- 🤗 **[Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation](https://huggingface.co/papers/2611.41909)** `HuggingFace` *(🔺 53 oy · Xu He, Runqi Wang vb.)*
-  Streaming interactive video generation enables users to dynamically guide evolving video narratives through successive text instructions. However, existing causal video diffusion models often struggle with implausible cross-event transitions and repetitive within-event behaviors, lacking explicit semantic reasoning and long-horizon planning.
+- 🤗 **[3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities](https://huggingface.co/papers/2612.01413)** `HuggingFace` *(🔺 33 oy · Yifan Yang, Bohan Zeng vb.)*
+  Recent advances in large language models (LLMs) and multimodal generative models have made automated game creation increasingly promising. However, whether current systems can build a complete, complex game remains unclear, as the long production pipeline makes end-to-end evaluation difficult and existing benchmarks cover only short or narrowly scoped game-generation tasks.
 
-- 🤖 **[MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses](https://arxiv.org/abs/2611.37957v1)** `cs.AI` *(Referans Arşiv)* *(Yazarlar: Sohee Yang, Selcuk Gun, Nora Kassner vb.)*
-  *📅 Yayın: 2026-11-27* — As agents improve, users delegate increasingly complex tasks involving sequences of tool calls across multiple services. These requests are often incomplete or constrained, requiring agents to ask for clarification or follow instructions that change how they ordinarily use tools and communicate.
+- 🤖 **[EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying](https://arxiv.org/abs/2612.04361v1)** `cs.RO` *(Yazarlar: Qixin Xiao, Zhengjie Xu, Ye Li vb.)*
+  *📅 Yayın: 2026-12-02* — Two humanoids carrying a long object through unfamiliar rooms must navigate narrow passages, coordinate their motions, and maintain stable support. Existing methods typically rely on external tracking or prescribed motion guidance.
 
-- 🤖 **[Grounded in Imagination: Belief-Guided Embodied Task Planning in Uncertain, Dynamic Environments](https://arxiv.org/abs/2611.37955v1)** `cs.AI` *(Referans Arşiv)* *(Yazarlar: Anqi Li, Yijia Weng, Yang You vb.)*
-  *📅 Yayın: 2026-11-27* — A robot in a household faces heterogeneous uncertainty: unknown object locations, unstated arrangement preferences, and a housemate who might move things by unclear habits. Such settings require planning that is grounded in imagination: driven not only by the observed state, but also by beliefs about task-relevant unknowns.
+- 🤖 **[Grounded Policy Learning for Computer Use Agents](https://arxiv.org/abs/2612.04357v1)** `cs.AI` *(Yazarlar: Hyunseo Yang, Byungwoo Jeon, Jinheon Baek vb.)*
+  *📅 Yayın: 2026-12-02* — Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not grounded in the given screen.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-03 Raporu](reports/2026-12-03.md)
 - [📅 2026-12-02 Raporu](reports/2026-12-02.md)
 - [📅 2026-11-30 Raporu](reports/2026-11-30.md)
 - [📅 2026-11-29 Raporu](reports/2026-11-29.md)
 - [📅 2026-11-28 Raporu](reports/2026-11-28.md)
 - [📅 2026-11-27 Raporu](reports/2026-11-27.md)
 - [📅 2026-11-26 Raporu](reports/2026-11-26.md)
-- [📅 2026-11-25 Raporu](reports/2026-11-25.md)
 <!-- LATEST_REPORT_END -->
 
 ---
