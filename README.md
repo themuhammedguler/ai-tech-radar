@@ -17,53 +17,53 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-03`
+### ⚡ Son Güncelleme: `2026-12-04`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-03.md`)](reports/2026-12-03.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-04.md`)](reports/2026-12-04.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** NSA'nın acil post-kuantum kriptografiye geçiş çağrısı ve Nvidia ile SpaceX'in uzay tabanlı veri merkezleri kurma ortaklığı, küresel siber güvenlik ve altyapı stratejilerinin kuantum ve uzay çağının gereksinimlerine göre kökten yeniden şekillendiğini gösteriyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Yapay zeka ajanlarının kod yazım süreçleri için optimize edilen "Truss" dili ve GPU tabanlı PDF görüntüleyici "Pryzmera" gibi yenilikler, yazılım geliştirme ekosisteminin tamamen yapay zeka odaklı ve donanım hızlandırmalı araçlara evrildiğini kanıtlıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Bilgisayar kullanımı için topraklanmış politika öğrenimi ve gerçek dünyadaki oyun geliştirme yeteneklerini ölçen yeni benchmarklar, yapay zeka modellerinin statik metin işleme aşamasını geride bırakarak karmaşık ve dinamik ortamlarda ajan bazlı görev icra etme kapasitesine odaklandığını ortaya koyuyor.
+- 🌐 **Sektör & Büyük Olaylar:** Cloudflare ve Tailscale gibi lider altyapı sağlayıcıları 2027 hedefli tam post-kuantum şifreleme ve anahtar değişimi hamleleriyle sızma ve kuantum tehditlerine karşı ağ güvenliğini modernize ederken, OpenAI'ın sermaye bulmakta zorlanması yapay zeka pazarındaki finansal balonun sönmeye başladığını gösteriyor.
+- 🛠️ **Yazılım & Açık Kaynak:** GitHub trendlerinde, yapay zeka ajanları için optimize edilmiş 1.2 MB'lık saf Rust tabanlı Blender alternatifi (forma) ve kritik darboğazları hedefleyen performans araçları öne çıkarken; Qwen4 ve MiniMax-M4 gibi yeni açık ağırlıklı, multimodal modeller geliştirici ekosistemine hızla entegre oluyor.
+- 🔬 **Yapay Zeka & Araştırma:** ArXiv ve Hugging Face dünyasında, karmaşık görsel ve geometrik algılama yeteneklerine sahip "agentic" (ajan tabanlı) simülasyon modelleri ile verimli video difüzyon hızlandırma teknikleri akademik araştırmaların merkezini oluşturuyor.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `⚙️ Sistem & Altyapı` | [NSA advises immediate transition to post-quantum cryptography](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) | ⭐ 1906 | 💬 926 | [Tartışma](https://news.ycombinator.com/item?id=50730738) |
-| `🤖 AI / ML` | [Anthropic and OpenAI should release their secret internal models](https://www.dwarkesh.com/p/no-internal-external-gap) | ⭐ 657 | 💬 417 | [Tartışma](https://news.ycombinator.com/item?id=50735572) |
-| `🤖 AI / ML` | [Nvidia partners with SpaceX to launch datacenters into space](https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880) | ⭐ 395 | 💬 1130 | [Tartışma](https://news.ycombinator.com/item?id=50730556) |
-| `🤖 AI / ML` | [Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth](https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html) | ⭐ 627 | 💬 146 | [Tartışma](https://news.ycombinator.com/item?id=50736464) |
-| `🤖 AI / ML` | [Truss: A programming language optimized for agent-written software](https://github.com/finiteloop/truss) | ⭐ 117 | 💬 84 | [Tartışma](https://news.ycombinator.com/item?id=50733838) |
+| `⚙️ Sistem & Altyapı` | [Cloudflare will be fully post-quantum in 2027](https://blog.cloudflare.com/project-quantum-leap/) | ⭐ 881 | 💬 440 | [Tartışma](https://news.ycombinator.com/item?id=50744609) |
+| `🤖 AI / ML` | [Prelude 9B open European model](https://openeurollm.eu/blog/prelude-announcement) | ⭐ 929 | 💬 248 | [Tartışma](https://news.ycombinator.com/item?id=50749376) |
+| `🤖 AI / ML` | [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) | ⭐ 815 | 💬 194 | [Tartışma](https://news.ycombinator.com/item?id=50755448) |
+| `🤖 AI / ML` | [How far behind are open-weight models?](https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html) | ⭐ 728 | 💬 574 | [Tartışma](https://news.ycombinator.com/item?id=50748168) |
+| `🤖 AI / ML` | [MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model](https://github.com/MiniMax-AI/MiniMax-M4) | ⭐ 534 | 💬 179 | [Tartışma](https://news.ycombinator.com/item?id=50747624) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**xcl-dev/xcl**](https://github.com/xcl-dev/xcl) | `Rust` | ⭐ 9,068 | Xbox Series compatibility layer for Windows - runs console game code natively, r... |
-| [**4lwayz/portwatch-vi**](https://github.com/4lwayz/portwatch-vi) | `JavaScript` | ⭐ 8,210 | Does GTA VI run on PC yet? A live tracker of community recompilation and emulati... |
-| [**QuixiAI/nvdriver**](https://github.com/QuixiAI/nvdriver) | `Rust` | ⭐ 5,809 | Açıklama bulunamadı. |
+| [**4lwayz/portwatch-vi**](https://github.com/4lwayz/portwatch-vi) | `JavaScript` | ⭐ 8,412 | Does GTA VI run on PC yet? A live tracker of community recompilation and emulati... |
+| [**wrong-nebula/forma**](https://github.com/wrong-nebula/forma) | `Rust` | ⭐ 6,865 | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep mo... |
+| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 6,531 | Açıklama bulunamadı. |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[Beers: Unlocking Pixel-Space Generation in Pretrained Vision-Language Model](https://huggingface.co/papers/2612.03216)** `HuggingFace` *(🔺 44 oy · Yiqian Zhang, Xiangzhao Hao vb.)*
-  Pretrained Vision-Language Models (VLMs) have demonstrated remarkable capabilities in visual understanding, yet extending these established foundations to image generation within Unified Multimodal Models (UMMs) remains challenging.
+- 🤗 **[Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky](https://huggingface.co/papers/2612.05086)** `HuggingFace` *(🔺 77 oy · Geon Yeong Park, Gayoung Lee vb.)*
+  Simulating a hypothetical scenario in a real city requires more than rendering it: one must determine what the scenario implies at that location, and where and from what height to observe it. A flood spreading across a district is best seen from above; a tree falling onto a street, from the ground.
 
-- 🤗 **[3AGameFactory-GameBench: A Benchmark for Evaluating LLMs' Real-World Game Development Capabilities](https://huggingface.co/papers/2612.01413)** `HuggingFace` *(🔺 33 oy · Yifan Yang, Bohan Zeng vb.)*
-  Recent advances in large language models (LLMs) and multimodal generative models have made automated game creation increasingly promising. However, whether current systems can build a complete, complex game remains unclear, as the long production pipeline makes end-to-end evaluation difficult and existing benchmarks cover only short or narrowly scoped game-generation tasks.
+- 🤗 **[Agentic Geometric Perception](https://huggingface.co/papers/2612.06322)** `HuggingFace` *(🔺 54 oy · Seokju Cho, Chan Hee Song vb.)*
+  AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure.
 
-- 🤖 **[EgoCo: From Egocentric Perception to Object-Centric Collaborative Carrying](https://arxiv.org/abs/2612.04361v1)** `cs.RO` *(Yazarlar: Qixin Xiao, Zhengjie Xu, Ye Li vb.)*
-  *📅 Yayın: 2026-12-02* — Two humanoids carrying a long object through unfamiliar rooms must navigate narrow passages, coordinate their motions, and maintain stable support. Existing methods typically rely on external tracking or prescribed motion guidance.
+- 🤖 **[Agentic Geometric Perception](https://arxiv.org/abs/2612.06322v1)** `cs.CV` *(Yazarlar: Seokju Cho, Chan Hee Song, Abhishek Badki vb.)*
+  *📅 Yayın: 2026-12-03* — AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure.
 
-- 🤖 **[Grounded Policy Learning for Computer Use Agents](https://arxiv.org/abs/2612.04357v1)** `cs.AI` *(Yazarlar: Hyunseo Yang, Byungwoo Jeon, Jinheon Baek vb.)*
-  *📅 Yayın: 2026-12-02* — Multi-modal large language models have given rise to computer use agents (CUAs) that perceive screenshots and operate real desktop applications over long horizons. However, these agents frequently take actions that are plausible for the task at hand but not grounded in the given screen.
+- 🤖 **[Linear? Representation? Hypothesis?](https://arxiv.org/abs/2612.06321v1)** `cs.CL` *(Yazarlar: Benjamin Heinzerling, Kentaro Inui)*
+  *📅 Yayın: 2026-12-03* — Uses of the linear representation hypothesis (LRH) combine different, often implicit assumptions about what "linear" and "representation" mean, yielding hypotheses with distinct empirical claims. Building on prior work, we develop a framework that organizes these claims into seven categories and defines assessment criteria for each.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-04 Raporu](reports/2026-12-04.md)
 - [📅 2026-12-03 Raporu](reports/2026-12-03.md)
 - [📅 2026-12-02 Raporu](reports/2026-12-02.md)
 - [📅 2026-11-30 Raporu](reports/2026-11-30.md)
 - [📅 2026-11-29 Raporu](reports/2026-11-29.md)
 - [📅 2026-11-28 Raporu](reports/2026-11-28.md)
 - [📅 2026-11-27 Raporu](reports/2026-11-27.md)
-- [📅 2026-11-26 Raporu](reports/2026-11-26.md)
 <!-- LATEST_REPORT_END -->
 
 ---
