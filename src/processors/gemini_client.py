@@ -13,11 +13,12 @@ import requests
 from src.config import GEMINI_API_KEY_ENV, GEMINI_TIMEOUT
 from src.logging_config import logger
 
-# Preferred text/JSON generation models in priority order
+# Preferred text/JSON generation models in priority order (fast, reliable models first)
 PREFERRED_MODELS = [
+    "gemini-3.5-flash",
+    "gemini-flash-latest",
     "gemini-3.8-flash",
     "gemini-3.8-flash-lite",
-    "gemini-3.5-flash",
     "gemini-3.0-flash",
     "gemini-2.5-flash",
     "gemini-2.0-flash"
@@ -143,9 +144,14 @@ class GeminiClient:
                     data = resp.json()
                     candidates = data.get("candidates", [])
                     if candidates:
+                        finish_reason = candidates[0].get("finishReason", "")
                         parts = candidates[0].get("content", {}).get("parts", [])
                         if parts:
-                            text = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
+                            text = "".join(p.get("text", "") for p in parts if isinstance(p, dict) and not p.get("thought"))
+                            if not text.strip():
+                                text = "".join(p.get("text", "") for p in parts if isinstance(p, dict))
+                            if finish_reason == "MAX_TOKENS":
+                                logger.warning(f"Gemini ({model_name}) hit MAX_TOKENS (limit={max_output_tokens}).")
                             if text.strip():
                                 self._discovered_model = model_name
                                 return text
@@ -199,15 +205,21 @@ class GeminiClient:
         self,
         prompt: str,
         temperature: float = 0.25,
-        max_output_tokens: int = 4096
+        max_output_tokens: int = 8192
     ) -> Optional[dict[str, Any]]:
-        """Calls Gemini in JSON mode and returns a parsed dictionary (or None on failure)."""
-        raw = self.generate_text(
-            prompt=prompt,
-            temperature=temperature,
-            max_output_tokens=max_output_tokens,
-            response_mime_type="application/json"
-        )
-        if not raw:
-            return None
-        return self.parse_json_response(raw)
+        """Calls Gemini in JSON mode with automatic retry if output is truncated/malformed."""
+        for attempt in range(2):
+            token_budget = max_output_tokens if attempt == 0 else max(max_output_tokens, 8192)
+            raw = self.generate_text(
+                prompt=prompt,
+                temperature=temperature,
+                max_output_tokens=token_budget,
+                response_mime_type="application/json"
+            )
+            if not raw:
+                return None
+            parsed = self.parse_json_response(raw)
+            if parsed is not None:
+                return parsed
+            logger.warning(f"Retrying Gemini JSON generation (attempt {attempt + 1}/2)...")
+        return None

@@ -316,7 +316,7 @@ Kesinlikle şu JSON formatında yanıt ver:
   "source_context": "Bugünün gündeminde hangi haber/makale ile bağlantılı olduğu (1 kısa Türkçe cümle)"
 }}
 """
-        data = self.client.generate_json(prompt, temperature=0.2, max_output_tokens=400)
+        data = self.client.generate_json(prompt, temperature=0.2, max_output_tokens=1536)
         if not data or not data.get("found"):
             return None
 
@@ -487,7 +487,7 @@ Kesinlikle aşağıdaki JSON şemasında yanıt ver:
   "aliases": ["kısaltma veya eşanlamlı 1", "eşanlamlı 2"]
 }}
 """
-        data = self.client.generate_json(prompt, temperature=0.3, max_output_tokens=4096)
+        data = self.client.generate_json(prompt, temperature=0.3, max_output_tokens=8192)
         if not data:
             logger.warning(f"Gemini returned empty/invalid JSON for concept '{topic}'.")
             return None
@@ -614,7 +614,7 @@ Kesinlikle şu JSON formatında yanıt ver:
   ]
 }}
 """
-        data = self.client.generate_json(prompt, temperature=0.25, max_output_tokens=1024)
+        data = self.client.generate_json(prompt, temperature=0.25, max_output_tokens=2048)
         if not data or not isinstance(data.get("terms"), list):
             return []
 
