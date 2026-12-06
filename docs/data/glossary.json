@@ -1,7 +1,23 @@
 {
   "updated_at": "2026-12-06",
-  "total_terms": 2,
+  "total_terms": 4,
   "terms": [
+    {
+      "term": "ML-DSA",
+      "slug": "ml-dsa",
+      "category": "Protokoller & Araçlar",
+      "definition": "Kuşaklararası kriptografik tehditlere karşı tasarlanmış, kuantum bilgisayarlara dayanıklı post-kuantum dijital imza algoritması standardıdır. OpenSSH gibi kritik sistemlere entegre edilerek geleceğin güvenli haberleşme altyapısını bugünden kurmayı amaçlar.",
+      "example": "OpenSSH, composite ML-DSA 87 desteğiyle birlikte ağ bağlantılarında kuantum saldırılarına karşı koruma katmanı sağlamaya başlamıştır.",
+      "date_str": "2026-12-06"
+    },
+    {
+      "term": "Video Diffusion World Models",
+      "slug": "video-diffusion-world-models",
+      "category": "Model Mimarileri",
+      "definition": "Fiziksel dünyanın kurallarını, nesne etkileşimlerini ve dinamiklerini video verileri üzerinden öğrenerek simüle eden üretken yapay zeka modelleridir. Bu modeller, ajanların çevrelerini anlaması ve gelecekteki durumları tahmin etmesi için bir dünya simülatörü görevi görür.",
+      "example": "Geliştiriciler, video diffusion world modellerini sıfırdan eğitarیک yapay zeka ajanlarının sanal ortamda fiziksel mantık yürütmesini sağlamaktadır.",
+      "date_str": "2026-12-06"
+    },
     {
       "term": "Ajan Hafızası (Agent Memory)",
       "slug": "ajan-hafizasi",

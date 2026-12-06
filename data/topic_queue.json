@@ -143,6 +143,12 @@
       "category": "Ajanlar & Harness",
       "priority": "normal",
       "added_by": "related:ai-agent-harness"
+    },
+    {
+      "topic": "Diffusion Models",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:energy-based-models"
     }
   ]
 }

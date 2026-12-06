@@ -1,4 +1,4 @@
-[← AI Kavramlar Ansiklopedisi](README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+[← AI Kavramlar Ansiklopedisi](README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/#concept=ai-agent-harness)
 
 # AI Agent Harness
 
@@ -16,7 +16,7 @@ Düşünün ki elinizde son derece güçlü ama sadece anlık komutlarla çalı�
 
 ---
 
-## ⚙️ Nasıl Çalışır? (Mühendislik Özeti)
+## ⚙️ Derinlemesine Mühendislik Özeti
 
 AI Agent Harness, LLM'in tek yönlü text-in/text-out döngüsünü kırarak onu otonom bir ReAct (Reason+Act) döngüsüne sokan yazılım mimarisidir. Temelde modelin çıktısını parse eder, fonksiyona dönüştürür (Tool Calling), dönen çıktıyı tekrar modelin Context Window'una enjekte eder ve bir sonraki adıma karar vermesini sağlar. Bu süreçte Loop Detection, Cost Tracking, Memory Management ve Sandboxed Execution gibi kritik mühendislik bileşenlerini yönetir.
 
@@ -53,7 +53,7 @@ flowchart TD
 
 ---
 
-## 💻 Nasıl Yapılır? (Pratik Örnek)
+## 💻 Nasıl Yapılır? (Uygulamalı Kod Örneği)
 
 ```python
 import json
@@ -100,7 +100,7 @@ Yukarıdaki kod, temel bir Agent Harness'ın ReAct döngüsünü simüle eder. M
 
 ---
 
-## 🧪 Kendini Test Et (Aktif Hatırlama)
+## 🧪 Kendini Test Et (Senaryo Soruları)
 
 **Soru 1:** AI Agent Harness kullanmanın en temel güvenlik ve mimari avantajı nedir?
 
@@ -129,4 +129,4 @@ Klasik API tek yönlüdür (Request -> Response). Agent Harness ise çok adıml�
 - **Context Window Management** *(Öğrenme Kuyruğuna Eklendi)*
 
 ---
-*Bu rehber `AI & Tech Daily Radar` otonom öğrenme motoru tarafından Pratik AI Mühendisi seviyesinde üretilmiştir.*
+*Bu rehber `AI & Tech Daily Radar` otonom öğrenme motoru tarafından Masterclass AI Mühendisi seviyesinde üretilmiştir.*

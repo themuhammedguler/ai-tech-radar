@@ -1,9 +1,9 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `2` | **Mini Sözlük Terimi:** `2` | **Sıradaki Kuyruk:** `24` kavram  
-> 🌐 **İnteraktif Web Portalı (Arama & İlerleme Takibi):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
+> **Toplam Derin Rehber:** `2` | **Mini Sözlük Terimi:** `4` | **Sıradaki Kuyruk:** `25` kavram  
+> 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
-Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilirsin.
+Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
 
 ---
 
@@ -11,7 +11,7 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
-| [**Energy-Based Models (EBM)**](energy-based-models.md) | `İleri` | `2026-12-06` | Girdiler ve çıktılar arasındaki uyumluluğu skaler bir 'enerji' değeriyle ölçen ve en düşük enerjili (en uyumlu) durumu bulmayı hedefleyen esnek bir AI mimarisi. |
+| [**Energy-Based Models (EBM)**](energy-based-models.md) | `İleri` | `2026-12-06` | Energy-Based Models, olası her yapılandırmaya veya çıktısına olasılık dağılımı yerine bir 'enerji skoru' atayarak karmaşık veri dağılımlarını modelleyen esnek bir makine öğrenimi mimarisidir. |
 
 ## 📂 Ajanlar & Harness (1)
 
@@ -25,6 +25,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **ML-DSA** | `Protokoller & Araçlar` | Kuşaklararası kriptografik tehditlere karşı tasarlanmış, kuantum bilgisayarlara dayanıklı post-kuantum dijital imza algoritması standardıdır. OpenSSH gibi kritik sistemlere entegre edilerek geleceğin güvenli haberleşme altyapısını bugünden kurmayı amaçlar. | `2026-12-06` |
+| **Video Diffusion World Models** | `Model Mimarileri` | Fiziksel dünyanın kurallarını, nesne etkileşimlerini ve dinamiklerini video verileri üzerinden öğrenerek simüle eden üretken yapay zeka modelleridir. Bu modeller, ajanların çevrelerini anlaması ve gelecekteki durumları tahmin etmesi için bir dünya simülatörü görevi görür. | `2026-12-06` |
 | **Ajan Hafızası (Agent Memory)** | `Ajanlar & Harness` | Yapay zeka ajanlarının önceki adımları, kullanıcı tercihlerini ve bağlamı uzun veya kısa dönemli olarak saklamasını sağlayan mimari yapıdır. Bağlam penceresi sınırlamalarını aşmak için harici veri tabanları ve özetleme teknikleri kullanarak ajanın karmaşık görevleri tutarlılıkla sürdürmesini sağlar. | `2026-12-06` |
 | **Açık Ağırlıklı Model (Open-Weight Model)** | `Model Mimarileri` | Eğitilmiş parametre matrislerinin (ağırlıklarının) kamuya açık paylaşıldığı ve geliştiricilerin kendi altyapılarında çalıştırmasına imkan tanındığı yapay zeka model türüdür. Yalnızca kapalı API erişimi sunan proprietary modellerin aksine, yerel dağıtıma ve derinlemesine özelleştirmeye olanak tanır. | `2026-12-06` |
 

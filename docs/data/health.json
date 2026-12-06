@@ -1,6 +1,43 @@
 {
-  "updated_at": "",
+  "updated_at": "2026-12-06T18:00:22Z",
   "uptime_30d_pct": 100.0,
-  "total_runs_recorded": 0,
-  "runs": []
+  "total_runs_recorded": 1,
+  "runs": [
+    {
+      "timestamp": "2026-12-06T18:00:22Z",
+      "date": "2026-12-06",
+      "mode": "full_daily",
+      "overall_status": "HEALTHY",
+      "duration_sec": 504.89,
+      "gemini_model": "gemini-flash-lite-latest",
+      "sources": {
+        "hackernews": {
+          "status": "SUCCESS",
+          "count": 10
+        },
+        "github": {
+          "status": "SUCCESS",
+          "count": 5
+        },
+        "huggingface": {
+          "status": "SUCCESS",
+          "count": 5
+        },
+        "arxiv": {
+          "status": "SUCCESS",
+          "count": 5
+        },
+        "briefing": {
+          "status": "SUCCESS",
+          "count": 1
+        },
+        "concept_engine": {
+          "status": "SUCCESS",
+          "count": 3
+        }
+      },
+      "errors": [],
+      "note": "Energy-Based Models (EBM)"
+    }
+  ]
 }

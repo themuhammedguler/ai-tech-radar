@@ -25,33 +25,33 @@
 > 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-06.md`)](reports/2026-12-06.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Anthropic ve OpenAI gibi yapay zeka devlerinin kript
-- 🛠️ **Yazılım & Açık Kaynak:** 
-- 🔬 **Yapay Zeka & Araştırma:** 
+- 🌐 **Sektör & Büyük Olaylar:** OpenAI’ın gelir tahminleme metodolojilerine yönelik soru işaretleri ve Tencent’in açık ağırlıklı modellerle ulaştığı matematiksel başarılar sektörde yankı bulurken, OpenSSH’ın kuantum sonrası şifreleme desteği eklemesi kurumsal altyapı güvenliğinde kritik bir dönüm noktasını işaret ediyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Rust ile sıfırdan geliştirilen 1.2 MB boyutundaki gömülü 3D modelleme motoru Forma ve oyun motorlarıyla entegre çalışan kodlama araçları, yazılım geliştirme ekosisteminin doğrudan otonom yapay zeka ajanlarının ihtiyaçlarına göre yeniden inşa edildiğini gösteriyor.
+- 🔬 **Yapay Zeka & Araştırma:** Yeni nesil araştırmalar video difüzyon ve dünya modellerinin eğitim maliyetlerini 50 GPU saatinin altına indiren verimli damıtma tekniklerine odaklanırken; geometrik algı ve çalışma zamanı güvenlik kalkanlarıyla donatılmış fiziksel dünyaya uyumlu (embodied) ajan mimarileri öne çıkıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
 > 📘 **[Energy-Based Models (EBM)](concepts/energy-based-models.md)** `Model Mimarileri` · `İleri`  
-> Girdiler ve çıktılar arasındaki uyumluluğu skaler bir 'enerji' değeriyle ölçen ve en düşük enerjili (en uyumlu) durumu bulmayı hedefleyen esnek bir AI mimarisi.  
+> Energy-Based Models, olası her yapılandırmaya veya çıktısına olasılık dağılımı yerine bir 'enerji skoru' atayarak karmaşık veri dağılımlarını modelleyen esnek bir makine öğrenimi mimarisidir.  
 > 👉 **[Tam Rehberi Oku](concepts/energy-based-models.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Ajan Hafızası (Agent Memory)** (`Ajanlar & Harness`): Yapay zeka ajanlarının önceki adımları, kullanıcı tercihlerini ve bağlamı uzun veya kısa dönemli olarak saklamasını sağlayan mimari yapıdır. Bağlam penceresi sınırlamalarını aşmak için harici veri tabanları ve özetleme teknikleri kullanarak ajanın karmaşık görevleri tutarlılıkla sürdürmesini sağlar.
-- 📖 **Açık Ağırlıklı Model (Open-Weight Model)** (`Model Mimarileri`): Eğitilmiş parametre matrislerinin (ağırlıklarının) kamuya açık paylaşıldığı ve geliştiricilerin kendi altyapılarında çalıştırmasına imkan tanındığı yapay zeka model türüdür. Yalnızca kapalı API erişimi sunan proprietary modellerin aksine, yerel dağıtıma ve derinlemesine özelleştirmeye olanak tanır.
+- 📖 **ML-DSA** (`Protokoller & Araçlar`): Kuşaklararası kriptografik tehditlere karşı tasarlanmış, kuantum bilgisayarlara dayanıklı post-kuantum dijital imza algoritması standardıdır. OpenSSH gibi kritik sistemlere entegre edilerek geleceğin güvenli haberleşme altyapısını bugünden kurmayı amaçlar.
+- 📖 **Video Diffusion World Models** (`Model Mimarileri`): Fiziksel dünyanın kurallarını, nesne etkileşimlerini ve dinamiklerini video verileri üzerinden öğrenerek simüle eden üretken yapay zeka modelleridir. Bu modeller, ajanların çevrelerini anlaması ve gelecekteki durumları tahmin etmesi için bir dünya simülatörü görevi görür.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Joint statement from Anthropic and OpenAI on recent advances in cryptography](https://www.anthropic.com/news/joint-statement-cryptography) | ⭐ 1198 | 💬 792 | [Tartışma](https://news.ycombinator.com/item?id=50775641) |
-| `🤖 AI / ML` | [Mistral Vibe: The coding agent for chonky codebases](https://mistral.ai/products/vibe/) | ⭐ 465 | 💬 156 | [Tartışma](https://news.ycombinator.com/item?id=50774578) |
-| `🤖 AI / ML` | [The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) | ⭐ 457 | 💬 144 | [Tartışma](https://news.ycombinator.com/item?id=50779419) |
-| `🤖 AI / ML` | [LLM UI Smells and How to Avoid Them](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb) | ⭐ 243 | 💬 114 | [Tartışma](https://news.ycombinator.com/item?id=50783703) |
-| `🤖 AI / ML` | [Local models are good enough now](https://www.potluria.com/blog/local-models-are-good-enough-now) | ⭐ 301 | 💬 233 | [Tartışma](https://news.ycombinator.com/item?id=50783316) |
+| `🤖 AI / ML` | [The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) | ⭐ 477 | 💬 147 | [Tartışma](https://news.ycombinator.com/item?id=50779419) |
+| `🤖 AI / ML` | [LLM UI Smells and How to Avoid Them](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb) | ⭐ 309 | 💬 142 | [Tartışma](https://news.ycombinator.com/item?id=50783703) |
+| `🤖 AI / ML` | [Local models are good enough now](https://www.potluria.com/blog/local-models-are-good-enough-now) | ⭐ 348 | 💬 281 | [Tartışma](https://news.ycombinator.com/item?id=50783316) |
+| `🤖 AI / ML` | [Tencent solves 65 unsolved math problems with open-weight models and traces](https://hy.tencent.ai/research/hymath?langVersion=en) | ⭐ 354 | 💬 89 | [Tartışma](https://news.ycombinator.com/item?id=50784883) |
+| `💻 Yazılım & Geliştirme` | [OpenSSH adds support for composite ML-DSA 87 / ECDSA p384](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94) | ⭐ 348 | 💬 104 | [Tartışma](https://news.ycombinator.com/item?id=50781297) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**wrong-nebula/forma**](https://github.com/wrong-nebula/forma) | `Rust` | ⭐ 10,917 | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep mo... |
-| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,270 | Açıklama bulunamadı. |
-| [**alesha-pro/llm.asm**](https://github.com/alesha-pro/llm.asm) | `Assembly` | ⭐ 6,305 | Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runni... |
+| [**wrong-nebula/forma**](https://github.com/wrong-nebula/forma) | `Rust` | ⭐ 10,965 | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep mo... |
+| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,279 | Açıklama bulunamadı. |
+| [**alesha-pro/llm.asm**](https://github.com/alesha-pro/llm.asm) | `Assembly` | ⭐ 6,311 | Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runni... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
 - 🤗 **[Agentic Geometric Perception](https://huggingface.co/papers/2612.06322)** `HuggingFace` *(🔺 80 oy · Seokju Cho, Chan Hee Song vb.)*
