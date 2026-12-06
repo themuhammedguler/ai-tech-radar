@@ -98,7 +98,7 @@ ARASTIRMA: [Yapay zeka modelleri ve araştırma makaleleri hakkında sentez]
 
     def _call_gemini_api(self, prompt: str) -> Optional[str]:
         """Sends prompt to Gemini REST API via shared client."""
-        return self.client.generate_text(prompt, temperature=0.2, max_output_tokens=450)
+        return self.client.generate_text(prompt, temperature=0.2, max_output_tokens=2048)
 
     def synthesize(
         self,
