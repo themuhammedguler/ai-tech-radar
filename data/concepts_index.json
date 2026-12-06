@@ -1,6 +1,143 @@
 {
   "concepts": [
     {
+      "slug": "kv-cache-ve-pagedattention",
+      "title": "KV-Cache ve PagedAttention",
+      "short_name": "KV-Cache & PagedAttention",
+      "category": "Inference & Sistem",
+      "difficulty": "İleri",
+      "created_date": "2026-12-06",
+      "source_type": "curriculum",
+      "source_context": "AI Bilgi Haritası Kuyruğu",
+      "one_liner": "Transformer tabanlı LLM'lerde çıkarım hızını artıran Key-Value önbellekleme mekanizması ile bellek fragmentasyonunu sıfırlayan PagedAttention sisteminin uçtan uca mimarisi.",
+      "analogy": "Yazılım dünyasındaki veritabanı bağlantı havuzu (connection pool) veya bellek yönetimindeki sayfalama (virtual memory paging) mekanizmasını hayal edin. Geleneksel bir LLM çıkarımında, her kullanıcı oturumu için GPU belleğinde devasa ve ardışık (contiguous) bir blok rezerve edilir; bu, tıpkı 10 GB'lık boş bir dosya için diskte yan yana yer aramak gibidir. En ufak bir eklemede yer kalmaz ve disk/bellek şişer (external fragmentation). \n\nİşte PagedAttention, işletim sistemlerinin işletim sistemi bellek yönetiminde (Virtual Memory & Paging) yüzyıllardır kullandığı sayfalama mantığını GPU VRAM'ine getirir. Belleği sabit boyutlu küçük sayfalara (örneğin 16 tokenlik bloklar) böler. Böylece mantıksal olarak arka arkaya gelen KV-değerleri, fiziksel VRAM'de dağınık halde bulunabilir ancak sayfa tablosu (page table) sayesinde CPU veya GPU bunları kusursuz bir şekilde haritalandırır. Artık bellek israfı ve fragmentasyon ortadan kalkar.",
+      "technical_explanation": "Transformer tabanlı Large Language Models (LLM) mimarisinde, auto-regressive (otoregresif) üretim sırasında her yeni token üretildiğinde, geçmişteki tüm token'ların Key (K) ve Value (V) vektörleri yeniden hesaplanmak zorundadır. Eğer bu KV değerleri önbelleğe alınmazsa (KV-Cache), her adımda O(N^2) karmaşıklığıyla tüm matris çarpımları tekrarlanır. KV-Cache, geçmiş token'ların K ve V matrislerini bellekte tutarak bu maliyeti O(1)'e indirir. Ancak bu durum, çıkarım (inference) aşamasında devasa bir bellek tüketimine ve GPU VRAM darboğazına yol açar.\n\nGeleneksel sistemlerde, her istek için maksimum olası bağlam uzunluğuna (örneğin 4K veya 32K token) göre statik bellek tahsisi (static memory allocation) yapılır. Gerçekte üretilen token sayısı bu sınırın çok altında kalsa bile o alan rezerve edilmiş kalır ve bu da bellek kapasitesinin %60 ila %80'inin boşa gitmesine (internal ve external fragmentation) neden olur. PagedAttention, vLLM gibi modern inference motorlarının temelini oluşturarak bu sorunu çözer. KV-Cache verilerini fiziksel olarak bitişik olmayan 'bloklara' veya 'sayfalara' böler.\n\nÇalışma zamanında (runtime), her istek için dinamik bir sayfa tablosu (block table) tutulur. Model yeni bir token ürettiğinde, fiziksel VRAM'de boş olan herhangi bir sayfa tahsis edilir ve blok tablosuna eklenir. Bu sayede beam search, parallel sampling veya multi-tenant sunucu senaryolarında bellek paylaşımı (memory sharing) son derece kolaylaşır. Örneğin, aynı sistem promptunu paylaşan 100 farklı kullanıcı isteği, fiziksel bellekte aynı KV-Cache sayfalarını okuma amaçlı (Copy-on-Write mantığıyla) paylaşabilir; bu da VRAM tüketimini dramatik ölçüde düşürür ve throughput (iş hacmi) değerlerini katlar.\n\nEğitim (training) aşamasında backpropagation ve gradyan güncellemeleri için devasa batch'ler ve tam matris paralel mimarileri kullanılırken, çıkarım (inference) aşamasında odak noktası tamamen gecikme (latency) ve bellek bant genişliğidir (memory bandwidth). KV-Cache ve PagedAttention, GPU bellek bant genişliği darboğazını (memory-bound problem) aşmak için geliştirilmiş en kritik sistem optimizasyonudur.",
+      "why_it_matters": "Üretim ortamında (production) LLM sunucularının maliyetini belirleyen en temel faktör, aynı anda hizmet verilebilen eşzamanlı kullanıcı (concurrent request) sayısı ve donanım (GPU) maliyetidir. Bellek fragmentasyonu ve statik KV-Cache tahsisi yüzünden GPU'lar kapasitelerinin çok altında çalışır. PagedAttention, bellek kullanım verimliliğini %96'lara çıkararak sunucu maliyetlerini 2 ila 4 kat azaltır ve yüksek trafikli kurumsal uygulamaların gecikme sürelerini (Time-to-First-Token ve Inter-Token Latency) kabul edilebilir seviyelerde tutar.",
+      "core_components": [
+        {
+          "name": "KV-Cache (Key-Value Cache)",
+          "role": "Geçmiş token'ların dikkat mekanizması matrislerini saklayarak tekrar hesaplamayı önler.",
+          "detail": "Attention katmanlarındaki K ve V matrislerini her adımda baştan hesaplamak yerine saklar, böylece otoregresif üretimde hesaplama maliyetini doğrusal seviyede tutar."
+        },
+        {
+          "name": "Block / Page Manager",
+          "role": "VRAM üzerindeki sabit boyutlu bellek bloklarının tahsisini ve serbest bırakılmasını yönetir.",
+          "detail": "İşletim sistemlerindeki sanal bellek yöneticisine benzer şekilde çalışarak GPU belleğini sabit boyutlu (örn. 16 tokenlik) fiziksel bloklara böler ve dinamik yönetim sağlar."
+        },
+        {
+          "name": "Logical-to-Physical Block Table",
+          "role": "Her isteğin mantıksal token sırasını fiziksel VRAM blok adresleriyle eşleştirir.",
+          "detail": "Modelin mantıksal olarak ardışık gördüğü bağlam pencerelerini, fiziksel bellekte dağınık bulunan sayfa adresleriyle bağlayan yönlendirme tablosudur."
+        },
+        {
+          "name": "Memory Sharing & Copy-on-Write",
+          "role": "Aynı başlangıç promptunu paylaşan oturumların aynı KV bloklarına işaret etmesini sağlar.",
+          "detail": "Parallel sampling veya system prompt paylaşımlarında bellek kopyalamak yerine aynı fiziksel sayfaları referans verir, yazma gerektiğinde ayrıştırır."
+        }
+      ],
+      "step_by_step_flow": [
+        "Adım 1: Kullanıcıdan gelen girdi promptu tokenize edilir ve modele gönderilir.",
+        "Adım 2: Block Manager, ilk tokenler için VRAM üzerinde gerekli sayıda sabit boyutlu KV bloğu tahsis eder.",
+        "Adım 3: Log-to-Physical Block Table oluşturulur ve istemin mantıksal sıralaması fiziksel blok adresleriyle eşleştirilir.",
+        "Adım 4: Model, ilk token'ı üretirken mevcut KV-Cache verilerini bu bloklara yazar.",
+        "Adım 5: Otoregresif döngüde her yeni token üretildiğinde, sadece yeni token'ın KV değerleri hesaplanır ve boş bir fiziksel bloğa (gerekirse yeni sayfa açılarak) yazılır.",
+        "Adım 6: Üretim bitiş token'ına (EOS) ulaşıldığında, Block Manager ilgili tüm fiziksel blokları serbest bırakarak (deallocate) havuza geri döndürür."
+      ],
+      "math_or_mechanics_intuition": "Dikkat mekanizmasında (Self-Attention) sorgu vektörü Q ile anahtar vektörleri K'nın skarp çarpımı alınarak skorlar üretilir. Q matrisinin boyutu (1, d), K matrisinin boyutu ise (N, d) şeklindedir (burada N üretilen toplam token sayısıdır). KV-Cache olmadan, N büyüdükçe her adımda K matrisini yeniden oluşturmak O(N^2) bellek okuma ve işlem maliyeti doğurur. KV-Cache bu matrisi saklayarak maliyeti O(1)'e indirir.\n\nPagedAttention ise bu matematiksel yapının bellek erişim katmanına müdahale eder. Geleneksel bellek düzeninde işlemci, ardışık olmayan adreslere erişirken bellek veri yolu (memory bus) darboğazı yaşar. PagedAttention, dikkat çekirdeklerinde (attention kernels) özel indeksleme mantığı kullanarak, mantıksal olarak bitişik olan KV matrislerinin, fiziksel bellekte farklı sayfalardan parça parça okunmasını sağlar. Bu sayede GPU hesaplama birimleri (CUDA cores / Tensor cores) bellekten veri beklemek zorunda kalmaz ve bant genişliği maksimum verimle kullanılır.",
+      "comparisons": [
+        {
+          "alternative": "Static KV-Cache Allocation (Hugging Face Default)",
+          "difference": "Maksimum bağlam uzunluğuna göre peşinen devasa VRAM tahsis eder, parçalanmaya yol açar.",
+          "when_to_choose": "Düşük trafikli prototiplerde veya basit script'lerde implementasyon kolaylığı için."
+        },
+        {
+          "alternative": "PagedAttention (vLLM Motoru)",
+          "difference": "Dinamik sayfalama ile bellek kullanımını optimize eder, eşzamanlı istek kapasitesini katlar.",
+          "when_to_choose": "Üretim ortamında yüksek trafikli, çok kiracılı (multi-tenant) LLM API servislerinde."
+        },
+        {
+          "alternative": "FlashAttention (v1 / v2 / v3)",
+          "difference": "SRAM ve HBM arasındaki veri transferini azaltarak IO-awareness sağlar; algoritmiktir.",
+          "when_to_choose": "Her durumda kullanılmalıdır; PagedAttention ile rakip değil, mükemmel birer tamamlayıcıdırlar."
+        }
+      ],
+      "mermaid_diagram": "flowchart TD\n  A[\"Incoming Request\"] --> B[\"Block Manager\"]\n  B --> C[\"Logical Block Table\"]\n  C --> D[\"Physical VRAM Page 1\"]\n  C --> E[\"Physical VRAM Page 2\"]\n  D --> F[\"Attention Kernel\"]\n  E --> F\n  F --> G[\"Next Token Generated\"]\n  G --> H{\"EOS Reached?\"}\n  H -- \"Hayır\" --> B\n  H -- \"Evet\" --> I[\"Deallocate Blocks\"]",
+      "how_to_code_lang": "python",
+      "how_to_code": "\"\"\"\nGerçekçi bir vLLM Engine Entegrasyon Örneği.\nBu kod, üretim ortamında PagedAttention altyapısını kullanan vLLM kütüphanesinin\nPython üzerinden nasıl asynchronous batch inference için yapılandırıldığını gösterir.\n\"\"\"\n\nimport asyncio\nfrom vllm import AsyncEngineArgs, AsyncLLMEngine, SamplingParams\n\nasync def run_production_inference():\n    # vLLM motoru için bellek ve model parametrelerinin yapılandırılması\n    # gpu_memory_utilization=%90, paged attention otomatik devreye girer\n    engine_args = AsyncEngineArgs(\n        model=\"meta-llama/Meta-Llama-3-8B-Instruct\",\n        tensor_parallel_size=1,\n        gpu_memory_utilization=0.90,\n        max_model_len=4096,\n        enforce_eager=False # CUDA Graph optimizasyonunu aktif eder\n    )\n    \n    # Async LLM Engine başlatılıyor (PagedAttention arka planda aktif)\n    engine = AsyncLLMEngine.from_engine_args(engine_args)\n    \n    # Üretim parametreleri (SamplingParams)\n    sampling_params = SamplingParams(\n        temperature=0.7,\n        top_p=0.9,\n        max_tokens=512\n    )\n    \n    prompts = [\n        \"Kurumsal bir mikroservis mimarisinde gRPC neden tercih edilir?\",\n        \"Dağıtık sistemlerde veri tutarlılığı için CAP teoremi nasıl yorumlanır?\"\n    }\n    \n    # İstekleri eşzamanlı (concurrent) olarak işleme alma\n    tasks = []\n    for i, prompt in enumerate(prompts):\n        request_id = f\"req_id_{i}\"\n        results_generator = engine.generate(prompt, sampling_params, request_id)\n        tasks.append(process_stream(request_id, results_generator))\n        \n    await asyncio.gather(*tasks)\n\nasync def process_stream(request_id, generator):\n    async for request_output in generator:\n        # vLLM her adımda artımlı çıktı üretir\n        latest_output = request_output.outputs[0].text\n    print(f\"[Request {request_id}] Tamamlandı. Sonuç: {latest_output[:50]}...\")\n\nif __name__ == \"__main__\":\n    asyncio.run(run_production_inference())",
+      "how_to_explanation": "Yukarıdaki kod, modern bir LLM servis mimarisinde PagedAttention gücünden yararlanan vLLM `AsyncLLMEngine` kullanımını göstermektedir. `AsyncEngineArgs` sınıfı içerisindeki `gpu_memory_utilization=0.90` parametresi, GPU belleğinin %90'ının vLLM bellek yöneticisi tarafından PagedAttention blok havuzu olarak rezerve edilmesini sağlar. Geleneksel statik tahsisin aksine, bu motor isteklerin uzunluğuna göre dinamik sayfalama yapar.\n\n`AsyncLLMEngine.generate` metodu, çoklu eşzamanlı istekleri (concurrency) tek bir CUDA batch'i altında birleştirerek (continuous batching) işler. Arka planda çalışan blok yöneticisi, farklı isteklerin KV-Cache verilerini aynı VRAM alanında çakışmadan yönetir. `enforce_eager=False` ayarı ise CUDA Graph optimizasyonlarını devreye sokarak çekirdek başlatma gecikmelerini (kernel launch overhead) minimize eder ve üretim ortamında maksimum throughput elde edilmesini sağlar.",
+      "real_world_uses": [
+        "Yüksek trafikli yapay zeka sohbet botları (ChatGPT benzeri multi-tenant servisler)",
+        "Kurumsal RAG (Retrieval-Augmented Generation) sistemlerinde büyük bağlam pencereli (long-context) aramalar",
+        "Aynı system prompt'unu paylaşan binlerce kullanıcıya aynı anda yanıt veren agentic AI sistemleri",
+        "Kod tamamlama ve IDE eklentileri (GitHub Copilot tarzı anlık token akışı gerektiren servisler)"
+      ],
+      "when_not_to_use": [
+        "Son derece düşük kaynaklı uç cihazlarda (edge devices, Raspberry Pi veya küçük gömülü sistemler)",
+        "Çok kısa ve tek seferlik toplu metin işleme (batch offline processing) iş yüklerinde geleneksel Hugging Face generate yeterli olabilir",
+        "Özel ve standart dışı dikkat mekanizmaları (custom non-standard attention masks) kullanan deneysel araştırma modelleri"
+      ],
+      "production_pitfalls": [
+        {
+          "pitfall": "gpu_memory_utilization oranının %95 veya üzeri ayarlanması ve OOM (Out of Memory) hataları alınması.",
+          "solution": "PyTorch ve CUDA bağlam ek yükleri (context overhead) göz önüne alınarak bu oran genellikle 0.90 - 0.92 arasında tutulmalı, kalan pay sistem işlemleri için bırakılmalıdır."
+        },
+        {
+          "pitfall": "Çok büyük max_model_len değerlerinin tanımlanması ve VRAM bloklarının erkenden tükenmesi.",
+          "solution": "Modelin gerçekten ihtiyaç duyduğu maksimum bağlam uzunluğu analiz edilmeli; gereksiz yere büyük bağlam pencereleri rezerve edilmemelidir."
+        },
+        {
+          "pitfall": "Continuous batching kuyruğunda max_num_seqs parametresinin yanlış yapılandırılması.",
+          "solution": "Donanımın CUDA çekirdek kapasitesine ve GPU VRAM boyutuna uygun concurrency limitleri benchmark testleri yapılarak belirlenmelidir."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Geleneksel LLM çıkarımında KV-Cache kullanılmasına rağmen neden hala ciddi bir bellek fragmentasyonu yaşanır?",
+          "answer": "Çünkü geleneksel sistemler her istek için maksimum potansiyel bağlam uzunluğuna göre statik ve bitişik (contiguous) bellek blokları tahsis eder. İstek bu uzunluğa ulaşmasa bile rezerve edilen alan boşa gider (internal fragmentation) ve farklı isteklerin bellek yönetimi esnek yapılamaz."
+        },
+        {
+          "question": "PagedAttention işletim sistemlerindeki hangi klasik kavramı GPU VRAM yönetimine uyarlamıştır?",
+          "answer": "İşletim sistemlerinin sanal bellek yönetimindeki sayfalama (virtual memory paging ve page tables) mekanizmasını uyarlamıştır. Belleği sabit boyutlu bloklara bölerek mantıksal adresleri fiziksel bellek sayfalarına haritalandırır."
+        },
+        {
+          "question": "Aynı system prompt'unu kullanan 50 farklı kullanıcı isteği sisteme geldiğinde PagedAttention bu durumu bellek açısından nasıl optimize eder?",
+          "answer": "Copy-on-Write ve bellek paylaşımı (memory sharing) mekanizmaları sayesinde, aynı başlangıç promptuna ait KV-Cache verileri fiziksel bellekte kopyalanmaz; tüm kullanıcılar aynı fiziksel blokları ortaklaşa okur, sadece diverjan (farklılaşan) yeni tokenler için yeni bloklar tahsis edilir."
+        },
+        {
+          "question": "Bir üretim ortamı uygulamasında vLLM motoru çalıştırırken gpu_memory_utilization parametresini 1.0 yapmak neden sakıncalıdır?",
+          "answer": "Çünkü PyTorch çalışma zamanı, CUDA kütüphaneleri, model ağırlıkları yüklemesi ve geçici tensör işlemleri için ek VRAM payına ihtiyaç duyar. %100 tahsis yapılması durumunda CUDA Out-of-Memory (OOM) patlamalarına yol açar."
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM Makalesi)",
+          "resource_type": "Makale",
+          "why_read": "PagedAttention algoritmasının arkasındaki akademik temelleri, tasarım motivasyonlarını ve performans benchmark sonuçlarını doğrudan kaynağından incelemek için."
+        },
+        {
+          "title": "vLLM Resmi Dokümantasyonu ve GitHub Reposu",
+          "resource_type": "Açık Kaynak Repo",
+          "why_read": "Üretim ortamında paged attention motorunun nasıl yapılandırıldığını, API entegrasyonlarını ve ileri düzey sistem parametrelerini görmek için."
+        },
+        {
+          "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+          "resource_type": "Makale",
+          "why_read": "KV-Cache ile birlikte kullanıldığında GPU bellek bant genişliği darboğazını tamamen ortadan kaldıran alt seviye IO optimizasyonunu anlamak için."
+        }
+      ],
+      "related_concepts": [
+        "Continuous Batching",
+        "FlashAttention",
+        "Quantization (AWQ / GPTQ / FP8)",
+        "Speculative Decoding"
+      ],
+      "aliases": [
+        "vLLM PagedAttention",
+        "KV-Cache Optimization",
+        "Paged KV-Cache"
+      ]
+    },
+    {
       "slug": "ai-agent-harness",
       "title": "AI Agent Harness",
       "short_name": "Agent Harness",
@@ -440,6 +577,11 @@
     "mcp-specification": "model-context-protocol",
     "agent-runtime": "ai-agent-harness",
     "agent-wrapper": "ai-agent-harness",
-    "agent-orchestration-layer": "ai-agent-harness"
+    "agent-orchestration-layer": "ai-agent-harness",
+    "paged-kv-cache": "kv-cache-ve-pagedattention",
+    "kv-cache-pagedattention": "kv-cache-ve-pagedattention",
+    "kv-cache-optimization": "kv-cache-ve-pagedattention",
+    "vllm-pagedattention": "kv-cache-ve-pagedattention",
+    "kv-cache-ve-pagedattention": "kv-cache-ve-pagedattention"
   }
 }

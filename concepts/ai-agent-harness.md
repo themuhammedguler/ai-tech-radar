@@ -239,7 +239,7 @@ Workflow Engine'ler tamamen deterministiktir ve dallanmalar önceden yazılımda
 
 - **Tool Calling** *(Öğrenme Kuyruğuna Eklendi)*
 - **Guardrails** *(Öğrenme Kuyruğuna Eklendi)*
-- **KV-Cache Optimization** *(Öğrenme Kuyruğuna Eklendi)*
+- **[KV-Cache Optimization](kv-cache-ve-pagedattention.md)** *(Bilgi Bankasında Mevcut)*
 - **State Management in LLMs** *(Öğrenme Kuyruğuna Eklendi)*
 
 ---

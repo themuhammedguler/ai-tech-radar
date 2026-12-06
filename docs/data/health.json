@@ -1,8 +1,24 @@
 {
-  "updated_at": "2026-12-06T18:17:41Z",
+  "updated_at": "2026-12-06T18:25:42Z",
   "uptime_30d_pct": 100.0,
-  "total_runs_recorded": 3,
+  "total_runs_recorded": 4,
   "runs": [
+    {
+      "timestamp": "2026-12-06T18:25:42Z",
+      "date": "2026-12-06",
+      "mode": "concept_only",
+      "overall_status": "HEALTHY",
+      "duration_sec": 15.22,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "sources": {
+        "concept_engine": {
+          "status": "SUCCESS",
+          "count": 1
+        }
+      },
+      "errors": [],
+      "note": "KV-Cache ve PagedAttention"
+    },
     {
       "timestamp": "2026-12-06T18:17:41Z",
       "date": "2026-12-06",

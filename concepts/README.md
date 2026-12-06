@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `3` | **Mini Sözlük Terimi:** `4` | **Sıradaki Kuyruk:** `31` kavram  
+> **Toplam Derin Rehber:** `4` | **Mini Sözlük Terimi:** `4` | **Sıradaki Kuyruk:** `31` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -25,6 +25,12 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 |--------|:------:|:-----:|-------------------|
 | [**Model Context Protocol (MCP)**](model-context-protocol.md) | `İleri` | `2026-12-06` | LLM'lerin dış veri kaynaklarına ve araçlara güvenli, standartlaştırılmış ve ölçeklenebilir bir şekilde bağlanmasını sağlayan açık bir protokoldür. |
 
+## 📂 Inference & Sistem (1)
+
+| Kavram | Seviye | Tarih | Tek Cümlelik Özet |
+|--------|:------:|:-----:|-------------------|
+| [**KV-Cache ve PagedAttention**](kv-cache-ve-pagedattention.md) | `İleri` | `2026-12-06` | Transformer tabanlı LLM'lerde çıkarım hızını artıran Key-Value önbellekleme mekanizması ile bellek fragmentasyonunu sıfırlayan PagedAttention sisteminin uçtan uca mimarisi. |
+
 ---
 
 ## 📖 Mini Sözlük (Hızlı Terimler)
@@ -40,7 +46,6 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 ## 🧭 Sıradaki Öğrenme Kuyruğu (İlk 10)
 
-- **KV-Cache & PagedAttention** (`Inference & Sistem`) — *⏳ Kuyrukta*
 - **Speculative Decoding** (`Inference & Sistem`) — *⏳ Kuyrukta*
 - **State Space Models (SSM / Mamba)** (`Model Mimarileri`) — *⏳ Kuyrukta*
 - **Mixture of Experts (MoE)** (`Model Mimarileri`) — *⏳ Kuyrukta*
@@ -50,3 +55,4 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 - **Context Engineering & Agent Memory Architectures** (`Ajanlar & Harness`) — *⏳ Kuyrukta*
 - **GraphRAG vs Vector RAG** (`Veri & RAG`) — *⏳ Kuyrukta*
 - **LoRA & QLoRA Fine-Tuning** (`Eğitim & Hizalama`) — *⏳ Kuyrukta*
+- **Test-Time Compute Scaling** (`Model Mimarileri`) — *⏳ Kuyrukta*

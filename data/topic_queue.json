@@ -1,12 +1,6 @@
 {
   "queue": [
     {
-      "topic": "KV-Cache & PagedAttention",
-      "category": "Inference & Sistem",
-      "priority": "normal",
-      "added_by": "seed"
-    },
-    {
       "topic": "Speculative Decoding",
       "category": "Inference & Sistem",
       "priority": "normal",
@@ -175,16 +169,22 @@
       "added_by": "related:ai-agent-harness"
     },
     {
-      "topic": "KV-Cache Optimization",
+      "topic": "State Management in LLMs",
       "category": "Ajanlar & Harness",
       "priority": "normal",
       "added_by": "related:ai-agent-harness"
     },
     {
-      "topic": "State Management in LLMs",
-      "category": "Ajanlar & Harness",
+      "topic": "Continuous Batching",
+      "category": "Inference & Sistem",
       "priority": "normal",
-      "added_by": "related:ai-agent-harness"
+      "added_by": "related:kv-cache-ve-pagedattention"
+    },
+    {
+      "topic": "FlashAttention",
+      "category": "Inference & Sistem",
+      "priority": "normal",
+      "added_by": "related:kv-cache-ve-pagedattention"
     }
   ]
 }
