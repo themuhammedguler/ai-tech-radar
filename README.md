@@ -25,31 +25,31 @@
 > 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-06.md`)](reports/2026-12-06.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** focused on open source / dev infra.
-- 🛠️ **Yazılım & Açık Kaynak:** Research/AI Models
-- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmalarında yeni modeller sunuldu.
+- 🌐 **Sektör & Büyük Olaylar:** Anthropic ve OpenAI'ın kriptografi alanındaki
+- 🛠️ **Yazılım & Açık Kaynak:** 
+- 🔬 **Yapay Zeka & Araştırma:** 
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Joint statement from Anthropic and OpenAI on recent advances in cryptography](https://www.anthropic.com/news/joint-statement-cryptography) | ⭐ 1172 | 💬 780 | [Tartışma](https://news.ycombinator.com/item?id=50775641) |
-| `🤖 AI / ML` | [Mistral Vibe: The coding agent for chonky codebases](https://mistral.ai/products/vibe/) | ⭐ 453 | 💬 152 | [Tartışma](https://news.ycombinator.com/item?id=50774578) |
-| `🤖 AI / ML` | [The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) | ⭐ 422 | 💬 138 | [Tartışma](https://news.ycombinator.com/item?id=50779419) |
-| `💻 Yazılım & Geliştirme` | [OpenSSH adds support for composite ML-DSA 87 / ECDSA p384](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94) | ⭐ 296 | 💬 82 | [Tartışma](https://news.ycombinator.com/item?id=50781297) |
-| `🤖 AI / ML` | [I gave Claude a $100 drone and some instructions](https://oleksgorpynich.com/blog/claude-drone) | ⭐ 269 | 💬 101 | [Tartışma](https://news.ycombinator.com/item?id=50778976) |
+| `🤖 AI / ML` | [Joint statement from Anthropic and OpenAI on recent advances in cryptography](https://www.anthropic.com/news/joint-statement-cryptography) | ⭐ 1197 | 💬 791 | [Tartışma](https://news.ycombinator.com/item?id=50775641) |
+| `🤖 AI / ML` | [Mistral Vibe: The coding agent for chonky codebases](https://mistral.ai/products/vibe/) | ⭐ 465 | 💬 156 | [Tartışma](https://news.ycombinator.com/item?id=50774578) |
+| `🤖 AI / ML` | [The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) | ⭐ 456 | 💬 144 | [Tartışma](https://news.ycombinator.com/item?id=50779419) |
+| `🤖 AI / ML` | [LLM UI Smells and How to Avoid Them](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb) | ⭐ 239 | 💬 113 | [Tartışma](https://news.ycombinator.com/item?id=50783703) |
+| `🤖 AI / ML` | [Local models are good enough now](https://www.potluria.com/blog/local-models-are-good-enough-now) | ⭐ 293 | 💬 228 | [Tartışma](https://news.ycombinator.com/item?id=50783316) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**wrong-nebula/forma**](https://github.com/wrong-nebula/forma) | `Rust` | ⭐ 10,812 | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep mo... |
-| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,235 | Açıklama bulunamadı. |
-| [**alesha-pro/llm.asm**](https://github.com/alesha-pro/llm.asm) | `Assembly` | ⭐ 6,281 | Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runni... |
+| [**wrong-nebula/forma**](https://github.com/wrong-nebula/forma) | `Rust` | ⭐ 10,914 | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep mo... |
+| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,269 | Açıklama bulunamadı. |
+| [**alesha-pro/llm.asm**](https://github.com/alesha-pro/llm.asm) | `Assembly` | ⭐ 6,305 | Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runni... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[Agentic Geometric Perception](https://huggingface.co/papers/2612.06322)** `HuggingFace` *(🔺 78 oy · Seokju Cho, Chan Hee Song vb.)*
+- 🤗 **[Agentic Geometric Perception](https://huggingface.co/papers/2612.06322)** `HuggingFace` *(🔺 80 oy · Seokju Cho, Chan Hee Song vb.)*
   AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure.
 
-- 🤗 **[AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression](https://huggingface.co/papers/2612.05524)** `HuggingFace` *(🔺 49 oy · Yuchao Gu, Guian Fang vb.)*
+- 🤗 **[AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression](https://huggingface.co/papers/2612.05524)** `HuggingFace` *(🔺 50 oy · Yuchao Gu, Guian Fang vb.)*
   Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss.
 
 - 🤖 **[Agentic Geometric Perception](https://arxiv.org/abs/2612.06322v1)** `cs.CV` *(Yazarlar: Seokju Cho, Chan Hee Song, Abhishek Badki vb.)*
