@@ -1,6 +1,65 @@
 {
   "concepts": [
     {
+      "slug": "ai-agent-harness",
+      "title": "AI Agent Harness",
+      "short_name": "Agent Harness",
+      "category": "Ajanlar & Harness",
+      "difficulty": "Orta",
+      "created_date": "2026-12-06",
+      "source_type": "custom",
+      "source_context": "Kullanıcı isteği ('Bunu Öğret')",
+      "one_liner": "LLM'leri bağımsız, güvenli ve döngüsel çalışan otonom yazılım ajanlarına dönüştüren kontrol, bağlam ve araç (Tool Calling) yönetim katmanıdır.",
+      "analogy": "Düşünün ki elinizde son derece güçlü ama sadece anlık komutlarla çalışan, hafızası zayıf ve dış dünya ile doğrudan bağlantısı olmayan dahi bir beyin (LLM) var. AI Agent Harness, bu beyne bir vücut, eller (Tool Calling), kısa/uzun süreli hafıza, bir koç (State Management) ve güvenlik sınırları giydiren otonom bir araba şasisidir. Beyin sadece 'ne' yapılacağını söyler, Harness ise direksiyonu kırar, gazı ayarlar ve yolu kontrol eder.",
+      "technical_explanation": "AI Agent Harness, LLM'in tek yönlü text-in/text-out döngüsünü kırarak onu otonom bir ReAct (Reason+Act) döngüsüne sokan yazılım mimarisidir. Temelde modelin çıktısını parse eder, fonksiyona dönüştürür (Tool Calling), dönen çıktıyı tekrar modelin Context Window'una enjekte eder ve bir sonraki adıma karar vermesini sağlar. Bu süreçte Loop Detection, Cost Tracking, Memory Management ve Sandboxed Execution gibi kritik mühendislik bileşenlerini yönetir.\n\nSistem mimari olarak State Machine mantığıyla çalışır. LLM sonsuz bir döngüye girmesin diye maksimum adım sayısı (Max Iterations) belirlenir, hata durumlarında Exception Handling mekanizmaları devreye girer ve modelin dış dünya ile etkileşimi sıkı bir şekilde kısıtlanır. Harness, saf yapay zeka modelini kurumsal seviyede güvenilir bir yazılım bileşenine dönüştüren köprüdür.",
+      "why_it_matters": "Bugün hiçbir LLM ham haliyle bir veritabanını güncelleyemez, unit test yazıp çalıştıramaz veya bir API'yi güvenle çağıramaz. AI Agent Harness, yapay zekanın hallucination (varsayım) yapmasını engelleyen, maliyeti kontrol altında tutan ve deterministik olmayan çıktıları deterministik yazılım iş akışlarına bağlayan vazgeçilmez bir mühendislik katmanıdır.",
+      "comparisons": [
+        {
+          "alternative": "Klasik LLM API Çağrısı (Zero-Shot / Few-Shot)",
+          "difference": "Tek seferlik request-response mantığıyla çalışır; döngü, hafıza ve otomatik hata düzeltme (Self-Correction) yoktur.",
+          "when_to_choose": "Basit metin üretimi, çeviri veya özetleme gibi durumlarda tercih edilmelidir."
+        },
+        {
+          "alternative": "LangChain / LlamaIndex Hazır Agent Framework'leri",
+          "difference": "Çok genel amaçlıdır ve genellikle abstraction leak (soyutlama sızıntısı) sorunlarına yol açar. Agent Harness ise özel iş mantığına göre sıfırdan yazılan kontrollü bir yapıdır.",
+          "when_to_choose": "Kurumsal düzeyde düşük Latency, yüksek güvenlik ve tam kontrol gerektiğinde özel Harness yazılmalıdır."
+        }
+      ],
+      "mermaid_diagram": "flowchart TD\n  A[\"User Prompt\"] --> B[\"Agent Harness (Loop)\"]\n  B --> C[\"LLM (Reasoning)\"]\n  C --> D{\"Tool Calling?\"}\n  D -- Evet --> E[\"Tool Execution (Sandboxed)\"]\n  E --> B\n  D -- Hayır --> F[\"Final Response to User\"]",
+      "how_to_code_lang": "python",
+      "how_to_code": "import json\n\nclass SimpleAgentHarness:\n    def __init__(self, model, tools, max_iterations=5):\n        self.model = model\n        self.tools = tools\n        self.max_iterations = max_iterations\n\n    def run(self, prompt):\n        messages = [{\"role\": \"user\", \"content\": prompt}]\n        for _ in range(self.max_iterations):\n            response = self.model.generate(messages)\n            messages.append(response)\n            \n            if not response.get(\"tool_call\"):\n                return response[\"content\"]\n                \n            tool_name = response[\"tool_call\"][\"name\"]\n            tool_args = response[\"tool_call\"][\"args\"]\n            \n            # Tool execution in harness control\n            result = self.tools[tool_name](**tool_args)\n            messages.append({\"role\": \"tool\", \"content\": json.dumps(result)})\n            \n        return \"Max iterations reached without completion.\"",
+      "how_to_explanation": "Yukarıdaki kod, temel bir Agent Harness'ın ReAct döngüsünü simüle eder. Model her adımda bir Tool Calling isteyip istemediğini söyler, Harness bu isteği alır, güvenli bir şekilde Python fonksiyonunu çalıştırır ve sonucu tekrar modele vererek döngüyü sürdürür.",
+      "real_world_uses": [
+        "Otonom Yazılım Mühendisliği (Örn. GitHub PR inceleyen ve bug çözen ajanlar)",
+        "Kurumsal RAG ve Veritabanı Sorgulama Asistanları",
+        "Otomatik QA ve Test Koşturan E2E Test Ajanları"
+      ],
+      "when_not_to_use": [
+        "Çok basit ve statik veri işleme süreçlerinde aşırı mühendislik (over-engineering) yaratır.",
+        "Gerçek zamanlı (<100ms) yanıt süresi gereken sistemlerde loop maliyeti nedeniyle kullanılmaz."
+      ],
+      "quiz": [
+        {
+          "question": "AI Agent Harness kullanmanın en temel güvenlik ve mimari avantajı nedir?",
+          "answer": "LLM'in sonsuz döngüye girmesini (Infinite Loop) önlemek, Context Window şişmesini yönetmek ve dış dünya ile etkileşimleri (Tool Calling) kontrollü bir Sandbox içinde çalıştırmaktır."
+        },
+        {
+          "question": "Klasik bir API çağrısı ile Agent Harness arasındaki en belirgin akış farkı nedir?",
+          "answer": "Klasik API tek yönlüdür (Request -> Response). Agent Harness ise çok adımlı bir ReAct döngüsüdür; modelin çıktısına göre araçlar çalıştırılır ve sonuçlar modele geri beslenerek süreç sonuca ulaşana kadar tekrarlanır."
+        }
+      ],
+      "related_concepts": [
+        "ReAct Pattern",
+        "Tool Calling",
+        "Context Window Management"
+      ],
+      "aliases": [
+        "Agent Loop",
+        "Agent Controller",
+        "Execution Harness"
+      ]
+    },
+    {
       "slug": "energy-based-models",
       "title": "Energy-Based Models (EBM)",
       "short_name": "EBM",
@@ -66,6 +125,11 @@
     "energy-function-models": "energy-based-models",
     "energy-based-models": "energy-based-models",
     "unnormalized-probabilistic-models": "energy-based-models",
-    "energy-based-learning": "energy-based-models"
+    "energy-based-learning": "energy-based-models",
+    "agent-harness": "ai-agent-harness",
+    "execution-harness": "ai-agent-harness",
+    "agent-controller": "ai-agent-harness",
+    "agent-loop": "ai-agent-harness",
+    "ai-agent-harness": "ai-agent-harness"
   }
 }

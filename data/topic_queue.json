@@ -7,12 +7,6 @@
       "added_by": "seed"
     },
     {
-      "topic": "AI Agent Harness",
-      "category": "Ajanlar & Harness",
-      "priority": "high",
-      "added_by": "seed"
-    },
-    {
       "topic": "KV-Cache & PagedAttention",
       "category": "Inference & Sistem",
       "priority": "normal",
@@ -131,6 +125,24 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:energy-based-models"
+    },
+    {
+      "topic": "ReAct Pattern",
+      "category": "Ajanlar & Harness",
+      "priority": "normal",
+      "added_by": "related:ai-agent-harness"
+    },
+    {
+      "topic": "Tool Calling",
+      "category": "Ajanlar & Harness",
+      "priority": "normal",
+      "added_by": "related:ai-agent-harness"
+    },
+    {
+      "topic": "Context Window Management",
+      "category": "Ajanlar & Harness",
+      "priority": "normal",
+      "added_by": "related:ai-agent-harness"
     }
   ]
 }
