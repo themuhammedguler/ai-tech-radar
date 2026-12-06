@@ -2,7 +2,9 @@ name: Learn Concept From Issue
 
 on:
   issues:
-    types: [opened, labeled]
+    # 'labeled' fires BOTH when an issue is created with the 'learn' label AND when 'learn' is added later
+    # (avoids duplicate double-triggers from [opened, labeled])
+    types: [labeled]
 
 permissions:
   contents: write
@@ -15,36 +17,54 @@ concurrency:
 jobs:
   learn-from-issue:
     name: Generate AI Concept from Owner Issue
-    # 🔒 Strict Security Gate: Yalnızca repo sahibi 'learn' etiketli Issue açtığında/etiketlediğinde çalışır
+    # 🔒 Strict Security Gate: Yalnızca repo sahibi 'learn' etiketini eklediğinde çalışır
     if: >-
-      contains(github.event.issue.labels.*.name, 'learn') &&
+      github.event.label.name == 'learn' &&
       github.actor == github.repository_owner &&
       github.event.issue.state == 'open'
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
     steps:
+      - name: 🔍 Issue Hâlâ Açık mı Doğrula
+        id: check_issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          STATE=$(gh issue view "$ISSUE_NUMBER" --repo "$REPO" --json state --jq .state)
+          echo "state=$STATE" >> "$GITHUB_OUTPUT"
+          if [ "$STATE" != "OPEN" ]; then
+            echo "Issue #$ISSUE_NUMBER zaten kapalı ($STATE), işlem atlanıyor."
+          fi
+
       - name: 📥 Depoyu Klonla
+        if: steps.check_issue.outputs.state == 'OPEN'
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
       - name: 🐍 Python 3.11 Kur
+        if: steps.check_issue.outputs.state == 'OPEN'
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
           cache: 'pip'
 
       - name: 📦 Bağımlılıkları Yükle
+        if: steps.check_issue.outputs.state == 'OPEN'
         run: |
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
 
       - name: 🧪 Birim Testleri Doğrula
+        if: steps.check_issue.outputs.state == 'OPEN'
         run: |
           python -m pytest -q
 
       - name: 🧠 Masterclass Kavram Rehberini Üret
+        if: steps.check_issue.outputs.state == 'OPEN'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
@@ -52,6 +72,7 @@ jobs:
           python src/learn.py "$ISSUE_TITLE" --mode issue_bot --output-json /tmp/learn_result.json
 
       - name: 💾 Yeni Rehberi Kaydet ve Push Et
+        if: steps.check_issue.outputs.state == 'OPEN'
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
@@ -75,6 +96,7 @@ jobs:
           fi
 
       - name: 💬 Issue Altına Linkli Yanıt Yaz ve Kapat
+        if: steps.check_issue.outputs.state == 'OPEN'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
