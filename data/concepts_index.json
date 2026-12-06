@@ -1,4 +1,71 @@
 {
-  "concepts": [],
-  "slug_map": {}
+  "concepts": [
+    {
+      "slug": "energy-based-models",
+      "title": "Energy-Based Models (EBM)",
+      "short_name": "EBM",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-06",
+      "source_type": "curriculum",
+      "source_context": "Öncelikli AI Öğrenme Kuyruğu",
+      "one_liner": "Girdiler ve çıktılar arasındaki uyumluluğu skaler bir 'enerji' değeriyle ölçen ve en düşük enerjili (en uyumlu) durumu bulmayı hedefleyen esnek bir AI mimarisi.",
+      "analogy": "Vadi ve dağlardan oluşan bir topoğrafya düşünün. Topu dağın tepesinden bıraktığınızda doğal olarak en alttaki çukura (minimum enerji noktasına) yuvarlanır. Geleneksel modeller (örn. Autoregressive) bir sonraki adımı adım adım tahmin etmeye çalışırken (bir yol tarifi gibi), EBM tüm haritadaki çukurları tanımlayan bir 'yükseklik haritası' (Energy Function) oluşturur. Sistem, mantıklı ve uyumlu durumları vadinin en derin noktası (düşük enerji), mantıksız durumları ise dağ zirveleri (yüksek enerji) olarak temsil eder.",
+      "technical_explanation": "Energy-Based Models (EBM), verilerin olasılık dağılımını doğrudan normalize ederek tahmin etmek yerine (Softmax veya partition function zorunluluğu olmadan), girdi x ve çıktı y çiftine skaler bir enerji değeri E(x, y) atayan bir yaklaşımı benimser. Amacımız, doğru veya uyumlu (x, y) ikilileri için düşük enerji, uyumsuz ikililer için yüksek enerji üreten bir Energy Function eğitmektir. Bu sayede model, olasılıkların toplamını 1'e eşitlemeye çalışan ve yüksek boyutlu uzaylarda hesaplanması imkansız olan Partition Function (intractable normalization constant) yükünden kurtulur.\n\nInference sırasında, verilen bir x girdisi için enerjiyi E(x, y) minimize eden en uygun y çıktısı aranır. Bu optimizasyon genellikle gradient-based arama yöntemleri (örneğin Langevin Dynamics veya gradient descent) ile gerçekleştirilir. Eğitim aşamasında ise doğru veri noktalarının enerjisi düşürülürken ('pull down'), yanlış veya gürültülü noktaların enerjisi yükseltilir ('push up'). Bu işlem sıklıkla Contrastive Divergence veya Score Matching gibi tekniklerle yapılır.",
+      "why_it_matters": "Geleneksel Autoregressive ve Probabilistic modeller, karmaşık ve çok modlu (multimodal) bağımlılıkları ifade ederken normalized probability zorunluluğu yüzünden esneklik kaybeder. EBM, normalizasyon kısıtlamasını ortadan kaldırarak hem daha güçlü bir temsil kabiliyeti sunar hem de tek bir girdiye karşılık birden fazla geçerli çözümün olduğu belirsizlik durumlarını doğal bir şekilde modelleyebilir.",
+      "comparisons": [
+        {
+          "alternative": "Autoregressive Models (LLM'ler)",
+          "difference": "Autoregressive modeller sıradaki token'ın olasılık dağılımını adım adım (sol-sağ) hesaplarken, EBM tüm verinin bütünsel uyumluluğunu tek bir Energy Function ile değerlendirir.",
+          "when_to_choose": "Sıralı metin ve kod üretimi için Autoregressive; karmaşık kısıtlamalara dayalı, çok yönlü bağımlılıklar içeren veri yapıları için EBM seçilmelidir."
+        },
+        {
+          "alternative": "Diffusion Models",
+          "difference": "Diffusion modelleri veriye kademeli gürültü ekleyip denoise ederek örnek türetir; EBM ise doğrudan enerji yüzeyini tanımlar (Diffusion aslında Score-based EBM'lerin özel bir türevidir).",
+          "when_to_choose": "Görsel ve video üretimi için hazır ekosistemi sebebiyle Diffusion; teorik esneklik ve kısıt tabanlı optimizasyon problemleri için EBM tercih edilir."
+        }
+      ],
+      "mermaid_diagram": "flowchart LR\n  A[\"Girdi (x)\"] --> C[\"Energy Function E(x, y)\"]\n  B[\"Aday Çıktı (y)\"] --> C\n  C --> D[\"Enerji Skoru\"]\n  D --> E{\"Enerji Düşük mü?\"}\n  E -- \"Hayır (Yüksek Enerji)\" --> F[\"Langevin Dynamics / Gradient Descent\"]\n  F --> B\n  E -- \"Evet (Minimum Enerji)\" --> G[\"Kabul Edilen Çıktı (y*)\"]",
+      "how_to_code_lang": "python",
+      "how_to_code": "import torch\nimport torch.nn as nn\n\nclass SimpleEBM(nn.Module):\n    def __init__(self, input_dim):\n        super().__init__()\n        self.energy_net = nn.Sequential(\n            nn.Linear(input_dim, 128),\n            nn.SiLU(),\n            nn.Linear(128, 1)  # Skaler Enerji Skoru üretir\n        )\n        \n    def forward(self, x):\n        return self.energy_net(x)\n\n# Model ve rastgele bir aday girdi oluşturulur\nmodel = SimpleEBM(input_dim=2)\nx_sample = torch.randn(1, 2, requires_grad=True)\noptimizer = torch.optim.SGD([x_sample], lr=0.1)\n\n# Inference: Enerjiyi minimize eden girdiyi arama (Langevin-like optimization loop)\nfor step in range(10):\n    optimizer.zero_grad()\n    energy = model(x_sample)\n    energy.backward()\n    optimizer.step()  # Girdiyi düşük enerji yönünde güncelle\n    x_sample.data += torch.randn_like(x_sample) * 0.01  # Stochastic noise ekle\n\nprint(f\"Optimized Input Energy: {model(x_sample).item():.4f}\")",
+      "how_to_explanation": "Bu PyTorch örneği, verilen bir girdi için tek bir skaler enerji değeri ureten basit bir Energy-Based Model tanımlar. Inference sürecinde model ağırlıkları sabit tutulurken, `x_sample` verisi gradient descent ve rastgele gürültü ekleme adımlarıyla (Langevin Dynamics benzeri) enerjiyi minimize edecek şekilde iteratif olarak güncellenir.",
+      "real_world_uses": [
+        "Fiziksel simülasyonlar ve moleküler yapı konfigürasyonlarının kararlılık ve enerji analizi",
+        "Görüntü restorasyonu, gürültü temizleme (denoising) ve inpainting işlemleri",
+        "Otonom araçlarda karmaşık yol durumları için güvenli yörünge (trajectory) ve hareket planlaması"
+      ],
+      "when_not_to_use": [
+        "Gerçek zamanlı düşük gecikmeli (low-latency) metin üretimi (Inference adımı iteratif gradient güncellemeleri gerektirdiği için yavaştır)",
+        "Standart sınıflandırma problemleri (Klasik Cross-Entropy kaybı kullanan feed-forward modeller çok daha hızlı ve basittir)"
+      ],
+      "quiz": [
+        {
+          "question": "EBM mimarilerinde neden klasik Softmax gibi normalizasyon katmanları (Partition Function) hesaplanmaz?",
+          "answer": "Çünkü olası tüm durumlar üzerinden toplam alan Partition Function (Z) hesabı yüksek boyutlu uzaylarda imkansızdır (intractable). EBM normalizasyon yapmadan doğrudan enerji farklarını optimize eder."
+        },
+        {
+          "question": "EBM ile eğitilmiş bir modelde inference (tahmin) adımı geleneksel bir feed-forward modelden nasıl farklıdır?",
+          "answer": "Feed-forward modeller tek bir forward pass ile çıktıyı doğrudan verirken, EBM inference aşamasında enerjiyi minimize etmek için türev alarak çıktıyı/girdiyi iteratif güncelleyen bir optimizasyon döngüsü (örn. Langevin Dynamics) çalıştırır."
+        }
+      ],
+      "related_concepts": [
+        "Contrastive Divergence",
+        "Langevin Dynamics",
+        "Score-Based Generative Models"
+      ],
+      "aliases": [
+        "Energy-Based Learning",
+        "Unnormalized Probabilistic Models",
+        "Energy Function Models"
+      ]
+    }
+  ],
+  "slug_map": {
+    "ebm": "energy-based-models",
+    "energy-based-models-ebm": "energy-based-models",
+    "energy-function-models": "energy-based-models",
+    "energy-based-models": "energy-based-models",
+    "unnormalized-probabilistic-models": "energy-based-models",
+    "energy-based-learning": "energy-based-models"
+  }
 }

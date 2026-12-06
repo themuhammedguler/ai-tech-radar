@@ -1,12 +1,6 @@
 {
   "queue": [
     {
-      "topic": "Energy-Based Models (EBM)",
-      "category": "Model Mimarileri",
-      "priority": "high",
-      "added_by": "seed"
-    },
-    {
       "topic": "Model Context Protocol (MCP)",
       "category": "Protokoller & Araçlar",
       "priority": "high",
@@ -119,6 +113,24 @@
       "category": "Inference & Sistem",
       "priority": "normal",
       "added_by": "seed"
+    },
+    {
+      "topic": "Contrastive Divergence",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:energy-based-models"
+    },
+    {
+      "topic": "Langevin Dynamics",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:energy-based-models"
+    },
+    {
+      "topic": "Score-Based Generative Models",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:energy-based-models"
     }
   ]
 }

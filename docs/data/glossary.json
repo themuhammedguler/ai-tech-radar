@@ -1,5 +1,22 @@
 {
   "updated_at": "2026-12-06",
-  "total_terms": 0,
-  "terms": []
+  "total_terms": 2,
+  "terms": [
+    {
+      "term": "Ajan Hafızası (Agent Memory)",
+      "slug": "ajan-hafizasi",
+      "category": "Ajanlar & Harness",
+      "definition": "Yapay zeka ajanlarının önceki adımları, kullanıcı tercihlerini ve bağlamı uzun veya kısa dönemli olarak saklamasını sağlayan mimari yapıdır. Bağlam penceresi sınırlamalarını aşmak için harici veri tabanları ve özetleme teknikleri kullanarak ajanın karmaşık görevleri tutarlılıkla sürdürmesini sağlar.",
+      "example": "Bir otonom kodlama ajanı, projenin mimari kararlarını ajan hafızasında saklayarak sonraki gün güncellenen dosyalarda aynı kuralları uygulamaya devam eder.",
+      "date_str": "2026-12-06"
+    },
+    {
+      "term": "Açık Ağırlıklı Model (Open-Weight Model)",
+      "slug": "acik-agirlikli-model",
+      "category": "Model Mimarileri",
+      "definition": "Eğitilmiş parametre matrislerinin (ağırlıklarının) kamuya açık paylaşıldığı ve geliştiricilerin kendi altyapılarında çalıştırmasına imkan tanındığı yapay zeka model türüdür. Yalnızca kapalı API erişimi sunan proprietary modellerin aksine, yerel dağıtıma ve derinlemesine özelleştirmeye olanak tanır.",
+      "example": "Araştırmacılar, açık ağırlıklı bir dil modelini kendi sunucularında çalıştırarak gelişmiş mantık yürütme adımlarıyla zorlu matematik problemlerini çözdü.",
+      "date_str": "2026-12-06"
+    }
+  ]
 }
