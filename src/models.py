@@ -119,6 +119,29 @@ class ComparisonRow:
 
 
 @dataclass(frozen=True)
+class CoreComponent:
+    """A foundational building block of an AI concept/architecture (Masterclass v6.0)."""
+    name: str
+    role: str
+    detail: str
+
+
+@dataclass(frozen=True)
+class PitfallItem:
+    """A common real-world engineering pitfall and its concrete mitigation (Masterclass v6.0)."""
+    pitfall: str
+    solution: str
+
+
+@dataclass(frozen=True)
+class ReadingResource:
+    """Recommended foundational paper, spec, or open-source repo for deeper study."""
+    title: str
+    resource_type: str  # "Makale" | "Dokümantasyon" | "Açık Kaynak Repo" | "Blog"
+    why_read: str
+
+
+@dataclass(frozen=True)
 class QuizQuestion:
     """Self-test question and answer pair for active recall."""
     question: str
@@ -127,7 +150,7 @@ class QuizQuestion:
 
 @dataclass(frozen=True)
 class ConceptGuide:
-    """Structured practical engineering deep-dive guide for an AI/ML concept."""
+    """Structured practical engineering deep-dive guide (Masterclass v6.0) for an AI/ML concept."""
     slug: str
     title: str
     short_name: str
@@ -140,6 +163,9 @@ class ConceptGuide:
     analogy: str
     technical_explanation: str
     why_it_matters: str
+    core_components: list[CoreComponent] = field(default_factory=list)
+    step_by_step_flow: list[str] = field(default_factory=list)
+    math_or_mechanics_intuition: str = ""
     comparisons: list[ComparisonRow] = field(default_factory=list)
     mermaid_diagram: str = ""
     how_to_code_lang: str = "python"
@@ -147,7 +173,9 @@ class ConceptGuide:
     how_to_explanation: str = ""
     real_world_uses: list[str] = field(default_factory=list)
     when_not_to_use: list[str] = field(default_factory=list)
+    production_pitfalls: list[PitfallItem] = field(default_factory=list)
     quiz: list[QuizQuestion] = field(default_factory=list)
+    further_reading: list[ReadingResource] = field(default_factory=list)
     related_concepts: list[str] = field(default_factory=list)
     aliases: list[str] = field(default_factory=list)
 
@@ -174,6 +202,12 @@ class ConceptGuide:
             "analogy": self.analogy,
             "technical_explanation": self.technical_explanation,
             "why_it_matters": self.why_it_matters,
+            "core_components": [
+                {"name": c.name, "role": c.role, "detail": c.detail}
+                for c in self.core_components
+            ],
+            "step_by_step_flow": list(self.step_by_step_flow),
+            "math_or_mechanics_intuition": self.math_or_mechanics_intuition,
             "comparisons": [
                 {
                     "alternative": c.alternative,
@@ -188,9 +222,17 @@ class ConceptGuide:
             "how_to_explanation": self.how_to_explanation,
             "real_world_uses": list(self.real_world_uses),
             "when_not_to_use": list(self.when_not_to_use),
+            "production_pitfalls": [
+                {"pitfall": p.pitfall, "solution": p.solution}
+                for p in self.production_pitfalls
+            ],
             "quiz": [
                 {"question": q.question, "answer": q.answer}
                 for q in self.quiz
+            ],
+            "further_reading": [
+                {"title": r.title, "resource_type": r.resource_type, "why_read": r.why_read}
+                for r in self.further_reading
             ],
             "related_concepts": list(self.related_concepts),
             "aliases": list(self.aliases)
@@ -198,7 +240,16 @@ class ConceptGuide:
 
     @classmethod
     def from_dict(cls, data: dict) -> "ConceptGuide":
-        """Deserializes ConceptGuide from a dictionary."""
+        """Deserializes ConceptGuide from a dictionary (backward-compatible with v5.0 JSON)."""
+        core_components = [
+            CoreComponent(
+                name=str(c.get("name", "")).strip(),
+                role=str(c.get("role", "")).strip(),
+                detail=str(c.get("detail", "")).strip()
+            )
+            for c in (data.get("core_components") or [])
+            if isinstance(c, dict) and c.get("name")
+        ]
         comparisons = [
             ComparisonRow(
                 alternative=str(c.get("alternative", "")),
@@ -208,6 +259,14 @@ class ConceptGuide:
             for c in (data.get("comparisons") or [])
             if isinstance(c, dict)
         ]
+        pitfalls = [
+            PitfallItem(
+                pitfall=str(p.get("pitfall", "")).strip(),
+                solution=str(p.get("solution", "")).strip()
+            )
+            for p in (data.get("production_pitfalls") or [])
+            if isinstance(p, dict) and p.get("pitfall")
+        ]
         quiz = [
             QuizQuestion(
                 question=str(q.get("question", "")),
@@ -215,6 +274,15 @@ class ConceptGuide:
             )
             for q in (data.get("quiz") or [])
             if isinstance(q, dict)
+        ]
+        further_reading = [
+            ReadingResource(
+                title=str(r.get("title", "")).strip(),
+                resource_type=str(r.get("resource_type", "Kaynak")).strip(),
+                why_read=str(r.get("why_read", "")).strip()
+            )
+            for r in (data.get("further_reading") or [])
+            if isinstance(r, dict) and r.get("title")
         ]
         return cls(
             slug=str(data.get("slug", "")).strip(),
@@ -229,6 +297,9 @@ class ConceptGuide:
             analogy=str(data.get("analogy", "")).strip(),
             technical_explanation=str(data.get("technical_explanation", "")).strip(),
             why_it_matters=str(data.get("why_it_matters", "")).strip(),
+            core_components=core_components,
+            step_by_step_flow=[str(x).strip() for x in (data.get("step_by_step_flow") or []) if str(x).strip()],
+            math_or_mechanics_intuition=str(data.get("math_or_mechanics_intuition", "")).strip(),
             comparisons=comparisons,
             mermaid_diagram=str(data.get("mermaid_diagram", "")).strip(),
             how_to_code_lang=str(data.get("how_to_code_lang", "python")).strip() or "python",
@@ -236,7 +307,9 @@ class ConceptGuide:
             how_to_explanation=str(data.get("how_to_explanation", "")).strip(),
             real_world_uses=[str(x) for x in (data.get("real_world_uses") or [])],
             when_not_to_use=[str(x) for x in (data.get("when_not_to_use") or [])],
+            production_pitfalls=pitfalls,
             quiz=quiz,
+            further_reading=further_reading,
             related_concepts=[str(x) for x in (data.get("related_concepts") or [])],
             aliases=[str(x) for x in (data.get("aliases") or [])]
         )

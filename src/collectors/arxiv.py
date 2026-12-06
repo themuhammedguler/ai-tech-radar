@@ -128,9 +128,12 @@ class ArxivCollector(BaseCollector):
         for r_path in past_reports:
             try:
                 content = r_path.read_text(encoding="utf-8")
+                # Scope parsing strictly to the ArXiv section so headings from other sections never collide
+                arxiv_section_idx = content.find("## 🤖 ArXiv")
+                scoped_content = content[arxiv_section_idx:] if arxiv_section_idx != -1 else content
                 matches = re.findall(
                     r"###\s*\d+\.\s*\[(.*?)\]\((.*?)\)(?:\s*\*\(Referans Arşiv\)\*)?\s*\n-\s*👥\s*\*\*Yazarlar:\*\*\s*(.*?)\s*\n(?:-\s*📅\s*\*\*Yayın Tarihi:\*\*\s*(.*?)\s*\n)?-\s*🏷️\s*\*\*Kategori:\*\*\s*(.*?)\s*\n-\s*🔗\s*\*\*Bağlantı:\*\*\s*.*?\n-\s*📝\s*\*\*Özet:\*\*\s*\*(.*?)\*",
-                    content
+                    scoped_content
                 )
                 if matches:
                     fallback_papers = []

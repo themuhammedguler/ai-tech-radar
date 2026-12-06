@@ -1,12 +1,13 @@
 """
-Pipeline Orchestrator for AI & Tech Daily Radar (v5.0).
+Pipeline Orchestrator for AI & Tech Daily Radar (v6.0 Crash Armor + Ultimate Platform).
 Coordinates multi-source data acquisition (HackerNews, GitHub Trending, Hugging Face, ArXiv),
-synthesizes AI Executive Briefings with Gemini Flash, runs the Hybrid AI Concept Learning Engine
-(1 deep guide + 2 Mini Sözlük terms), updates reports, README, and GitHub Pages portal data.
+synthesizes AI Executive Briefings with Gemini Flash, runs the Hybrid Masterclass Concept Engine,
+records 30-day operational health telemetry, and updates reports, README, and GitHub Pages portal data.
 """
 
 from datetime import datetime
 import sys
+import time
 
 from src.collectors.arxiv import ArxivCollector
 from src.collectors.github_trending import GithubTrendingCollector
@@ -20,6 +21,7 @@ from src.models import LearningBundle, PipelineReportResult, SourceStatus
 from src.processors.ai_summarizer import AiSummarizer
 from src.processors.concept_engine import ConceptEngine
 from src.processors.gemini_client import GeminiClient
+from src.processors.health_tracker import HealthTracker
 
 
 class PipelineExecutionError(Exception):
@@ -40,50 +42,89 @@ class RadarPipeline:
         concept_engine: ConceptEngine | None = None,
         concept_generator: ConceptGenerator | None = None,
         report_generator: ReportGenerator | None = None,
-        readme_updater: ReadmeUpdater | None = None
+        readme_updater: ReadmeUpdater | None = None,
+        health_tracker: HealthTracker | None = None
     ):
-        shared_gemini = GeminiClient()
+        self.shared_gemini = GeminiClient()
         self.hn_collector = hn_collector or HackerNewsCollector()
         self.github_collector = github_collector or GithubTrendingCollector()
         self.hf_collector = hf_collector or HuggingFaceCollector()
         self.arxiv_collector = arxiv_collector or ArxivCollector()
-        self.ai_summarizer = ai_summarizer or AiSummarizer(client=shared_gemini)
-        self.concept_engine = concept_engine or ConceptEngine(gemini_client=shared_gemini)
+        self.ai_summarizer = ai_summarizer or AiSummarizer(client=self.shared_gemini)
+        self.concept_engine = concept_engine or ConceptEngine(gemini_client=self.shared_gemini)
         self.concept_generator = concept_generator or ConceptGenerator()
         self.report_generator = report_generator or ReportGenerator()
         self.readme_updater = readme_updater or ReadmeUpdater()
+        self.health_tracker = health_tracker or HealthTracker()
+
+    def _active_gemini_model(self) -> str:
+        """Returns the most recently used Gemini model across shared or custom clients."""
+        for obj in (self.concept_engine, self.ai_summarizer):
+            client = getattr(obj, "client", None)
+            model = getattr(client, "last_model_used", "") if client else ""
+            if model:
+                return model
+        return self.shared_gemini.last_model_used or ""
 
     def run_concept_only(
         self,
         custom_topic: str | None = None,
-        date_str: str | None = None
+        date_str: str | None = None,
+        mode: str = "concept_only"
     ) -> LearningBundle:
         """
-        Executes only the AI Concept Learning Engine ('Bunu Öğret' mode)
-        without querying daily news collectors.
+        Executes only the AI Concept Learning Engine ('Bunu Öğret' / Issue Bot mode)
+        without querying daily news collectors. Records telemetry into HealthTracker.
         """
+        t0 = time.monotonic()
         today = date_str or datetime.now().strftime("%Y-%m-%d")
         logger.info(
-            f"========== Starting On-Demand Concept Learning Mode: {today} "
+            f"========== Starting On-Demand Concept Learning Mode ({mode}): {today} "
             f"(topic={custom_topic or 'auto-queue'}) =========="
         )
-        bundle = self.concept_engine.run_learning_cycle(
-            date_str=today,
-            custom_topic=custom_topic,
-            include_glossary=False
-        )
-        if bundle.concept:
-            concept_path = self.concept_generator.publish_all(
-                index_data=self.concept_engine.load_index(),
-                glossary_terms=self.concept_engine.load_glossary(),
-                queue=self.concept_engine.load_queue(),
-                latest_guide=bundle.concept,
-                date_str=today
+        errors: list[str] = []
+        try:
+            bundle = self.concept_engine.run_learning_cycle(
+                date_str=today,
+                custom_topic=custom_topic,
+                include_glossary=False
             )
-            bundle.concept_file = concept_path
-            logger.info(f"On-demand concept '{bundle.concept.title}' published successfully.")
-        else:
-            logger.warning("On-demand concept learning produced no guide (check GEMINI_API_KEY or topic queue).")
+            if bundle.concept:
+                concept_path = self.concept_generator.publish_all(
+                    index_data=self.concept_engine.load_index(),
+                    glossary_terms=self.concept_engine.load_glossary(),
+                    queue=self.concept_engine.load_queue(),
+                    latest_guide=bundle.concept,
+                    date_str=today
+                )
+                bundle.concept_file = concept_path
+                logger.info(f"On-demand concept '{bundle.concept.title}' published successfully.")
+            else:
+                msg = "On-demand concept learning produced no guide (Gemini unavailable or empty queue)."
+                logger.warning(msg)
+                errors.append(msg)
+        except Exception as e:
+            logger.error(f"On-demand concept learning error: {e}")
+            errors.append(str(e))
+            bundle = LearningBundle(status=SourceStatus.FAILED)
+
+        duration = time.monotonic() - t0
+        overall = "HEALTHY" if bundle.concept else "DEGRADED"
+        self.health_tracker.record_run(
+            mode=mode,
+            overall_status=overall,
+            duration_sec=duration,
+            sources={
+                "concept_engine": {
+                    "status": bundle.status.value,
+                    "count": 1 if bundle.concept else 0
+                }
+            },
+            gemini_model=self._active_gemini_model(),
+            errors=errors,
+            date_str=today,
+            note=bundle.concept.title if bundle.concept else (custom_topic or "")
+        )
         return bundle
 
     def run(
@@ -93,9 +134,10 @@ class RadarPipeline:
         custom_topic: str | None = None
     ) -> PipelineReportResult:
         """
-        Executes end-to-end 25-trend radar data pipeline with AI executive synthesis
-        and Hybrid AI Concept Learning Engine.
+        Executes end-to-end 25-trend radar data pipeline with AI executive synthesis,
+        Hybrid Masterclass Concept Learning Engine, and HealthTracker telemetry.
         """
+        t0 = time.monotonic()
         today = date_str or datetime.now().strftime("%Y-%m-%d")
         logger.info(f"========== Starting AI & Tech Daily Radar Pipeline: {today} ==========")
 
@@ -145,6 +187,20 @@ class RadarPipeline:
             )
             logger.critical(err_msg)
             result.errors.append(err_msg)
+            self.health_tracker.record_run(
+                mode="full_daily",
+                overall_status="OUTAGE",
+                duration_sec=time.monotonic() - t0,
+                sources={
+                    "hackernews": {"status": result.hn_status.value, "count": 0},
+                    "github": {"status": result.github_status.value, "count": 0},
+                    "huggingface": {"status": result.huggingface_status.value, "count": 0},
+                    "arxiv": {"status": result.arxiv_status.value, "count": 0}
+                },
+                errors=result.errors,
+                date_str=today,
+                note="All 4 data sources returned 0 items"
+            )
             if exit_on_critical_failure:
                 sys.exit(1)
             raise PipelineExecutionError(err_msg)
@@ -165,7 +221,7 @@ class RadarPipeline:
             result.ai_summary_status = SourceStatus.FAILED
             result.errors.append(f"AI Summarizer Error: {e}")
 
-        # 6.5 Run Hybrid AI Concept Learning Engine (1 Deep Guide + 2 Mini Sözlük Terms — non-fatal!)
+        # 6.5 Run Hybrid AI Concept Learning Engine (1 Masterclass Guide + 2 Mini Sözlük Terms — non-fatal!)
         try:
             learning_bundle = self.concept_engine.run_learning_cycle(
                 date_str=today,
@@ -189,6 +245,20 @@ class RadarPipeline:
         except Exception as e:
             logger.warning(f"AI Concept Learning Engine encountered a non-fatal error: {e}")
             result.learning_bundle = LearningBundle(status=SourceStatus.FAILED)
+
+        # 6.8 Sync daily 25-trend radar snapshot for GitHub Pages 'Günün Radarı' tab (non-fatal)
+        try:
+            self.concept_generator.sync_latest_radar_data(
+                date_str=today,
+                hn_items=result.hn_items,
+                github_items=result.github_items,
+                hf_items=result.huggingface_items,
+                arxiv_items=result.arxiv_items,
+                briefing=result.executive_briefing,
+                learning_bundle=result.learning_bundle
+            )
+        except Exception as e:
+            logger.warning(f"Could not sync latest_radar.json for web portal: {e}")
 
         # 7. Generate Daily Report
         try:
@@ -236,8 +306,31 @@ class RadarPipeline:
             result.errors.append(err_msg)
             result.readme_updated = False
 
+        # 9. Record Health Telemetry (non-fatal)
+        lb = result.learning_bundle
+        concept_count = (1 if lb and lb.concept else 0) + (len(lb.glossary_terms) if lb else 0)
+        concept_status = lb.status.value if lb else SourceStatus.SKIPPED.value
+        overall_health = "HEALTHY" if (result.is_healthy and concept_status != "FAILED") else "DEGRADED"
+        self.health_tracker.record_run(
+            mode="full_daily",
+            overall_status=overall_health,
+            duration_sec=time.monotonic() - t0,
+            sources={
+                "hackernews": {"status": result.hn_status.value, "count": len(result.hn_items)},
+                "github": {"status": result.github_status.value, "count": len(result.github_items)},
+                "huggingface": {"status": result.huggingface_status.value, "count": len(result.huggingface_items)},
+                "arxiv": {"status": result.arxiv_status.value, "count": len(result.arxiv_items)},
+                "briefing": {"status": result.ai_summary_status.value, "count": 1 if result.executive_briefing else 0},
+                "concept_engine": {"status": concept_status, "count": concept_count}
+            },
+            gemini_model=self._active_gemini_model(),
+            errors=result.errors,
+            date_str=today,
+            note=lb.concept.title if lb and lb.concept else ""
+        )
+
         logger.info(
-            f"========== Pipeline Finished [{ 'SUCCESS' if result.is_healthy else 'DEGRADED' }] "
+            f"========== Pipeline Finished [{overall_health}] "
             f"(Total Trends: {result.total_items_count}) =========="
         )
         return result

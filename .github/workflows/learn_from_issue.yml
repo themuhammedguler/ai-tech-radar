@@ -1,0 +1,108 @@
+name: Learn Concept From Issue
+
+on:
+  issues:
+    types: [opened, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: ai-tech-radar-main
+  cancel-in-progress: false
+
+jobs:
+  learn-from-issue:
+    name: Generate AI Concept from Owner Issue
+    # 🔒 Strict Security Gate: Yalnızca repo sahibi 'learn' etiketli Issue açtığında/etiketlediğinde çalışır
+    if: >-
+      contains(github.event.issue.labels.*.name, 'learn') &&
+      github.actor == github.repository_owner &&
+      github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: 📥 Depoyu Klonla
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 🐍 Python 3.11 Kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: 📦 Bağımlılıkları Yükle
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+
+      - name: 🧪 Birim Testleri Doğrula
+        run: |
+          python -m pytest -q
+
+      - name: 🧠 Masterclass Kavram Rehberini Üret
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+        run: |
+          python src/learn.py "$ISSUE_TITLE" --mode issue_bot --output-json /tmp/learn_result.json
+
+      - name: 💾 Yeni Rehberi Kaydet ve Push Et
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config --global user.name "themuhammedguler"
+          git config --global user.email "themuhammedguler@gmail.com"
+          git add .
+          if git diff --staged --quiet; then
+            echo "Commitlenecek değişiklik yok."
+          else
+            TITLE=$(python -c "import json; d=json.load(open('/tmp/learn_result.json', encoding='utf-8')); print(d.get('title', 'AI Concept'))")
+            git commit -m "🧠 AI Concept Masterclass (Issue #${ISSUE_NUMBER}): ${TITLE}"
+            for attempt in 1 2 3; do
+              git pull --rebase --autostash origin main || true
+              if git push origin main; then
+                echo "✅ Push başarılı (deneme $attempt)."
+                exit 0
+              fi
+              sleep 3
+            done
+            exit 1
+          fi
+
+      - name: 💬 Issue Altına Linkli Yanıt Yaz ve Kapat
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          python - << 'EOF'
+          import json, os, subprocess
+
+          data = json.load(open("/tmp/learn_result.json", encoding="utf-8"))
+          issue_num = os.environ["ISSUE_NUMBER"]
+          repo = os.environ["REPO"]
+
+          if data.get("success"):
+              body = (
+                  f"### 🎓 Masterclass Rehberin Hazır: **{data['title']}**\n\n"
+                  f"> 💡 {data['one_liner']}\n\n"
+                  f"- **Kategori:** `{data['category']}` · **Seviye:** `{data['difficulty']}`\n"
+                  f"- **İçerik:** `{data.get('components_count', 0)}` Temel Yapı Taşı · `{data.get('quiz_count', 0)}` Senaryo Test Sorusu · Uygulamalı Kod & Mermaid Diyagramı\n\n"
+                  f"👉 **[🌐 İnteraktif Öğrenme Portalında Oku]({data['portal_url']})**  \n"
+                  f"👉 **[📘 GitHub Markdown Rehberini Aç]({data['github_url']})**\n\n"
+                  f"*Rehber bilgi bankasına eklendi ve bu Issue otomatik olarak kapatılıyor.*"
+              )
+              subprocess.run(["gh", "issue", "comment", issue_num, "--repo", repo, "--body", body], check=True)
+              subprocess.run(["gh", "issue", "close", issue_num, "--repo", repo], check=True)
+          else:
+              body = (
+                  f"⚠️ **{data.get('requested_topic', 'Kavram')}** rehberi şu an geçici Gemini API yoğunluğu nedeniyle üretilemedi.\n\n"
+                  f"Seri bozulmadan korundu (`health.json`'a kaydedildi). Birkaç dakika sonra bu Issue'dan `learn` etiketini kaldırıp tekrar ekleyerek veya `Actions → Run workflow` ile yeniden deneyebilirsin."
+              )
+              subprocess.run(["gh", "issue", "comment", issue_num, "--repo", repo, "--body", body], check=True)
+          EOF

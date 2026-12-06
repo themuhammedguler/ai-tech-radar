@@ -59,8 +59,51 @@ def test_ai_summarizer_discover_active_model(monkeypatch):
             {"name": "models/text-embedding-004", "supportedGenerationMethods": ["embedContent"]}
         ]
     }
-    monkeypatch.setattr("requests.get", lambda url, timeout: mock_resp)
+    captured = {}
+
+    def fake_get(url, headers=None, timeout=None):
+        captured["url"] = url
+        captured["headers"] = headers
+        return mock_resp
+
+    monkeypatch.setattr("requests.get", fake_get)
 
     discovered = summarizer._discover_active_model()
     assert discovered == "gemini-3.8-flash"
     assert "gemini-3.8-flash" in summarizer._candidate_models
+    # Security check: API key must be in x-goog-api-key header, NEVER in URL query string
+    assert "mock_key" not in captured["url"]
+    assert captured["headers"]["x-goog-api-key"] == "mock_key"
+
+
+def test_gemini_client_retries_on_503_with_header_auth(monkeypatch):
+    from src.processors.gemini_client import GeminiClient
+
+    calls = {"count": 0, "headers": None, "url": None}
+
+    def fake_post(url, json=None, headers=None, timeout=None):
+        calls["count"] += 1
+        calls["url"] = url
+        calls["headers"] = headers
+        resp = MagicMock()
+        if calls["count"] == 1:
+            resp.status_code = 503
+            resp.text = "Service Unavailable"
+            return resp
+        resp.status_code = 200
+        resp.json.return_value = {
+            "candidates": [{"content": {"parts": [{"text": "Recovered response"}]}}]
+        }
+        return resp
+
+    monkeypatch.setattr("requests.post", fake_post)
+    client = GeminiClient(api_key="secret_test_key", max_retries=2, sleep_fn=lambda _: None)
+    client._discovered_model = "gemini-3.5-flash"
+    client._candidate_models = ["gemini-3.5-flash"]
+
+    out = client.generate_text("Hello")
+    assert out == "Recovered response"
+    assert calls["count"] == 2
+    assert "secret_test_key" not in calls["url"]
+    assert calls["headers"]["x-goog-api-key"] == "secret_test_key"
+    assert client.last_model_used == "gemini-3.5-flash"

@@ -1,14 +1,14 @@
 """
-Hybrid AI Concept Discovery & Learning Engine (v5.0).
+Hybrid AI Concept Discovery & Masterclass Learning Engine (v6.0).
 Discovers unfamiliar, high-signal AI/ML engineering concepts from live daily trends
 and a self-expanding curated curriculum queue, ensuring strict zero-repetition via
-slug + alias tracking, and generates:
-1. One deep practical engineering guide (ConceptGuide)
+slug + alias tracking and atomic/corrupt-safe state persistence.
+Generates:
+1. One comprehensive Masterclass practical engineering guide (ConceptGuide)
 2. Two quick glossary terms from the day's trends (GlossaryTerm)
 """
 
 from datetime import datetime
-import json
 from pathlib import Path
 import re
 from typing import Any, Optional
@@ -16,6 +16,7 @@ from typing import Any, Optional
 from src.config import (
     CONCEPT_CATEGORIES,
     CONCEPTS_INDEX_PATH,
+    GEMINI_CONCEPT_MAX_TOKENS,
     GLOSSARY_DAILY_COUNT,
     GLOSSARY_PATH,
     TOPIC_QUEUE_PATH
@@ -25,15 +26,19 @@ from src.models import (
     ArxivPaper,
     ComparisonRow,
     ConceptGuide,
+    CoreComponent,
     GithubRepoItem,
     GlossaryTerm,
     HuggingFacePaperItem,
     LearningBundle,
+    PitfallItem,
     QuizQuestion,
+    ReadingResource,
     SourceStatus,
     TrendItem
 )
 from src.processors.gemini_client import GeminiClient
+from src.utils.file_io import read_json_safe, write_json_atomic
 
 
 TURKISH_CHAR_MAP = str.maketrans({
@@ -53,7 +58,6 @@ def normalize_slug(text: str) -> str:
     """
     if not text:
         return ""
-    # Remove parenthetical tags like (EBM), (MCP) for primary canonical slug
     base = re.sub(r"\([^)]*\)", "", text).strip()
     if not base:
         base = text.strip()
@@ -69,12 +73,10 @@ def extract_aliases(text: str) -> list[str]:
     if primary:
         aliases.append(primary)
 
-    # Full text slug (including parenthetical text)
     full_slug = re.sub(r"[^a-z0-9]+", "-", text.translate(TURKISH_CHAR_MAP).lower()).strip("-")
     if full_slug and full_slug not in aliases:
         aliases.append(full_slug)
 
-    # Parenthetical acronyms / alternate names, e.g. "(EBM)", "(SSM / Mamba)"
     for inner in re.findall(r"\(([^)]+)\)", text):
         for part in re.split(r"[/,|]", inner):
             part_slug = re.sub(r"[^a-z0-9]+", "-", part.translate(TURKISH_CHAR_MAP).lower()).strip("-")
@@ -85,16 +87,18 @@ def extract_aliases(text: str) -> list[str]:
 
 
 def sanitize_mermaid(diagram: str) -> str:
-    """Cleans LLM-generated Mermaid diagram syntax to ensure safe GitHub/Mermaid.js rendering."""
+    """Cleans LLM-generated Mermaid diagram syntax for strict GitHub/Mermaid.js rendering."""
     if not diagram:
         return ""
     cleaned = diagram.strip()
-    # Strip fenced code block wrappers if LLM included them
     fence_match = re.search(r"```(?:mermaid)?\s*([\s\S]*?)```", cleaned, re.IGNORECASE)
     if fence_match:
         cleaned = fence_match.group(1).strip()
 
-    # Ensure valid supported diagram header
+    # Strip raw HTML tags (e.g., <br>, <b>) to keep strict Mermaid mode happy
+    cleaned = re.sub(r"<br\s*/?>", " - ", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"</?[a-zA-Z][^>]*>", "", cleaned)
+
     valid_starts = ("flowchart ", "graph ", "sequenceDiagram", "stateDiagram", "classDiagram")
     if not any(cleaned.startswith(prefix) for prefix in valid_starts):
         cleaned = f"flowchart TD\n{cleaned}"
@@ -103,7 +107,7 @@ def sanitize_mermaid(diagram: str) -> str:
 
 
 class ConceptEngine:
-    """Hybrid discovery and generation engine for the AI Concepts Knowledge Base."""
+    """Hybrid discovery and Masterclass generation engine for the AI Concepts Knowledge Base."""
 
     def __init__(
         self,
@@ -118,70 +122,47 @@ class ConceptEngine:
         self.glossary_path = glossary_path
 
     # ------------------------------------------------------------------
-    # State Persistence Helpers
+    # Atomic & Corrupt-Safe State Persistence Helpers
     # ------------------------------------------------------------------
 
     def load_index(self) -> dict[str, Any]:
-        """Loads concepts_index.json containing all learned concepts and alias map."""
-        if not self.index_path.exists():
-            return {"concepts": [], "slug_map": {}}
-        try:
-            data = json.loads(self.index_path.read_text(encoding="utf-8"))
-            if isinstance(data, dict):
-                data.setdefault("concepts", [])
-                data.setdefault("slug_map", {})
-                return data
-        except (OSError, json.JSONDecodeError) as e:
-            logger.warning(f"Could not read concepts index at {self.index_path}: {e}")
+        """Loads concepts_index.json safely (raises CorruptStateError if corrupted, never wipes silently)."""
+        data = read_json_safe(
+            self.index_path,
+            default={"concepts": [], "slug_map": {}},
+            raise_on_corrupt=True
+        )
+        if isinstance(data, dict):
+            data.setdefault("concepts", [])
+            data.setdefault("slug_map", {})
+            return data
         return {"concepts": [], "slug_map": {}}
 
     def save_index(self, index_data: dict[str, Any]) -> None:
-        """Persists concepts_index.json to disk."""
-        self.index_path.parent.mkdir(parents=True, exist_ok=True)
-        self.index_path.write_text(
-            json.dumps(index_data, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8"
-        )
+        """Atomically persists concepts_index.json to disk."""
+        write_json_atomic(self.index_path, index_data)
 
     def load_queue(self) -> list[dict[str, Any]]:
-        """Loads topic_queue.json backlog."""
-        if not self.queue_path.exists():
-            return []
-        try:
-            data = json.loads(self.queue_path.read_text(encoding="utf-8"))
-            if isinstance(data, dict) and isinstance(data.get("queue"), list):
-                return data["queue"]
-        except (OSError, json.JSONDecodeError) as e:
-            logger.warning(f"Could not read topic queue at {self.queue_path}: {e}")
+        """Loads topic_queue.json backlog safely."""
+        data = read_json_safe(self.queue_path, default={"queue": []}, raise_on_corrupt=True)
+        if isinstance(data, dict) and isinstance(data.get("queue"), list):
+            return data["queue"]
         return []
 
     def save_queue(self, queue: list[dict[str, Any]]) -> None:
-        """Persists topic_queue.json to disk."""
-        self.queue_path.parent.mkdir(parents=True, exist_ok=True)
-        self.queue_path.write_text(
-            json.dumps({"queue": queue}, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8"
-        )
+        """Atomically persists topic_queue.json to disk."""
+        write_json_atomic(self.queue_path, {"queue": queue})
 
     def load_glossary(self) -> list[dict[str, Any]]:
-        """Loads glossary.json accumulated Mini Sözlük entries."""
-        if not self.glossary_path.exists():
-            return []
-        try:
-            data = json.loads(self.glossary_path.read_text(encoding="utf-8"))
-            if isinstance(data, dict) and isinstance(data.get("terms"), list):
-                return data["terms"]
-        except (OSError, json.JSONDecodeError) as e:
-            logger.warning(f"Could not read glossary at {self.glossary_path}: {e}")
+        """Loads glossary.json accumulated Mini Sözlük entries safely."""
+        data = read_json_safe(self.glossary_path, default={"terms": []}, raise_on_corrupt=True)
+        if isinstance(data, dict) and isinstance(data.get("terms"), list):
+            return data["terms"]
         return []
 
     def save_glossary(self, terms: list[dict[str, Any]]) -> None:
-        """Persists glossary.json to disk."""
-        self.glossary_path.parent.mkdir(parents=True, exist_ok=True)
-        self.glossary_path.write_text(
-            json.dumps({"terms": terms}, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8"
-        )
+        """Atomically persists glossary.json to disk."""
+        write_json_atomic(self.glossary_path, {"terms": terms})
 
     # ------------------------------------------------------------------
     # Deduplication & Queue Management
@@ -207,11 +188,9 @@ class ConceptEngine:
         concepts: list[dict[str, Any]] = index_data.get("concepts", [])
         slug_map: dict[str, str] = index_data.get("slug_map", {})
 
-        # Replace existing entry if same slug (e.g. forced regeneration), else insert at top
         concepts = [c for c in concepts if c.get("slug") != guide.slug]
         concepts.insert(0, guide.to_dict())
 
-        # Register all aliases
         all_aliases = set(extract_aliases(guide.title))
         all_aliases.update(extract_aliases(guide.short_name))
         all_aliases.add(guide.slug)
@@ -225,7 +204,6 @@ class ConceptEngine:
         index_data["slug_map"] = slug_map
         self.save_index(index_data)
 
-        # Clean processed item from queue and enqueue newly discovered related concepts
         queue = self.load_queue()
         cleaned_queue = [
             entry for entry in queue
@@ -277,7 +255,6 @@ class ConceptEngine:
         """
         if not self.client.is_configured:
             return None
-
         if not (hn_items or github_items or hf_items or arxiv_items):
             return None
 
@@ -326,7 +303,6 @@ Kesinlikle şu JSON formatında yanıt ver:
 
         if not topic or self.is_already_covered(topic, index_data):
             return None
-
         if category not in CONCEPT_CATEGORIES:
             category = "Model Mimarileri"
 
@@ -347,22 +323,17 @@ Kesinlikle şu JSON formatında yanıt ver:
         2. High-priority items in topic_queue.json
         3. Fresh technical concept discovered from today's 25 trends
         4. Next normal-priority item in topic_queue.json
-
-        Returns:
-            Tuple of (topic, category_hint, source_type, source_context) or None.
         """
         index_data = self.load_index()
 
-        # Priority 1: Explicit on-demand topic
         if custom_topic and custom_topic.strip():
             clean_custom = custom_topic.strip()
             if not force and self.is_already_covered(clean_custom, index_data):
-                logger.info(f"Custom topic '{clean_custom}' already exists in knowledge base; regenerating fresh version.")
+                logger.info(f"Custom topic '{clean_custom}' already exists in knowledge base; regenerating fresh Masterclass version.")
             return clean_custom, "", "custom", "Kullanıcı isteği ('Bunu Öğret')"
 
         queue = self.load_queue()
 
-        # Priority 2: High-priority queue items (e.g. user wishlist / EBM, MCP, Agent Harness)
         for entry in queue:
             topic = str(entry.get("topic", "")).strip()
             if entry.get("priority") == "high" and topic and not self.is_already_covered(topic, index_data):
@@ -374,7 +345,6 @@ Kesinlikle şu JSON formatında yanıt ver:
                     "Öncelikli AI Öğrenme Kuyruğu"
                 )
 
-        # Priority 3: Live trend-driven concept discovery
         if hn_items or github_items or hf_items or arxiv_items:
             trend_pick = self.discover_topic_from_trends(
                 hn_items=hn_items or [],
@@ -388,7 +358,6 @@ Kesinlikle şu JSON formatında yanıt ver:
                 logger.info(f"Discovered fresh concept from daily trends: {t_topic}")
                 return t_topic, t_cat, "trend", t_ctx
 
-        # Priority 4: Next uncovered item in curated / self-expanding queue
         for entry in queue:
             topic = str(entry.get("topic", "")).strip()
             if topic and not self.is_already_covered(topic, index_data):
@@ -404,7 +373,7 @@ Kesinlikle şu JSON formatında yanıt ver:
         return None
 
     # ------------------------------------------------------------------
-    # Deep Concept Guide & Mini Glossary Generation
+    # Masterclass Deep Concept Guide & Mini Glossary Generation
     # ------------------------------------------------------------------
 
     def generate_concept_guide(
@@ -415,7 +384,7 @@ Kesinlikle şu JSON formatında yanıt ver:
         source_context: str = "",
         date_str: Optional[str] = None
     ) -> Optional[ConceptGuide]:
-        """Generates a practical AI Engineer deep-dive guide in Turkish via Gemini JSON mode."""
+        """Generates a comprehensive Masterclass AI Engineer guide in Turkish via Gemini JSON mode."""
         if not self.client.is_configured:
             logger.info("GEMINI_API_KEY not configured; skipping concept guide generation.")
             return None
@@ -424,21 +393,28 @@ Kesinlikle şu JSON formatında yanıt ver:
         categories_str = ", ".join(CONCEPT_CATEGORIES)
         cat_instruction = f"Önerilen kategori: {category_hint}." if category_hint else ""
 
-        prompt = f"""Sen kıdemli bir AI Sistem Mühendisi ve teknik eğitmensin.
-Hedef okuyucun: Yazılım mühendisliği / kodlama bilen ama bu spesifik AI kavramını hiç duymamış veya pratikte nasıl çalıştığını merak eden bir geliştirici ("Software Engineer -> AI Engineer" seviyesi).
+        prompt = f"""Sen kıdemli bir Principal AI Sistem Mühendisi ve dünya çapında bir teknik eğitmensin.
+Hedef okuyucun: Yazılım mühendisliği / kodlama bilen ancak bu spesifik AI kavramını sıfırdan, derinlemesine ve uygulamaya dökebilecek düzeyde öğrenmek isteyen bir geliştirici ("Software Engineer -> Senior AI Engineer" Masterclass seviyesi).
 
 ÖĞRETİLECEK KAVRAM: {topic}
 BAĞLAM: {source_context or "AI Mühendislik Bilgi Bankası"}
 {cat_instruction}
 
-KURALLAR:
-1. Anlatım dili akıcı, net ve öğretici TÜRKÇE olacak; ancak standart teknik terimleri (ör. Energy Function, KV-Cache, Tool Calling, Harness, Attention, Latency vb.) orijinal İngilizce haliyle koru.
-2. Gereksiz akademik denklem yığınına boğma; önce çok net bir zihinsel model (analoji) kur, ardından mühendislik mimarisini ve pratikte nasıl yapıldığını/kullanıldığını göster.
-3. `mermaid_diagram` alanında SADECE geçerli bir `flowchart TD` veya `flowchart LR` diyagramı üret. Node etiketlerinde parantez/özel karakter varsa mutlaka çift tırnak kullan (örn. `A["Model (LLM)"] --> B["Enerji Skoru"]`). HTML etiketi kullanma.
-4. `how_to_code` alanında bu kavramın nasıl çalıştığını veya nasıl entegre edildiğini gösteren temiz, kısa (15-35 satır), açıklamalı bir Python veya JSON örneği yaz.
-5. `comparisons` alanında en az 2, en fazla 3 somut alternatifle karşılaştırma yap (örn. EBM vs Autoregressive/Diffusion; MCP vs klasik REST/Function Calling).
-6. `quiz` alanında okuyucunun gerçekten anlayıp anlamadığını ölçen 2 adet düşündürücü soru ve kısa-net cevap yaz.
-7. `related_concepts` alanında bu kavramı öğrenen birinin sırada öğrenmesi gereken 3 adet spesifik İngilizce AI/ML kavram adı ver (örn. "Contrastive Divergence", "Langevin Dynamics", "Flow Matching").
+DERİNLİK VE KALİTE KURALLARI (ÇOK ÖNEMLİ — KISA ÖZET YAZMA, KAPSAMLI DERS NOTU YAZ!):
+1. Anlatım dili akıcı, derinlemesine ve öğretici TÜRKÇE olacak; standart teknik terimler (Energy Function, Partition Function, KV-Cache, Tool Calling, Harness, Attention, Latency, Throughput vb.) orijinal İngilizce karşılıklarıyla korunacak.
+2. `analogy`: Hiç bilmeyen birine kavramı anında hissettiren zengin, somut bir günlük hayat veya yazılım mühendisliği analojisi (1-2 dolgun paragraf).
+3. `technical_explanation`: YÜZEYSEL ÖZET YAZMA! En az 3-4 kapsamlı, derin paragraf yaz (paragrafları boş satır `\\n\\n` ile ayır). Mimarinin iç yapısını, eğitim/kurulum (training/setup) ile çıkarım/çalışma zamanı (inference/runtime) arasındaki farkları, bellek/gecikme/maliyet dinamiklerini somut olarak açıkla.
+4. `core_components`: Kavramın 4 ila 6 temel yapı taşını ayrı ayrı aç. Her biri için `name` (bileşen adı), `role` (tek cümlelik görevi) ve `detail` (mühendislik detayı — 2-3 cümle) yaz.
+5. `step_by_step_flow`: Sistemin uçtan uca nasıl çalıştığını anlatan 5 ila 7 somut, sıralı adım yaz.
+6. `math_or_mechanics_intuition`: Karmaşık denklem duvarı örmeden, bu yöntemin arka plandaki temel matematiksel veya sistemsel sezgisini ("Neden böyle çalışıyor ve neden işe yarıyor?") 1-2 net paragrafta anlat.
+7. `comparisons`: En az 3, en fazla 4 somut alternatifle derinlemesine karşılaştırma yap.
+8. `mermaid_diagram`: SADECE geçerli bir `flowchart TD` veya `flowchart LR` diyagramı üret (6-10 düğüm, döngüler ve karar noktaları net olsun). Node etiketlerinde parantez/özel karakter varsa mutlaka çift tırnak kullan (örn. `A["Model (LLM)"] --> B["Skor"]`). HTML etiketi (`<br>`, `<b>`) ASLA kullanma.
+9. `how_to_code`: 10 satırlık oyuncak örnek YAZMA! Bu kavramın gerçekçi bir mühendislik implementasyonunu veya entegrasyonunu gösteren, açıklayıcı yorum satırlarıyla 40-70 satırlık temiz, bütüncül bir Python, TypeScript veya JSON kodu yaz. `how_to_explanation` alanında kodun kritik parçalarını adım adım açıkla (2 paragraf).
+10. `real_world_uses` (4 somut üretim senaryosu) ve `when_not_to_use` (3 somut kısıt/uygun olmayan durum).
+11. `production_pitfalls`: Üretim ortamında geliştiricilerin bu kavramla en sık yaptığı 3-4 kritik mühendislik hatası ve her birinin somut çözümü.
+12. `quiz`: Yüzeysel ezber sorusu değil, 4 adet gerçek mühendislik senaryosu / tasarım kararı sorusu ve öğretici detaylı cevapları.
+13. `further_reading`: Bu konuda derinleşmek isteyen bir mühendisin mutlaka incelemesi gereken 3 temel kaynak (orijinal makale, resmi spesifikasyon/doküman veya öncü açık kaynak repo).
+14. `related_concepts`: Sırada öğrenilmesi gereken 3-4 spesifik İngilizce AI/ML kavramı.
 
 Geçerli kategoriler: {categories_str}
 Geçerli zorluk seviyeleri: "Temel", "Orta", "İleri"
@@ -449,45 +425,63 @@ Kesinlikle aşağıdaki JSON şemasında yanıt ver:
   "short_name": "Kısa Ad (örn. EBM)",
   "category": "Geçerli kategorilerden biri",
   "difficulty": "Temel | Orta | İleri",
-  "one_liner": "Kavramı tek bir net cümlede özetleyen tanım",
-  "analogy": "Hiç bilmeyen birine kavramı anında hissettiren günlük hayat veya yazılım analojisi (1 paragraf)",
-  "technical_explanation": "Arka planda nasıl çalıştığını anlatan net mühendislik açıklaması (2 paragraf, boş satırla ayrılmış)",
-  "why_it_matters": "Hangi somut problemi çözdüğü ve bugün neden önemli olduğu (1 paragraf)",
+  "one_liner": "Kavramı tek bir güçlü ve net cümlede özetleyen tanım",
+  "analogy": "1-2 paragraflık akılda kalıcı analoji",
+  "technical_explanation": "En az 3-4 kapsamlı paragraf (araları \\n\\n ile ayrılmış)",
+  "why_it_matters": "Hangi somut endüstriyel/mühendislik darboğazını çözdüğü (1-2 paragraf)",
+  "core_components": [
+    {{
+      "name": "Bileşen Adı",
+      "role": "Kısa rolü",
+      "detail": "2-3 cümlelik detaylı mühendislik açıklaması"
+    }}
+  ],
+  "step_by_step_flow": [
+    "Adım 1: ...",
+    "Adım 2: ..."
+  ],
+  "math_or_mechanics_intuition": "Temel matematiksel/sistemsel mekaniğin sezgisel açıklaması (1-2 paragraf)",
   "comparisons": [
     {{
-      "alternative": "Karşılaştırılan yöntem/teknoloji",
-      "difference": "Temel mimari veya pratik farkı",
+      "alternative": "Alternatif teknoloji/yöntem",
+      "difference": "Mimari ve pratik fark",
       "when_to_choose": "Ne zaman hangisi seçilmeli?"
     }}
   ],
-  "mermaid_diagram": "flowchart LR\\n  A[\\"Girdi\\"] --> B[\\"İşlem\\"]",
+  "mermaid_diagram": "flowchart TD\\n  A[\\"Girdi\\"] --> B[\\"İşlem\\"]",
   "how_to_code_lang": "python",
-  "how_to_code": "# Pratik ve anlaşılır kod veya konfigürasyon örneği",
-  "how_to_explanation": "Yukarıdaki kodun/örneğin adım adım ne yaptığını anlatan kısa açıklama",
-  "real_world_uses": [
-    "Gerçek kullanım senaryosu 1",
-    "Gerçek kullanım senaryosu 2",
-    "Gerçek kullanım senaryosu 3"
-  ],
-  "when_not_to_use": [
-    "Bu yaklaşımın yanlış veya aşırı olacağı durum 1",
-    "Kısıt veya dezavantaj 2"
+  "how_to_code": "# 40-70 satırlık gerçekçi ve açıklayıcı kod örneği",
+  "how_to_explanation": "Kodun kritik bölümlerinin 2 paragraflık detaylı mimari açıklaması",
+  "real_world_uses": ["Senaryo 1", "Senaryo 2", "Senaryo 3", "Senaryo 4"],
+  "when_not_to_use": ["Kısıt 1", "Kısıt 2", "Kısıt 3"],
+  "production_pitfalls": [
+    {{
+      "pitfall": "Yaygın mühendislik hatası veya darboğazı",
+      "solution": "Somut çözüm ve en iyi pratik"
+    }}
   ],
   "quiz": [
     {{
-      "question": "Soru 1?",
-      "answer": "Net ve öğretici cevap 1."
-    }},
+      "question": "Senaryo sorusu 1?",
+      "answer": "Detaylı ve öğretici cevap 1."
+    }}
+  ],
+  "further_reading": [
     {{
-      "question": "Soru 2?",
-      "answer": "Net ve öğretici cevap 2."
+      "title": "Kaynak/Makale/Repo Adı",
+      "resource_type": "Makale | Dokümantasyon | Açık Kaynak Repo",
+      "why_read": "Bu kaynağın neden önemli olduğu (1-2 cümle)"
     }}
   ],
   "related_concepts": ["Kavram 1", "Kavram 2", "Kavram 3"],
-  "aliases": ["kısaltma veya eşanlamlı 1", "eşanlamlı 2"]
+  "aliases": ["kısaltma 1", "eşanlamlı 2"]
 }}
 """
-        data = self.client.generate_json(prompt, temperature=0.3, max_output_tokens=8192)
+        data = self.client.generate_json(
+            prompt,
+            temperature=0.3,
+            max_output_tokens=GEMINI_CONCEPT_MAX_TOKENS
+        )
         if not data:
             logger.warning(f"Gemini returned empty/invalid JSON for concept '{topic}'.")
             return None
@@ -506,6 +500,16 @@ Kesinlikle aşağıdaki JSON şemasında yanıt ver:
         if difficulty not in ("Temel", "Orta", "İleri"):
             difficulty = "Orta"
 
+        core_components = [
+            CoreComponent(
+                name=str(c.get("name", "")).strip(),
+                role=str(c.get("role", "")).strip(),
+                detail=str(c.get("detail", "")).strip()
+            )
+            for c in (data.get("core_components") or [])
+            if isinstance(c, dict) and c.get("name")
+        ]
+
         comparisons = [
             ComparisonRow(
                 alternative=str(c.get("alternative", "")).strip(),
@@ -516,6 +520,15 @@ Kesinlikle aşağıdaki JSON şemasında yanıt ver:
             if isinstance(c, dict) and c.get("alternative")
         ]
 
+        pitfalls = [
+            PitfallItem(
+                pitfall=str(p.get("pitfall", "")).strip(),
+                solution=str(p.get("solution", "")).strip()
+            )
+            for p in (data.get("production_pitfalls") or [])
+            if isinstance(p, dict) and p.get("pitfall")
+        ]
+
         quiz = [
             QuizQuestion(
                 question=str(q.get("question", "")).strip(),
@@ -523,6 +536,16 @@ Kesinlikle aşağıdaki JSON şemasında yanıt ver:
             )
             for q in (data.get("quiz") or [])
             if isinstance(q, dict) and q.get("question") and q.get("answer")
+        ]
+
+        further_reading = [
+            ReadingResource(
+                title=str(r.get("title", "")).strip(),
+                resource_type=str(r.get("resource_type", "Kaynak")).strip(),
+                why_read=str(r.get("why_read", "")).strip()
+            )
+            for r in (data.get("further_reading") or [])
+            if isinstance(r, dict) and r.get("title")
         ]
 
         try:
@@ -539,6 +562,9 @@ Kesinlikle aşağıdaki JSON şemasında yanıt ver:
                 analogy=str(data.get("analogy") or "").strip(),
                 technical_explanation=str(data.get("technical_explanation") or "").strip(),
                 why_it_matters=str(data.get("why_it_matters") or "").strip(),
+                core_components=core_components,
+                step_by_step_flow=[str(x).strip() for x in (data.get("step_by_step_flow") or []) if str(x).strip()],
+                math_or_mechanics_intuition=str(data.get("math_or_mechanics_intuition") or "").strip(),
                 comparisons=comparisons,
                 mermaid_diagram=sanitize_mermaid(str(data.get("mermaid_diagram") or "")),
                 how_to_code_lang=str(data.get("how_to_code_lang") or "python").strip() or "python",
@@ -546,11 +572,16 @@ Kesinlikle aşağıdaki JSON şemasında yanıt ver:
                 how_to_explanation=str(data.get("how_to_explanation") or "").strip(),
                 real_world_uses=[str(x).strip() for x in (data.get("real_world_uses") or []) if str(x).strip()],
                 when_not_to_use=[str(x).strip() for x in (data.get("when_not_to_use") or []) if str(x).strip()],
+                production_pitfalls=pitfalls,
                 quiz=quiz,
+                further_reading=further_reading,
                 related_concepts=[str(x).strip() for x in (data.get("related_concepts") or []) if str(x).strip()],
                 aliases=[str(x).strip() for x in (data.get("aliases") or []) if str(x).strip()]
             )
-            logger.info(f"Successfully generated deep engineering guide for '{guide.title}' ({guide.slug}).")
+            logger.info(
+                f"Successfully generated Masterclass guide for '{guide.title}' ({guide.slug}, "
+                f"{len(guide.core_components)} components, {len(guide.quiz)} quiz Qs)."
+            )
             return guide
         except ValueError as e:
             logger.warning(f"Validation failed for generated ConceptGuide '{topic}': {e}")
@@ -667,7 +698,7 @@ Kesinlikle şu JSON formatında yanıt ver:
         include_glossary: bool = True
     ) -> LearningBundle:
         """
-        Executes a full learning cycle: selects & generates 1 deep ConceptGuide
+        Executes a full learning cycle: selects & generates 1 Masterclass ConceptGuide
         plus up to 2 daily Mini Sözlük GlossaryTerms.
         """
         if not self.client.is_configured:

@@ -13,6 +13,7 @@ from src.config import (
     HN_TARGET_COUNT,
     MAX_ALLOWED_ARTICLE_AGE_YEARS,
     NEGATIVE_PATTERNS,
+    STALE_JANUARY_GRACE_DAYS,
     STALE_URL_DATE_PATTERN,
     STALE_YEAR_TAG_PATTERN,
     STRONG_TECH_EXCEPTIONS,
@@ -35,7 +36,8 @@ class ContentFilter:
         min_points: int = HN_MIN_POINTS,
         stale_year_pattern: str = STALE_YEAR_TAG_PATTERN,
         stale_url_pattern: str = STALE_URL_DATE_PATTERN,
-        max_age_years: int = MAX_ALLOWED_ARTICLE_AGE_YEARS
+        max_age_years: int = MAX_ALLOWED_ARTICLE_AGE_YEARS,
+        january_grace_days: int = STALE_JANUARY_GRACE_DAYS
     ):
         self.negative_patterns = negative_patterns or NEGATIVE_PATTERNS
         self.strong_exceptions = strong_exceptions or STRONG_TECH_EXCEPTIONS
@@ -45,16 +47,26 @@ class ContentFilter:
         self.stale_year_pattern = stale_year_pattern
         self.stale_url_pattern = stale_url_pattern
         self.max_age_years = max_age_years
+        self.january_grace_days = january_grace_days
 
-    def is_stale_article(self, title: str, url: str) -> tuple[bool, str]:
+    def is_stale_article(
+        self,
+        title: str,
+        url: str,
+        today: datetime | None = None
+    ) -> tuple[bool, str]:
         """
         Detects if a title contains historical year markers (e.g. (2007), [1999])
         or if the URL path contains past archive dates (e.g. /2007/04/).
+        Includes a New Year rollover grace period during January so late-December
+        articles from the immediately preceding year are never falsely rejected.
 
         Returns:
             Tuple of (is_stale, reason_string).
         """
-        current_year = datetime.now().year
+        ref_date = today or datetime.now()
+        current_year = ref_date.year
+        in_january_grace = (ref_date.month == 1 and ref_date.day <= self.january_grace_days)
 
         # 1. Title year tag check: (YYYY) or [YYYY]
         tag_match = re.search(self.stale_year_pattern, title)
@@ -62,7 +74,8 @@ class ContentFilter:
             try:
                 year = int(tag_match.group(1))
                 if year < current_year - self.max_age_years:
-                    return True, f"Başlıkta eski/arşiv yıl etiketi ({year})"
+                    if not (in_january_grace and year == current_year - 1):
+                        return True, f"Başlıkta eski/arşiv yıl etiketi ({year})"
             except (ValueError, IndexError):
                 pass
 
@@ -71,8 +84,10 @@ class ContentFilter:
         if url_match:
             try:
                 url_year = int(url_match.group(1))
+                url_month = int(url_match.group(2))
                 if url_year < current_year - self.max_age_years:
-                    return True, f"URL yolunda eski/arşiv tarih ({url_year})"
+                    if not (in_january_grace and url_year == current_year - 1 and url_month == 12):
+                        return True, f"URL yolunda eski/arşiv tarih ({url_year})"
             except (ValueError, IndexError):
                 pass
 

@@ -72,3 +72,38 @@ def test_arxiv_collector_fallback_transparency(tmp_path):
     assert papers[0].is_archived_fallback is True
     assert papers[0].title == "Fallback Paper"
     assert collector.status == SourceStatus.DEGRADED
+
+
+def test_arxiv_fallback_scopes_strictly_to_arxiv_section(tmp_path):
+    reports_dir = tmp_path / "reports"
+    reports_dir.mkdir()
+    sample_report = reports_dir / "2026-12-06.md"
+    sample_report.write_text(
+        """## 🎓 Günün AI Kavramı
+### 1. [Not An Arxiv Paper](https://example.com/concept)
+- 👥 **Yazarlar:** Should Be Ignored
+- 📅 **Yayın Tarihi:** `2026-12-06`
+- 🏷️ **Kategori:** `Model`
+- 🔗 **Bağlantı:** [https://example.com/concept](https://example.com/concept)
+- 📝 **Özet:** *Wrong section.*
+
+## 🤖 ArXiv: En Güncel 5 Yapay Zeka & Makine Öğrenimi Araştırması
+
+### 1. [Real ArXiv Paper](https://arxiv.org/abs/2612.12345)
+- 👥 **Yazarlar:** Ada Lovelace
+- 📅 **Yayın Tarihi:** `2026-12-05`
+- 🏷️ **Kategori:** `cs.AI`
+- 🔗 **Bağlantı:** [https://arxiv.org/abs/2612.12345](https://arxiv.org/abs/2612.12345)
+- 📝 **Özet:** *Authentic ArXiv abstract.*
+""",
+        encoding="utf-8"
+    )
+
+    collector = ArxivCollector(reports_dir=reports_dir)
+    collector.get = MagicMock(side_effect=RuntimeError("ArXiv Down"))
+
+    papers = collector.collect()
+    assert len(papers) == 1
+    assert papers[0].title == "Real ArXiv Paper"
+    assert papers[0].category == "cs.AI"
+    assert papers[0].published_date == "2026-12-05"

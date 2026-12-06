@@ -178,3 +178,33 @@ def test_categorizes_cybersecurity_cves_and_attacks():
     assert valid_d
     assert cat_d == "🛡️ Güvenlik"
     assert score_d >= 1
+
+
+def test_january_new_year_rollover_grace_period():
+    from datetime import datetime
+
+    cf = ContentFilter()
+    jan_2_2027 = datetime(2027, 1, 2)
+
+    # 1-day-old Dec 31, 2026 article must NOT be falsely rejected on Jan 2, 2027
+    is_stale_dec, _ = cf.is_stale_article(
+        "New Rust Compiler Benchmark",
+        "https://blog.rust-lang.org/2026/12/31/benchmark",
+        today=jan_2_2027
+    )
+    assert is_stale_dec is False
+
+    # Old November 2026 or 2007 URL/title must STILL be rejected on Jan 2, 2027
+    is_stale_old_url, _ = cf.is_stale_article(
+        "Old Compiler Post",
+        "https://example.com/2025/11/old-post",
+        today=jan_2_2027
+    )
+    assert is_stale_old_url is True
+
+    is_stale_2007, _ = cf.is_stale_article(
+        "ThinkPad Trick (2007)",
+        "https://example.com/thinkpad",
+        today=jan_2_2027
+    )
+    assert is_stale_2007 is True

@@ -88,6 +88,7 @@ def test_pipeline_runs_successfully(tmp_path):
 
     mock_readme_updater = MagicMock()
     mock_readme_updater.update.return_value = True
+    mock_health = MagicMock()
 
     pipeline = RadarPipeline(
         hn_collector=mock_hn,
@@ -98,7 +99,8 @@ def test_pipeline_runs_successfully(tmp_path):
         concept_engine=mock_concept_engine,
         concept_generator=mock_concept_gen,
         report_generator=mock_report_gen,
-        readme_updater=mock_readme_updater
+        readme_updater=mock_readme_updater,
+        health_tracker=mock_health
     )
 
     result = pipeline.run(date_str="2026-11-13")
@@ -109,6 +111,8 @@ def test_pipeline_runs_successfully(tmp_path):
     assert len(result.arxiv_items) == 1
     assert result.executive_briefing is not None
     assert result.report_file is not None
+    mock_concept_gen.sync_latest_radar_data.assert_called_once()
+    mock_health.record_run.assert_called_once()
 
 
 def test_pipeline_survives_concept_engine_failure(tmp_path):
@@ -138,6 +142,7 @@ def test_pipeline_survives_concept_engine_failure(tmp_path):
     mock_report_gen.write_report.return_value = tmp_path / "2026-12-06.md"
     mock_readme_updater = MagicMock()
     mock_readme_updater.update.return_value = True
+    mock_health = MagicMock()
 
     pipeline = RadarPipeline(
         hn_collector=mock_hn,
@@ -148,7 +153,8 @@ def test_pipeline_survives_concept_engine_failure(tmp_path):
         concept_engine=failing_engine,
         concept_generator=MagicMock(),
         report_generator=mock_report_gen,
-        readme_updater=mock_readme_updater
+        readme_updater=mock_readme_updater,
+        health_tracker=mock_health
     )
 
     result = pipeline.run(date_str="2026-12-06")
@@ -156,6 +162,7 @@ def test_pipeline_survives_concept_engine_failure(tmp_path):
     assert result.learning_bundle is not None
     assert result.learning_bundle.status == SourceStatus.FAILED
     assert result.readme_updated is True
+    mock_health.record_run.assert_called_once()
 
 
 def test_pipeline_run_concept_only(tmp_path):
@@ -183,11 +190,13 @@ def test_pipeline_run_concept_only(tmp_path):
 
     mock_gen = MagicMock()
     mock_gen.publish_all.return_value = tmp_path / "energy-based-models.md"
+    mock_health = MagicMock()
 
     pipeline = RadarPipeline(
         hn_collector=mock_hn,
         concept_engine=mock_engine,
-        concept_generator=mock_gen
+        concept_generator=mock_gen,
+        health_tracker=mock_health
     )
     bundle = pipeline.run_concept_only(custom_topic="Energy-Based Models", date_str="2026-12-06")
 
@@ -196,10 +205,11 @@ def test_pipeline_run_concept_only(tmp_path):
     assert bundle.concept_file == tmp_path / "energy-based-models.md"
     mock_hn.collect.assert_not_called()
     mock_gen.publish_all.assert_called_once()
+    mock_health.record_run.assert_called_once()
 
 
 def test_pipeline_aborts_on_total_empty_data():
-    """Validates that empty data triggers PipelineExecutionError instead of faking success."""
+    """Validates that empty data triggers PipelineExecutionError and logs OUTAGE telemetry."""
     mock_hn = MagicMock()
     mock_hn.status = SourceStatus.EMPTY
     mock_hn.collect.return_value = []
@@ -216,12 +226,26 @@ def test_pipeline_aborts_on_total_empty_data():
     mock_arxiv.status = SourceStatus.EMPTY
     mock_arxiv.collect.return_value = []
 
+    mock_health = MagicMock()
     pipeline = RadarPipeline(
         hn_collector=mock_hn,
         github_collector=mock_github,
         hf_collector=mock_hf,
-        arxiv_collector=mock_arxiv
+        arxiv_collector=mock_arxiv,
+        health_tracker=mock_health
     )
 
     with pytest.raises(PipelineExecutionError, match="CRITICAL PIPELINE FAILURE"):
         pipeline.run(date_str="2026-11-13", exit_on_critical_failure=False)
+
+    mock_health.record_run.assert_called_once()
+    assert mock_health.record_run.call_args.kwargs["overall_status"] == "OUTAGE"
+
+
+def test_learn_cli_clean_topic_title():
+    from src.learn import clean_topic_title
+
+    assert clean_topic_title("[Learn] Model Context Protocol (MCP)") == "Model Context Protocol (MCP)"
+    assert clean_topic_title("Öğren: Energy-Based Models") == "Energy-Based Models"
+    assert clean_topic_title("  KV-Cache  ") == "KV-Cache"
+    assert clean_topic_title("   ") is None

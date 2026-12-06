@@ -20,6 +20,7 @@ from src.models import (
     SourceStatus,
     TrendItem
 )
+from src.utils.file_io import write_text_atomic
 
 
 class ReportGenerator:
@@ -219,6 +220,6 @@ class ReportGenerator:
             learning_bundle=learning_bundle
         )
         report_file = self.reports_dir / f"{date_str}.md"
-        report_file.write_text(content, encoding="utf-8")
+        write_text_atomic(report_file, content)
         logger.info(f"Report successfully written to {report_file}")
         return report_file

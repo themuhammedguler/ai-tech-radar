@@ -18,6 +18,7 @@ from src.models import (
     SourceStatus,
     TrendItem
 )
+from src.utils.file_io import write_text_atomic
 
 
 class ReadmeUpdater:
@@ -195,6 +196,6 @@ class ReadmeUpdater:
         # Use a callable replacement so re.sub never parses LaTeX/path backslashes (e.g. \in, \alpha, \u) as regex escapes
         updated_text = pattern.sub(lambda _: new_block, readme_text)
 
-        self.readme_path.write_text(updated_text, encoding="utf-8")
+        write_text_atomic(self.readme_path, updated_text)
         logger.info(f"README.md dynamic block successfully updated for {date_str}.")
         return True

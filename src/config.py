@@ -17,10 +17,14 @@ DOCS_DATA_DIR = DOCS_DIR / "data"
 CONCEPTS_INDEX_PATH = DATA_DIR / "concepts_index.json"
 TOPIC_QUEUE_PATH = DATA_DIR / "topic_queue.json"
 GLOSSARY_PATH = DATA_DIR / "glossary.json"
+HEALTH_PATH = DATA_DIR / "health.json"
 
-# Portal & Knowledge Engine Settings (v5.0)
+# Portal & Knowledge Engine Settings (v6.0)
 GITHUB_PAGES_URL = "https://themuhammedguler.github.io/ai-tech-radar/"
 GLOSSARY_DAILY_COUNT = 2
+HEALTH_HISTORY_LIMIT = 30
+GEMINI_MAX_RETRIES = 2
+GEMINI_CONCEPT_MAX_TOKENS = 16384
 CONCEPT_CATEGORIES = [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -74,7 +78,8 @@ ARCHIVE_DISPLAY_DAYS = 7
 # Stale / Archive Detection Settings
 STALE_YEAR_TAG_PATTERN = r"[\(\[]\s*(19\d{2}|20\d{2})\s*[\)\]]"
 STALE_URL_DATE_PATTERN = r"/(19\d{2}|20[0-2]\d)/(0[1-9]|1[0-2])/"
-MAX_ALLOWED_ARTICLE_AGE_YEARS = 0  # Rejects articles tagged with previous years (e.g. <= 2025 in 2026)
+MAX_ALLOWED_ARTICLE_AGE_YEARS = 0  # Rejects articles tagged with previous years (with January rollover grace)
+STALE_JANUARY_GRACE_DAYS = 30      # In January, allow previous year's December articles/tags without false rejections
 
 # HackerNews Negative Filter Patterns (Exclude spam, obituaries, pure medical, politics, shopping, retro computing)
 NEGATIVE_PATTERNS = [

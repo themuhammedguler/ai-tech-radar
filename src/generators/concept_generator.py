@@ -1,14 +1,13 @@
 """
-Concept Knowledge Base & Web Portal Data Generator (v5.0).
-Produces:
-1. Individual deep-dive Markdown guides in `concepts/<slug>.md`
+Concept Knowledge Base & Web Portal Data Generator (v6.0 Masterclass + Radar Export).
+Produces atomically:
+1. Masterclass Markdown guides in `concepts/<slug>.md`
 2. Categorized encyclopedia index in `concepts/README.md`
-3. Synced JSON data bundles in `docs/data/concepts.json` and `docs/data/glossary.json`
-   for the interactive GitHub Pages learning portal.
+3. Synced JSON bundles in `docs/data/concepts.json`, `docs/data/glossary.json`,
+   and `docs/data/latest_radar.json` for the interactive GitHub Pages portal.
 """
 
 from datetime import datetime
-import json
 from pathlib import Path
 from typing import Any, Optional
 
@@ -19,8 +18,17 @@ from src.config import (
     GITHUB_PAGES_URL
 )
 from src.logging_config import logger
-from src.models import ConceptGuide
+from src.models import (
+    ArxivPaper,
+    ConceptGuide,
+    ExecutiveBriefing,
+    GithubRepoItem,
+    HuggingFacePaperItem,
+    LearningBundle,
+    TrendItem
+)
 from src.processors.concept_engine import extract_aliases
+from src.utils.file_io import write_json_atomic, write_text_atomic
 
 
 def _escape_table_cell(text: str) -> str:
@@ -29,7 +37,7 @@ def _escape_table_cell(text: str) -> str:
 
 
 class ConceptGenerator:
-    """Generates Markdown concept guides, encyclopedia index, and GitHub Pages JSON data."""
+    """Generates Masterclass Markdown concept guides, encyclopedia index, and portal JSON data."""
 
     def __init__(
         self,
@@ -46,7 +54,7 @@ class ConceptGenerator:
         guide: ConceptGuide,
         slug_map: Optional[dict[str, str]] = None
     ) -> str:
-        """Renders a ConceptGuide into a rich, structured practical engineering Markdown page."""
+        """Renders a ConceptGuide into a rich, structured Masterclass engineering Markdown page."""
         slug_lookup = slug_map or {}
         source_labels = {
             "custom": "🎯 Özel İstek ('Bunu Öğret')",
@@ -56,7 +64,7 @@ class ConceptGenerator:
         source_label = source_labels.get(guide.source_type, guide.source_type)
 
         lines = [
-            f"[← AI Kavramlar Ansiklopedisi](README.md) · [🌐 İnteraktif Öğrenme Portalı]({GITHUB_PAGES_URL})",
+            f"[← AI Kavramlar Ansiklopedisi](README.md) · [🌐 İnteraktif Öğrenme Portalı]({GITHUB_PAGES_URL}#concept={guide.slug})",
             "",
             f"# {guide.title}",
             "",
@@ -78,7 +86,7 @@ class ConceptGenerator:
             "",
             "---",
             "",
-            "## ⚙️ Nasıl Çalışır? (Mühendislik Özeti)",
+            "## ⚙️ Derinlemesine Mühendislik Özeti",
             "",
             guide.technical_explanation or guide.one_liner,
             "",
@@ -89,6 +97,33 @@ class ConceptGenerator:
             guide.why_it_matters or "Modern AI sistemlerinde verimlilik ve yetenek artışı sağlar.",
             ""
         ])
+
+        if guide.core_components:
+            lines.extend(["---", "", "## 🧩 Temel Yapı Taşları (Core Components)", ""])
+            for comp in guide.core_components:
+                lines.extend([
+                    f"### 🔹 {comp.name}",
+                    f"- **Rolü:** {comp.role}",
+                    f"- **Detay:** {comp.detail}",
+                    ""
+                ])
+
+        if guide.step_by_step_flow:
+            lines.extend(["---", "", "## 🔄 Adım Adım Çalışma Akışı", ""])
+            for idx, step in enumerate(guide.step_by_step_flow, 1):
+                clean_step = step.lstrip("0123456789.) -")
+                lines.append(f"{idx}. {clean_step}")
+            lines.append("")
+
+        if guide.math_or_mechanics_intuition:
+            lines.extend([
+                "---",
+                "",
+                "## 📐 Mekanik & Matematiksel Sezgi",
+                "",
+                guide.math_or_mechanics_intuition,
+                ""
+            ])
 
         if guide.mermaid_diagram:
             lines.extend([
@@ -121,7 +156,7 @@ class ConceptGenerator:
             lines.extend([
                 "---",
                 "",
-                "## 💻 Nasıl Yapılır? (Pratik Örnek)",
+                "## 💻 Nasıl Yapılır? (Uygulamalı Kod Örneği)",
                 "",
                 f"```{guide.how_to_code_lang}",
                 guide.how_to_code,
@@ -144,11 +179,20 @@ class ConceptGenerator:
                     lines.append(f"- {caveat}")
                 lines.append("")
 
+        if guide.production_pitfalls:
+            lines.extend(["---", "", "## 🚨 Üretim Ortamı Tuzakları & Çözümleri", ""])
+            for item in guide.production_pitfalls:
+                lines.extend([
+                    f"- **Tuzak:** {item.pitfall}  ",
+                    f"  **Çözüm:** {item.solution}",
+                    ""
+                ])
+
         if guide.quiz:
             lines.extend([
                 "---",
                 "",
-                "## 🧪 Kendini Test Et (Aktif Hatırlama)",
+                "## 🧪 Kendini Test Et (Senaryo Soruları)",
                 ""
             ])
             for idx, q in enumerate(guide.quiz, 1):
@@ -163,6 +207,12 @@ class ConceptGenerator:
                     "</details>",
                     ""
                 ])
+
+        if guide.further_reading:
+            lines.extend(["---", "", "## 📚 Derinleşmek İçin Temel Kaynaklar", ""])
+            for res in guide.further_reading:
+                lines.append(f"- **{res.title}** `{res.resource_type}` — {res.why_read}")
+            lines.append("")
 
         if guide.related_concepts:
             lines.extend([
@@ -185,7 +235,7 @@ class ConceptGenerator:
 
         lines.extend([
             "---",
-            "*Bu rehber `AI & Tech Daily Radar` otonom öğrenme motoru tarafından Pratik AI Mühendisi seviyesinde üretilmiştir.*",
+            "*Bu rehber `AI & Tech Daily Radar` otonom öğrenme motoru tarafından Masterclass AI Mühendisi seviyesinde üretilmiştir.*",
             ""
         ])
         return "\n".join(lines)
@@ -195,11 +245,10 @@ class ConceptGenerator:
         guide: ConceptGuide,
         slug_map: Optional[dict[str, str]] = None
     ) -> Path:
-        """Writes an individual concept Markdown file into concepts/<slug>.md."""
-        self.concepts_dir.mkdir(parents=True, exist_ok=True)
+        """Atomically writes an individual concept Markdown file into concepts/<slug>.md."""
         content = self.render_concept_markdown(guide, slug_map=slug_map)
         out_path = self.concepts_dir / f"{guide.slug}.md"
-        out_path.write_text(content, encoding="utf-8")
+        write_text_atomic(out_path, content)
         logger.info(f"Concept guide written to {out_path}")
         return out_path
 
@@ -209,15 +258,14 @@ class ConceptGenerator:
         glossary_terms: list[dict[str, Any]],
         queue: list[dict[str, Any]]
     ) -> Path:
-        """Generates concepts/README.md with categorized encyclopedia index and Mini Sözlük."""
-        self.concepts_dir.mkdir(parents=True, exist_ok=True)
+        """Atomically generates concepts/README.md with categorized encyclopedia index and Mini Sözlük."""
         lines = [
             "# 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)",
             "",
             f"> **Toplam Derin Rehber:** `{len(concepts)}` | **Mini Sözlük Terimi:** `{len(glossary_terms)}` | **Sıradaki Kuyruk:** `{len(queue)}` kavram  ",
-            f"> 🌐 **İnteraktif Web Portalı (Arama & İlerleme Takibi):** [{GITHUB_PAGES_URL}]({GITHUB_PAGES_URL})",
+            f"> 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [{GITHUB_PAGES_URL}]({GITHUB_PAGES_URL})",
             "",
-            "Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilirsin.",
+            "Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.",
             "",
             "---",
             ""
@@ -229,7 +277,6 @@ class ConceptGenerator:
                 ""
             ])
         else:
-            # Group by standard categories preserving order
             grouped: dict[str, list[dict[str, Any]]] = {cat: [] for cat in CONCEPT_CATEGORIES}
             for c in concepts:
                 cat = c.get("category", "Model Mimarileri")
@@ -283,7 +330,7 @@ class ConceptGenerator:
             lines.append("")
 
         readme_path = self.concepts_dir / "README.md"
-        readme_path.write_text("\n".join(lines), encoding="utf-8")
+        write_text_atomic(readme_path, "\n".join(lines))
         logger.info(f"Encyclopedia index updated at {readme_path}")
         return readme_path
 
@@ -294,8 +341,7 @@ class ConceptGenerator:
         queue: list[dict[str, Any]],
         date_str: Optional[str] = None
     ) -> tuple[Path, Path]:
-        """Writes docs/data/concepts.json and docs/data/glossary.json for GitHub Pages."""
-        self.docs_data_dir.mkdir(parents=True, exist_ok=True)
+        """Atomically writes docs/data/concepts.json and docs/data/glossary.json for GitHub Pages."""
         updated_at = date_str or datetime.now().strftime("%Y-%m-%d")
 
         concepts_payload = {
@@ -309,7 +355,7 @@ class ConceptGenerator:
                     "category": q.get("category", "Model Mimarileri"),
                     "priority": q.get("priority", "normal")
                 }
-                for q in queue[:20]
+                for q in queue[:25]
             ]
         }
 
@@ -319,19 +365,98 @@ class ConceptGenerator:
             "terms": glossary_terms
         }
 
-        concepts_json = self.docs_data_dir / "concepts.json"
-        glossary_json = self.docs_data_dir / "glossary.json"
-
-        concepts_json.write_text(
-            json.dumps(concepts_payload, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8"
-        )
-        glossary_json.write_text(
-            json.dumps(glossary_payload, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8"
-        )
+        concepts_json = write_json_atomic(self.docs_data_dir / "concepts.json", concepts_payload)
+        glossary_json = write_json_atomic(self.docs_data_dir / "glossary.json", glossary_payload)
         logger.info(f"Synced GitHub Pages portal data ({len(concepts)} concepts, {len(glossary_terms)} terms).")
         return concepts_json, glossary_json
+
+    def sync_latest_radar_data(
+        self,
+        date_str: str,
+        hn_items: list[TrendItem],
+        github_items: list[GithubRepoItem],
+        hf_items: list[HuggingFacePaperItem],
+        arxiv_items: list[ArxivPaper],
+        briefing: Optional[ExecutiveBriefing] = None,
+        learning_bundle: Optional[LearningBundle] = None
+    ) -> Path:
+        """Atomically writes docs/data/latest_radar.json for the web portal's 'Günün Radarı' tab."""
+        payload: dict[str, Any] = {
+            "date": date_str,
+            "total_trends": len(hn_items) + len(github_items) + len(hf_items) + len(arxiv_items),
+            "briefing": (
+                {
+                    "sector_events": briefing.sector_events,
+                    "software_opensource": briefing.software_opensource,
+                    "ai_research": briefing.ai_research,
+                    "generated_by_ai": briefing.generated_by_ai,
+                    "disclaimer": briefing.disclaimer
+                }
+                if briefing else None
+            ),
+            "spotlight_concept": (
+                {
+                    "slug": learning_bundle.concept.slug,
+                    "title": learning_bundle.concept.title,
+                    "category": learning_bundle.concept.category,
+                    "difficulty": learning_bundle.concept.difficulty,
+                    "one_liner": learning_bundle.concept.one_liner
+                }
+                if learning_bundle and learning_bundle.concept else None
+            ),
+            "daily_glossary": [
+                t.to_dict() for t in (learning_bundle.glossary_terms if learning_bundle else [])
+            ],
+            "hackernews": [
+                {
+                    "title": it.title,
+                    "url": it.url,
+                    "hn_url": it.hn_url,
+                    "points": it.points,
+                    "comments": it.comments,
+                    "category": it.category
+                }
+                for it in hn_items
+            ],
+            "github": [
+                {
+                    "name": r.name,
+                    "url": r.url,
+                    "description": r.description,
+                    "language": r.language,
+                    "stars": r.stars,
+                    "forks": r.forks
+                }
+                for r in github_items
+            ],
+            "huggingface": [
+                {
+                    "title": p.title,
+                    "url": p.url,
+                    "authors": p.authors,
+                    "upvotes": p.upvotes,
+                    "num_comments": p.num_comments,
+                    "summary": p.summary
+                }
+                for p in hf_items
+            ],
+            "arxiv": [
+                {
+                    "title": p.title,
+                    "link": p.link,
+                    "authors": p.authors,
+                    "category": p.category,
+                    "published_date": p.published_date,
+                    "summary": p.summary,
+                    "is_archived_fallback": p.is_archived_fallback
+                }
+                for p in arxiv_items
+            ]
+        }
+
+        out_path = write_json_atomic(self.docs_data_dir / "latest_radar.json", payload)
+        logger.info(f"Synced daily radar snapshot to {out_path} ({payload['total_trends']} trends).")
+        return out_path
 
     def publish_all(
         self,
@@ -342,7 +467,7 @@ class ConceptGenerator:
         date_str: Optional[str] = None
     ) -> Optional[Path]:
         """
-        Writes/refreshes concept Markdown files, rebuilds concepts/README.md,
+        Atomically writes/refreshes concept Markdown files, rebuilds concepts/README.md,
         and syncs JSON datasets for the GitHub Pages portal.
         """
         concepts = index_data.get("concepts", [])
@@ -352,7 +477,6 @@ class ConceptGenerator:
         if latest_guide:
             latest_path = self.write_concept_file(latest_guide, slug_map=slug_map)
 
-        # Ensure every indexed concept has an up-to-date Markdown page (refreshes cross-links!)
         for c_dict in concepts:
             if not isinstance(c_dict, dict) or not c_dict.get("slug"):
                 continue

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Kavramlar Bilgi Bankası — AI &amp; Tech Daily Radar</title>
-  <meta name="description" content="Pratik AI Mühendisi seviyesinde otonom büyüyen AI kavramları, mimarileri, protokolleri ve mini sözlük bilgi bankası." />
+  <title>AI Kavramlar Bilgi Bankası &amp; Teknoloji Radarı — v6.0</title>
+  <meta name="description" content="Masterclass AI Mühendisi bilgi bankası, günlük 25 trend radarı, aktif tekrar quiz, kavram haritası ve sistem sağlığı portalı." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -16,21 +16,30 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <span class="brand-badge">v5.0</span>
+        <span class="brand-badge">v6.0</span>
         <div>
           <h1>AI Kavramlar Bilgi Bankası</h1>
-          <p class="subtitle">AI &amp; Tech Daily Radar · Pratik AI Mühendisi Öğrenme Portalı</p>
+          <p class="subtitle">AI &amp; Tech Daily Radar · Masterclass Öğrenme &amp; Teknoloji İstihbarat Portalı</p>
         </div>
       </div>
       <div class="topbar-actions">
         <a
           class="btn btn-primary"
+          href="https://github.com/themuhammedguler/ai-tech-radar/issues/new?labels=learn&title="
+          target="_blank"
+          rel="noopener noreferrer"
+          title="GitHub Issue açarak yeni bir AI kavramını otomatik ürettir"
+        >
+          ✨ Bunu Öğret (Issue)
+        </a>
+        <a
+          class="btn btn-ghost"
           href="https://github.com/themuhammedguler/ai-tech-radar/actions/workflows/daily_radar.yml"
           target="_blank"
           rel="noopener noreferrer"
-          title="GitHub Actions üzerinden yeni bir kavramı hemen ürettir"
+          title="GitHub Actions üzerinden manuel çalıştır"
         >
-          ✨ Bunu Öğret
+          ⚡ Workflow
         </a>
         <a
           class="btn btn-ghost"
@@ -49,7 +58,7 @@
 
   <main class="container">
     <!-- Stats & Mastery Progress -->
-    <section class="stats-grid" aria-label="Öğrenme İstatistikleri">
+    <section class="stats-grid" aria-label="Öğrenme ve Sistem İstatistikleri">
       <div class="stat-card">
         <span class="stat-label">Derin Rehberler</span>
         <strong id="statConcepts" class="stat-value">0</strong>
@@ -59,13 +68,18 @@
         <strong id="statGlossary" class="stat-value">0</strong>
       </div>
       <div class="stat-card">
-        <span class="stat-label">Sıradaki Kuyruk</span>
-        <strong id="statQueue" class="stat-value">0</strong>
+        <span class="stat-label">Sistem Uptime (30g)</span>
+        <strong id="statUptime" class="stat-value">-</strong>
       </div>
       <div class="stat-card stat-progress">
         <div class="progress-head">
           <span class="stat-label">Öğrenme İlerlemen</span>
-          <strong id="statMastery">0 / 0 (%0)</strong>
+          <div class="progress-actions">
+            <strong id="statMastery">0 / 0 (%0)</strong>
+            <button id="exportProgressBtn" class="mini-btn" type="button" title="İlerlemeyi JSON olarak yedekle">💾 Yedekle</button>
+            <button id="importProgressBtn" class="mini-btn" type="button" title="JSON yedeğinden geri yükle">📂 Yükle</button>
+            <input id="importProgressFile" type="file" accept="application/json" class="hidden" />
+          </div>
         </div>
         <div class="progress-track">
           <div id="masteryBar" class="progress-fill" style="width: 0%"></div>
@@ -75,18 +89,16 @@
 
     <!-- Navigation Tabs -->
     <nav class="tabs" role="tablist">
-      <button class="tab active" data-tab="concepts" role="tab" aria-selected="true">
-        📘 Derin Rehberler
-      </button>
-      <button class="tab" data-tab="glossary" role="tab" aria-selected="false">
-        📖 Mini Sözlük
-      </button>
-      <button class="tab" data-tab="queue" role="tab" aria-selected="false">
-        🧭 Öğrenme Kuyruğu
-      </button>
+      <button class="tab active" data-tab="concepts" role="tab" aria-selected="true">📘 Derin Rehberler</button>
+      <button class="tab" data-tab="radar" role="tab" aria-selected="false">🔥 Günün Radarı</button>
+      <button class="tab" data-tab="quiz" role="tab" aria-selected="false">🧪 Quiz &amp; Tekrar</button>
+      <button class="tab" data-tab="graph" role="tab" aria-selected="false">🕸️ Kavram Haritası</button>
+      <button class="tab" data-tab="glossary" role="tab" aria-selected="false">📖 Mini Sözlük</button>
+      <button class="tab" data-tab="queue" role="tab" aria-selected="false">🧭 Kuyruk</button>
+      <button class="tab" data-tab="health" role="tab" aria-selected="false">🩺 Sistem Sağlığı</button>
     </nav>
 
-    <!-- Search & Filter Controls -->
+    <!-- Search & Filter Controls (shown on concepts, glossary, queue) -->
     <section id="controlsBar" class="controls">
       <div class="search-wrap">
         <span class="search-icon">🔎</span>
@@ -111,11 +123,40 @@
       <div id="conceptsGrid" class="cards-grid"></div>
       <div id="conceptsEmpty" class="empty-state hidden">
         <h3>Henüz eşleşen rehber bulunamadı</h3>
-        <p>Filtreleri temizleyebilir veya yukarıdaki <strong>✨ Bunu Öğret</strong> butonundan istediğin kavramı hemen ürettirebilirsin.</p>
+        <p>Filtreleri temizleyebilir veya yukarıdaki <strong>✨ Bunu Öğret (Issue)</strong> butonundan istediğin kavramı hemen ürettirebilirsin.</p>
       </div>
     </section>
 
-    <!-- Tab 2: Mini Glossary -->
+    <!-- Tab 2: Daily 25-Trend Radar -->
+    <section id="tab-radar" class="tab-panel">
+      <div id="radarContainer"></div>
+    </section>
+
+    <!-- Tab 3: Active Recall Quiz / Flashcards -->
+    <section id="tab-quiz" class="tab-panel">
+      <div class="quiz-toolbar">
+        <div class="pills">
+          <button class="pill quiz-mode-btn active" data-qmode="all" type="button">Tüm Sorular</button>
+          <button class="pill quiz-mode-btn" data-qmode="learned" type="button">Öğrendiğim Kavramlardan</button>
+          <button class="pill quiz-mode-btn" data-qmode="quick5" type="button">⚡ 5 Soruluk Hızlı Test</button>
+        </div>
+        <div class="quiz-score-badge" id="quizScoreBadge">Skor: 0 / 0</div>
+      </div>
+      <div id="quizStage"></div>
+    </section>
+
+    <!-- Tab 4: Interactive Knowledge Graph -->
+    <section id="tab-graph" class="tab-panel">
+      <div class="graph-legend">
+        <span><i class="dot dot-learned"></i> Öğrendiğin Kavram</span>
+        <span><i class="dot dot-available"></i> Bilgi Bankasında Mevcut (Tıklanabilir)</span>
+        <span><i class="dot dot-queued"></i> Öğrenme Kuyruğunda</span>
+        <span class="legend-hint">💡 Düğümlerin üzerine gelerek bağlantıları vurgula, mevcut kavramlara tıklayarak rehberi aç.</span>
+      </div>
+      <div id="graphContainer" class="graph-canvas-wrap"></div>
+    </section>
+
+    <!-- Tab 5: Mini Glossary -->
     <section id="tab-glossary" class="tab-panel">
       <div id="glossaryList" class="glossary-grid"></div>
       <div id="glossaryEmpty" class="empty-state hidden">
@@ -124,7 +165,7 @@
       </div>
     </section>
 
-    <!-- Tab 3: Upcoming Queue -->
+    <!-- Tab 6: Upcoming Queue -->
     <section id="tab-queue" class="tab-panel">
       <div class="queue-intro">
         <p>
@@ -132,6 +173,11 @@
         </p>
       </div>
       <div id="queueList" class="queue-list"></div>
+    </section>
+
+    <!-- Tab 7: System Health Dashboard -->
+    <section id="tab-health" class="tab-panel">
+      <div id="healthContainer"></div>
     </section>
   </main>
 
@@ -156,7 +202,7 @@
     <span>·</span>
     <a href="https://github.com/themuhammedguler/ai-tech-radar/blob/main/concepts/README.md" target="_blank" rel="noopener noreferrer">Markdown Ansiklopedi</a>
     <span>·</span>
-    <span>AI &amp; Tech Daily Radar (MIT)</span>
+    <span>AI &amp; Tech Daily Radar v6.0 (MIT)</span>
   </footer>
 </body>
 </html>
