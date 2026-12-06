@@ -37,6 +37,7 @@ jobs:
       - name: 📥 Depoyu Klonla
         uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
 
       - name: 🐍 Python 3.11 Kur
@@ -91,7 +92,10 @@ jobs:
               git commit -m "📊 Daily AI & Tech Radar Update: $(date +'%Y-%m-%d')"
             fi
             for attempt in 1 2 3; do
-              git pull --rebase --autostash origin main || true
+              if ! git pull --rebase --autostash origin main; then
+                git rebase --abort || true
+                git pull --no-rebase -X ours --no-edit origin main || true
+              fi
               if git push origin main; then
                 echo "✅ Push başarılı (deneme $attempt)."
                 exit 0
