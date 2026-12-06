@@ -1,8 +1,24 @@
 {
-  "updated_at": "2026-12-06T18:00:22Z",
+  "updated_at": "2026-12-06T18:02:00Z",
   "uptime_30d_pct": 100.0,
-  "total_runs_recorded": 1,
+  "total_runs_recorded": 2,
   "runs": [
+    {
+      "timestamp": "2026-12-06T18:02:00Z",
+      "date": "2026-12-06",
+      "mode": "issue_bot",
+      "overall_status": "HEALTHY",
+      "duration_sec": 29.9,
+      "gemini_model": "gemini-flash-lite-latest",
+      "sources": {
+        "concept_engine": {
+          "status": "SUCCESS",
+          "count": 1
+        }
+      },
+      "errors": [],
+      "note": "Model Context Protocol (MCP)"
+    },
     {
       "timestamp": "2026-12-06T18:00:22Z",
       "date": "2026-12-06",

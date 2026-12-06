@@ -1,6 +1,152 @@
 {
   "concepts": [
     {
+      "slug": "model-context-protocol",
+      "title": "Model Context Protocol (MCP)",
+      "short_name": "MCP",
+      "category": "Protokoller & Araçlar",
+      "difficulty": "İleri",
+      "created_date": "2026-12-06",
+      "source_type": "custom",
+      "source_context": "Kullanıcı isteği ('Bunu Öğret')",
+      "one_liner": "LLM'lerin dış veri kaynaklarına ve araçlara güvenli, standartlaştırılmış ve ölçeklenebilir bir şekilde bağlanmasını sağlayan açık bir protokoldür.",
+      "analogy": "Yazılım dünyasında USB standardı çıkmadan önce her cihazın (fare, klavye, yazıcı) kendine has, üreticiye özel portları ve kabloları olduğunu hayal edin. Yeni bir cihaz bağlamak için özel bir adaptör yazmanız gerekirdi; bu da tam bir entegrasyon cehennemi yaratırdı. Model Context Protocol (MCP), LLM ekosistemi için tam anlamıyla evrensel bir USB-C portu görevi görür. Nasıl ki USB-C standardı sayesinde herhangi bir çevre birimini herhangi bir bilgisayara takıp çalıştırabiliyorsanız, MCP de Claude, GPT veya yerel open-source modeller gibi herhangi bir LLM'in (Host), veritabanlarından dosya sistemlerine, GitHub'dan Slack'e kadar her türlü dış servisle (Client/Server mimarisiyle) tek ve ortak bir protokol üzerinden konuşmasını sağlar.",
+      "technical_explanation": "Model Context Protocol (MCP), Anthropic tarafından geliştirilen ve LLM uygulamalarının dış dünya ile iletişim kurma biçimini kökten değiştiren istemci-sunucu (Client-Server) tabanlı bir iletişim standardıdır. Geleneksel yaklaşımlarda her LLM sağlayıcısı (OpenAI, Anthropic, Google) kendi Tool Calling API spesifikasyonlarını, JSON şema formatlarını ve fonksiyon yürütme döngülerini dayatır. Bu durum, geliştiricilerin her model değişimi veya yeni veri kaynağı entegrasyonu için özel sarmalayıcılar (wrappers) ve köprü yazılımlar yazmasını zorunlu kılar. MCP ise bu karmaşıklığı soyutlayarak Host (LLM'i çalıştıran uygulama), Client (protokolü yöneten aracı katman) ve Server (veriyi veya aracı sunan mikroservis) katmanları arasında standartlaştırılmış JSON-RPC tabanlı bir mesajlaşma katmanı kurar.\n\nÇalışma zamanı (Inference/Runtime) aşamasında, bir LLM kullanıcının girdisini işlerken dış bir kaynağa ihtiyaç duyduğunda, istek Host tarafından MCP Client'a yönlendirilir. Client, hedef MCP Server ile kurduğu standart bağlantı (genellikle Stdio veya SSE - Server-Sent Events üzerinden) vasıtasıyla dinamik olarak veri, kaynak (Resources) veya çalıştırılabilir araç (Tools) listesini sorgular. Model, bu standart şemaları doğrudan bağlam penceresine (Context Window) dahil ederek bir Tool Call tetikler. MCP Sunucusu bu isteği alır, güvenli bir sandviç (sandbox) veya yetkilendirilmiş ortamda çalıştırır ve çıktıyı yine standart MCP formatında geri döndürür. Bu mimari, eğitim (Training) aşamasından tamamen bağımsızdır; tamamen çıkarım anındaki (Inference) bağlam zenginleştirme (Context Augmentation) ve Retrieval-Augmented Generation (RAG) süreçlerini standardize eder.\n\nBellek, gecikme (Latency) ve maliyet dinamikleri açısından MCP, monolitik ve hantal ajan mimarilerine kıyasla devasa avantajlar sunar. Her veri kaynağı için ayrı API istemcileri yazmak yerine, hafif ve modüler MCP sunucuları ayağa kaldırılır. Bu sunucular, KV-Cache optimizasyonunu bozmadan, modelin bağlam penceresine sadece gerektiği an nokta atışı veri beslemesi yapar. Gecikme, yerel süreçlerde (stdio) milisaniyelere indirgenirken, ağ tabanlı SSE bağlantılarında ise mimari esneklik kazanır. Güvenlik açısından, her MCP sunucusu izole bir süreçte çalıştığı için LLM'in doğrudan ana bilgisayarın dosya sistemine veya veritabanına sınırsız erişimini engeller; yetkilendirme sınırları protokol katmanında kesin olarak çizilir.",
+      "why_it_matters": "Endüstrideki en büyük darboğaz, her yeni LLM uygulamasının veri silolarına (Slack, PostgreSQL, Jira, File System) erişmesi için özel entegrasyon kodları yazma zorunluluğudur (N x M entegrasyon karmaşıklığı). MCP, bu karmaşıklığı N+M maliyetine indirgeyerek geliştiricilerin ajan tabanlı sistemleri haftalar değil dakikalar içinde kurmasını ve ölçeklemesini sağlar.",
+      "core_components": [
+        {
+          "name": "MCP Host",
+          "role": "LLM'i barındıran ve kullanıcı etkileşimini yöneten ana uygulama katmanı.",
+          "detail": "Claude Desktop veya özel bir LLM uygulaması gibi, kullanıcı girdilerini alan, modelin çıkarım döngüsünü yürüten ve MCP Client'ları koordine eden ana süreçtir."
+        },
+        {
+          "name": "MCP Client",
+          "role": "Host ile MCP Server arasında köprü kuran iletişim ve güvenlik yöneticisi.",
+          "detail": "Sunucularla olan bağlantıları (stdio veya HTTP/SSE) yönetir, yetkilendirme kurallarını uygular ve modelin talep ettiği araç çağrılarını ilgili sunucuya iletir."
+        },
+        {
+          "name": "MCP Server",
+          "role": "Dış veri kaynaklarını veya araçları standart MCP protokolüyle dışarı açan servis.",
+          "detail": "Belirli bir yeteneği (örn. PostgreSQL veritabanı sorgulama veya yerel dosya okuma) sarmalayan, JSON-RPC üzerinden istekleri dinleyen hafif ve bağımsız bir süreçtir."
+        },
+        {
+          "name": "Resources",
+          "role": "LLM'e okunabilir veri akışı sağlayan statik veya dinamik içerik birimleri.",
+          "detail": "Dosyalar, API yanıtları veya veritabanı kayıtları gibi modelin bağlamına (context) eklenebilecek URI tabanlı veri kaynaklarını temsil eder."
+        },
+        {
+          "name": "Tools",
+          "role": "LLM'in dış dünyada eylem gerçekleştirmesini sağlayan çalıştırılabilir fonksiyonlar.",
+          "detail": "Modelin argüman üreterek tetiklediği, yan etki (side-effect) yaratabilen (örn. e-posta göndermek, veritabanına kayıt atmak) yürütülebilir kod bloklarıdır."
+        },
+        {
+          "name": "Prompts",
+          "role": "Sunucu tarafından önceden tanımlanmış ve istemciye sunulan şablon komutlar.",
+          "detail": "Kullanıcıların veya modellerin belirli iş akışlarını standartlaştırmak için sunucudan çekebileceği tekrar kullanılabilir prompt şablonlarıdır."
+        }
+      ],
+      "step_by_step_flow": [
+        "Adım 1: Kullanıcı, MCP Host (örn. Claude Desktop) üzerinde bir istek başlatır.",
+        "Adım 2: Host, konfigüre edilmiş MCP Client'lar aracılığıyla bağlı olan tüm MCP Server'lardan mevcut Tools ve Resources listesini keşfeder (Discovery).",
+        "Adım 3: LLM, kullanıcının girdisini ve keşfedilen bu araçların şemalarını analiz ederek bir Tool Call (Araç Çağrısı) kararı verir.",
+        "Adım 4: MCP Client, modelin ürettiği JSON-RPC isteğini alır ve ilgili MCP Server'a güvenli kanal (stdio/SSE) üzerinden iletir.",
+        "Adım 5: MCP Server isteği çalıştırır (örn. SQL sorgusu atar veya dosya okur) ve sonucu JSON-RPC yanıtı olarak Client'a geri döndürür.",
+        "Adım 6: Client veriyi Host'a iletir, LLM sonucu bağlama ekleyerek son kullanıcı yanıtını sentezler."
+      ],
+      "math_or_mechanics_intuition": "Model Context Protocol'ün arkasındaki temel sistemsel sezgi, 'Separation of Concerns' (Sorumlulukların Ayrılması) prensibinin LLM ajan mimarilerine uygulanmasıdır. Geleneksel yaklaşımlarda LLM, hem mantık yürütme motoru hem de entegrasyon katmanı olarak görev yapar; bu da bağlam penceresinin (Context Window) gereksiz API dökümantasyonları ve özel kod sarmalayıcılarıyla kirletilmesine, dolayısıyla dikkat mekanizmasının (Attention Mechanism) performansının düşmesine yol açar.\n\nMCP, veri ve araç mantığını LLM'in zihninden fiziksel olarak izole eder. Model, sadece 'ne yapmak istediğini' (Intent) belirten soyut bir JSON şeması üretir; protokol katmanı bu niyeti alır, harici sunucularda çalıştırır ve sadece saf 'sonucu' modele geri verir. Bu mekanizma, modelin token maliyetini düşürür, halüsinasyon riskini azaltır ve sistemin genel gecikmesini (Latency) optimize eder çünkü model her veri kaynağının tüm iç yapısını bilmek zorunda kalmaz, sadece arayüzü (Interface) bilir.",
+      "comparisons": [
+        {
+          "alternative": "OpenAI Function Calling / Tool Use API",
+          "difference": "OpenAI API'ye özeldir ve model sağlayıcıya bağımlıdır (Vendor Lock-in). MCP ise ekosistemden bağımsız, açık bir protokoldür ve herhangi bir modelle (yerel veya bulut) çalışabilir.",
+          "when_to_choose": "Tek bir sağlayıcının (örn. sadece OpenAI) modelleriyle hızlı bir prototip yapıyorsanız Function Calling yeterlidir; ancak çoklu model desteği ve standartlaştırılmış yerel/uzak veri entegrasyonu gerekiyorsa kesinlikle MCP seçilmelidir."
+        },
+        {
+          "alternative": "Traditional LangChain / LlamaIndex Tools",
+          "difference": "LangChain araçları Python kodunun içine sıkıca gömülüdür (Monolithic Python process). MCP ise araçları dışsal, dile ve ortama bağımsız mikroservisler (Node.js, Python, Go vb.) olarak çalıştırır.",
+          "when_to_choose": "Python ekosisteminde hızlıca tekil ajanlar geliştirirken LangChain araçları kullanılabilir; ancak çoklu dil desteği, güvenlik izolasyonu ve kurumsal düzeyde yeniden kullanılabilir servis mimarisi için MCP şarttır."
+        },
+        {
+          "alternative": "Direct REST API / OpenAPI Integration",
+          "difference": "REST API'ler statiktir ve LLM'lerin dinamik olarak keşfetmesi için ek kodlama (RAG over docs) gerektirir. MCP ise araç ve kaynak keşfini (Discovery) protokole natif olarak entegre eder.",
+          "when_to_choose": "Sabit ve bilinen birkaç uç noktaya istek atılacaksa REST API yeterlidir; modelin dinamik olarak yetenek keşfetmesi ve bağlam güncellemesi yapması isteniyorsa MCP tercih edilmelidir."
+        }
+      ],
+      "mermaid_diagram": "flowchart TD\n  A[\"User Input\"] --> B[\"MCP Host (LLM App)\"]\n  B --> C[\"MCP Client\"]\n  C --> D[\"stdio / SSE Transport\"]\n  D --> E[\"MCP Server 1 (Database)\"]\n  D --> F[\"MCP Server 2 (FileSystem)\"]\n  E --> G[\"Execute SQL\"]\n  F --> H[\"Read File\"]\n  G --> C\n  H --> C\n  C --> B\n  B --> I[\"Final LLM Response\"]",
+      "how_to_code_lang": "python",
+      "how_to_code": "import asyncio\nfrom mcp.server import Server\nimport mcp.server.stdio\nimport mcp.types as types\n\n# MCP Sunucu örneğini başlatıyoruz\napp = Server(\"enterprise-system-metrics-server\")\n\n@app.list_resources()\nasync def handle_list_resources() -> list[types.Resource]:\n    \"\"\"Modelin erişebileceği statik veya dinamik veri kaynaklarını listeler.\"\"\"\n    return [\n        types.Resource(\n            uri=\"metrics://system/cpu_load\",\n            name=\"CPU Load Metrics\",\n            description=\"Real-time server CPU utilization percentage\",\n            mimeType=\"application/json\"\n        )\n    ]\n\n@app.read_resource()\nasync def handle_read_resource(uri: str) -> str:\n    \"\"\"Belirtilen URI'ye ait gerçek veriyi döndürür.\"\"\"\n    if uri == \"metrics://system/cpu_load\":\n        # Gerçek bir sistemde burada psutil veya veritabanı sorgusu olur\n        return '{\"cpu_usage_percent\": 42.5, \"status\": \"healthy\"}'\n    raise ValueError(f\"Resource not found: {uri}\")\n\n@app.list_tools()\nasync def handle_list_tools() -> list[types.Tool]:\n    \"\"\"Modelin tetikleyebileceği çalıştırılabilir araçları tanımlar.\"\"\"\n    return [\n        types.Tool(\n            name=\"restart_service\",\n            description=\"Restarts a designated backend microservice securely.\",\n            inputSchema={\n                \"type\": \"object\",\n                \"properties\": {\n                    \"service_name\": {\n                        \"type\": \"string\",\n                        \"description\": \"The name of the service to restart\"\n                    }\n                },\n                \"required\": [\"service_name\"]\n            }\n        )\n    ]\n\n@app.call_tool()\nasync def handle_call_tool(name: str, arguments: dict) -> list[types.TextContent]:\n    \"\"\"Araç çağrıldığında çalışacak iş mantığı.\"\"\"\n    if name == \"restart_service\":\n        svc = arguments.get(\"service_name\")\n        # Güvenlik ve yetkilendirme kontrolleri burada yapılır\n        return [types.TextContent(type=\"text\", text=f\"Successfully restarted service: {svc}\")]\n    raise ValueError(f\"Tool not found: {name}\")\n\nasync def main():\n    # Stdio transport üzerinden Host ile haberleşmeyi başlat\n    async with mcp.server.stdio.stdio_server() as (read_stream, write_stream):\n        await app.run(\n            read_stream,\n            write_stream,\n            app.create_initialization_options()\n        )\n\nif __name__ == \"__main__\":\n    async asyncio.run(main())",
+      "how_to_explanation": "Yukarıdaki Python kodu, resmi `mcp` SDK'sını kullanarak sıfırdan tam teşekküllü bir MCP Sunucusunun nasıl yazılacağını gösterir. Kodun ilk bölümünde, `Server` nesnesi tanımlanarak sunucuya benzersiz bir kimlik atanır. `@app.list_resources` ve `@app.read_resource` dekoratörleri, LLM'in sistem metrikleri gibi verilere güvenli bir URI şeması (`metrics://system/cpu_load`) üzerinden nasıl erişebileceğini standartlaştırır.\n\nİkinci bölümde ise `@app.list_tools` ve `@app.call_tool` dekoratörleri kullanılarak modelin dış dünyada eylem gerçekleştirmesi (bu örnekte bir servisi yeniden başlatması) sağlanmıştır. `inputSchema` alanı, JSON Schema standardına uygun olarak modelin hangi argümanları üretmesi gerektiğini kesin bir şekilde sınırlar. `main` fonksiyonu içerisindeki `stdio_server` mekanizması, sunucunun ana LLM Host uygulamasıyla standart Girdi/Çıktı akışları üzerinden sıfır ağ gecikmesiyle, güvenli bir alt süreç (subprocess) olarak haberleşmesini temin eder.",
+      "real_world_uses": [
+        "Kurumsal veri ambarlarına (Snowflake, PostgreSQL) güvenli ve doğrudan LLM tabanlı analitik sorgular atılması.",
+        "Yerel dosya sistemlerinde (Local File System) geliştiricinin izniyle kod tabanı tarama ve refactoring işlemleri yapılması.",
+        "GitHub, Jira ve Slack gibi popüler geliştirici araçlarının tek bir MCP Host (Claude Desktop vb.) altında birleştirilmesi.",
+        "Bulut altyapı (AWS/K8s) loglarının dinamik olarak toplanıp model bağlamına beslenerek hata ayıklama (Debugging) otomasyonu."
+      ],
+      "when_not_to_use": [
+        "Yüksek frekanslı ve düşük gecikmeli milisaniye altı gerçek zamanlı veri akış gereksinimleri (örn. yüksek frekanslı finansal borsa trading sistemleri).",
+        "LLM kullanımının tamamen devre dışı olduğu, saf kural tabanlı deterministik otomasyon scriptleri.",
+        "Çok kısıtlı kaynaklara sahip gömülü sistemler (Embedded Systems) üzerinde ağır protokol katmanları çalıştırmak maliyetli olabilir."
+      ],
+      "production_pitfalls": [
+        {
+          "pitfall": "Yetkilendirme ve Güvenlik Sınırlarının İhmal Edilmesi",
+          "solution": "MCP sunucularının çalıştığı süreçlere (processes) kati işletim sistemi düzeyinde kullanıcı yetkileri (RBAC) ve sandboxing (Docker/Container) uygulanmalıdır. Modelin her aracı çalıştırmasına körü körüne izin verilmemeli, kritik araçlar için insan onay mekanizması (Human-in-the-loop) konulmalıdır."
+        },
+        {
+          "pitfall": "stdio Transport Kullanırken Hatalı Loglama Yapılması",
+          "solution": "stdio tabanlı MCP sunucularında standart çıktı (`stdout`) kanalı sadece JSON-RPC protokol mesajları için rezerve edilmelidir. Kod içinde `print()` veya debug logları doğrudan stdout'a basılırsa protokol bozulur; tüm loglamalar `stderr` kanalına yönlendirilmelidir."
+        },
+        {
+          "pitfall": "Bağlam Penceresinin (Context Window) Kaynak Verileriyle şişirilmesi",
+          "solution": "Resources üzerinden çekilen büyük veri setleri doğrudan model bağlamına basılmamalıdır. Özetleme (Summarization), paginasyon veya vektör arama katmanları araya konularak sadece ilgili chunk'lar modele sunulmalıdır."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Bir geliştirici, MCP sunucusunda `print('Debug message')` komutunu kullanarak hata ayıklama yapmaktadır ve Claude Desktop istemcisi sunucuyla bağlantı hatası vermektedir. Bu sorunun kök nedeni nedir?",
+          "answer": "stdio tabanlı MCP iletişiminde `stdout` kanalı tamamen JSON-RPC protokol mesajlaşması için kullanılır. Standart `print()` fonksiyonu çıktıyı `stdout`'a bastığı için protokol akışı bozulmuştur. Çözüm, tüm logların `sys.stderr` kanalına yazılmasıdır."
+        },
+        {
+          "question": "MCP mimarisinde 'Resources' ve 'Tools' arasındaki temel mimari fark nedir?",
+          "answer": "Resources, modelin salt okunur (read-only) veri akışları veya dosyalar elde etmesi için URI tabanlı kaynaklardır (veri çekme). Tools ise modelin parametre vererek çalıştırdığı ve dış dünyada yan etki (side-effect) yaratabilen yürütülebilir fonksiyonlardır (eylem gerçekleştirme)."
+        },
+        {
+          "question": "Neden her veritabanı veya API için özel bir LLM entegrasyon kodu yazmak yerine MCP tercih edilmelidir?",
+          "answer": "Özel entegrasyonlar N x M karmaşıklığı yaratır ve model sağlayıcıya bağımlılık (vendor lock-in) oluşturur. MCP, standartlaştırılmış bir protokol sunarak herhangi bir MCP Sunucusunun herhangi bir MCP Host/Client ile ek kod yazmadan çalışmasını sağlar (N+M maliyeti)."
+        },
+        {
+          "question": "Üretim ortamında bir MCP sunucusu üzerinden dosya silme aracı (Tool) sunulurken karşılaşılan en büyük güvenlik riski nedir ve nasıl mitigation yapılır?",
+          "answer": "En büyük risk Prompt Injection saldırılarıdır; kötü niyetli bir kullanıcı girdisi modelin kandırılarak izinsiz dosya silme aracını tetiklemesine yol açabilir. Çözüm, araç içinde katı girdi validasyonu yapmak, dosya yollarını sandbox içinde sınırlamak ve kritik araçlar için mutlaka 'Human-in-the-loop' onay mekanizması zorunlu kılmaktır."
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "Model Context Protocol Official Specification",
+          "resource_type": "Dokümantasyon",
+          "why_read": "Protokolün tüm mimari detaylarını, JSON-RPC şemalarını ve taşıma katmanı (Transport Layer) kurallarını kaynağından öğrenmek için temel kılavuzdur."
+        },
+        {
+          "title": "Anthropic MCP GitHub Organization (Official SDKs & Servers)",
+          "resource_type": "Açık Kaynak Repo",
+          "why_read": "Python, TypeScript ve popüler servisler (PostgreSQL, Slack, GitHub) için yazılmış resmi referans sunucu implementasyonlarını incelemek için en iyi kaynaktır."
+        },
+        {
+          "title": "Building Effective Agents (Anthropic Research)",
+          "resource_type": "Makale",
+          "why_read": "Modern ajan mimarilerinde modülerliğin, araç kullanımının ve protokollerin ajan performansına etkisini derinlemesine ele alır."
+        }
+      ],
+      "related_concepts": [
+        "Tool Calling & Function Calling",
+        "Agentic Workflows & Harness",
+        "Retrieval-Augmented Generation (RAG)",
+        "JSON-RPC Protocol"
+      ],
+      "aliases": [
+        "Model Context Protocol",
+        "MCP Specification"
+      ]
+    },
+    {
       "slug": "energy-based-models",
       "title": "Energy-Based Models (EBM)",
       "short_name": "EBM",
@@ -208,6 +354,10 @@
     "execution-harness": "ai-agent-harness",
     "agent-controller": "ai-agent-harness",
     "agent-loop": "ai-agent-harness",
-    "ai-agent-harness": "ai-agent-harness"
+    "ai-agent-harness": "ai-agent-harness",
+    "model-context-protocol-mcp": "model-context-protocol",
+    "mcp": "model-context-protocol",
+    "model-context-protocol": "model-context-protocol",
+    "mcp-specification": "model-context-protocol"
   }
 }

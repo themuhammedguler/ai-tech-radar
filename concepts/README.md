@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `2` | **Mini Sözlük Terimi:** `4` | **Sıradaki Kuyruk:** `25` kavram  
+> **Toplam Derin Rehber:** `3` | **Mini Sözlük Terimi:** `4` | **Sıradaki Kuyruk:** `28` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -19,6 +19,12 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 |--------|:------:|:-----:|-------------------|
 | [**AI Agent Harness**](ai-agent-harness.md) | `Orta` | `2026-12-06` | LLM'leri bağımsız, güvenli ve döngüsel çalışan otonom yazılım ajanlarına dönüştüren kontrol, bağlam ve araç (Tool Calling) yönetim katmanıdır. |
 
+## 📂 Protokoller & Araçlar (1)
+
+| Kavram | Seviye | Tarih | Tek Cümlelik Özet |
+|--------|:------:|:-----:|-------------------|
+| [**Model Context Protocol (MCP)**](model-context-protocol.md) | `İleri` | `2026-12-06` | LLM'lerin dış veri kaynaklarına ve araçlara güvenli, standartlaştırılmış ve ölçeklenebilir bir şekilde bağlanmasını sağlayan açık bir protokoldür. |
+
 ---
 
 ## 📖 Mini Sözlük (Hızlı Terimler)
@@ -34,7 +40,6 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 ## 🧭 Sıradaki Öğrenme Kuyruğu (İlk 10)
 
-- **Model Context Protocol (MCP)** (`Protokoller & Araçlar`) — *🔥 Öncelikli*
 - **KV-Cache & PagedAttention** (`Inference & Sistem`) — *⏳ Kuyrukta*
 - **Speculative Decoding** (`Inference & Sistem`) — *⏳ Kuyrukta*
 - **State Space Models (SSM / Mamba)** (`Model Mimarileri`) — *⏳ Kuyrukta*
@@ -44,3 +49,4 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 - **Structured Outputs & Constrained Decoding** (`Protokoller & Araçlar`) — *⏳ Kuyrukta*
 - **Context Engineering & Agent Memory Architectures** (`Ajanlar & Harness`) — *⏳ Kuyrukta*
 - **GraphRAG vs Vector RAG** (`Veri & RAG`) — *⏳ Kuyrukta*
+- **LoRA & QLoRA Fine-Tuning** (`Eğitim & Hizalama`) — *⏳ Kuyrukta*

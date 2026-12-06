@@ -1,12 +1,6 @@
 {
   "queue": [
     {
-      "topic": "Model Context Protocol (MCP)",
-      "category": "Protokoller & Araçlar",
-      "priority": "high",
-      "added_by": "seed"
-    },
-    {
       "topic": "KV-Cache & PagedAttention",
       "category": "Inference & Sistem",
       "priority": "normal",
@@ -149,6 +143,30 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:energy-based-models"
+    },
+    {
+      "topic": "Tool Calling & Function Calling",
+      "category": "Protokoller & Araçlar",
+      "priority": "normal",
+      "added_by": "related:model-context-protocol"
+    },
+    {
+      "topic": "Agentic Workflows & Harness",
+      "category": "Protokoller & Araçlar",
+      "priority": "normal",
+      "added_by": "related:model-context-protocol"
+    },
+    {
+      "topic": "Retrieval-Augmented Generation (RAG)",
+      "category": "Protokoller & Araçlar",
+      "priority": "normal",
+      "added_by": "related:model-context-protocol"
+    },
+    {
+      "topic": "JSON-RPC Protocol",
+      "category": "Protokoller & Araçlar",
+      "priority": "normal",
+      "added_by": "related:model-context-protocol"
     }
   ]
 }
