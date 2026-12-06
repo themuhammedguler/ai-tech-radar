@@ -1,8 +1,24 @@
 {
-  "updated_at": "2026-12-06T18:02:00Z",
+  "updated_at": "2026-12-06T18:17:41Z",
   "uptime_30d_pct": 100.0,
-  "total_runs_recorded": 2,
+  "total_runs_recorded": 3,
   "runs": [
+    {
+      "timestamp": "2026-12-06T18:17:41Z",
+      "date": "2026-12-06",
+      "mode": "concept_only",
+      "overall_status": "HEALTHY",
+      "duration_sec": 212.14,
+      "gemini_model": "gemini-flash-lite-latest",
+      "sources": {
+        "concept_engine": {
+          "status": "SUCCESS",
+          "count": 1
+        }
+      },
+      "errors": [],
+      "note": "AI Agent Harness"
+    },
     {
       "timestamp": "2026-12-06T18:02:00Z",
       "date": "2026-12-06",

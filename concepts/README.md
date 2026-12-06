@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `3` | **Mini Sözlük Terimi:** `4` | **Sıradaki Kuyruk:** `28` kavram  
+> **Toplam Derin Rehber:** `3` | **Mini Sözlük Terimi:** `4` | **Sıradaki Kuyruk:** `31` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -17,7 +17,7 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
-| [**AI Agent Harness**](ai-agent-harness.md) | `Orta` | `2026-12-06` | LLM'leri bağımsız, güvenli ve döngüsel çalışan otonom yazılım ajanlarına dönüştüren kontrol, bağlam ve araç (Tool Calling) yönetim katmanıdır. |
+| [**AI Agent Harness**](ai-agent-harness.md) | `İleri` | `2026-12-06` | LLM'lerin etrafına örülen, yürütme bağlamını (execution context), hafızayı, hata toleransını, gözlem döngülerini ve güvenlik sınırlarını yöneten kurumsal düzeyde yazılım iskeletidir. |
 
 ## 📂 Protokoller & Araçlar (1)
 
