@@ -15,20 +15,16 @@ import time
 from typing import Any, Callable, Optional
 import requests
 
-from src.config import GEMINI_API_KEY_ENV, GEMINI_MAX_RETRIES, GEMINI_TIMEOUT
+from src.config import (
+    GEMINI_API_KEY_ENV,
+    GEMINI_MAX_RETRIES,
+    GEMINI_PREFERRED_MODELS,
+    GEMINI_TIMEOUT
+)
 from src.logging_config import logger
 
-# Preferred text/JSON generation models in priority order (fast, reliable models first)
-PREFERRED_MODELS = [
-    "gemini-3.5-flash",
-    "gemini-flash-lite-latest",
-    "gemini-flash-latest",
-    "gemini-3.8-flash",
-    "gemini-3.8-flash-lite",
-    "gemini-3.0-flash",
-    "gemini-2.5-flash",
-    "gemini-2.0-flash"
-]
+# Preferred text/JSON generation models in priority order (sourced from config.py — Gemini 3.5 Flash primary)
+PREFERRED_MODELS = list(GEMINI_PREFERRED_MODELS)
 
 # Non-text / specialized models to skip during auto-discovery
 EXCLUDED_MODEL_SUBSTRINGS = (

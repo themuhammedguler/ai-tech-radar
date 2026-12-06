@@ -39,10 +39,10 @@ CONCEPT_CATEGORIES = [
 CONNECT_TIMEOUT = 5.0    # Seconds to establish connection
 READ_TIMEOUT = 25.0      # Seconds to wait for server response
 DEFAULT_TIMEOUT = (CONNECT_TIMEOUT, READ_TIMEOUT)
-GEMINI_TIMEOUT = (10.0, 45.0)  # Dedicated timeout for LLM synthesis (fast failover if a model stalls)
+GEMINI_TIMEOUT = (10.0, 90.0)  # Gives Gemini 3.5 Flash ample room to finish 16K Masterclass guides without dropping to fallback
 MAX_RETRIES = 3
 BACKOFF_FACTOR = 1.5
-USER_AGENT = "AITechRadar/4.0 (+https://github.com/themuhammedguler/ai-tech-radar)"
+USER_AGENT = "AITechRadar/6.0 (+https://github.com/themuhammedguler/ai-tech-radar)"
 
 # HackerNews Settings
 HN_API_URL = "https://hn.algolia.com/api/v1/search"
@@ -65,9 +65,18 @@ ARXIV_CATEGORIES = ["cat:cs.AI", "cat:cs.LG", "cat:cs.CL"]
 ARXIV_FETCH_COUNT = 10   # Fetch more to allow deduplication / verification
 ARXIV_TARGET_COUNT = 5   # Target papers in the final report
 
-# Gemini AI Synthesis Settings
-GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent"
-GEMINI_FALLBACK_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent"
+# Gemini AI Synthesis Settings (Single Source of Truth — Gemini 3.5 Flash primary)
+GEMINI_PRIMARY_MODEL = "gemini-3.5-flash"
+GEMINI_PREFERRED_MODELS = [
+    "gemini-3.5-flash",
+    "gemini-flash-latest",
+    "gemini-flash-lite-latest",
+    "gemini-3.8-flash",
+    "gemini-3.8-flash-lite",
+    "gemini-3.0-flash"
+]
+GEMINI_API_URL = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_PRIMARY_MODEL}:generateContent"
+GEMINI_FALLBACK_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-lite-latest:generateContent"
 GEMINI_API_KEY_ENV = "GEMINI_API_KEY"
 
 # Text Summarizer Settings
