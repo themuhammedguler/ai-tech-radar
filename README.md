@@ -78,79 +78,99 @@
 
 ---
 
-## 🏗️ Üretim Seviyesi Modüler Mimari
+## 🏗️ Üretim Seviyesi Modüler Mimari (v6.0)
 
-Proje, tek dosyalık prototip yaklaşımından çıkarılıp **Clean Architecture** ve **SOLID** prensiplerine uygun olarak modüler paketlere ayrılmıştır:
+Proje, **Clean Architecture** ve **SOLID** prensiplerine uygun olarak 5 katmanda modülerleştirilmiştir (üretimde tek harici Python bağımlılığı yalnızca `requests`):
 
-```
-src/
-├── config.py                 # Merkezi ayarlar, zaman aşımları, API uçları ve kategoriler
-├── models.py                 # Tip güvenliği ve doğrulama modelleri (TrendItem, GithubRepoItem, ArxivPaper vb.)
-├── logging_config.py         # Yapılandırılmış, renkli ve seviyeli logging altyapısı
-├── pipeline.py               # 4 kaynak ve AI sentezleyiciyi yöneten ana orkestratör
-├── fetch_trends.py           # CLI ve GitHub Actions giriş noktası
-├── collectors/               # Veri Toplayıcılar (Resilient Session + Pooling)
-│   ├── base.py               # Temel toplayıcı, retry stratejisi ve zaman aşımları
-│   ├── hackernews.py         # Algolia API üzerinden 50 aday HN haberi toplayıcı
-│   ├── github_trending.py    # GitHub Search API ile son günlerin en popüler açık kaynak projeleri
-│   ├── huggingface.py        # Hugging Face Daily Papers ile topluluğun en çok oyladığı AI makaleleri
-│   └── arxiv.py              # Güvenli HTTPS üzerinden ArXiv Atom XML toplayıcı
-├── processors/               # Veri İşleme & Yapay Zeka Sentezi
-│   ├── content_filter.py     # Negatif filtre (ölüm/ilan eleme) ve kategori skor motoru
-│   ├── text_summarizer.py    # Anlam bütünlüğünü koruyan cümle ayıklayıcı
-│   └── ai_summarizer.py      # Google Gemini Flash ile 3 tematik maddelik Türkçe yönetici özeti
-└── generators/               # Çıktı Üreticileri
-    ├── report_generator.py   # 25 maddelik zengin reports/YYYY-MM-DD.md üretim motoru
-    └── readme_updater.py     # README.md dinamik blok senkronizasyonu
+```text
+ai-tech-radar/
+├── .github/workflows/
+│   ├── daily_radar.yml          # UTC 06:17 cron + manuel 'concept_only' modu (concurrency kilitli, 10dk limitli)
+│   └── learn_from_issue.yml     # Yalnızca repo sahibine açık 'learn' etiketli GitHub Issue Botu
+├── src/
+│   ├── config.py                # Merkezi ayarlar (gemini-3.5-flash-lite, 90s timeout, kategoriler, filtre kuralları)
+│   ├── models.py                # Tip güvenli immutable modeller (TrendItem, ConceptGuide, GlossaryTerm vb.)
+│   ├── logging_config.py        # Yapılandırılmış konsol logging altyapısı
+│   ├── pipeline.py              # 4 kaynak + Gemini özet + Masterclass kavram motoru + sağlık telemetrisi orkestratörü
+│   ├── fetch_trends.py          # Günlük veri hattı CLI girişi (Akıllı Seri Korumalı)
+│   ├── learn.py                 # İsteğe bağlı "Bunu Öğret" CLI (--from-queue, --output-json, --mode)
+│   ├── utils/
+│   │   └── file_io.py           # Atomik yazım (tmp + fsync + os.replace) + bozuk JSON yedekleme koruması
+│   ├── collectors/              # Dayanıklı Veri Toplayıcılar (Pooling + Exponential Backoff)
+│   │   ├── base.py              # Temel toplayıcı, urllib3 retry stratejisi ve zaman aşımları
+│   │   ├── hackernews.py        # Algolia API üzerinden 50 aday HN haberi toplayıcı
+│   │   ├── github_trending.py   # GitHub Search API ile son günlerin en popüler açık kaynak projeleri
+│   │   ├── huggingface.py       # Hugging Face Daily Papers ile topluluğun en çok oyladığı AI makaleleri
+│   │   └── arxiv.py             # Güvenli HTTPS üzerinden ArXiv Atom XML toplayıcı + bölüm izolasyonlu fallback
+│   ├── processors/              # Veri İşleme, Yapay Zeka Sentezi & Gözlemlenebilirlik
+│   │   ├── content_filter.py    # Anti-staleness (eski yıl/URL + 1 Ocak toleransı), negatif filtre ve skor motoru
+│   │   ├── text_summarizer.py   # Cümle sınırlarını koruyan akademik özetleyici
+│   │   ├── gemini_client.py     # Ortak Gemini REST istemcisi (x-goog-api-key header, auto-healing, fast failover)
+│   │   ├── ai_summarizer.py     # 3 tematik maddelik Türkçe yönetici özeti
+│   │   ├── concept_engine.py    # Hibrit kavram keşfi + 16K Masterclass rehber + 2 Mini Sözlük + alias tekilleştirme
+│   │   └── health_tracker.py    # Son 30 koşunun uptime, süre ve kaynak bazlı sağlık telemetrisi
+│   └── generators/              # Çıktı & Portal Üreticileri
+│       ├── report_generator.py  # 25 maddelik reports/YYYY-MM-DD.md üretim motoru
+│       ├── readme_updater.py    # README.md dinamik vitrin senkronizasyonu (LaTeX/regex güvenli)
+│       └── concept_generator.py # concepts/*.md + concepts/README.md + docs/data/*.json (Portal & Radar)
+├── data/                        # Kalıcı durum deposu (concepts_index, topic_queue, glossary, health)
+├── concepts/                    # Masterclass AI Kavramlar Ansiklopedisi (*.md + README.md)
+├── reports/                     # Günlük tarihi teknoloji trend arşivi
+├── docs/                        # Sıfır-build 7 sekmeli interaktif GitHub Pages Öğrenme Portalı
+└── tests/                       # 60 birim ve entegrasyon testi (Pytest)
 ```
 
 ---
 
-## 🛡️ Güvenilirlik ve Hata Toleransı İlkeleri
+## 🛡️ Güvenilirlik ve Çökme Zırhı İlkeleri
 
-Sistem, harici API arızalarını ve veri kirliliğini engellemek için kurumsal standartlarda geliştirilmiştir:
+Sistem, harici API arızalarını, eşzamanlılık çakışmalarını ve veri kirliliğini önlemek için kurumsal standartlarda zırhlanmıştır:
 
-1. **Uçtan Uca HTTPS Güvenliği:**
-   - ArXiv API bağlantısı zorunlu olarak **`https://export.arxiv.org`** protokolüyle şifreli çalışır.
-2. **Kritik Veri Doğrulaması:**
-   - API başarısızlıklarının gizlenmesi engellenmiştir. Eğer veri akışı tamamen kesilirse pipeline sessizce başarılı sayılmaz (`exit 1` ile GitHub Actions uyarılır), boş veya bozuk raporların commitlenmesi önlenir.
-3. **Şeffaf Tarih ve Fallback Yönetimi:**
-   - ArXiv hafta sonu yeni makale yayınlamadığında, geçmiş makaleler asla "günün makalesi" gibi yanıltıcı gösterilmez. Gerçek yayınlanma tarihleri (`atom:published`) ve `(Referans Arşiv)` etiketi açıkça belirtilir.
-4. **Dayanıklı HTTP İstekleri:**
-   - `urllib3.util.retry.Retry` stratejisi ile HTTP 429, 500, 502, 503, 504 durumlarında exponential backoff ile 3 defa otomatik yeniden denenir.
-   - Ayrı bağlantı (`5s`) ve okuma (`25s`) zaman aşımları uygulanır.
-5. **Akıllı İçerik Süzgeci:**
-   - Vefat haberleri, magazin, iş ilanları ve saf tıp yazıları filtrelenirken, sağlık alanındaki gerçek AI çalışmaları ("CNN outperforms LLMs for diagnosis") bağlam analizcisi ile korunur.
+1. **Atomik Dosya Yazımı & Bozuk Durum Koruması:**
+   - Tüm JSON ve Markdown çıktıları geçici dosya + `fsync` + `os.replace` ile atomik yazılır; olası bir JSON bozulmasında dosya `*.corrupt.<timestamp>.bak` olarak yedeklenir, birikmiş bilgi bankası asla sessizce sıfırlanmaz.
+2. **Eşzamanlılık Kilidi & Çakışma Koruması:**
+   - Günlük cron (`17 6 * * *`) ve Issue Botu ortak `concurrency: ai-tech-radar-main` kilidini paylaşır, her zaman güncel `ref: main` dalını klonlar ve 3 denemeli rebase/push korumasıyla çalışır.
+3. **Güvenli API & Hızlı Failover:**
+   - `GEMINI_API_KEY` yalnızca şifreli HTTPS isteğinin `x-goog-api-key` başlığında gönderilir (URL/log sızıntısı sıfır). Birincil model **`gemini-3.5-flash-lite`** üzerinden ~15 saniyede yanıt üretir; 429/503/timeout durumlarında otomatik iyileştirme ve yedek modele anında geçiş yapar.
+4. **Anti-Staleness & Akıllı İçerik Süzgeci:**
+   - Geçmiş yıl etiketli (`(2007)`), eski URL tarihli (`/2011/05/`), ticari indirim ve nostalji içerikleri elenir; Ocak ayında yılbaşı geçişi için 30 günlük tolerans uygulanır.
+5. **Akıllı Seri Koruması & Gözlemlenebilirlik:**
+   - Kod/test kırılmaları `pytest` ile kesin olarak engellenirken (`exit 1`), harici API kesintilerinde boş rapor yazılmaz; durum `health.json`'a (`OUTAGE`/`DEGRADED`) kaydedilerek portalın **🩺 Sistem Sağlığı** sekmesinde şeffafça gösterilir.
+
+---
+
+## ✨ İsteğe Bağlı Kavram Öğrenme ("Bunu Öğret")
+
+1. **GitHub Issue Botu (Tek Tıkla):** Repoda `learn` etiketiyle yeni bir Issue açıp başlığa öğrenmek istediğin kavramı yaz (örn. `Speculative Decoding`). Yalnızca repo sahibi tarafından tetiklenen bot ~30 saniyede Masterclass rehberi üretip Issue altına hem portal hem Markdown linkiyle yanıt bırakır ve Issue'yu kapatır.
+2. **GitHub Actions Manuel Çalıştırma:** **Actions → Daily AI & Tech Radar → Run workflow** ekranından `mode: concept_only` ve `custom_topic` girerek anında ürettirebilirsin.
+3. **Lokal CLI:**
+   ```bash
+   # Belirli bir kavramı Masterclass derinliğiyle üret
+   python src/learn.py "Energy-Based Models (EBM)"
+
+   # Öğrenme kuyruğundaki sıradaki kavramı işle
+   python src/learn.py --from-queue
+
+   # Tüm günlük 25 trend + AI özeti + kavram hattını çalıştır
+   python src/fetch_trends.py
+   ```
 
 ---
 
 ## 🧪 Test Süreci
 
-Proje, **%100 kapsamlı birim ve entegrasyon test paketine** (`pytest`) sahiptir:
+Proje, **60 birim ve entegrasyon testinden** oluşan kapsamlı bir `pytest` süitine sahiptir:
 
 ```bash
-# Geliştirme bağımlılıklarını kurun
+# Bağımlılıkları kurun
 pip install -r requirements.txt
 pip install -r requirements-dev.txt
 
 # Tüm testleri çalıştırın
-pytest -v
+python -m pytest -v
 ```
 
-CI/CD hattında (`daily_radar.yml`), testler başarıyla geçmeden veri hattı çalıştırılmaz.
-
----
-
-## 🚀 Yerel Çalıştırma
-
-```bash
-# 1. Depoyu klonlayın
-git clone https://github.com/themuhammedguler/ai-tech-radar.git
-cd ai-tech-radar
-
-# 2. Pipeline'ı çalıştırın
-python src/fetch_trends.py
-```
+CI/CD hattında (`daily_radar.yml` ve `learn_from_issue.yml`), tüm testler başarıyla geçmeden hiçbir veri veya rehber commitlenmez.
 
 ---
 
