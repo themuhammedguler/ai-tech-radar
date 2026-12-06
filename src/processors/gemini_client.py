@@ -166,6 +166,7 @@ class GeminiClient:
 
                     if resp.status_code == 200:
                         data = resp.json()
+                        resolved_version = str(data.get("modelVersion") or "").strip()
                         candidates = data.get("candidates", [])
                         if candidates:
                             finish_reason = candidates[0].get("finishReason", "")
@@ -182,8 +183,13 @@ class GeminiClient:
                                     logger.warning(f"Gemini ({model_name}) hit MAX_TOKENS (limit={max_output_tokens}).")
                                 if text.strip():
                                     self._discovered_model = model_name
-                                    self.last_model_used = model_name
+                                    self.last_model_used = resolved_version or model_name
                                     self.last_latency_ms = elapsed_ms
+                                    if resolved_version and resolved_version != model_name:
+                                        logger.info(
+                                            f"Gemini response fulfilled by '{model_name}' "
+                                            f"(resolved modelVersion: {resolved_version}, {elapsed_ms}ms)."
+                                        )
                                     return text
                         break
 

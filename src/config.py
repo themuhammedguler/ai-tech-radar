@@ -65,12 +65,13 @@ ARXIV_CATEGORIES = ["cat:cs.AI", "cat:cs.LG", "cat:cs.CL"]
 ARXIV_FETCH_COUNT = 10   # Fetch more to allow deduplication / verification
 ARXIV_TARGET_COUNT = 5   # Target papers in the final report
 
-# Gemini AI Synthesis Settings (Single Source of Truth — Gemini 3.5 Flash primary)
-GEMINI_PRIMARY_MODEL = "gemini-3.5-flash"
+# Gemini AI Synthesis Settings (Single Source of Truth — Gemini 3.5 Flash-Lite primary)
+GEMINI_PRIMARY_MODEL = "gemini-3.5-flash-lite"
 GEMINI_PREFERRED_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-flash-lite-latest",
     "gemini-3.5-flash",
     "gemini-flash-latest",
-    "gemini-flash-lite-latest",
     "gemini-3.8-flash",
     "gemini-3.8-flash-lite",
     "gemini-3.0-flash"
