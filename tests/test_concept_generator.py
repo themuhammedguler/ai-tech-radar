@@ -126,6 +126,12 @@ def test_publish_all_rebuilds_encyclopedia_and_portal_json(tmp_path):
     glossary_json = json.loads((docs_data_dir / "glossary.json").read_text(encoding="utf-8"))
     assert concepts_json["total_concepts"] == 1
     assert concepts_json["concepts"][0]["slug"] == "model-context-protocol"
+    assert concepts_json["concepts"][0]["detail_url"] == "data/concepts/model-context-protocol.json"
+    # Verify lazy-loaded full detail JSON exists
+    detail_file = docs_data_dir / "concepts" / "model-context-protocol.json"
+    assert detail_file.exists()
+    detail_data = json.loads(detail_file.read_text(encoding="utf-8"))
+    assert "JSON-RPC 2.0" in detail_data["technical_explanation"]
     assert glossary_json["total_terms"] == 1
 
 
@@ -164,6 +170,8 @@ def test_concept_generator_renders_masterclass_sections_and_latest_radar(tmp_pat
     assert "## 🧩 Temel Yapı Taşları (Core Components)" in md
     assert "### 🔹 Energy Function E(x)" in md
     assert "## 🔄 Adım Adım Çalışma Akışı" in md
+    assert "1. Aday girdi üret" in md
+    assert "1. Adım 1:" not in md
     assert "## 📐 Mekanik & Matematiksel Sezgi" in md
     assert "## 🚨 Üretim Ortamı Tuzakları & Çözümleri" in md
     assert "## 📚 Derinleşmek İçin Temel Kaynaklar" in md

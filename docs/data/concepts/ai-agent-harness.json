@@ -1,0 +1,138 @@
+{
+  "slug": "ai-agent-harness",
+  "title": "AI Agent Harness",
+  "short_name": "Agent Harness",
+  "category": "Ajanlar & Harness",
+  "difficulty": "İleri",
+  "created_date": "2026-12-06",
+  "source_type": "custom",
+  "source_context": "Kullanıcı isteği ('Bunu Öğret')",
+  "one_liner": "LLM'lerin etrafına örülen, yürütme bağlamını (execution context), hafızayı, hata toleransını, gözlem döngülerini ve güvenlik sınırlarını yöneten kurumsal düzeyde yazılım iskeletidir.",
+  "analogy": "Bir Büyük Dil Modeli (LLM), muazzam bir potansiyele sahip ancak kendi başına yürüyemeyen, elleri ve ayakları olmayan dahi bir beyin gibidir. AI Agent Harness ise o beyne takılan gelişmiş bir dış iskelet (exoskeleton), hidrolik bacaklar, sensörler ve emniyet kemerleridir. Beyin (Model) ne yapması gerektiğini düşünür; ancak dış dünyaya dokunmak, bir aracı tetiklemek, hata yaptığında geri adımlamak, yorulduğunda molası vermek veya tehlikeli bir komut verdiğinde sigortayı attırmak tamamen bu harness'ın (koşum takımının) sorumluluğundadır.\n\nGeleneksel bir yazılım mimarisinde bu yapı, iş mantığı (business logic) ile altyapı servisleri (ortam, veritabanı, loglama) arasındaki orkestrasyon katmanına denk gelir. Harness olmadan LLM yalnızca metin üreten bir kehanet makinesidir; harness ile birlikte ise somut iş süreçlerini otonom yürüten, hata denetimli bir sisteme dönüşür.",
+  "technical_explanation": "AI Agent Harness mimarisi, LLM'in çıkarım (inference) motoru ile dış dünya arasındaki köprüyü kurar. Model eğitimi (training) aşamasında bu yapı mevcut değildir; çünkü modeller saf metin girdisinden sonraki token'ı tahmin etmek üzere eğitilir. Çalışma zamanında (runtime) ise Agent Harness devreye girerek modelin her bir çıktı üretimini (generation step) durdurur, çıktıyı parse eder, Tool Calling isteklerini yakalar, bu istekleri güvenli bir ortamda (sandbox) yürütür ve elde edilen sonuçları (observation) KV-Cache mekanizmasını da optimize ederek tekrar modelin bağlam penceresine (context window) enjekte eder.\n\nSistem bellek (Memory), durum yönetimi (State Management) ve güvenlik (Guardrails) olmak üzere üç ana eksende çalışır. Gecikme (Latency) ve maliyet (Cost) dinamikleri açısından harness, LLM'e yapılan her gidiş-dönüş (round-trip) çağrısının sayısını doğrudan etkiler. Kötü tasarlanmış bir harness sonsuz döngülere (infinite tool-call loops) girerek token maliyetlerini katlayabilir, Token Throughput değerini düşürebilir ve rate limit darboğazlarına yol açabilir. Bu nedenle harness katmanı; maksimum adım sayısı (max steps), bellek budama (memory pruning) ve deterministik durum makineleri (finite state machines) ile güçlendirilmelidir.\n\nDağıtık sistemlerde Agent Harness, asenkron kuyruklar (RabbitMQ/Kafka) ve state store'lar (Redis/PostgreSQL) üzerinden ölçeklenir. Her bir agent turu (agent turn), modelin reasoning (düşünce zinciri - Chain of Thought) ve action (eylem) fazlarını izole eden transaksiyonel bir döngü olarak ele alınır. Bu sayede agent çöktüğünde veya ağ hatası alındığında sistem kaldığı duruma (checkpoint) geri dönebilir.",
+  "why_it_matters": "Endüstriyel uygulamalarda ham LLM çıktıları güvenilmezdir, halüsinasyon görür ve deterministik değildir. AI Agent Harness, mühendislerin otonom sistemler üzerine deterministik sınırlar (guardrails), hata kurtarma mekanizmaları (fallback ve retry) ve izlenebilirlik (observability) koymasını sağlayarak prototip aşamasındaki agent'ları kurumsal üretime taşır.",
+  "core_components": [
+    {
+      "name": "Orchestration Engine",
+      "role": "Agent döngüsünün (Reasoning-Acting-Observing) akışını ve durdurma koşullarını yönetir.",
+      "detail": "Modelin çıktısını parse eder, sıradaki adımı belirler ve sonsuz döngüleri önlemek için maksimum adım limitlerini ve bütçe sınırlarını denetler."
+    },
+    {
+      "name": "Tool & Sandbox Registry",
+      "role": "Modelin dış dünya ile güvenli etkileşim kurmasını sağlayan araç havuzudur.",
+      "detail": "API'leri, veritabanı sorgularını ve kod yürütme ortamlarını (Docker/Pyodide sandbox) tip güvenli şemalarla (JSON Schema/Pydantic) modele sunar ve yetkilendirme yapar."
+    },
+    {
+      "name": "Memory & State Manager",
+      "role": "Agent'ın kısa vadeli bağlamını ve uzun vadeli kalıcı hafızasını yönetir.",
+      "detail": "Bağlam penceresi taşmalarını önlemek için eski mesajları özetler, vektör veritabanları üzerinden RAG entegrasyonu sağlar ve işlem durumunu kaydeder."
+    },
+    {
+      "name": "Guardrail & Safety Filter",
+      "role": "Modelin ve araçların ürettiği girdi/çıktıları denetleyen güvenlik duvarıdır.",
+      "detail": "Prompt injection saldırılarını engeller, PII (kişisel veri) sızıntılarını filtreler ve zararlı komutların yürütülmesini engeller."
+    }
+  ],
+  "step_by_step_flow": [
+    "Adım 1: Kullanıcı isteği Agent Harness'a ulaşır ve Harness durumu (State) başlatarak hafızaya kaydeder.",
+    "Adım 2: Harness, sistem promptu, geçmiş mesajlar ve mevcut araç tanımlarını birleştirerek LLM'e gönderir.",
+    "Adım 3: LLM yanıt üretir; Harness bu yanıtı parse ederek bir 'Tool Call' isteği mi yoksa son kullanıcı yanıtı mı olduğunu analiz eder.",
+    "Adım 4: Eğer Tool Call varsa, Guardrail bileşeni isteğin güvenliğini onaylar ve istek Sandbox/API ortamında yürütülür.",
+    "Adım 5: Elde edilen gözlem (Observation) sonucu alınır ve Harness tarafından modelin bağlam geçmişine eklenir.",
+    "Adım 6: Görev tamamlanana veya maksimum adım sınırına ulaşılana kadar Adım 2 ile Adım 5 arasındaki döngü tekrarlanır.",
+    "Adım 7: Nihai sonuç kullanıcıya döner ve tüm oturum durumu veritabanına kaydedilerek kapatılır."
+  ],
+  "math_or_mechanics_intuition": "AI Agent Harness'ın arkasındaki temel matematiksel ve sistemsel sezgi, bir Markov Karar Sürecinin (Markov Decision Process - MDP) deterministik bir dış iskeletle sınırlandırılmasıdır. LLM, olasılıksal bir politika (probabilistic policy $\\pi(a|s)$) ile durumdan ($s$) eyleme ($a$) geçiş üretir. Ancak bu olasılıksal uzay, serbest bırakıldığında hataya çok açıktır.\n\nHarness, bu uzayın üzerine sert kurallar (hard constraints) ve durum makineleri (finite state machines) giydirerek entropiyi düşürür. Matematiksel olarak, harness bir filtre fonksiyonu $F(a, s)$ tanımlar; eğer modelin önerdiği eylem $a$ izin verilen eylem uzayının dışındaysa veya güvenlik sınırlarını ihlal ediyorsa $F$ eylemi reddeder ve modele düzeltme sinyali (error feedback) gönderir. Bu mekanizma, açık uçlu üretimi kontrollü bir optimizasyon sürecine dönüştürür.",
+  "comparisons": [
+    {
+      "alternative": "Plain LLM API Call (Saf API Çağrısı)",
+      "difference": "Saf API tek yönlü yanıt üretirken, Harness çok turlu döngüleri, araç kullanımını ve hata yönetimini otonom yürütür.",
+      "when_to_choose": "Basit metin özetleme veya sınıflandırma işlerinde saf API; karmaşık iş akışları ve veri işleme için Harness seçilmelidir."
+    },
+    {
+      "alternative": "Traditional Workflow Engine (Airflow / Temporal)",
+      "difference": "Geleneksel motorlar tamamen deterministiktir ve önceden kodlanmış dallanmalar kullanır; Agent Harness ise LLM kararlarıyla dinamik dallanma yapar.",
+      "when_to_choose": "Adımları kesin olarak bilinen işlerde Workflow Engine; kararın verilere göre dinamik alınması gereken durumlarda Agent Harness seçilmelidir."
+    },
+    {
+      "alternative": "Hardcoded Scripting (Geleneksel Kod)",
+      "difference": "Kod esnektir ancak belirsiz doğal dil girdilerini işleyemez; Harness ise doğal dili yapılandırılmış kod yürütmeye çevirir.",
+      "when_to_choose": "Kuralları net yazılımlarda geleneksel kod; belirsiz kullanıcı niyetlerinin çözülmesi gereken alanlarda Agent Harness seçilmelidir."
+    }
+  ],
+  "mermaid_diagram": "flowchart TD\n  A[\"Kullanici Istegi\"] --> B[\"Agent Harness\"]\n  B --> C[\"LLM (Inference)\"]\n  C --> D{\"Tool Call mi?\"}\n  D -- Evet --> E[\"Guardrail & Sandbox\"]\n  E --> F[\"Observation / Sonuc\"]\n  F --> B\n  D -- Hayir --> G[\"Nihai Yanit\"]\n  G --> H[\"Kullaniciya Donus\"]",
+  "how_to_code_lang": "python",
+  "how_to_code": "import json\nfrom typing import List, Dict, Any\n\nclass SimpleAgentHarness:\n    def __init__(self, model_client, max_steps: int = 3):\n        self.client = model_client\n        self.max_steps = max_steps\n        self.memory: List[Dict[str, Any]] = []\n\n    def run(self, user_prompt: str) -> str:\n        # Adim 1: Kullanici girdisini hafizmiza ekleyelim\n        self.memory.append({\"role\": \"user\", \"content\": user_prompt})\n        step_count = 0\n\n        while step_count < self.max_steps:\n            step_count += 1\n            print(f\"--- Agent Turu: {step_count} ---\")\n            \n            # Adim 2: LLM cagirisi yap (Mock client varsayilmistir)\n            response = self.client.generate(self.memory)\n            \n            # Adim 3: Modelin yanitini hafizaya kaydet\n            self.memory.append({\"role\": \"assistant\", \"content\": response})\n\n            # Adim 4: Arac cagrisi (Tool Call) kontrolu\n            if \"<TOOL_CALL>\" in response:\n                tool_name, tool_arg = self._parse_tool(response)\n                print(f\"[Harness] Arac calistiriliyor: {tool_name}({tool_arg})\")\n                \n                # Adim 5: Guvenli calistirma ve gozlem toplama\n                observation = self._execute_safe_tool(tool_name, tool_arg)\n                \n                # Adim 6: Gozlemi modelin baglamina besle\n                self.memory.append({\"role\": \"system\", \"content\": f\"Observation: {observation}\"})\n            else:\n                # Arac cagrisi yoksa gorev bitmistir\n                return response\n\n        return \"Maksimum adim sinirina ulasildi, gorev tamamlanamadi.\"\n\n    def _parse_tool(self, text: str):\n        # Basit parse mantigi\n        return \"calculator\", \"2 + 2\"\n\n    def _execute_safe_tool(self, tool_name: str, arg: str) -> str:\n        if tool_name == \"calculator\":\n            return str(eval(arg)) # Guvenli ortam simulasyonu\n        return \"Bilinmeyen arac\"",
+  "how_to_explanation": "Yukarıdaki Pythonimplementasyonu, gerçek bir Agent Harness'ın iskeletini oluşturur. `SimpleAgentHarness` sınıfı, modelin durumunu (`memory`) yönetir ve her turda modelin çıktısını denetler.\n\nKodun kalbi olan `run` döngüsü, maksimum adım sayısı (`max_steps`) ile sınırlandırılmıştır; bu sayede modelin sonsuz döngüye girmesi engellenir. Model bir araç çağrısı (`<TOOL_CALL>`) talep ettiğinde, harness bu isteği yakalar, dış dünyada güvenli bir şekilde çalıştırır ve elde ettiği gözlemi sistemsel bir girdi olarak tekrar hafızaya ekleyerek döngünün akıllıca devam etmesini sağlar.",
+  "real_world_uses": [
+    "Otonom Yazılım Mühendisliği Ajanları (örneğin GitHub PR'lerini inceleyip hata düzelten sistemler)",
+    "Kurumsal Müşteri Hizmetleri ve Veritabanı Sorgulama Asistanları",
+    "Otomatik Güvenlik Açığı Tarama ve Sızma Testi (Pentest) Araçları",
+    "Çok adımlı karmaşık veri analitiği ve raporlama boru hatları"
+  ],
+  "when_not_to_use": [
+    "Basit metin sınıflandırma veya duygu analizi (Sentiment Analysis) projeleri",
+    "Sıfır gecikmenin (ultra-low latency) kritik olduğu gerçek zamanlı sesli asistan sistemleri",
+    "Deterministik ve hataya yer olmayan finansal işlem motorları (doğrudan kod tercih edilmelidir)"
+  ],
+  "production_pitfalls": [
+    {
+      "pitfall": "Sonsuz Döngü ve Token Maliyet Patlaması",
+      "solution": "Harness seviyesinde katı `max_steps` sınırları, toplam token bütçesi (token budget) ve erken durdurma (early stopping) mantığı kurun."
+    },
+    {
+      "pitfall": "Prompt Injection ve Yetki Aşımı",
+      "solution": "Modelin doğrudan ham veritabanına veya uç birimlere (shell) erişmesini engelleyin; her aracı kesin şemalar ve sandbox izolasyonu ile sınırlandırın."
+    },
+    {
+      "pitfall": "Bağlam Penceresi Şişmesi (Context Window Bloat)",
+      "solution": "Uzun soluklu görevlerde eski gözlem çıktılarını özetleyen (summarization memory) veya sliding-window kullanan bellek yöneticileri entegre edin."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Bir AI Agent Harness mimarisinde model sürekli olarak aynı hatalı araç çağrısını (tool call) tekrarlıyorsa, hangi mühendislik bileşeni bu durumu en etkin şekilde çözer?",
+      "answer": "Orchestration Engine ve State Manager katmanında döngü tespiti (loop detection) mekanizması kurulmalı; aynı imza ile 2'den fazla çağrı yapıldığında harness süreci kesmeli veya modele hata mesajı (error feedback) enjekte etmelidir."
+    },
+    {
+      "question": "Neden agent harness'larda model çıktılarının doğrudan eval() gibi fonksiyonlarla çalıştırılması güvenlik açısından felakettir?",
+      "answer": "Çünkü LLM'ler prompt injection saldırılarına açıktır. Kötü niyetli bir kullanıcı girdisi modeli manipüle ederek harness üzerinden sunucuda istenmeyen sistem komutları (örn. 'rm -rf /') çalıştırmasını sağlayabilir. Çözüm olarak araçlar izole sandboks (Docker/Pyodide) içinde çalıştırılmalıdır."
+    },
+    {
+      "question": "Uzun süren çok adımlı bir agent görevinde bağlam penceresi dolduğunda performans düşüşü yaşanmaktadır. Bunu çözmek için harness mimarisinde ne tür bir strateji izlenmelidir?",
+      "answer": "Sliding window (kayan pencere) veya memory summarization (hafıza özetleme) stratejisi uygulanmalıdır. Eski detaylar silinerek veya vektör veritabanına (RAG) taşınarak özet metinler bağlamda tutulmalıdır."
+    },
+    {
+      "question": "Agent Harness ile geleneksel bir Workflow Engine (örn. Temporal) arasındaki temel mimari fark nedir?",
+      "answer": "Workflow Engine'ler tamamen deterministiktir ve dallanmalar önceden yazılımdadır. Agent Harness ise her adımda LLM'in olasılıksal kararlarına (Reasoning) dayanarak dinamik iş akışı üretir, ancak bu esnekliği güvenli tutmak için deterministik kurallarla sınırlandırır."
+    }
+  ],
+  "further_reading": [
+    {
+      "title": "Building Effective Agents (Anthropic Engineering Blog)",
+      "resource_type": "Dokümantasyon",
+      "why_read": "Ajans mimarileri ve harness desenleri üzerine endüstri standardı pratikleri ve tasarım kalıplarını açıklar."
+    },
+    {
+      "title": "LangChain / LangGraph Documentation & Architecture",
+      "resource_type": "Açık Kaynak Repo",
+      "why_read": "Durum yönetimli (stateful) ve döngüsel agent harness'ların kod düzeyinde nasıl inşa edildiğini gösterir."
+    },
+    {
+      "title": "AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation",
+      "resource_type": "Makale",
+      "why_read": "Birden fazla agent'ın bir harness altında nasıl koordine olacağını ve iletişim kuracağını akademik düzeyde inceler."
+    }
+  ],
+  "related_concepts": [
+    "Tool Calling",
+    "Guardrails",
+    "KV-Cache Optimization",
+    "State Management in LLMs"
+  ],
+  "aliases": [
+    "Agent Wrapper",
+    "Agent Orchestration Layer",
+    "Agent Runtime"
+  ]
+}

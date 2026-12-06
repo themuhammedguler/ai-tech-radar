@@ -62,12 +62,12 @@ Endüstrideki en büyük darboğaz, her yeni LLM uygulamasının veri siloların
 
 ## 🔄 Adım Adım Çalışma Akışı
 
-1. Adım 1: Kullanıcı, MCP Host (örn. Claude Desktop) üzerinde bir istek başlatır.
-2. Adım 2: Host, konfigüre edilmiş MCP Client'lar aracılığıyla bağlı olan tüm MCP Server'lardan mevcut Tools ve Resources listesini keşfeder (Discovery).
-3. Adım 3: LLM, kullanıcının girdisini ve keşfedilen bu araçların şemalarını analiz ederek bir Tool Call (Araç Çağrısı) kararı verir.
-4. Adım 4: MCP Client, modelin ürettiği JSON-RPC isteğini alır ve ilgili MCP Server'a güvenli kanal (stdio/SSE) üzerinden iletir.
-5. Adım 5: MCP Server isteği çalıştırır (örn. SQL sorgusu atar veya dosya okur) ve sonucu JSON-RPC yanıtı olarak Client'a geri döndürür.
-6. Adım 6: Client veriyi Host'a iletir, LLM sonucu bağlama ekleyerek son kullanıcı yanıtını sentezler.
+1. Kullanıcı, MCP Host (örn. Claude Desktop) üzerinde bir istek başlatır.
+2. Host, konfigüre edilmiş MCP Client'lar aracılığıyla bağlı olan tüm MCP Server'lardan mevcut Tools ve Resources listesini keşfeder (Discovery).
+3. LLM, kullanıcının girdisini ve keşfedilen bu araçların şemalarını analiz ederek bir Tool Call (Araç Çağrısı) kararı verir.
+4. MCP Client, modelin ürettiği JSON-RPC isteğini alır ve ilgili MCP Server'a güvenli kanal (stdio/SSE) üzerinden iletir.
+5. MCP Server isteği çalıştırır (örn. SQL sorgusu atar veya dosya okur) ve sonucu JSON-RPC yanıtı olarak Client'a geri döndürür.
+6. Client veriyi Host'a iletir, LLM sonucu bağlama ekleyerek son kullanıcı yanıtını sentezler.
 
 ---
 

@@ -58,12 +58,12 @@ Eğitim (training) aşamasında backpropagation ve gradyan güncellemeleri için
 
 ## 🔄 Adım Adım Çalışma Akışı
 
-1. Adım 1: Kullanıcıdan gelen girdi promptu tokenize edilir ve modele gönderilir.
-2. Adım 2: Block Manager, ilk tokenler için VRAM üzerinde gerekli sayıda sabit boyutlu KV bloğu tahsis eder.
-3. Adım 3: Log-to-Physical Block Table oluşturulur ve istemin mantıksal sıralaması fiziksel blok adresleriyle eşleştirilir.
-4. Adım 4: Model, ilk token'ı üretirken mevcut KV-Cache verilerini bu bloklara yazar.
-5. Adım 5: Otoregresif döngüde her yeni token üretildiğinde, sadece yeni token'ın KV değerleri hesaplanır ve boş bir fiziksel bloğa (gerekirse yeni sayfa açılarak) yazılır.
-6. Adım 6: Üretim bitiş token'ına (EOS) ulaşıldığında, Block Manager ilgili tüm fiziksel blokları serbest bırakarak (deallocate) havuza geri döndürür.
+1. Kullanıcıdan gelen girdi promptu tokenize edilir ve modele gönderilir.
+2. Block Manager, ilk tokenler için VRAM üzerinde gerekli sayıda sabit boyutlu KV bloğu tahsis eder.
+3. Log-to-Physical Block Table oluşturulur ve istemin mantıksal sıralaması fiziksel blok adresleriyle eşleştirilir.
+4. Model, ilk token'ı üretirken mevcut KV-Cache verilerini bu bloklara yazar.
+5. Otoregresif döngüde her yeni token üretildiğinde, sadece yeni token'ın KV değerleri hesaplanır ve boş bir fiziksel bloğa (gerekirse yeni sayfa açılarak) yazılır.
+6. Üretim bitiş token'ına (EOS) ulaşıldığında, Block Manager ilgili tüm fiziksel blokları serbest bırakarak (deallocate) havuza geri döndürür.
 
 ---
 

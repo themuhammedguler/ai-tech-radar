@@ -56,13 +56,13 @@ Endüstriyel uygulamalarda ham LLM çıktıları güvenilmezdir, halüsinasyon g
 
 ## 🔄 Adım Adım Çalışma Akışı
 
-1. Adım 1: Kullanıcı isteği Agent Harness'a ulaşır ve Harness durumu (State) başlatarak hafızaya kaydeder.
-2. Adım 2: Harness, sistem promptu, geçmiş mesajlar ve mevcut araç tanımlarını birleştirerek LLM'e gönderir.
-3. Adım 3: LLM yanıt üretir; Harness bu yanıtı parse ederek bir 'Tool Call' isteği mi yoksa son kullanıcı yanıtı mı olduğunu analiz eder.
-4. Adım 4: Eğer Tool Call varsa, Guardrail bileşeni isteğin güvenliğini onaylar ve istek Sandbox/API ortamında yürütülür.
-5. Adım 5: Elde edilen gözlem (Observation) sonucu alınır ve Harness tarafından modelin bağlam geçmişine eklenir.
-6. Adım 6: Görev tamamlanana veya maksimum adım sınırına ulaşılana kadar Adım 2 ile Adım 5 arasındaki döngü tekrarlanır.
-7. Adım 7: Nihai sonuç kullanıcıya döner ve tüm oturum durumu veritabanına kaydedilerek kapatılır.
+1. Kullanıcı isteği Agent Harness'a ulaşır ve Harness durumu (State) başlatarak hafızaya kaydeder.
+2. Harness, sistem promptu, geçmiş mesajlar ve mevcut araç tanımlarını birleştirerek LLM'e gönderir.
+3. LLM yanıt üretir; Harness bu yanıtı parse ederek bir 'Tool Call' isteği mi yoksa son kullanıcı yanıtı mı olduğunu analiz eder.
+4. Eğer Tool Call varsa, Guardrail bileşeni isteğin güvenliğini onaylar ve istek Sandbox/API ortamında yürütülür.
+5. Elde edilen gözlem (Observation) sonucu alınır ve Harness tarafından modelin bağlam geçmişine eklenir.
+6. Görev tamamlanana veya maksimum adım sınırına ulaşılana kadar Adım 2 ile Adım 5 arasındaki döngü tekrarlanır.
+7. Nihai sonuç kullanıcıya döner ve tüm oturum durumu veritabanına kaydedilerek kapatılır.
 
 ---
 

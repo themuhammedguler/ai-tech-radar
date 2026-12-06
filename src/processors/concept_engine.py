@@ -548,6 +548,11 @@ Kesinlikle aşağıdaki JSON şemasında yanıt ver:
             if isinstance(r, dict) and r.get("title")
         ]
 
+        raw_aliases = [str(x).strip() for x in (data.get("aliases") or []) if str(x).strip()]
+        # Always retain the original requested topic as an alias so translated titles never duplicate in queue
+        if topic.strip() and topic.strip() not in raw_aliases:
+            raw_aliases.append(topic.strip())
+
         try:
             guide = ConceptGuide(
                 slug=slug,
@@ -576,7 +581,7 @@ Kesinlikle aşağıdaki JSON şemasında yanıt ver:
                 quiz=quiz,
                 further_reading=further_reading,
                 related_concepts=[str(x).strip() for x in (data.get("related_concepts") or []) if str(x).strip()],
-                aliases=[str(x).strip() for x in (data.get("aliases") or []) if str(x).strip()]
+                aliases=raw_aliases
             )
             logger.info(
                 f"Successfully generated Masterclass guide for '{guide.title}' ({guide.slug}, "

@@ -18,6 +18,7 @@
     onlyUnlearned: false,
     learnedSlugs: new Set(),
     activeSlug: null,
+    detailCache: new Map(),
     // Quiz state
     quizMode: "all",
     quizDeck: [],
@@ -81,7 +82,7 @@
       applyTheme(next);
       localStorage.setItem(THEME_KEY, next);
       if (state.activeSlug) {
-        const c = state.concepts.find((x) => x.slug === state.activeSlug);
+        const c = state.detailCache.get(state.activeSlug) || state.concepts.find((x) => x.slug === state.activeSlug);
         if (c) renderMermaidInModal(c);
       }
       if (state.activeTab === "graph") renderKnowledgeGraph();
@@ -174,7 +175,7 @@
     grid.innerHTML = filtered
       .map((c) => {
         const isLearned = state.learnedSlugs.has(c.slug);
-        const isMasterclass = (c.core_components || []).length > 0;
+        const isMasterclass = Boolean(c.is_masterclass || (c.core_components || []).length > 0);
         const sourceLabel =
           c.source_type === "trend"
             ? "🔥 Trend Keşfi"
@@ -791,17 +792,57 @@
     btn.textContent = isLearned ? "✅ Öğrendim" : "○ Öğrendim İşaretle";
   }
 
-  function openConceptModal(slug) {
-    const c = state.concepts.find((x) => x.slug === slug);
-    if (!c) return;
+  async function loadConceptDetail(slug) {
+    if (state.detailCache.has(slug)) return state.detailCache.get(slug);
+    const summary = state.concepts.find((x) => x.slug === slug);
+    if (!summary) return null;
+    if (summary.technical_explanation) {
+      state.detailCache.set(slug, summary);
+      return summary;
+    }
+    const detailUrl = summary.detail_url || `data/concepts/${encodeURIComponent(slug)}.json`;
+    const full = await safeFetchJson(detailUrl);
+    const merged = full ? { ...summary, ...full } : summary;
+    state.detailCache.set(slug, merged);
+    return merged;
+  }
+
+  function renderMathInModal() {
+    const bodyEl = document.getElementById("readerBody");
+    if (!bodyEl || typeof window.renderMathInElement !== "function") return;
+    try {
+      window.renderMathInElement(bodyEl, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "\\[", right: "\\]", display: true }
+        ],
+        ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+        throwOnError: false
+      });
+    } catch (_) {}
+  }
+
+  async function openConceptModal(slug) {
+    const summary = state.concepts.find((x) => x.slug === slug);
+    if (!summary) return;
     state.activeSlug = slug;
     window.location.hash = `concept=${encodeURIComponent(slug)}`;
+
+    const modal = document.getElementById("readerModal");
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    document.getElementById("readerBody").innerHTML = `<div class="empty-state"><h3>📘 Rehber yükleniyor...</h3></div>`;
+
+    const c = await loadConceptDetail(slug);
+    if (!c || state.activeSlug !== slug) return;
 
     document.getElementById("readerMeta").innerHTML = `
       <span class="badge badge-cat">${escapeHtml(c.category)}</span>
       <span class="badge badge-diff-${escapeHtml(c.difficulty)}">${escapeHtml(c.difficulty)}</span>
       <span class="badge">📅 ${escapeHtml(c.created_date)}</span>
-      ${(c.core_components || []).length ? '<span class="badge badge-masterclass">🎓 Masterclass</span>' : ""}
+      ${(c.is_masterclass || (c.core_components || []).length) ? '<span class="badge badge-masterclass">🎓 Masterclass</span>' : ""}
     `;
     document.getElementById("rawGithubLink").href = `${GITHUB_CONCEPTS_BASE}${encodeURIComponent(c.slug)}.md`;
     updateModalLearnedButton();
@@ -1004,9 +1045,6 @@
       ${relatedHtml}
     `;
 
-    const modal = document.getElementById("readerModal");
-    modal.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
     document.getElementById("readerBody").scrollTop = 0;
 
     const copyBtn = document.getElementById("copyCodeBtn");
@@ -1024,6 +1062,7 @@
       btn.addEventListener("click", () => openConceptModal(btn.dataset.jump));
     });
 
+    renderMathInModal();
     renderMermaidInModal(c);
   }
 

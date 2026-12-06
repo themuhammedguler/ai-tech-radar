@@ -1,0 +1,137 @@
+{
+  "slug": "energy-based-models",
+  "title": "Energy-Based Models (EBM)",
+  "short_name": "EBM",
+  "category": "Model Mimarileri",
+  "difficulty": "İleri",
+  "created_date": "2026-12-06",
+  "source_type": "custom",
+  "source_context": "Kullanıcı isteği ('Bunu Öğret')",
+  "one_liner": "Energy-Based Models, olası her yapılandırmaya veya çıktısına olasılık dağılımı yerine bir 'enerji skoru' atayarak karmaşık veri dağılımlarını modelleyen esnek bir makine öğrenimi mimarisidir.",
+  "analogy": "Yazılım mimarisinde bir API Gateway ve rate-limiter sistemi tasarladığınızı hayal edin. Gelen milyonlarca farklı HTTP istek kombinasyonundan bazıları sistem için son derece 'stabil ve güvenli' iken (düşük enerji), bazıları ise sunucuyu çökertebilecek 'tehlikeli ve anormal' isteklerdir (yüksek enerji). Klasik bir sınıflandırıcı her isteğe kesin bir etiket yapıştırmaya çalışırken, Energy-Based Models (EBM) sisteme gelen her isteğin ne kadar 'zorlanma' yarattığını gösteren bir skaler enerji haritası çıkarır. Sistem, doğası gereği düşük enerjili (uyumlu) durumları kabul eder, yüksek enerjili (anormal) durumları ise bir potansiyel duvarına çarpmış gibi reddeder veya optimize ederek düzeltir.",
+  "technical_explanation": "Energy-Based Models (EBM), verilerin olasılıksal dağılımını normalize etmek zorunda kalmadan doğrudan bir enerji fonksiyonu $E(x; \\theta)$ üzerinden öğrenen esnek bir framework'tür. Geleneksel üretken modeller (Generative Models), toplam olasılığın 1'e eşit olmasını zorunlu kılan ve hesaplanması imkansıza yakın olan normalize edici bir sabit (Partition Function / Z) hesaplamak zorundadır. EBM'ler ise bu matematiksel zorunluluğu ortadan kaldırarak, veriye düşük enerji (yüksek olasılık), verimsiz ya da sahte verilere ise yüksek enerji (düşük olasılık) atayan parametrik bir fonksiyon optimizasyonuna odaklanır.\n\nEğitim (Training) aşamasında EBM'ler genellikle Contrastive Divergence veya Maximum Likelihood Estimation gibi yöntemlerle eğitilir; bu süreçte gerçek verilere ait enerjiler düşürülürken, modelin kendi ürettiği (Markov Chain Monte Carlo veya Langevin Dinamiği ile örneklenen) 'hayali' bozuk verilerin enerjisi yükseltilir. Çıkarım (Inference) aşaması ise ikiye ayrılır: Doğrudan ayırt edici (discriminative) görevlerde enerji skoru doğrudan kullanılırken, üretken (generative) görevlerde girdi verisi veya gürültü, enerji fonksiyonunun gradyanları (Gradient Descent / Langevin Sampling) aracılığıyla minimum enerji durumuna doğru 'iteratif olarak' evcilleştirilir.\n\nBu mimari, özellikle yüksek boyutlu, karmaşık ve çok modlu (multimodal) veri uzaylarında (görsel üretimi, anomali tespiti, moleküler yapı tahmini) olağanüstü esneklik sağlar. Ancak çıkarım sırasında iteratif optimizasyon (Langevin adımları) gerektirmesi, geleneksel ileri beslemeli (feed-forward) modellere kıyasla Inference Latency maliyetini ciddi oranda artırır. Bu nedenle sistem mühendisleri için throughput ve latency dengesini kurmak kritik bir mühendislik problemidir.",
+  "why_it_matters": "Geleneksel derin öğrenme mimarileri (özellikle Softmax tabanlı sınıflandırıcılar ve normalize edilmiş üretken modeller), kapalı formlu olasılık dağılımı hesaplama zorunluluğu nedeniyle esnekliklerinden ödün verirler. EBM, normalizasyon kısıtından bağımsız çalışma yeteneği sayesinde, karmaşık kısıt optimizasyonlarını, çoklu doğru cevapların bulunduğu senaryoları ve gürültülü veriden temiz veri üretme süreçlerini tek bir çatı altında birleştirerek yapay zeka mühendisliğinde yeni nesil bir esneklik katmanı sunar.",
+  "core_components": [
+    {
+      "name": "Energy Function",
+      "role": "Girdi veri noktasına skaler bir uyumsuzluk skoru atayan parametrik fonksiyon.",
+      "detail": "Genellikle bir derin sinir ağı (MLP, CNN veya Transformer) olarak tasarlanır ve girdiyi tek bir reel sayıya (enerji değerine) indirger. Düşük değerler verinin veri kümesine ait olma olasılığını, yüksek değerler ise anomaliliğini temsil eder."
+    },
+    {
+      "name": "Partition Function (Z)",
+      "role": "Tüm olası veri uzayı üzerindeki enerji integralinin normalizasyon sabiti.",
+      "detail": "Teoride olasılık hesaplamak için gereklidir ancak yüksek boyutlu uzaylarda hesaplanması imkansızdır. EBM'lerin en büyük mimari avantajı, eğitim ve çıkarım süreçlerinin çoğunda bu $Z$ değerini hesaplama zorunluluğunu baypas etmesidir."
+    },
+    {
+      "name": "Langevin Dynamics Sampler",
+      "role": "Enerji fonksiyonunun gradyanlarını kullanarak yüksek enerjili alanlardan düşük enerjili alanlara örnek üreten mekanizma.",
+      "detail": "Modelin kendi ürettiği 'hayali' negatif örnekleri (hallucinations/negatives) bulmak için kullanılır. Rastgele gürültüye enerji fonksiyonunun türevine göre adım attırılarak gerçekçi veri örnekleri sentetize edilir."
+    },
+    {
+      "name": "Contrastive Loss / Divergence",
+      "role": "Gerçek verilerin enerjisini minimize, üretilen sahte verilerin enerjisini maksimize eden kayıp fonksiyonu.",
+      "detail": "Modelin ezberlemesini önleyen ve enerji yüzeyini doğru şekillendiren temel optimizasyon motorudur. Pozitif örnekler ile modelin kendi ürettiği negatif örnekler arasındaki enerji farkını optimize eder."
+    }
+  ],
+  "step_by_step_flow": [
+    "Adım 1: Gerçek dünya veri kümesinden bir batch veri noktası (x) sisteme beslenir.",
+    "Adım 2: Energy Function, bu gerçek veriler için enerji skorlarını hesaplar (Hedef: Bu skorları minimuma indirmek).",
+    "Adım 3: Aynı anda, Langevin Dynamics veya MCMC sampler kullanılarak rastgele gürültüden yola çıkıp modelin enerji yüzeyindeki yerel minimumlar taranarak sahte/negatif örnekler (x_hat) üretilir.",
+    "Adım 4: Enerji fonksiyonu bu sahte örnekler için de enerji skorları hesaplar (Hedef: Bu skorları maksimuma çıkarmak).",
+    "Adım 5: Contrastive Loss türetilerek gerçek verinin enerjisi düşürülürken sahte verinin enerjisi yükseltilir.",
+    "Adım 6: Optimizasyon algoritması (Adam vb.) ile model ağırlıkları (theta) güncellenir.",
+    "Adım 7: Çıkarım (Inference) aşamasında yeni bir girdi geldiğinde, doğrudan enerji skoru okunur veya anomali/üretim için enerji gradyanı üzerinden optimizasyon çalıştırılır."
+  ],
+  "math_or_mechanics_intuition": "EBM'lerin temel sezgisi, fizik dünyasındaki termodinamik sistemlere dayanır. Doğadaki sistemler her zaman potansiyel enerjinin en düşük olduğu kararlı durumlara (minimum enerji konfigürasyonuna) gelmek ister. Makine öğreniminde EBM, veri uzayını bir coğrafi arazi (Energy Landscape) olarak modellenir; dağlar (yüksek enerji) imkansız veya anormal durumları, vadiler (düşük enerji) ise geçerli ve anlamlı veri kümelerini temsil eder.\n\nMatematiksel olarak olasılık $p(x) \\propto \\exp(-E(x))$ olarak tanımlanır. Buradaki üstel (exponential) yapı, enerjideki küçük bir doğrusal artışın olasılıkta üstel bir düşüş yaratmasını sağlar. Model eğitimi, doğru verilerin olduğu koordinatlara 'çukurlar' kazmak, yanlış verilerin olduğu yerleri ise 'tepeler' haline getirmekten ibarettir.",
+  "comparisons": [
+    {
+      "alternative": "Generative Adversarial Networks (GAN)",
+      "difference": "GAN'ler iki ağın (Generator ve Discriminator) rekabetçi bir sıfır toplamlı oyun oynamasına dayanır; EBM ise tek bir enerji fonksiyonu üzerinden optimize edilir ve örnekleme için gradyan tabanlı dinamikler kullanır.",
+      "when_to_choose": "Kararsız eğitim dinamiklerinden (mode collapse) kaçınmak ve enerji yüzeyini doğrudan kontrol etmek istiyorsanız EBM, saf görsel sentez kalitesinde hız öncelikliyse GAN tercih edilebilir."
+    },
+    {
+      "alternative": "Standard Softmax Classifiers",
+      "difference": "Softmax kapalı bir sınırlı sınıf havuzuna olasılık dağıtır ve normalize edilmiştir; EBM ise açık uçlu veri uzaylarında normalizasyon zorunluluğu olmadan enerji skoru üretir.",
+      "when_to_choose": "Sabit etiketli sınıflandırma için Softmax yeterliyken, açık uçlu anomali tespiti, çok modlu çıktılar ve kısıtlı optimizasyonlar için EBM gereklidir."
+    },
+    {
+      "alternative": "Diffusion Models",
+      "difference": "Diffusion modelleri gürültüyü adım adım temizleyen özel bir EBM alt sınıfı olarak görülebilir; ancak tipik diffusion modelleri sabit bir gürültü programına bağlıdır, genel EBM'ler ise doğrudan serbest enerji yüzeyi optimizasyonu sağlar.",
+      "when_to_choose": "Son teknoloji görsel/veri sentezi için günümüzde Diffusion modelleri daha stabilize olsa da, teorik esneklik ve farklı veri modalitelerini birleştirmek için genel EBM yaklaşımları güçlüdür."
+    }
+  ],
+  "mermaid_diagram": "flowchart TD\n  A[\"Girdi Verisi (x)\"] --> B[\"Energy Function E(x; theta)\"]\n  C[\"Langevin Sampler (Gürültü)\"] --> D[\"Sahte Örnek Üretimi (x_hat)\"]\n  D --> B\n  B --> E[\"Enerji Skoru Hesaplama\"]\n  E --> F{\"Eğitim mi Çıkarım mı?\"}\n  F -- \"Eğitim\" --> G[\"Contrastive Loss Optimizasyonu\"]\n  G --> H[\"Ağırlık Güncellemesi (theta)\"]\n  F -- \"Çıkarım\" --> I[\"Anomali Tespiti veya Optimizasyon Doğrulama\"]",
+  "how_to_code_lang": "python",
+  "how_to_code": "import torch\nimport torch.nn as nn\nimport torch.optim as optim\n\nclass SimpleEnergyModel(nn.Module):\n    def __init__(self, input_dim):\n        super(SimpleEnergyModel, self).__init__()\n        self.network = nn.Sequential(\n            nn.Linear(input_dim, 64),\n            nn.SiLU(),\n            nn.Linear(64, 32),\n            nn.SiLU(),\n            nn.Linear(32, 1) # Çıktı skaler bir enerji değeridir\n        );\n\n    def forward(self, x):\n        return self.network(x)\n\ndef langevin_sampler(model, n_samples, input_dim, steps=20, step_size=0.1):\n    # MCMC Langevin dinamikleri ile sahte negatif örnekler üretme\n    model.eval()\n    x = torch.randn(n_samples, input_dim, requires_grad=True)\n    for _ in range(steps):\n        energy = model(x).sum()\n        energy.backward()\n        with torch.no_grad():\n            noise = torch.randn_like(x) * 0.005\n            x.data = x.data - 0.5 * step_size * x.grad + noise\n            x.grad.zero_()\n    return x.detach()\n\n# Model ve Optimizasyon Hazırlığı\ninput_dim = 10\nmodel = SimpleEnergyModel(input_dim)\noptimizer = optim.Adam(model.parameters(), lr=1e-3);\n\n# Eğitim Döngüsü Simülasyonu (Contrastive Divergence)\nmodel.train()\nfor epoch in range(5):\n    optimizer.zero_grad()\n    \n    # Gerçek veri simülasyonu (Düşük enerji alması beklenir)\n    real_data = torch.randn(32, input_dim) * 0.5 + 1.0 \n    \n    # Modelin kendi ürettiği negatif örnekler (Yüksek enerji alması beklenir)\n    fake_data = langevin_sampler(model, 32, input_dim)\n    \n    # Enerji hesapları\n    energy_real = model(real_data)\n    energy_fake = model(fake_data)\n    \n    # Contrastive Loss: Gerçek verinin enerjisini düşür, sahte verininkini yükselt\n    loss = energy_real.mean() - energy_fake.mean()\n    \n    loss.backward()\n    optimizer.step()\n    print(f\"Epoch {epoch+1} | Loss: {loss.item():.4f}\")",
+  "how_to_explanation": "Yukarıdaki kod, PyTorch kullanarak temel bir Energy-Based Model mimarisinin ve Contrastive Divergence eğitim döngüsünün iskeletini göstermektedir. `SimpleEnergyModel` sınıfı, girdileri alıp onları skaler bir enerji değerine dönüştüren çok katmanlı algılayıcı tabanlı bir enerji fonksiyonudur.\n\n`langevin_sampler` fonksiyonu ise EBM mimarilerinin kalbidir: Modelin kendi yarattığı yüksek enerjili 'hayali' örnekleri bulmak için rastgele gürültü vektörlerine enerji fonksiyonunun gradyanları yönünde iteratif adımlar attırır. Eğitim döngüsünde, gerçek verilerin enerjisi minimize edilirken bu sampler ile üretilen sahte verilerin enerjisi maksimize edilir; bu da modelin veri dağılımının sınırlarını öğrenmesini sağlar.",
+  "real_world_uses": [
+    "Endüstriyel IoT sistemlerinde karmaşık zaman serisi verilerinde sıfır-gün (zero-day) anomali tespiti.",
+    "Biyoinformatik alanında protein katlanması ve moleküler konformasyon enerjisi optimizasyonu.",
+    "Çoklu doğru cevabın olabildiği karmaşık robotik kontrol ve ters kinematik (inverse kinematics) planlama.",
+    "Görsel üretim sistemlerinde metin koşullu görüntü sentezi ve gürültü temizleme (denoising) görevleri."
+  ],
+  "when_not_to_use": [
+    "Ultra düşük gecikme (sub-millisecond inference latency) gerektiren yüksek frekanslı finansal işlem sistemleri (iteratif MCMC adımları nedeniyle yavaştır).",
+    "Veri boyutunun ve karmaşıklığının çok düşük olduğu, basit bir lojistik regresyon veya lineer sınıflandırıcının yettiği senaryolar.",
+    "Eğitim verisinin son derece gürültülü olduğu ve modelin sahte negatif örnekleri örneklerken (sampling) kararsızlığa düştüğü durumlar."
+  ],
+  "production_pitfalls": [
+    {
+      "pitfall": "MCMC / Langevin Sampler patlaması veya çökmesi (Sampling Divergence).",
+      "solution": "Sampler adımları sırasında gradyan klipleme (gradient clipping) uygulayın ve Replay Buffer kullanarak geçmiş adımlardaki kararlı negatif örnekleri önbellekten besleyin."
+    },
+    {
+      "pitfall": "Eğitim sırasında Energy Landscape'in düzleşmesi ve modelin çökmesi (Energy Collapse).",
+      "solution": "Regularizasyon teknikleri (örn. L2 weight decay, spectral normalization) kullanarak enerji fonksiyonunun türevlerinin aşırı büyümesini veya sıfırlanmasını engelleyin."
+    },
+    {
+      "pitfall": "Çıkarım (Inference) aşamasında iteratif optimizasyonun sistem kaynaklarını tüketmesi.",
+      "solution": "Üretim ortamında ham MCMC yerine amortized inference modelleri (enerji fonksiyonunu doğrudan tek adımda tahmin eden yan ağlar) ile hibrit mimariler kurun."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "EBM eğitiminde Partition Function (Z) neden doğrudan hesaplanamaz ve bu sorun mühendislikte nasıl aşılır?",
+      "answer": "Partition Function, tüm olası yüksek boyutlu veri uzayı üzerinden entegrasyon gerektirdiği için hesaplanması imkansızdır. EBM'ler, Contrastive Divergence ve gradyan tabanlı loss fonksiyonları kullanarak doğrudan normalizasyon sabitine ihtiyaç duymadan sadece enerji farklarını optimize ederek bu sorunu aşar."
+    },
+    {
+      "question": "Bir EBM çıkarım aşamasında anomali tespiti için çalıştırıldığında neden yüksek latency sorunu yaratabilir?",
+      "answer": "Çünkü üretken veya optimize edici çıkarım senaryolarında model, tek bir ileri besleme (forward pass) yapmak yerine, enerji fonksiyonunun minimumunu bulmak için iteratif Langevin Dynamics veya MCMC adımları çalıştırmak zorundadır."
+    },
+    {
+      "question": "EBM eğitiminde 'Replay Buffer' kullanmak hangi kritik mühendislik problemini çözer?",
+      "answer": "Her eğitim adımında sıfırdan Langevin örneklemesi yapmak son derece maliyetlidir ve kararsızdır. Replay Buffer, geçmişte üretilmiş geçerli negatif örnekleri saklayarak örnekleme maliyetini düşürür ve eğitim kararlılığını artırır."
+    },
+    {
+      "question": "EBM ile GAN arasındaki en temel mimari fark nedir?",
+      "answer": "GAN, iki ağın rekabet ettiği (Generator vs Discriminator) ve adversarial bir denge arayan yapıdadır; EBM ise tek bir enerji fonksiyonu üzerinden tüm veri uzayını skaler bir enerji yüzeyi olarak modeller."
+    }
+  ],
+  "further_reading": [
+    {
+      "title": "A Tutorial on Energy-Based Learning (Yann LeCun et al.)",
+      "resource_type": "Makale",
+      "why_read": "EBM alanının öncülerinden biri tarafından yazılmış, kavramın matematiksel temellerini ve felsefesini anlatan en kapsamlı temel kaynaktır."
+    },
+    {
+      "title": "Implicit Generation and Generalization in Energy-Based Models (Du & Mordatch)",
+      "resource_type": "Makale",
+      "why_read": "Modern derin öğrenme dünyasında EBM'lerin ölçeklenebilirliği ve Langevin MCMC örnekleme kalitesi üzerine çığır açan bir çalışmadır."
+    },
+    {
+      "title": "JEM: Your Classifier is Secretly an Energy Based Model",
+      "resource_type": "Açık Kaynak Repo",
+      "why_read": "Standart bir sınıflandırıcının aynı zamanda nasıl bir EBM olarak eğitilebileceğini gösteren pratik ve popüler bir açık kaynak referans uygulamasıdır."
+    }
+  ],
+  "related_concepts": [
+    "Contrastive Divergence",
+    "Langevin Dynamics",
+    "Diffusion Models",
+    "Score-Based Generative Models"
+  ],
+  "aliases": [
+    "Energy-Based Learning",
+    "EBM"
+  ]
+}

@@ -54,13 +54,13 @@ Geleneksel derin öğrenme mimarileri (özellikle Softmax tabanlı sınıflandı
 
 ## 🔄 Adım Adım Çalışma Akışı
 
-1. Adım 1: Gerçek dünya veri kümesinden bir batch veri noktası (x) sisteme beslenir.
-2. Adım 2: Energy Function, bu gerçek veriler için enerji skorlarını hesaplar (Hedef: Bu skorları minimuma indirmek).
-3. Adım 3: Aynı anda, Langevin Dynamics veya MCMC sampler kullanılarak rastgele gürültüden yola çıkıp modelin enerji yüzeyindeki yerel minimumlar taranarak sahte/negatif örnekler (x_hat) üretilir.
-4. Adım 4: Enerji fonksiyonu bu sahte örnekler için de enerji skorları hesaplar (Hedef: Bu skorları maksimuma çıkarmak).
-5. Adım 5: Contrastive Loss türetilerek gerçek verinin enerjisi düşürülürken sahte verinin enerjisi yükseltilir.
-6. Adım 6: Optimizasyon algoritması (Adam vb.) ile model ağırlıkları (theta) güncellenir.
-7. Adım 7: Çıkarım (Inference) aşamasında yeni bir girdi geldiğinde, doğrudan enerji skoru okunur veya anomali/üretim için enerji gradyanı üzerinden optimizasyon çalıştırılır.
+1. Gerçek dünya veri kümesinden bir batch veri noktası (x) sisteme beslenir.
+2. Energy Function, bu gerçek veriler için enerji skorlarını hesaplar (Hedef: Bu skorları minimuma indirmek).
+3. Aynı anda, Langevin Dynamics veya MCMC sampler kullanılarak rastgele gürültüden yola çıkıp modelin enerji yüzeyindeki yerel minimumlar taranarak sahte/negatif örnekler (x_hat) üretilir.
+4. Enerji fonksiyonu bu sahte örnekler için de enerji skorları hesaplar (Hedef: Bu skorları maksimuma çıkarmak).
+5. Contrastive Loss türetilerek gerçek verinin enerjisi düşürülürken sahte verinin enerjisi yükseltilir.
+6. Optimizasyon algoritması (Adam vb.) ile model ağırlıkları (theta) güncellenir.
+7. Çıkarım (Inference) aşamasında yeni bir girdi geldiğinde, doğrudan enerji skoru okunur veya anomali/üretim için enerji gradyanı üzerinden optimizasyon çalıştırılır.
 
 ---
 

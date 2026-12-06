@@ -9,6 +9,7 @@ Produces atomically:
 
 from datetime import datetime
 from pathlib import Path
+import re
 from typing import Any, Optional
 
 from src.config import (
@@ -111,8 +112,13 @@ class ConceptGenerator:
         if guide.step_by_step_flow:
             lines.extend(["---", "", "## 🔄 Adım Adım Çalışma Akışı", ""])
             for idx, step in enumerate(guide.step_by_step_flow, 1):
-                clean_step = step.lstrip("0123456789.) -")
-                lines.append(f"{idx}. {clean_step}")
+                clean_step = re.sub(
+                    r"^\s*(?:Adım\s*\d+\s*[:.)-]?\s*|Step\s*\d+\s*[:.)-]?\s*|\d+[.)]\s*)",
+                    "",
+                    step,
+                    flags=re.IGNORECASE
+                ).strip()
+                lines.append(f"{idx}. {clean_step or step}")
             lines.append("")
 
         if guide.math_or_mechanics_intuition:
@@ -341,14 +347,45 @@ class ConceptGenerator:
         queue: list[dict[str, Any]],
         date_str: Optional[str] = None
     ) -> tuple[Path, Path]:
-        """Atomically writes docs/data/concepts.json and docs/data/glossary.json for GitHub Pages."""
+        """
+        Atomically writes:
+        - Lightweight index `docs/data/concepts.json` (fast initial load at 500+ guides)
+        - Full per-concept detail payloads `docs/data/concepts/<slug>.json` (lazy-loaded on click)
+        - `docs/data/glossary.json`
+        """
         updated_at = date_str or datetime.now().strftime("%Y-%m-%d")
+        detail_dir = self.docs_data_dir / "concepts"
+        detail_dir.mkdir(parents=True, exist_ok=True)
+
+        lightweight_concepts: list[dict[str, Any]] = []
+        for c in concepts:
+            if not isinstance(c, dict) or not c.get("slug"):
+                continue
+            slug = str(c["slug"]).strip()
+            # Write full detail JSON for lazy-loading in portal modal
+            write_json_atomic(detail_dir / f"{slug}.json", c)
+
+            lightweight_concepts.append({
+                "slug": slug,
+                "title": c.get("title", slug),
+                "short_name": c.get("short_name", c.get("title", slug)),
+                "category": c.get("category", "Model Mimarileri"),
+                "difficulty": c.get("difficulty", "Orta"),
+                "created_date": c.get("created_date", ""),
+                "source_type": c.get("source_type", "curriculum"),
+                "one_liner": c.get("one_liner", ""),
+                "is_masterclass": len(c.get("core_components") or []) > 0,
+                "related_concepts": c.get("related_concepts") or [],
+                "aliases": c.get("aliases") or [],
+                "quiz": c.get("quiz") or [],
+                "detail_url": f"data/concepts/{slug}.json"
+            })
 
         concepts_payload = {
             "updated_at": updated_at,
-            "total_concepts": len(concepts),
+            "total_concepts": len(lightweight_concepts),
             "categories": list(CONCEPT_CATEGORIES),
-            "concepts": concepts,
+            "concepts": lightweight_concepts,
             "queue_preview": [
                 {
                     "topic": q.get("topic", ""),
@@ -367,7 +404,10 @@ class ConceptGenerator:
 
         concepts_json = write_json_atomic(self.docs_data_dir / "concepts.json", concepts_payload)
         glossary_json = write_json_atomic(self.docs_data_dir / "glossary.json", glossary_payload)
-        logger.info(f"Synced GitHub Pages portal data ({len(concepts)} concepts, {len(glossary_terms)} terms).")
+        logger.info(
+            f"Synced GitHub Pages portal data ({len(lightweight_concepts)} lightweight + lazy detail files, "
+            f"{len(glossary_terms)} terms)."
+        )
         return concepts_json, glossary_json
 
     def sync_latest_radar_data(
