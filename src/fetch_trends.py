@@ -4,6 +4,7 @@ AI & Tech Daily Radar - CLI Entrypoint
 Autonomous data pipeline runner invoked by GitHub Actions and local developers.
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -18,9 +19,10 @@ from src.pipeline import RadarPipeline, PipelineExecutionError
 
 def main() -> None:
     """CLI execution entrypoint."""
+    custom_topic = (os.getenv("CUSTOM_TOPIC") or "").strip() or None
     try:
         pipeline = RadarPipeline()
-        result = pipeline.run(exit_on_critical_failure=True)
+        result = pipeline.run(exit_on_critical_failure=True, custom_topic=custom_topic)
         if not result.is_healthy:
             logger.warning(
                 f"Pipeline completed with warnings/degraded sources: {result.errors}"

@@ -3,15 +3,17 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Python-3.11%2B-blue?logo=python&logoColor=white" alt="Python 3.11+">
   <img src="https://img.shields.io/badge/Automation-GitHub_Actions-2088FF?logo=github-actions&logoColor=white" alt="GitHub Actions">
-  <img src="https://img.shields.io/badge/Tests-29%20Passed%20(Pytest)-brightgreen?logo=pytest&logoColor=white" alt="Pytest">
   <img src="https://img.shields.io/badge/Sources-4%20Channels%20%7C%2025%20Trends-orange" alt="4 Channels">
-  <img src="https://img.shields.io/badge/AI%20Summary-Gemini%20Flash%20TL%3BDR-8E44AD?logo=google&logoColor=white" alt="Gemini Flash">
+  <img src="https://img.shields.io/badge/AI%20Learning-Concept%20Engine%20v5.0-8E44AD?logo=google&logoColor=white" alt="AI Concept Engine">
   <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License MIT">
 </p>
 
 <p align="center">
-  <strong>Otonom ETL Veri Hattı &bull; 25 Maddelik Kapsamlı Teknoloji, Yazılım ve Yapay Zeka Trend Radarı</strong><br>
-  <em>HackerNews (10), GitHub Trending (5), Hugging Face (5) ve ArXiv (5) üzerindeki sinyalleri yakalar, gürültüyü akıllı NLP kurallarıyla eler ve Gemini Flash ile 3 maddelik yönetici brifingi üretir.</em>
+  <strong>Otonom ETL Veri Hattı &amp; AI Kavramlar Bilgi Bankası</strong><br>
+  <em>HackerNews (10), GitHub Trending (5), Hugging Face (5) ve ArXiv (5) sinyallerini yakalar; Gemini Flash ile günlük yönetici özeti, 1 derin AI mühendislik rehberi ve 2 Mini Sözlük terimi üretir.</em><br><br>
+  <a href="https://themuhammedguler.github.io/ai-tech-radar/"><strong>🌐 İnteraktif Öğrenme Portalını Aç</strong></a> &bull;
+  <a href="concepts/README.md"><strong>🧠 AI Kavramlar Ansiklopedisi</strong></a> &bull;
+  <a href="data/topic_queue.json"><strong>🧭 Öğrenme Kuyruğu</strong></a>
 </p>
 
 ---

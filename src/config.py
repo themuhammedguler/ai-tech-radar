@@ -10,6 +10,26 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 REPORTS_DIR = BASE_DIR / "reports"
 README_PATH = BASE_DIR / "README.md"
+DATA_DIR = BASE_DIR / "data"
+CONCEPTS_DIR = BASE_DIR / "concepts"
+DOCS_DIR = BASE_DIR / "docs"
+DOCS_DATA_DIR = DOCS_DIR / "data"
+CONCEPTS_INDEX_PATH = DATA_DIR / "concepts_index.json"
+TOPIC_QUEUE_PATH = DATA_DIR / "topic_queue.json"
+GLOSSARY_PATH = DATA_DIR / "glossary.json"
+
+# Portal & Knowledge Engine Settings (v5.0)
+GITHUB_PAGES_URL = "https://themuhammedguler.github.io/ai-tech-radar/"
+GLOSSARY_DAILY_COUNT = 2
+CONCEPT_CATEGORIES = [
+    "Model Mimarileri",
+    "Ajanlar & Harness",
+    "Protokoller & Araçlar",
+    "Inference & Sistem",
+    "Eğitim & Hizalama",
+    "Veri & RAG",
+    "Değerlendirme & Güvenlik"
+]
 
 # Network & HTTP Settings
 CONNECT_TIMEOUT = 5.0    # Seconds to establish connection

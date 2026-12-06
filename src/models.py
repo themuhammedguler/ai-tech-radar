@@ -110,6 +110,185 @@ class ExecutiveBriefing:
     disclaimer: str = ""
 
 
+@dataclass(frozen=True)
+class ComparisonRow:
+    """Comparison row contrasting a concept with an alternative approach."""
+    alternative: str
+    difference: str
+    when_to_choose: str
+
+
+@dataclass(frozen=True)
+class QuizQuestion:
+    """Self-test question and answer pair for active recall."""
+    question: str
+    answer: str
+
+
+@dataclass(frozen=True)
+class ConceptGuide:
+    """Structured practical engineering deep-dive guide for an AI/ML concept."""
+    slug: str
+    title: str
+    short_name: str
+    category: str
+    difficulty: str
+    created_date: str
+    source_type: str  # "custom" | "trend" | "curriculum"
+    source_context: str
+    one_liner: str
+    analogy: str
+    technical_explanation: str
+    why_it_matters: str
+    comparisons: list[ComparisonRow] = field(default_factory=list)
+    mermaid_diagram: str = ""
+    how_to_code_lang: str = "python"
+    how_to_code: str = ""
+    how_to_explanation: str = ""
+    real_world_uses: list[str] = field(default_factory=list)
+    when_not_to_use: list[str] = field(default_factory=list)
+    quiz: list[QuizQuestion] = field(default_factory=list)
+    related_concepts: list[str] = field(default_factory=list)
+    aliases: list[str] = field(default_factory=list)
+
+    def __post_init__(self):
+        if not self.slug or not self.slug.strip():
+            raise ValueError("ConceptGuide slug cannot be empty.")
+        if not self.title or not self.title.strip():
+            raise ValueError("ConceptGuide title cannot be empty.")
+        if not self.one_liner or not self.one_liner.strip():
+            raise ValueError("ConceptGuide one_liner cannot be empty.")
+
+    def to_dict(self) -> dict:
+        """Serializes ConceptGuide into a JSON-compatible dictionary."""
+        return {
+            "slug": self.slug,
+            "title": self.title,
+            "short_name": self.short_name,
+            "category": self.category,
+            "difficulty": self.difficulty,
+            "created_date": self.created_date,
+            "source_type": self.source_type,
+            "source_context": self.source_context,
+            "one_liner": self.one_liner,
+            "analogy": self.analogy,
+            "technical_explanation": self.technical_explanation,
+            "why_it_matters": self.why_it_matters,
+            "comparisons": [
+                {
+                    "alternative": c.alternative,
+                    "difference": c.difference,
+                    "when_to_choose": c.when_to_choose
+                }
+                for c in self.comparisons
+            ],
+            "mermaid_diagram": self.mermaid_diagram,
+            "how_to_code_lang": self.how_to_code_lang,
+            "how_to_code": self.how_to_code,
+            "how_to_explanation": self.how_to_explanation,
+            "real_world_uses": list(self.real_world_uses),
+            "when_not_to_use": list(self.when_not_to_use),
+            "quiz": [
+                {"question": q.question, "answer": q.answer}
+                for q in self.quiz
+            ],
+            "related_concepts": list(self.related_concepts),
+            "aliases": list(self.aliases)
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "ConceptGuide":
+        """Deserializes ConceptGuide from a dictionary."""
+        comparisons = [
+            ComparisonRow(
+                alternative=str(c.get("alternative", "")),
+                difference=str(c.get("difference", "")),
+                when_to_choose=str(c.get("when_to_choose", ""))
+            )
+            for c in (data.get("comparisons") or [])
+            if isinstance(c, dict)
+        ]
+        quiz = [
+            QuizQuestion(
+                question=str(q.get("question", "")),
+                answer=str(q.get("answer", ""))
+            )
+            for q in (data.get("quiz") or [])
+            if isinstance(q, dict)
+        ]
+        return cls(
+            slug=str(data.get("slug", "")).strip(),
+            title=str(data.get("title", "")).strip(),
+            short_name=str(data.get("short_name") or data.get("title") or "").strip(),
+            category=str(data.get("category", "Model Mimarileri")).strip(),
+            difficulty=str(data.get("difficulty", "Orta")).strip(),
+            created_date=str(data.get("created_date", datetime.now().strftime("%Y-%m-%d"))).strip(),
+            source_type=str(data.get("source_type", "curriculum")).strip(),
+            source_context=str(data.get("source_context", "")).strip(),
+            one_liner=str(data.get("one_liner", "")).strip(),
+            analogy=str(data.get("analogy", "")).strip(),
+            technical_explanation=str(data.get("technical_explanation", "")).strip(),
+            why_it_matters=str(data.get("why_it_matters", "")).strip(),
+            comparisons=comparisons,
+            mermaid_diagram=str(data.get("mermaid_diagram", "")).strip(),
+            how_to_code_lang=str(data.get("how_to_code_lang", "python")).strip() or "python",
+            how_to_code=str(data.get("how_to_code", "")).strip(),
+            how_to_explanation=str(data.get("how_to_explanation", "")).strip(),
+            real_world_uses=[str(x) for x in (data.get("real_world_uses") or [])],
+            when_not_to_use=[str(x) for x in (data.get("when_not_to_use") or [])],
+            quiz=quiz,
+            related_concepts=[str(x) for x in (data.get("related_concepts") or [])],
+            aliases=[str(x) for x in (data.get("aliases") or [])]
+        )
+
+
+@dataclass(frozen=True)
+class GlossaryTerm:
+    """Short 1-paragraph definition for a trending AI/tech term (Mini Sözlük)."""
+    term: str
+    slug: str
+    category: str
+    definition: str
+    example: str
+    date_str: str = field(default_factory=lambda: datetime.now().strftime("%Y-%m-%d"))
+
+    def __post_init__(self):
+        if not self.term or not self.term.strip():
+            raise ValueError("GlossaryTerm term cannot be empty.")
+        if not self.definition or not self.definition.strip():
+            raise ValueError("GlossaryTerm definition cannot be empty.")
+
+    def to_dict(self) -> dict:
+        return {
+            "term": self.term,
+            "slug": self.slug,
+            "category": self.category,
+            "definition": self.definition,
+            "example": self.example,
+            "date_str": self.date_str
+        }
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "GlossaryTerm":
+        return cls(
+            term=str(data.get("term", "")).strip(),
+            slug=str(data.get("slug", "")).strip(),
+            category=str(data.get("category", "Model Mimarileri")).strip(),
+            definition=str(data.get("definition", "")).strip(),
+            example=str(data.get("example", "")).strip(),
+            date_str=str(data.get("date_str", datetime.now().strftime("%Y-%m-%d"))).strip()
+        )
+
+
+@dataclass
+class LearningBundle:
+    """Daily learning payload containing 1 deep-dive concept guide and 2 quick glossary terms."""
+    concept: Optional[ConceptGuide] = None
+    glossary_terms: list[GlossaryTerm] = field(default_factory=list)
+    status: SourceStatus = SourceStatus.SKIPPED
+    concept_file: Optional[Path] = None
+
+
 @dataclass
 class PipelineReportResult:
     """Result payload returned by the master pipeline orchestrator."""
@@ -119,6 +298,7 @@ class PipelineReportResult:
     huggingface_items: list[HuggingFacePaperItem] = field(default_factory=list)
     arxiv_items: list[ArxivPaper] = field(default_factory=list)
     executive_briefing: Optional[ExecutiveBriefing] = None
+    learning_bundle: Optional[LearningBundle] = None
     hn_status: SourceStatus = SourceStatus.SUCCESS
     github_status: SourceStatus = SourceStatus.SUCCESS
     huggingface_status: SourceStatus = SourceStatus.SUCCESS

@@ -7,13 +7,14 @@ and rolling 7-day archive into README.md markers.
 from pathlib import Path
 import re
 
-from src.config import ARCHIVE_DISPLAY_DAYS, README_PATH, REPORTS_DIR
+from src.config import ARCHIVE_DISPLAY_DAYS, GITHUB_PAGES_URL, README_PATH, REPORTS_DIR
 from src.logging_config import logger
 from src.models import (
     ArxivPaper,
     ExecutiveBriefing,
     GithubRepoItem,
     HuggingFacePaperItem,
+    LearningBundle,
     SourceStatus,
     TrendItem
 )
@@ -51,7 +52,8 @@ class ReadmeUpdater:
         hn_status: SourceStatus = SourceStatus.SUCCESS,
         github_status: SourceStatus = SourceStatus.SUCCESS,
         hf_status: SourceStatus = SourceStatus.SUCCESS,
-        arxiv_status: SourceStatus = SourceStatus.SUCCESS
+        arxiv_status: SourceStatus = SourceStatus.SUCCESS,
+        learning_bundle: LearningBundle | None = None
     ) -> str:
         """Renders the markdown content between the marker tags."""
         total_count = len(hn_items) + len(github_items) + len(hf_items) + len(arxiv_items)
@@ -69,6 +71,23 @@ class ReadmeUpdater:
         else:
             briefing_lines.append("- *Yönetici özeti henüz oluşturulmadı.*")
         briefing_content = "\n".join(briefing_lines)
+
+        # 1.5 Daily AI Concept Deep Dive & Mini Glossary
+        learning_section = ""
+        if learning_bundle and (learning_bundle.concept or learning_bundle.glossary_terms):
+            learn_lines = ["\n#### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük"]
+            if learning_bundle.concept:
+                c = learning_bundle.concept
+                learn_lines.extend([
+                    f"> 📘 **[{c.title}](concepts/{c.slug}.md)** `{c.category}` · `{c.difficulty}`  ",
+                    f"> {c.one_liner}  ",
+                    f"> 👉 **[Tam Rehberi Oku](concepts/{c.slug}.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı]({GITHUB_PAGES_URL})"
+                ])
+            if learning_bundle.glossary_terms:
+                learn_lines.append("")
+                for term in learning_bundle.glossary_terms:
+                    learn_lines.append(f"- 📖 **{term.term}** (`{term.category}`): {term.definition}")
+            learning_section = "\n".join(learn_lines) + "\n"
 
         # 2. HackerNews (Top 5)
         if hn_items:
@@ -116,7 +135,7 @@ class ReadmeUpdater:
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
 {briefing_content}
-
+{learning_section}
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
@@ -145,7 +164,8 @@ class ReadmeUpdater:
         hn_status: SourceStatus = SourceStatus.SUCCESS,
         github_status: SourceStatus = SourceStatus.SUCCESS,
         hf_status: SourceStatus = SourceStatus.SUCCESS,
-        arxiv_status: SourceStatus = SourceStatus.SUCCESS
+        arxiv_status: SourceStatus = SourceStatus.SUCCESS,
+        learning_bundle: LearningBundle | None = None
     ) -> bool:
         """Replaces the content between markers in README.md."""
         if not self.readme_path.exists():
@@ -169,7 +189,8 @@ class ReadmeUpdater:
             hn_status=hn_status,
             github_status=github_status,
             hf_status=hf_status,
-            arxiv_status=arxiv_status
+            arxiv_status=arxiv_status,
+            learning_bundle=learning_bundle
         )
         # Use a callable replacement so re.sub never parses LaTeX/path backslashes (e.g. \in, \alpha, \u) as regex escapes
         updated_text = pattern.sub(lambda _: new_block, readme_text)

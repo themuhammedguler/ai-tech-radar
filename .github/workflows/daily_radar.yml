@@ -4,7 +4,21 @@ on:
   schedule:
     # Her gün UTC 06:00'da otomatik çalışır (TSİ 09:00)
     - cron: '0 6 * * *'
-  workflow_dispatch: # GitHub arayüzünden manuel tetikleme desteği
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Çalışma modu (full_daily: tüm radar + kavram | concept_only: sadece yeni kavram öğret)'
+        required: false
+        default: 'full_daily'
+        type: choice
+        options:
+          - full_daily
+          - concept_only
+      custom_topic:
+        description: 'Öğrenmek istediğin özel AI kavramı (boş bırakılırsa otomatik seçilir, örn: Energy-Based Models)'
+        required: false
+        default: ''
+        type: string
 
 permissions:
   contents: write
@@ -36,14 +50,29 @@ jobs:
         run: |
           python -m pytest -v
 
-      - name: 🚀 Veri Hattını Çalıştır (25 Trend + AI Sentezi)
+      - name: 🚀 Veri Hattını & Öğrenme Motorunu Çalıştır
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_MODE: ${{ inputs.mode || 'full_daily' }}
+          CUSTOM_TOPIC: ${{ inputs.custom_topic || '' }}
         run: |
-          python src/fetch_trends.py
+          if [ "$RUN_MODE" = "concept_only" ]; then
+            echo "🎯 Mod: On-Demand AI Kavram Öğretimi (custom_topic='$CUSTOM_TOPIC')"
+            if [ -n "$CUSTOM_TOPIC" ]; then
+              python src/learn.py "$CUSTOM_TOPIC"
+            else
+              python src/learn.py --from-queue
+            fi
+          else
+            echo "📊 Mod: Günlük 25 Trend Radarı + AI Kavram Öğrenme Motoru"
+            python src/fetch_trends.py
+          fi
 
       - name: 💾 Değişiklikleri Kaydet ve Push Et
+        env:
+          RUN_MODE: ${{ inputs.mode || 'full_daily' }}
+          CUSTOM_TOPIC: ${{ inputs.custom_topic || '' }}
         run: |
           git config --global user.name "themuhammedguler"
           git config --global user.email "themuhammedguler@gmail.com"
@@ -51,7 +80,12 @@ jobs:
           if git diff --staged --quiet; then
             echo "Herhangi bir değişiklik bulunamadı, commit adımı atlanıyor."
           else
-            git commit -m "📊 Daily AI & Tech Radar Update: $(date +'%Y-%m-%d')"
+            if [ "$RUN_MODE" = "concept_only" ]; then
+              LABEL="${CUSTOM_TOPIC:-Queue Concept}"
+              git commit -m "🧠 AI Concept Deep Dive: ${LABEL} ($(date +'%Y-%m-%d'))"
+            else
+              git commit -m "📊 Daily AI & Tech Radar Update: $(date +'%Y-%m-%d')"
+            fi
             git pull --rebase origin main || true
             git push origin main
           fi

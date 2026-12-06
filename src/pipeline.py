@@ -1,22 +1,25 @@
 """
-Pipeline Orchestrator for AI & Tech Daily Radar (v4.0).
+Pipeline Orchestrator for AI & Tech Daily Radar (v5.0).
 Coordinates multi-source data acquisition (HackerNews, GitHub Trending, Hugging Face, ArXiv),
-synthesizes AI Executive Briefings with Gemini Flash, and updates reports and README.
+synthesizes AI Executive Briefings with Gemini Flash, runs the Hybrid AI Concept Learning Engine
+(1 deep guide + 2 Mini Sözlük terms), updates reports, README, and GitHub Pages portal data.
 """
 
 from datetime import datetime
 import sys
-from pathlib import Path
 
 from src.collectors.arxiv import ArxivCollector
 from src.collectors.github_trending import GithubTrendingCollector
 from src.collectors.hackernews import HackerNewsCollector
 from src.collectors.huggingface import HuggingFaceCollector
+from src.generators.concept_generator import ConceptGenerator
 from src.generators.readme_updater import ReadmeUpdater
 from src.generators.report_generator import ReportGenerator
 from src.logging_config import logger
-from src.models import PipelineReportResult, SourceStatus
+from src.models import LearningBundle, PipelineReportResult, SourceStatus
 from src.processors.ai_summarizer import AiSummarizer
+from src.processors.concept_engine import ConceptEngine
+from src.processors.gemini_client import GeminiClient
 
 
 class PipelineExecutionError(Exception):
@@ -25,7 +28,7 @@ class PipelineExecutionError(Exception):
 
 
 class RadarPipeline:
-    """Master orchestrator for the 25-trend AI & Tech Daily Radar pipeline."""
+    """Master orchestrator for the 25-trend AI & Tech Daily Radar + Knowledge Engine pipeline."""
 
     def __init__(
         self,
@@ -34,27 +37,64 @@ class RadarPipeline:
         hf_collector: HuggingFaceCollector | None = None,
         arxiv_collector: ArxivCollector | None = None,
         ai_summarizer: AiSummarizer | None = None,
+        concept_engine: ConceptEngine | None = None,
+        concept_generator: ConceptGenerator | None = None,
         report_generator: ReportGenerator | None = None,
         readme_updater: ReadmeUpdater | None = None
     ):
+        shared_gemini = GeminiClient()
         self.hn_collector = hn_collector or HackerNewsCollector()
         self.github_collector = github_collector or GithubTrendingCollector()
         self.hf_collector = hf_collector or HuggingFaceCollector()
         self.arxiv_collector = arxiv_collector or ArxivCollector()
-        self.ai_summarizer = ai_summarizer or AiSummarizer()
+        self.ai_summarizer = ai_summarizer or AiSummarizer(client=shared_gemini)
+        self.concept_engine = concept_engine or ConceptEngine(gemini_client=shared_gemini)
+        self.concept_generator = concept_generator or ConceptGenerator()
         self.report_generator = report_generator or ReportGenerator()
         self.readme_updater = readme_updater or ReadmeUpdater()
 
-    def run(self, date_str: str | None = None, exit_on_critical_failure: bool = False) -> PipelineReportResult:
+    def run_concept_only(
+        self,
+        custom_topic: str | None = None,
+        date_str: str | None = None
+    ) -> LearningBundle:
         """
-        Executes end-to-end 25-trend radar data pipeline with AI executive synthesis.
+        Executes only the AI Concept Learning Engine ('Bunu Öğret' mode)
+        without querying daily news collectors.
+        """
+        today = date_str or datetime.now().strftime("%Y-%m-%d")
+        logger.info(
+            f"========== Starting On-Demand Concept Learning Mode: {today} "
+            f"(topic={custom_topic or 'auto-queue'}) =========="
+        )
+        bundle = self.concept_engine.run_learning_cycle(
+            date_str=today,
+            custom_topic=custom_topic,
+            include_glossary=False
+        )
+        if bundle.concept:
+            concept_path = self.concept_generator.publish_all(
+                index_data=self.concept_engine.load_index(),
+                glossary_terms=self.concept_engine.load_glossary(),
+                queue=self.concept_engine.load_queue(),
+                latest_guide=bundle.concept,
+                date_str=today
+            )
+            bundle.concept_file = concept_path
+            logger.info(f"On-demand concept '{bundle.concept.title}' published successfully.")
+        else:
+            logger.warning("On-demand concept learning produced no guide (check GEMINI_API_KEY or topic queue).")
+        return bundle
 
-        Args:
-            date_str: Target date (defaults to today YYYY-MM-DD).
-            exit_on_critical_failure: If True, calls sys.exit(1) on total pipeline failure.
-
-        Returns:
-            PipelineReportResult containing collected data, execution status, and paths.
+    def run(
+        self,
+        date_str: str | None = None,
+        exit_on_critical_failure: bool = False,
+        custom_topic: str | None = None
+    ) -> PipelineReportResult:
+        """
+        Executes end-to-end 25-trend radar data pipeline with AI executive synthesis
+        and Hybrid AI Concept Learning Engine.
         """
         today = date_str or datetime.now().strftime("%Y-%m-%d")
         logger.info(f"========== Starting AI & Tech Daily Radar Pipeline: {today} ==========")
@@ -125,6 +165,31 @@ class RadarPipeline:
             result.ai_summary_status = SourceStatus.FAILED
             result.errors.append(f"AI Summarizer Error: {e}")
 
+        # 6.5 Run Hybrid AI Concept Learning Engine (1 Deep Guide + 2 Mini Sözlük Terms — non-fatal!)
+        try:
+            learning_bundle = self.concept_engine.run_learning_cycle(
+                date_str=today,
+                hn_items=result.hn_items,
+                github_items=result.github_items,
+                hf_items=result.huggingface_items,
+                arxiv_items=result.arxiv_items,
+                custom_topic=custom_topic,
+                include_glossary=True
+            )
+            if learning_bundle.concept or learning_bundle.glossary_terms:
+                concept_path = self.concept_generator.publish_all(
+                    index_data=self.concept_engine.load_index(),
+                    glossary_terms=self.concept_engine.load_glossary(),
+                    queue=self.concept_engine.load_queue(),
+                    latest_guide=learning_bundle.concept,
+                    date_str=today
+                )
+                learning_bundle.concept_file = concept_path
+            result.learning_bundle = learning_bundle
+        except Exception as e:
+            logger.warning(f"AI Concept Learning Engine encountered a non-fatal error: {e}")
+            result.learning_bundle = LearningBundle(status=SourceStatus.FAILED)
+
         # 7. Generate Daily Report
         try:
             report_file = self.report_generator.write_report(
@@ -137,7 +202,8 @@ class RadarPipeline:
                 hn_status=result.hn_status,
                 github_status=result.github_status,
                 hf_status=result.huggingface_status,
-                arxiv_status=result.arxiv_status
+                arxiv_status=result.arxiv_status,
+                learning_bundle=result.learning_bundle
             )
             result.report_file = report_file
         except Exception as e:
@@ -160,7 +226,8 @@ class RadarPipeline:
                 hn_status=result.hn_status,
                 github_status=result.github_status,
                 hf_status=result.huggingface_status,
-                arxiv_status=result.arxiv_status
+                arxiv_status=result.arxiv_status,
+                learning_bundle=result.learning_bundle
             )
             result.readme_updated = readme_ok
         except Exception as e:

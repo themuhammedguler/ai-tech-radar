@@ -1,0 +1,116 @@
+{
+  "updated_at": "2026-12-06",
+  "total_concepts": 0,
+  "categories": [
+    "Model Mimarileri",
+    "Ajanlar & Harness",
+    "Protokoller & Araçlar",
+    "Inference & Sistem",
+    "Eğitim & Hizalama",
+    "Veri & RAG",
+    "Değerlendirme & Güvenlik"
+  ],
+  "concepts": [],
+  "queue_preview": [
+    {
+      "topic": "Energy-Based Models (EBM)",
+      "category": "Model Mimarileri",
+      "priority": "high"
+    },
+    {
+      "topic": "Model Context Protocol (MCP)",
+      "category": "Protokoller & Araçlar",
+      "priority": "high"
+    },
+    {
+      "topic": "AI Agent Harness",
+      "category": "Ajanlar & Harness",
+      "priority": "high"
+    },
+    {
+      "topic": "KV-Cache & PagedAttention",
+      "category": "Inference & Sistem",
+      "priority": "normal"
+    },
+    {
+      "topic": "Speculative Decoding",
+      "category": "Inference & Sistem",
+      "priority": "normal"
+    },
+    {
+      "topic": "State Space Models (SSM / Mamba)",
+      "category": "Model Mimarileri",
+      "priority": "normal"
+    },
+    {
+      "topic": "Mixture of Experts (MoE)",
+      "category": "Model Mimarileri",
+      "priority": "normal"
+    },
+    {
+      "topic": "Reinforcement Learning with Verifiable Rewards (RLVR)",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal"
+    },
+    {
+      "topic": "Eval Harness & LLM-as-a-Judge",
+      "category": "Değerlendirme & Güvenlik",
+      "priority": "normal"
+    },
+    {
+      "topic": "Structured Outputs & Constrained Decoding",
+      "category": "Protokoller & Araçlar",
+      "priority": "normal"
+    },
+    {
+      "topic": "Context Engineering & Agent Memory Architectures",
+      "category": "Ajanlar & Harness",
+      "priority": "normal"
+    },
+    {
+      "topic": "GraphRAG vs Vector RAG",
+      "category": "Veri & RAG",
+      "priority": "normal"
+    },
+    {
+      "topic": "LoRA & QLoRA Fine-Tuning",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal"
+    },
+    {
+      "topic": "Test-Time Compute Scaling",
+      "category": "Model Mimarileri",
+      "priority": "normal"
+    },
+    {
+      "topic": "Flow Matching vs Diffusion Models",
+      "category": "Model Mimarileri",
+      "priority": "normal"
+    },
+    {
+      "topic": "FlashAttention & IO-Aware Attention",
+      "category": "Inference & Sistem",
+      "priority": "normal"
+    },
+    {
+      "topic": "Model Quantization (AWQ, GPTQ, FP8, GGUF)",
+      "category": "Inference & Sistem",
+      "priority": "normal"
+    },
+    {
+      "topic": "Tool Calling & ReAct Pattern",
+      "category": "Ajanlar & Harness",
+      "priority": "normal"
+    },
+    {
+      "topic": "Multi-Agent Orchestration & Handoffs",
+      "category": "Ajanlar & Harness",
+      "priority": "normal"
+    },
+    {
+      "topic": "Prompt Caching & Prefix Sharing",
+      "category": "Inference & Sistem",
+      "priority": "normal"
+    }
+  ]
+}

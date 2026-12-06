@@ -16,6 +16,7 @@ from src.models import (
     ExecutiveBriefing,
     GithubRepoItem,
     HuggingFacePaperItem,
+    LearningBundle,
     SourceStatus,
     TrendItem
 )
@@ -39,13 +40,14 @@ class ReportGenerator:
         hn_status: SourceStatus = SourceStatus.SUCCESS,
         github_status: SourceStatus = SourceStatus.SUCCESS,
         hf_status: SourceStatus = SourceStatus.SUCCESS,
-        arxiv_status: SourceStatus = SourceStatus.SUCCESS
+        arxiv_status: SourceStatus = SourceStatus.SUCCESS,
+        learning_bundle: LearningBundle | None = None
     ) -> str:
         """Constructs markdown content string for a 25-trend daily report."""
         lines = [
             f"# AI & Tech Daily Radar — {date_str}",
             "",
-            f"> **Tarih:** {date_str} | **Kapsam:** 25 Seçkin Teknoloji Trendi + Yapay Zeka Özeti",
+            f"> **Tarih:** {date_str} | **Kapsam:** 25 Seçkin Teknoloji Trendi + Yapay Zeka Özeti + Günlük AI Kavramı",
             "",
             "---",
             "",
@@ -67,6 +69,28 @@ class ReportGenerator:
                 "> *Yapay zeka yönetici özeti oluşturulamadı.*",
                 ""
             ])
+
+        # Daily AI Learning Spotlight (Deep Dive + Mini Sözlük)
+        if learning_bundle and (learning_bundle.concept or learning_bundle.glossary_terms):
+            lines.extend([
+                "---",
+                "",
+                "## 🎓 Günün AI Kavramı & Mini Sözlük",
+                ""
+            ])
+            if learning_bundle.concept:
+                c = learning_bundle.concept
+                lines.extend([
+                    f"### 📘 Derin Rehber: [{c.title}](../concepts/{c.slug}.md) `{c.category}` · `{c.difficulty}`",
+                    f"> 💡 {c.one_liner}  ",
+                    f"> 👉 **[Tam Mühendislik Rehberini Oku (Analoji, Diyagram, Kod & Test)](../concepts/{c.slug}.md)**",
+                    ""
+                ])
+            if learning_bundle.glossary_terms:
+                lines.append("### 📖 Günün Mini Sözlüğü")
+                for term in learning_bundle.glossary_terms:
+                    lines.append(f"- **{term.term}** (`{term.category}`): {term.definition}")
+                lines.append("")
 
         # HackerNews Section
         lines.extend([
@@ -177,7 +201,8 @@ class ReportGenerator:
         hn_status: SourceStatus = SourceStatus.SUCCESS,
         github_status: SourceStatus = SourceStatus.SUCCESS,
         hf_status: SourceStatus = SourceStatus.SUCCESS,
-        arxiv_status: SourceStatus = SourceStatus.SUCCESS
+        arxiv_status: SourceStatus = SourceStatus.SUCCESS,
+        learning_bundle: LearningBundle | None = None
     ) -> Path:
         """Renders and writes daily report to disk, returning the Path."""
         content = self.generate_markdown(
@@ -190,7 +215,8 @@ class ReportGenerator:
             hn_status=hn_status,
             github_status=github_status,
             hf_status=hf_status,
-            arxiv_status=arxiv_status
+            arxiv_status=arxiv_status,
+            learning_bundle=learning_bundle
         )
         report_file = self.reports_dir / f"{date_str}.md"
         report_file.write_text(content, encoding="utf-8")
