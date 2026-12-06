@@ -17,37 +17,37 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-05`
+### ⚡ Son Güncelleme: `2026-12-06`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-05.md`)](reports/2026-12-05.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-06.md`)](reports/2026-12-06.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** OpenAI ve Claude gibi öncü yapay zeka sistemlerinin karmaşık bilimsel problemleri çözme, otonom keşifler yapma ve gerçek dünya simülasyonlarında şirket kurma kapasiteleri hızla test edilirken; yapay zeka güvenliği, entelektüel borç ve gelişmiş kriptografik saldırı yüzeyleri sektörün ana odak noktaları arasında yer alıyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde performans ve yapay zeka uyumluluğu ön plana çıkarak; yapay ajanlar için geliştirilen 1.2 MB boyutundaki saf Rust tabanlı Blender alternatifi (Forma) ve bare-metal seviyesinde çalışan UEFI Ring-0 yapay zeka işletim sistemleri (llm.asm) gibi yenilikçi araçlar yükseliş trendini sürdürüyor.
-- 🔬 **Yapay Zeka & Araştırma:** Güncel akademik çalışmalar ve Hugging Face popüler makaleleri; video difüzyon modellerinin eğitim maliyetlerini dramatik ölçüde düşüren (50 GPU saatin altında eğitim) bellek verimli mimarilere, araç kullanan ajanlar için durum bilgili çalışma zamanı korumalarına (Stateful Runtime Protection) ve otonom geometrik algı yeteneklerine odaklanıyor.
+- 🌐 **Sektör & Büyük Olaylar:** focused on open source / dev infra.
+- 🛠️ **Yazılım & Açık Kaynak:** Research/AI Models
+- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmalarında yeni modeller sunuldu.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Did AI rediscover a cryptographic attack NSA had known since 2015?](https://an.dywa.ng/ecc.html) | ⭐ 953 | 💬 639 | [Tartışma](https://news.ycombinator.com/item?id=50762585) |
-| `🤖 AI / ML` | [My OpenAI Dot made a discovery without me asking](https://echo.ls/dots-cwc/) | ⭐ 720 | 💬 357 | [Tartışma](https://news.ycombinator.com/item?id=50768834) |
-| `🤖 AI / ML` | [Intellectual Debt After Generative AI](https://www.noemamag.com/intellectual-debt-after-generative-ai/) | ⭐ 630 | 💬 420 | [Tartışma](https://news.ycombinator.com/item?id=50757517) |
-| `🤖 AI / ML` | [Claude still falls for old jailbreak exploits](https://spectrum.ieee.org/anthropic-ipo-security) | ⭐ 385 | 💬 227 | [Tartışma](https://news.ycombinator.com/item?id=50764475) |
-| `⚙️ Sistem & Altyapı` | [How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519](https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys) | ⭐ 319 | 💬 112 | [Tartışma](https://news.ycombinator.com/item?id=50767789) |
+| `🤖 AI / ML` | [Joint statement from Anthropic and OpenAI on recent advances in cryptography](https://www.anthropic.com/news/joint-statement-cryptography) | ⭐ 1172 | 💬 780 | [Tartışma](https://news.ycombinator.com/item?id=50775641) |
+| `🤖 AI / ML` | [Mistral Vibe: The coding agent for chonky codebases](https://mistral.ai/products/vibe/) | ⭐ 453 | 💬 152 | [Tartışma](https://news.ycombinator.com/item?id=50774578) |
+| `🤖 AI / ML` | [The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) | ⭐ 422 | 💬 138 | [Tartışma](https://news.ycombinator.com/item?id=50779419) |
+| `💻 Yazılım & Geliştirme` | [OpenSSH adds support for composite ML-DSA 87 / ECDSA p384](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94) | ⭐ 296 | 💬 82 | [Tartışma](https://news.ycombinator.com/item?id=50781297) |
+| `🤖 AI / ML` | [I gave Claude a $100 drone and some instructions](https://oleksgorpynich.com/blog/claude-drone) | ⭐ 269 | 💬 101 | [Tartışma](https://news.ycombinator.com/item?id=50778976) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**wrong-nebula/forma**](https://github.com/wrong-nebula/forma) | `Rust` | ⭐ 8,952 | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep mo... |
-| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 6,856 | Açıklama bulunamadı. |
-| [**alesha-pro/llm.asm**](https://github.com/alesha-pro/llm.asm) | `Assembly` | ⭐ 5,971 | Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runni... |
+| [**wrong-nebula/forma**](https://github.com/wrong-nebula/forma) | `Rust` | ⭐ 10,812 | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep mo... |
+| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,235 | Açıklama bulunamadı. |
+| [**alesha-pro/llm.asm**](https://github.com/alesha-pro/llm.asm) | `Assembly` | ⭐ 6,281 | Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runni... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[Agentic Geometric Perception](https://huggingface.co/papers/2612.06322)** `HuggingFace` *(🔺 76 oy · Seokju Cho, Chan Hee Song vb.)*
+- 🤗 **[Agentic Geometric Perception](https://huggingface.co/papers/2612.06322)** `HuggingFace` *(🔺 78 oy · Seokju Cho, Chan Hee Song vb.)*
   AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure.
 
-- 🤗 **[AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression](https://huggingface.co/papers/2612.05524)** `HuggingFace` *(🔺 48 oy · Yuchao Gu, Guian Fang vb.)*
+- 🤗 **[AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression](https://huggingface.co/papers/2612.05524)** `HuggingFace` *(🔺 49 oy · Yuchao Gu, Guian Fang vb.)*
   Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss.
 
 - 🤖 **[Agentic Geometric Perception](https://arxiv.org/abs/2612.06322v1)** `cs.CV` *(Yazarlar: Seokju Cho, Chan Hee Song, Abhishek Badki vb.)*
@@ -57,13 +57,13 @@
   *📅 Yayın: 2026-12-03* — Uses of the linear representation hypothesis (LRH) combine different, often implicit assumptions about what "linear" and "representation" mean, yielding hypotheses with distinct empirical claims. Building on prior work, we develop a framework that organizes these claims into seven categories and defines assessment criteria for each.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-06 Raporu](reports/2026-12-06.md)
 - [📅 2026-12-05 Raporu](reports/2026-12-05.md)
 - [📅 2026-12-04 Raporu](reports/2026-12-04.md)
 - [📅 2026-12-03 Raporu](reports/2026-12-03.md)
 - [📅 2026-12-02 Raporu](reports/2026-12-02.md)
 - [📅 2026-11-30 Raporu](reports/2026-11-30.md)
 - [📅 2026-11-29 Raporu](reports/2026-11-29.md)
-- [📅 2026-11-28 Raporu](reports/2026-11-28.md)
 <!-- LATEST_REPORT_END -->
 
 ---
