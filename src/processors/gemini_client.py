@@ -21,6 +21,7 @@ from src.logging_config import logger
 # Preferred text/JSON generation models in priority order (fast, reliable models first)
 PREFERRED_MODELS = [
     "gemini-3.5-flash",
+    "gemini-flash-lite-latest",
     "gemini-flash-latest",
     "gemini-3.8-flash",
     "gemini-3.8-flash-lite",
@@ -209,6 +210,10 @@ class GeminiClient:
                         continue
                     break
 
+                except requests.Timeout as e:
+                    # Do not burn 3x timeout on a stalled model — fail over immediately to next candidate
+                    logger.warning(f"Gemini API timed out on {model_name}; failing over immediately: {e}")
+                    break
                 except requests.RequestException as e:
                     logger.warning(f"Gemini API call failed on {model_name}: {e}")
                     if attempt < self.max_retries:
