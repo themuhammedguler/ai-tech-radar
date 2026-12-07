@@ -185,6 +185,12 @@
       "category": "Inference & Sistem",
       "priority": "normal",
       "added_by": "related:kv-cache-ve-pagedattention"
+    },
+    {
+      "topic": "KV-Cache Quantization",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:sparse-attention"
     }
   ]
 }

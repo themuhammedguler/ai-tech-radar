@@ -1,8 +1,44 @@
 {
-  "updated_at": "2026-12-06T18:25:42Z",
+  "updated_at": "2026-12-07T19:43:48Z",
   "uptime_30d_pct": 100.0,
-  "total_runs_recorded": 4,
+  "total_runs_recorded": 5,
   "runs": [
+    {
+      "timestamp": "2026-12-07T19:43:48Z",
+      "date": "2026-12-07",
+      "mode": "full_daily",
+      "overall_status": "HEALTHY",
+      "duration_sec": 36.77,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "sources": {
+        "hackernews": {
+          "status": "SUCCESS",
+          "count": 10
+        },
+        "github": {
+          "status": "SUCCESS",
+          "count": 5
+        },
+        "huggingface": {
+          "status": "SUCCESS",
+          "count": 5
+        },
+        "arxiv": {
+          "status": "SUCCESS",
+          "count": 5
+        },
+        "briefing": {
+          "status": "SUCCESS",
+          "count": 1
+        },
+        "concept_engine": {
+          "status": "SUCCESS",
+          "count": 2
+        }
+      },
+      "errors": [],
+      "note": "Sparse Attention (MiniMax Sparse Attention 2)"
+    },
     {
       "timestamp": "2026-12-06T18:25:42Z",
       "date": "2026-12-06",

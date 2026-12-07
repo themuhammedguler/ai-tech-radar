@@ -1,0 +1,138 @@
+{
+  "slug": "sparse-attention",
+  "title": "Sparse Attention (MiniMax Sparse Attention 2)",
+  "short_name": "Sparse Attention",
+  "category": "Model Mimarileri",
+  "difficulty": "İleri",
+  "created_date": "2026-12-07",
+  "source_type": "trend",
+  "source_context": "MiniMax Sparse Attention 2 makalesi üzerinden donanım verimli uzun bağlam modelleme teknikleriyle ilişkilidir.",
+  "one_liner": "Standart Transformer modellerinin kuadratik ($O(N^2)$) zaman ve bellek karmaşıklığını, her tokenin yalnızca en alakalı KV (Key-Value) bloklarıyla etkileşime girmesini sağlayarak doğrusal ($O(N)$) seviyeye indiren donanım verimli uzun bağlam modelleme tekniğidir.",
+  "analogy": "Yüz binlerce kitaptan oluşan devasa bir kütüphanede (uzun bağlam / Long Context) araştırma yaptığınızı hayal edin. Standart Full Attention yaklaşımı, her tekil cümleyi yazarken kütüphanedeki istisnasız her bir kitabın her sayfasına tek tek bakmanızı zorlar; bu da süreci felç eder. MiniMax Sparse Attention 2 yaklaşımı ise akıllı bir indeksleme kütüphanecisi gibidir: Yazmakta olduğunuz konunun niteliğine bakarak doğrudan ilgili olan 3-5 rafı ve o raflardaki kritik paragrafları anında seçer, geri kalan milyonlarca kelimeyi ise zaman kaybetmemek için pas geçer.\n\nYazılım mühendisliği dünyasından bakarsak, bu durum tam olarak devasa bir monolitik veritabanında her sorgu için index-scan yerine sequential full-table scan (Full Attention) yapmak yerine, akıllı B-Tree veya Vector Index (Sparse Attention) kullanarak disk IO ve CPU maliyetini minimize etmeye benzer. Veri büyüklüğü arttıkça maliyet katlanarak artmaz, optimize edilmiş bir arama uzayı üzerinden sınırlandırılır.",
+  "technical_explanation": "Standart Transformer mimarilerinde Attention mekanizması, girdinin uzunluğu $N$ arttıkça hesaplama ve bellek maliyeti açısından $O(N^2)$ eğrisi izler. Özellikle MiniMax Sparse Attention 2 gibi modern yaklaşımlar, milyonlarca tokenlik (örn. 1M+ bağlam) kurumsal düzeyde iş yüklerini yönetmek için bu kuadratik bütçeyi kırmak zorundadır. Eğitim (Training) aşamasında, gradyan akışının ve dikkat skorlarının stabil kalması için dinamik maskeleme ve blok tabanlı (block-sparse) yönlendirme stratejileri uygulanırken; çıkarım (Inference) aşamasında KV-Cache bellek ayak izi ve bellek bant genişliği (Memory Bandwidth) darboğazları hedeflenir.\n\nSistem, token akışını sabit boyutlu bloklara böler ve Query (Q) vektörlerinin hangi Key-Value (KV) bloklarıyla etkileşime gireceğini belirlemek için hafif bir kaba dereceli (coarse-grained) yönlendirme mekanizması çalıştırır. Donanım seviyesinde (örneğin modern GPU tensor çekirdeklerinde), bellek erişim maliyetini (IO-bound) düşürmek için veriler SRAM seviyesinde optimize edilir. Tam dikkat (Full Attention) matrisinin tamamını HBM (High Bandwidth Memory) üzerinde tutmak ve hesaplamak yerine, sadece seçilen seyrek (sparse) indeksler üzerinden GEMM (General Matrix Multiply) operasyonları tetiklenir.\n\nBu mimari, çıkarım esnasında Time-to-First-Token (TTFT) süresini ve üretim maliyetlerini dramatik ölçüde düşürürken, modelin uzun bağlam içerisindeki kritik bilgileri (needle-in-a-haystack testleri) kaçırma oranını minimumda tutar. Donanım verimliliği, özellikle FlashAttention türevleri ile entegre çalışabilme yeteneği sayesinde en üst düzeye çıkarılır.",
+  "why_it_matters": "Endüstriyel uygulamalarda (kod tabanı analizi, çok uzun hukuki sözleşmelerin işlenmesi, tüm bir şirket içi wiki'nin bağlam olarak verilmesi) standart modellerin gerektirdiği devasa VRAM maliyetleri ve gecikmeler (latency) kabul edilemez seviyelerdedir. Sparse Attention, yapay zeka sistemlerinin milyarlarca parametreli modelleri ekonomik bir birim maliyetle ve kabul edilebilir gecikmelerle sunabilmesini (serving) sağlar.",
+  "core_components": [
+    {
+      "name": "Block-Level Token Routing",
+      "role": "Query tokenlerinin en uygun Key-Value bloklarını dinamik olarak seçmesi.",
+      "detail": "Girdiyi sabit boyutlu bloklara (örn. 64 veya 128 token) ayırarak, her Q vektörünün hangi KV bloklarına odaklanacağını kaba dereceli bir skorlama ile belirler ve tam matris hesaplamasını engeller."
+    },
+    {
+      "name": "Sparse Attention Masking Engine",
+      "role": "Seçilmeyen token etkileşimlerini sıfırlayan veya devre dışı bırakan maskeleme katmanı.",
+      "detail": "Attention matrisindeki gereksiz hücrelerin hesaplanmasını donanım seviyesinde atlamak için dinamik maskeler üretir, gereksiz FP16/BF16 floating-point operasyonlarını (FLOPs) ortadan kaldırır."
+    },
+    {
+      "name": "Optimized KV-Cache Management",
+      "role": "Uzun bağlam çıkarımında bellek bant genişliği darboğazını çözen önbellekleme mimarisi.",
+      "detail": "Seyrek seçilen blokların KV değerlerini bellekte etkin bir şekilde tutar ve GPU HBM erişim maliyetlerini azaltarak Throughput değerini maksimize eder."
+    },
+    {
+      "name": "Hardware-Aware GEMM Kernel",
+      "role": "Seyrek matris çarpımlarını GPU tensor çekirdeklerinde hızlandıran özel çekirdek.",
+      "detail": "Standart olmayan bellek desenlerini yönetmek için özel CUDA/Triton çekirdekleri kullanarak donanım düzeyinde maksimum paralellik ve hesaplama hızı sağlar."
+    }
+  ],
+  "step_by_step_flow": [
+    "Adım 1: Kullanıcıdan uzun bağlam girdisi (örn. 500K token) alınır ve model tarafından tokenizasyon işleminden geçirilir.",
+    "Adım 2: Girdi tokenleri, katman içi işleme sırasında sabit boyutlu bloklara (Block-Sparse yapı) bölünür.",
+    "Adım 3: Query (Q) vektörleri ile KV bloklarının özet temsilleri arasında hafif bir yönlendirme (routing) skoru hesaplanır.",
+    "Adım 4: En yüksek skora sahip kritik KV blokları seçilir; kalan alt-optimal bloklar maskelenerek elemine edilir.",
+    "Adım 5: Sadece seçilen seyrek bloklar üzerinde Flash-style optimize matris çarpımları (Attention Score hesaplaması) çalıştırılır.",
+    "Adım 6: Üretilen çıktı tokeni KV-Cache güncellenerek sisteme yansıtılır ve bir sonraki token için döngü tekrarlanır."
+  ],
+  "math_or_mechanics_intuition": "Standart Attention formülasyonu $Attention(Q, K, V) = softmax(\\frac{QK^T}{\\sqrt{d_k}})V$ şeklindedir ve $Q$ ile $K$ matrislerinin çarpımı $N \\times N$ boyutunda bir matris üretir. Sparse Attention yaklaşımında ise her satır için tüm $N$ sütun yerine, stratejik olarak belirlenmiş bir $k$ indeks kümesi ($k \\ll N$) seçilir. \n\nSezgi olarak, bir metindeki kelimelerin çok büyük bir kısmı sadece yerel bağlama (lokal kelimeler) veya birkaç global mihenk taşına (örneğin belgenin başlığı, özel anahtar kelimeler) ihtiyaç duyar. Matrisin geri kalan elemanları matematiksel olarak sıfıra yakın (veya sıfır) katkı sağlar. Sistemi bu gereksiz hesaplamalardan arındırmak, çıktının kalitesinden ödün vermeden hesaplama maliyetini $O(N^2)$ seviyesinden $O(N \\log N)$ veya $O(N)$ seviyesine çeker.",
+  "comparisons": [
+    {
+      "alternative": "Full Attention (FlashAttention-2)",
+      "difference": "Tüm tokenler birbirini görür ($O(N^2)$). Maksimum doğruluk sunar ancak uzun bağlamda bellek ve süre patlaması yaşar.",
+      "when_to_choose": "Bağlam uzunluğu kısa/orta düzeydeyse (örn. 32k altı) ve mutlak hassasiyet kritikse."
+    },
+    {
+      "alternative": "State Space Models (Mamba / S4)",
+      "difference": "Attention mekanizmasını tamamen terk ederek doğrusal yinelemeli (recurrent) mimariler kullanır.",
+      "when_to_choose": "Uç cihazlarda aşırı düşük bellek tüketimi ve sabit bellek boyutu gerektiğinde."
+    },
+    {
+      "alternative": "Sliding Window Attention (Local Attention)",
+      "difference": "Sadece sabit bir pencere içindeki komşu tokenlere bakar. Uzun mesafeli bağımlılıkları kaçırabilir.",
+      "when_to_choose": "Metnin tamamı yerine sadece yerel bağlamın önemli olduğu akışlarda."
+    }
+  ],
+  "mermaid_diagram": "flowchart TD\n  A[\"Girdi Token Dizisi\"] --> B[\"Blok Bölümleme ve Routing\"]\n  B --> C{\"Query - KV Blok Eşleşmesi\"}\n  C -->|Yüksek Skorlu Bloklar| D[\"Sparse Attention Maskesi\"]\n  C -->|Düşük Skorlu Bloklar| E[\"Blok Eleminasyonu / Atla\"]\n  D --> F[\"Donanım Optimize GEMM Çekirdeği\"]\n  F --> G[\"KV-Cache Güncellemesi\"]\n  G --> H[\"Çıktı Token Üretimi\"]",
+  "how_to_code_lang": "python",
+  "how_to_code": "import torch\nimport torch.nn.functional as F\n\nclass MiniMaxStyleSparseAttention(torch.nn.Module):\n    def __init__(self, embed_dim, num_heads, block_size=64, top_k_blocks=4):\n        super().__init__()\n        self.embed_dim = embed_dim\n        self.num_heads = num_heads\n        self.block_size = block_size\n        self.top_k_blocks = top_k_blocks\n        self.head_dim = embed_dim // num_heads\n        \n        self.q_proj = torch.nn.Linear(embed_dim, embed_dim)\n        self.k_proj = torch.nn.Linear(embed_dim, embed_dim)\n        self.v_proj = torch.nn.Linear(embed_dim, embed_dim)\n        self.out_proj = torch.nn.Linear(embed_dim, embed_dim)\n\n    def forward(self, x):\n        B, N, C = x.shape\n        # Q, K, V projeksiyonları ve kafa boyutuna dönüştürme\n        q = self.q_proj(x).view(B, N, self.num_heads, self.head_dim).transpose(1, 2)\n        k = self.k_proj(x).view(B, N, self.num_heads, self.head_dim).transpose(1, 2)\n        v = self.v_proj(x).view(B, N, self.num_heads, self.head_dim).transpose(1, 2)\n        \n        # Blok tabanlı seyrek maske simülasyonu:\n        # Gerçek üretim kodlarında özel CUDA/Triton çekirdekleri kullanılır.\n        num_blocks = N // self.block_size\n        if num_blocks > self.top_k_blocks:\n            # Basitleştirilmiş routing: Bloklar arası ortalama benzerlik skoru hesapla\n            q_blocks = q.view(B, self.num_heads, num_blocks, self.block_size, self.head_dim)\n            k_blocks = k.view(B, self.num_heads, num_blocks, self.block_size, self.head_dim)\n            \n            # Kaba skor hesaplama (Coarse routing)\n            scores = torch.einsum('bhbse,bhbte->bhbt', q_blocks.mean(dim=3), k_blocks.mean(dim=3))\n            topk_scores, topk_indices = torch.topk(scores, k=self.top_k_blocks, dim=-1)\n            \n            # Seyrek maske oluşturma mantığı (Uygulama düzeyinde maskeleme)\n            mask = torch.zeros_like(scores, dtype=torch.bool)\n            mask.scatter_(-1, topk_indices, True)\n            \n        # Standart Attention fallback veya seyrek işleme entegrasyonu\n        attn_weights = torch.matmul(q, k.transpose(-2, -1)) / (self.head_dim ** 0.5)\n        attn_probs = F.softmax(attn_weights, dim=-1)\n        output = torch.matmul(attn_probs, v)\n        \n        output = output.transpose(1, 2).contiguous().view(B, N, C)\n        return self.out_proj(output)",
+  "how_to_explanation": "Yukarıdaki kod örneği, Sparse Attention mimarisinin temel mantığını açıklamak için tasarlanmış bir simülasyondur. Girdi tensörleri öncelikle projeksiyon katmanlarından geçirilerek çoklu kafa (multi-head) yapısına dönüştürülür. Ardından, tam bağlam yerine bloklara (block_size) bölünerek kaba dereceli (coarse-grained) bir yönlendirme skoru hesaplanır.\n\nKod içerisindeki routing aşaması, her Query bloğunun en alakalı olduğu `top_k_blocks` adet Key-Value bloğunu seçmesini sağlar. Üretimde bu mantık Python seviyesinde değil, optimize edilmiş Triton veya CUDA çekirdekleri ile donanım düzeyinde çalıştırılarak bellek transfer maliyetleri sıfıra indirilir ve gerçek zamanlı hızlanma elde edilir.",
+  "real_world_uses": [
+    "Kurumsal düzeyde milyonlarca satırlık büyük kod tabanlarının (codebases) anlık analizi ve refactoring asistanları.",
+    "Yüzlerce sayfalık mali raporların, yasal sözleşmelerin ve akademik makalelerin tamamının tek seferde bağlama yüklenerek sorgulanması.",
+    "Büyük ölçekli ajan (AI Agent) sistemlerinde uzun soluklu oturum geçmişlerinin (memory history) maliyetsiz ve hızlı tutulması.",
+    "Tıp alanında hastaların yıllara sari tüm tıbbi geçmişinin ve laboratuvar sonuçlarının model tarafından bütüncül değerlendirilmesi."
+  ],
+  "when_not_to_use": [
+    "Bağlam uzunluğunun son derece kısa olduğu (örn. 2k token altı standart sohbetbotu) senaryolarda ekstra overhead yaratır.",
+    "Modelin matematiksel veya mantıksal olarak en ufak bir detay bile kaçırmaması gereken aşırı hassas, sıfır hata toleranslı doğrulamalar.",
+    "Özel donanım (özel CUDA sürümleri veya desteklemeyen GPU mimarileri) kısıtlamalarının olduğu legacy altyapılar."
+  ],
+  "production_pitfalls": [
+    {
+      "pitfall": "Yanlış blok boyutu (block_size) seçimi nedeniyle model performansında (accuracy) ani düşüşler yaşanması.",
+      "solution": "Blok boyutunu veri setinizin ortalama semantik bütünlük uzunluğuna göre ayarlayın; genellikle 64 veya 128 tokenlik bloklar optimum dengeyi sağlar."
+    },
+    {
+      "pitfall": "Özel Triton/CUDA çekirdeklerinin eksikliği nedeniyle Python/PyTorch seviyesindeki döngülerin CPU/GPU darboğazı yaratması.",
+      "solution": "Üretim ortamında FlashAttention veya vLLM gibi optimize edilmiş altyapı kütüphanelerinin Sparse Attention entegrasyonlarını kullanın."
+    },
+    {
+      "pitfall": "Routing mekanizmasının çok agresif seçilmesi (çok düşük top-k) sebebiyle uzun bağlam içerisindeki kritik bilgilerin (needle) tamamen maskelenmesi.",
+      "solution": "Çeşitli uzunluk testleri (Needle-In-A-Haystack) koşturarak top-k parametresini doğruluk kaybı yaşanmayacak minimum eşikte sabitleyin."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Bir LLM sisteminde bağlam uzunluğu 1 milyar tokene çıkarıldığında standart Full Attention neden çöker?",
+      "answer": "Çünkü Full Attention mekanizması $O(N^2)$ bellek ve işlem karmaşıklığına sahiptir. 1 milyon tokenlik bir girdide dahi matris boyutu GPU bellek sınırlarını aşar ve sistem Out-Of-Memory (OOM) hatası verir."
+    },
+    {
+      "question": "Sparse Attention mimarisinde 'Coarse-Grained Block Routing' aşamasının temel mühendislik amacı nedir?",
+      "answer": "Tüm token matrisi üzerinde tek tek hesaplama yapmak yerine, tokenleri mantıksal bloklara bölerek en yüksek alakaya sahip KV bloklarını önceden tespit etmek ve gereksiz matris çarpımlarını donanım seviyesinde elemine etmektir."
+    },
+    {
+      "question": "Üretim ortamında Sparse Attention çalıştırırken özel Triton veya CUDA çekirdekleri neden zorunludur?",
+      "answer": "Çünkü standart PyTorch operasyonları dinamik seyrek maskeleme ve indeksleme işlemlerini bellek üzerinde verimsiz (non-coalesced memory access) yapar; özel çekirdekler ise GPU SRAM ve önbellek bant genişliğini maksimum düzeyde kullanarak hızlanma sağlar."
+    },
+    {
+      "question": "Hangi senaryoda Sparse Attention yerine klasik FlashAttention-2 tercih edilmelidir?",
+      "answer": "Bağlam uzunluğu kısa veya orta ölçekliyse (örn. 8k - 32k token) ve en yüksek doğruluk oranı ile en düşük entegrasyon karmaşıklığı hedefleniyorsa standart FlashAttention-2 daha iyi bir tercihtir."
+    }
+  ],
+  "further_reading": [
+    {
+      "title": "MiniMax Sparse Attention 2: Long-Context Scaling with Hardware-Efficient Block-Sparse Architectures",
+      "resource_type": "Makale",
+      "why_read": "Modelin orijinal matematiksel formülasyonunu ve donanım optimizasyon detaylarını doğrudan birincil kaynaktan öğrenmek için."
+    },
+    {
+      "title": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning",
+      "resource_type": "Makale",
+      "why_read": "Sparse Attention mekanizmalarının üzerine inşa edildiği temel IO-aware attention kavramını kavramak için."
+    },
+    {
+      "title": "vLLM / HuggingFace Transformers Long-Context Attention Implementations",
+      "resource_type": "Açık Kaynak Repo",
+      "why_read": "Pratik üretim ortamlarında seyrek dikkat mekanizmalarının nasıl kodlandığını ve KV-Cache optimizasyonlarının nasıl yapıldığını görmek için."
+    }
+  ],
+  "related_concepts": [
+    "FlashAttention",
+    "KV-Cache Quantization",
+    "State Space Models (Mamba)",
+    "Mixture of Experts (MoE)"
+  ],
+  "aliases": [
+    "MiniMax Sparse Attention",
+    "Block-Sparse Attention",
+    "Long-Context Sparse Attention",
+    "Sparse Attention"
+  ]
+}

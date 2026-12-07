@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06",
-  "total_concepts": 4,
+  "updated_at": "2026-12-07",
+  "total_concepts": 5,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "sparse-attention",
+      "title": "Sparse Attention (MiniMax Sparse Attention 2)",
+      "short_name": "Sparse Attention",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-07",
+      "source_type": "trend",
+      "one_liner": "Standart Transformer modellerinin kuadratik ($O(N^2)$) zaman ve bellek karmaşıklığını, her tokenin yalnızca en alakalı KV (Key-Value) bloklarıyla etkileşime girmesini sağlayarak doğrusal ($O(N)$) seviyeye indiren donanım verimli uzun bağlam modelleme tekniğidir.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "FlashAttention",
+        "KV-Cache Quantization",
+        "State Space Models (Mamba)",
+        "Mixture of Experts (MoE)"
+      ],
+      "aliases": [
+        "MiniMax Sparse Attention",
+        "Block-Sparse Attention",
+        "Long-Context Sparse Attention",
+        "Sparse Attention"
+      ],
+      "quiz": [
+        {
+          "question": "Bir LLM sisteminde bağlam uzunluğu 1 milyar tokene çıkarıldığında standart Full Attention neden çöker?",
+          "answer": "Çünkü Full Attention mekanizması $O(N^2)$ bellek ve işlem karmaşıklığına sahiptir. 1 milyon tokenlik bir girdide dahi matris boyutu GPU bellek sınırlarını aşar ve sistem Out-Of-Memory (OOM) hatası verir."
+        },
+        {
+          "question": "Sparse Attention mimarisinde 'Coarse-Grained Block Routing' aşamasının temel mühendislik amacı nedir?",
+          "answer": "Tüm token matrisi üzerinde tek tek hesaplama yapmak yerine, tokenleri mantıksal bloklara bölerek en yüksek alakaya sahip KV bloklarını önceden tespit etmek ve gereksiz matris çarpımlarını donanım seviyesinde elemine etmektir."
+        },
+        {
+          "question": "Üretim ortamında Sparse Attention çalıştırırken özel Triton veya CUDA çekirdekleri neden zorunludur?",
+          "answer": "Çünkü standart PyTorch operasyonları dinamik seyrek maskeleme ve indeksleme işlemlerini bellek üzerinde verimsiz (non-coalesced memory access) yapar; özel çekirdekler ise GPU SRAM ve önbellek bant genişliğini maksimum düzeyde kullanarak hızlanma sağlar."
+        },
+        {
+          "question": "Hangi senaryoda Sparse Attention yerine klasik FlashAttention-2 tercih edilmelidir?",
+          "answer": "Bağlam uzunluğu kısa veya orta ölçekliyse (örn. 8k - 32k token) ve en yüksek doğruluk oranı ile en düşük entegrasyon karmaşıklığı hedefleniyorsa standart FlashAttention-2 daha iyi bir tercihtir."
+        }
+      ],
+      "detail_url": "data/concepts/sparse-attention.json"
+    },
     {
       "slug": "kv-cache-ve-pagedattention",
       "title": "KV-Cache ve PagedAttention",

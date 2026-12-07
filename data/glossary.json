@@ -1,6 +1,14 @@
 {
   "terms": [
     {
+      "term": "World Action Models",
+      "slug": "world-action-models",
+      "category": "Model Mimarileri",
+      "definition": "Yapay zeka ajanlarının fiziksel veya dijital bir ortamda gerçekleştirdikleri eylemlerin sonuçlarını ve gelecekteki durumlarını tahmin edebilen üretken dünya modelleridir. Bu modeller, ajana bir sonraki adımda ne olacağını simüle etme yeteneği vererek daha akıllı planlama ve karar alma süreçleri sunar.",
+      "example": "AOPSI gibi yaklaşımlar, bu tür dünya eylem modellerini kendi kendine iyileştirme mekanizmalarıyla birleştirerek ajanların başarı oranını artırır.",
+      "date_str": "2026-12-07"
+    },
+    {
       "term": "ML-DSA",
       "slug": "ml-dsa",
       "category": "Protokoller & Araçlar",

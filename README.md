@@ -19,61 +19,60 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-06`
+### ⚡ Son Güncelleme: `2026-12-07`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-06.md`)](reports/2026-12-06.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-07.md`)](reports/2026-12-07.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** OpenAI’ın gelir tahminleme metodolojilerine yönelik soru işaretleri ve Tencent’in açık ağırlıklı modellerle ulaştığı matematiksel başarılar sektörde yankı bulurken, OpenSSH’ın kuantum sonrası şifreleme desteği eklemesi kurumsal altyapı güvenliğinde kritik bir dönüm noktasını işaret ediyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Rust ile sıfırdan geliştirilen 1.2 MB boyutundaki gömülü 3D modelleme motoru Forma ve oyun motorlarıyla entegre çalışan kodlama araçları, yazılım geliştirme ekosisteminin doğrudan otonom yapay zeka ajanlarının ihtiyaçlarına göre yeniden inşa edildiğini gösteriyor.
-- 🔬 **Yapay Zeka & Araştırma:** Yeni nesil araştırmalar video difüzyon ve dünya modellerinin eğitim maliyetlerini 50 GPU saatinin altına indiren verimli damıtma tekniklerine odaklanırken; geometrik algı ve çalışma zamanı güvenlik kalkanlarıyla donatılmış fiziksel dünyaya uyumlu (embodied) ajan mimarileri öne çıkıyor.
+- 🌐 **Sektör & Büyük Olaylar:** DoorDash'te yaşanan 274 milyon hesaplık devasa veri sızıntısı ve TeamViewer istemcilerindeki kritik güvenlik açığı zinciri, kurumsal ekosistemlerde tedarikçi risk yönetiminin ve siber güvenlik denetimlerinin aciliyetini bir kez daha gözler önüne serdi.
+- 🛠️ **Yazılım & Açık Kaynak:** Yapay zeka ajanlarının 3D modelleme süreçlerine entegrasyonunu sağlayan 1.2 MB boyutundaki saf Rust tabanlı headless Blender projesi (`sculta`) ve tarayıcı içinde WebAssembly ile çalışan Android 17 gibi yenilikçi altyapı araçları geliştirici ekosisteminde öne çıkıyor.
+- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka modellerinin gerçekçi şirket ortamlarında iş arkadaşı olarak performansını ölçen ORGWorld ve donanım verimli uzun bağlam modellemesi sunan MiniMax Sparse Attention 2 gibi çalışmalar, yapay zeka ajanlarının iş birliği ve dünya modelleme yeteneklerini hızla geliştiriyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Energy-Based Models (EBM)](concepts/energy-based-models.md)** `Model Mimarileri` · `İleri`  
-> Energy-Based Models, olası her yapılandırmaya veya çıktısına olasılık dağılımı yerine bir 'enerji skoru' atayarak karmaşık veri dağılımlarını modelleyen esnek bir makine öğrenimi mimarisidir.  
-> 👉 **[Tam Rehberi Oku](concepts/energy-based-models.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[Sparse Attention (MiniMax Sparse Attention 2)](concepts/sparse-attention.md)** `Model Mimarileri` · `İleri`  
+> Standart Transformer modellerinin kuadratik ($O(N^2)$) zaman ve bellek karmaşıklığını, her tokenin yalnızca en alakalı KV (Key-Value) bloklarıyla etkileşime girmesini sağlayarak doğrusal ($O(N)$) seviyeye indiren donanım verimli uzun bağlam modelleme tekniğidir.  
+> 👉 **[Tam Rehberi Oku](concepts/sparse-attention.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **ML-DSA** (`Protokoller & Araçlar`): Kuşaklararası kriptografik tehditlere karşı tasarlanmış, kuantum bilgisayarlara dayanıklı post-kuantum dijital imza algoritması standardıdır. OpenSSH gibi kritik sistemlere entegre edilerek geleceğin güvenli haberleşme altyapısını bugünden kurmayı amaçlar.
-- 📖 **Video Diffusion World Models** (`Model Mimarileri`): Fiziksel dünyanın kurallarını, nesne etkileşimlerini ve dinamiklerini video verileri üzerinden öğrenerek simüle eden üretken yapay zeka modelleridir. Bu modeller, ajanların çevrelerini anlaması ve gelecekteki durumları tahmin etmesi için bir dünya simülatörü görevi görür.
+- 📖 **World Action Models** (`Model Mimarileri`): Yapay zeka ajanlarının fiziksel veya dijital bir ortamda gerçekleştirdikleri eylemlerin sonuçlarını ve gelecekteki durumlarını tahmin edebilen üretken dünya modelleridir. Bu modeller, ajana bir sonraki adımda ne olacağını simüle etme yeteneği vererek daha akıllı planlama ve karar alma süreçleri sunar.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [The bitter lesson for agent memory](https://hatchery.build/blog/the-bitter-lesson-for-agent-memory) | ⭐ 477 | 💬 147 | [Tartışma](https://news.ycombinator.com/item?id=50779419) |
-| `🤖 AI / ML` | [LLM UI Smells and How to Avoid Them](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb) | ⭐ 309 | 💬 142 | [Tartışma](https://news.ycombinator.com/item?id=50783703) |
-| `🤖 AI / ML` | [Local models are good enough now](https://www.potluria.com/blog/local-models-are-good-enough-now) | ⭐ 348 | 💬 281 | [Tartışma](https://news.ycombinator.com/item?id=50783316) |
-| `🤖 AI / ML` | [Tencent solves 65 unsolved math problems with open-weight models and traces](https://hy.tencent.ai/research/hymath?langVersion=en) | ⭐ 354 | 💬 89 | [Tartışma](https://news.ycombinator.com/item?id=50784883) |
-| `💻 Yazılım & Geliştirme` | [OpenSSH adds support for composite ML-DSA 87 / ECDSA p384](https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94) | ⭐ 348 | 💬 104 | [Tartışma](https://news.ycombinator.com/item?id=50781297) |
+| `💻 Yazılım & Geliştirme` | [Materia-UI: A Final Fantasy VII UI component library](https://www.materia-ui.com/) | ⭐ 614 | 💬 124 | [Tartışma](https://news.ycombinator.com/item?id=50795676) |
+| `⚙️ Sistem & Altyapı` | [Electronic hardware design rules](https://predictabledesigns.com/hardware-design-rules-never-break/) | ⭐ 511 | 💬 153 | [Tartışma](https://news.ycombinator.com/item?id=50753954) |
+| `🛡️ Güvenlik` | [Critical Vulnerability Chain in TeamViewer Clients](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/) | ⭐ 463 | 💬 125 | [Tartışma](https://news.ycombinator.com/item?id=50793983) |
+| `🛡️ Güvenlik` | [Ask HN: Were you notified by DoorDash about its 274M-account data breach?](https://news.ycombinator.com/item?id=50795410) | ⭐ 430 | 💬 127 | [Tartışma](https://news.ycombinator.com/item?id=50795410) |
+| `💻 Yazılım & Geliştirme` | [So all software is free as in money now?](https://matduggan.com/so-all-software-is-free-as-in-money-now/) | ⭐ 349 | 💬 282 | [Tartışma](https://news.ycombinator.com/item?id=50792816) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**wrong-nebula/forma**](https://github.com/wrong-nebula/forma) | `Rust` | ⭐ 10,965 | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep mo... |
-| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,279 | Açıklama bulunamadı. |
-| [**alesha-pro/llm.asm**](https://github.com/alesha-pro/llm.asm) | `Assembly` | ⭐ 6,311 | Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS runni... |
+| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 12,524 | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep mo... |
+| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 8,821 | larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility l... |
+| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,539 | Açıklama bulunamadı. |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[Agentic Geometric Perception](https://huggingface.co/papers/2612.06322)** `HuggingFace` *(🔺 80 oy · Seokju Cho, Chan Hee Song vb.)*
-  AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure.
+- 🤗 **[ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments](https://huggingface.co/papers/2612.04464)** `HuggingFace` *(🔺 79 oy · Yingpeng Ma, Yifei Leng vb.)*
+  Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints.
 
-- 🤗 **[AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression](https://huggingface.co/papers/2612.05524)** `HuggingFace` *(🔺 50 oy · Yuchao Gu, Guian Fang vb.)*
-  Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss.
+- 🤗 **[MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](https://huggingface.co/papers/2612.07395)** `HuggingFace` *(🔺 45 oy · Xunhao Lai, Vito Zhang vb.)*
+  Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computation, communication, and memory access.
 
-- 🤖 **[Agentic Geometric Perception](https://arxiv.org/abs/2612.06322v1)** `cs.CV` *(Yazarlar: Seokju Cho, Chan Hee Song, Abhishek Badki vb.)*
-  *📅 Yayın: 2026-12-03* — AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure.
+- 🤖 **[Predicting Final Model Behavior with Function Coordinates is Feasible](https://arxiv.org/abs/2612.07984v1)** `cs.LG` *(Yazarlar: George Stoica, Yashas Samaga, Ali Farhadi vb.)*
+  *📅 Yayın: 2026-12-04* — Forecasting a model's final performance from partial training trajectories can reduce the cost of large-scale pretraining. Existing approaches typically predict aggregate metrics such as accuracy or loss, but these metrics provide an incomplete picture of how a model will behave on individual examples.
 
-- 🤖 **[Linear? Representation? Hypothesis?](https://arxiv.org/abs/2612.06321v1)** `cs.CL` *(Yazarlar: Benjamin Heinzerling, Kentaro Inui)*
-  *📅 Yayın: 2026-12-03* — Uses of the linear representation hypothesis (LRH) combine different, often implicit assumptions about what "linear" and "representation" mean, yielding hypotheses with distinct empirical claims. Building on prior work, we develop a framework that organizes these claims into seven categories and defines assessment criteria for each.
+- 🤖 **[AOPSI: Assisted On-Policy Self-Improvement for World Action Models](https://arxiv.org/abs/2612.07980v1)** `cs.RO` *(Yazarlar: Jaden Park, Yiqun Mei, Yong Jae Lee vb.)*
+  *📅 Yayın: 2026-12-04* — Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-07 Raporu](reports/2026-12-07.md)
 - [📅 2026-12-06 Raporu](reports/2026-12-06.md)
 - [📅 2026-12-05 Raporu](reports/2026-12-05.md)
 - [📅 2026-12-04 Raporu](reports/2026-12-04.md)
 - [📅 2026-12-03 Raporu](reports/2026-12-03.md)
 - [📅 2026-12-02 Raporu](reports/2026-12-02.md)
 - [📅 2026-11-30 Raporu](reports/2026-11-30.md)
-- [📅 2026-11-29 Raporu](reports/2026-11-29.md)
 <!-- LATEST_REPORT_END -->
 
 ---

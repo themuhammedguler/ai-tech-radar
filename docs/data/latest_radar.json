@@ -1,248 +1,240 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "OpenAI’ın gelir tahminleme metodolojilerine yönelik soru işaretleri ve Tencent’in açık ağırlıklı modellerle ulaştığı matematiksel başarılar sektörde yankı bulurken, OpenSSH’ın kuantum sonrası şifreleme desteği eklemesi kurumsal altyapı güvenliğinde kritik bir dönüm noktasını işaret ediyor.",
-    "software_opensource": "Rust ile sıfırdan geliştirilen 1.2 MB boyutundaki gömülü 3D modelleme motoru Forma ve oyun motorlarıyla entegre çalışan kodlama araçları, yazılım geliştirme ekosisteminin doğrudan otonom yapay zeka ajanlarının ihtiyaçlarına göre yeniden inşa edildiğini gösteriyor.",
-    "ai_research": "Yeni nesil araştırmalar video difüzyon ve dünya modellerinin eğitim maliyetlerini 50 GPU saatinin altına indiren verimli damıtma tekniklerine odaklanırken; geometrik algı ve çalışma zamanı güvenlik kalkanlarıyla donatılmış fiziksel dünyaya uyumlu (embodied) ajan mimarileri öne çıkıyor.",
+    "sector_events": "DoorDash'te yaşanan 274 milyon hesaplık devasa veri sızıntısı ve TeamViewer istemcilerindeki kritik güvenlik açığı zinciri, kurumsal ekosistemlerde tedarikçi risk yönetiminin ve siber güvenlik denetimlerinin aciliyetini bir kez daha gözler önüne serdi.",
+    "software_opensource": "Yapay zeka ajanlarının 3D modelleme süreçlerine entegrasyonunu sağlayan 1.2 MB boyutundaki saf Rust tabanlı headless Blender projesi (`sculta`) ve tarayıcı içinde WebAssembly ile çalışan Android 17 gibi yenilikçi altyapı araçları geliştirici ekosisteminde öne çıkıyor.",
+    "ai_research": "Yapay zeka modellerinin gerçekçi şirket ortamlarında iş arkadaşı olarak performansını ölçen ORGWorld ve donanım verimli uzun bağlam modellemesi sunan MiniMax Sparse Attention 2 gibi çalışmalar, yapay zeka ajanlarının iş birliği ve dünya modelleme yeteneklerini hızla geliştiriyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
   "spotlight_concept": {
-    "slug": "energy-based-models",
-    "title": "Energy-Based Models (EBM)",
+    "slug": "sparse-attention",
+    "title": "Sparse Attention (MiniMax Sparse Attention 2)",
     "category": "Model Mimarileri",
     "difficulty": "İleri",
-    "one_liner": "Energy-Based Models, olası her yapılandırmaya veya çıktısına olasılık dağılımı yerine bir 'enerji skoru' atayarak karmaşık veri dağılımlarını modelleyen esnek bir makine öğrenimi mimarisidir."
+    "one_liner": "Standart Transformer modellerinin kuadratik ($O(N^2)$) zaman ve bellek karmaşıklığını, her tokenin yalnızca en alakalı KV (Key-Value) bloklarıyla etkileşime girmesini sağlayarak doğrusal ($O(N)$) seviyeye indiren donanım verimli uzun bağlam modelleme tekniğidir."
   },
   "daily_glossary": [
     {
-      "term": "ML-DSA",
-      "slug": "ml-dsa",
-      "category": "Protokoller & Araçlar",
-      "definition": "Kuşaklararası kriptografik tehditlere karşı tasarlanmış, kuantum bilgisayarlara dayanıklı post-kuantum dijital imza algoritması standardıdır. OpenSSH gibi kritik sistemlere entegre edilerek geleceğin güvenli haberleşme altyapısını bugünden kurmayı amaçlar.",
-      "example": "OpenSSH, composite ML-DSA 87 desteğiyle birlikte ağ bağlantılarında kuantum saldırılarına karşı koruma katmanı sağlamaya başlamıştır.",
-      "date_str": "2026-12-06"
-    },
-    {
-      "term": "Video Diffusion World Models",
-      "slug": "video-diffusion-world-models",
+      "term": "World Action Models",
+      "slug": "world-action-models",
       "category": "Model Mimarileri",
-      "definition": "Fiziksel dünyanın kurallarını, nesne etkileşimlerini ve dinamiklerini video verileri üzerinden öğrenerek simüle eden üretken yapay zeka modelleridir. Bu modeller, ajanların çevrelerini anlaması ve gelecekteki durumları tahmin etmesi için bir dünya simülatörü görevi görür.",
-      "example": "Geliştiriciler, video diffusion world modellerini sıfırdan eğitarیک yapay zeka ajanlarının sanal ortamda fiziksel mantık yürütmesini sağlamaktadır.",
-      "date_str": "2026-12-06"
+      "definition": "Yapay zeka ajanlarının fiziksel veya dijital bir ortamda gerçekleştirdikleri eylemlerin sonuçlarını ve gelecekteki durumlarını tahmin edebilen üretken dünya modelleridir. Bu modeller, ajana bir sonraki adımda ne olacağını simüle etme yeteneği vererek daha akıllı planlama ve karar alma süreçleri sunar.",
+      "example": "AOPSI gibi yaklaşımlar, bu tür dünya eylem modellerini kendi kendine iyileştirme mekanizmalarıyla birleştirerek ajanların başarı oranını artırır.",
+      "date_str": "2026-12-07"
     }
   ],
   "hackernews": [
     {
-      "title": "The bitter lesson for agent memory",
-      "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
-      "hn_url": "https://news.ycombinator.com/item?id=50779419",
-      "points": 477,
-      "comments": 147,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "LLM UI Smells and How to Avoid Them",
-      "url": "https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb",
-      "hn_url": "https://news.ycombinator.com/item?id=50783703",
-      "points": 309,
-      "comments": 142,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Local models are good enough now",
-      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
-      "hn_url": "https://news.ycombinator.com/item?id=50783316",
-      "points": 348,
-      "comments": 281,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Tencent solves 65 unsolved math problems with open-weight models and traces",
-      "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
-      "hn_url": "https://news.ycombinator.com/item?id=50784883",
-      "points": 354,
-      "comments": 89,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "OpenSSH adds support for composite ML-DSA 87 / ECDSA p384",
-      "url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94",
-      "hn_url": "https://news.ycombinator.com/item?id=50781297",
-      "points": 348,
-      "comments": 104,
+      "title": "Materia-UI: A Final Fantasy VII UI component library",
+      "url": "https://www.materia-ui.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=50795676",
+      "points": 614,
+      "comments": 124,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "I gave Claude a $100 drone and some instructions",
-      "url": "https://oleksgorpynich.com/blog/claude-drone",
-      "hn_url": "https://news.ycombinator.com/item?id=50778976",
-      "points": 300,
-      "comments": 110,
-      "category": "🤖 AI / ML"
+      "title": "Electronic hardware design rules",
+      "url": "https://predictabledesigns.com/hardware-design-rules-never-break/",
+      "hn_url": "https://news.ycombinator.com/item?id=50753954",
+      "points": 511,
+      "comments": 153,
+      "category": "⚙️ Sistem & Altyapı"
     },
     {
-      "title": "Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming",
-      "url": "https://www.youtube.com/watch?v=-1AajkwngqM",
-      "hn_url": "https://news.ycombinator.com/item?id=50755200",
-      "points": 194,
-      "comments": 68,
-      "category": "🤖 AI / ML"
+      "title": "Critical Vulnerability Chain in TeamViewer Clients",
+      "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/",
+      "hn_url": "https://news.ycombinator.com/item?id=50793983",
+      "points": 463,
+      "comments": 125,
+      "category": "🛡️ Güvenlik"
     },
     {
-      "title": "OpenAI's CFO reveals \"$3B ad run rate\" was annualized off ONE DAY",
-      "url": "https://twitter.com/ns123abc/status/2128911006709457268",
-      "hn_url": "https://news.ycombinator.com/item?id=50784182",
-      "points": 170,
-      "comments": 78,
-      "category": "🤖 AI / ML"
+      "title": "Ask HN: Were you notified by DoorDash about its 274M-account data breach?",
+      "url": "https://news.ycombinator.com/item?id=50795410",
+      "hn_url": "https://news.ycombinator.com/item?id=50795410",
+      "points": 430,
+      "comments": 127,
+      "category": "🛡️ Güvenlik"
     },
     {
-      "title": "The need for at least a third mobile OS option",
-      "url": "https://blog.ovalerio.net/archives/3359",
-      "hn_url": "https://news.ycombinator.com/item?id=50776982",
-      "points": 391,
-      "comments": 330,
-      "category": "⚡ Teknoloji"
+      "title": "So all software is free as in money now?",
+      "url": "https://matduggan.com/so-all-software-is-free-as-in-money-now/",
+      "hn_url": "https://news.ycombinator.com/item?id=50792816",
+      "points": 349,
+      "comments": 282,
+      "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "OpenBridge, a modern standard for industrial UIs",
-      "url": "https://www.openbridge.no",
-      "hn_url": "https://news.ycombinator.com/item?id=50778049",
-      "points": 435,
-      "comments": 98,
-      "category": "⚡ Teknoloji"
+      "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
+      "url": "https://wasmdroid.dev/",
+      "hn_url": "https://news.ycombinator.com/item?id=50792971",
+      "points": 262,
+      "comments": 50,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Optimizing beyond the compiler with kernel‑checked equivalence proofs",
+      "url": "https://tacitresearch.com/blog/proved-faster-machine-code/",
+      "hn_url": "https://news.ycombinator.com/item?id=50766189",
+      "points": 58,
+      "comments": 10,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "GitHub needs collective moderation primitives",
+      "url": "https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives",
+      "hn_url": "https://news.ycombinator.com/item?id=50797440",
+      "points": 119,
+      "comments": 48,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Bento: Take Software Apart",
+      "url": "https://takeitapart.app/",
+      "hn_url": "https://news.ycombinator.com/item?id=50796407",
+      "points": 116,
+      "comments": 55,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Exit Signs: A Deep Dive into the Backhaul Infrastructure of Residential Proxies",
+      "url": "https://arxiv.org/abs/2612.07426",
+      "hn_url": "https://news.ycombinator.com/item?id=50797112",
+      "points": 112,
+      "comments": 49,
+      "category": "💻 Yazılım & Geliştirme"
     }
   ],
   "github": [
     {
-      "name": "wrong-nebula/forma",
-      "url": "https://github.com/wrong-nebula/forma",
+      "name": "wrong-nebula/sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
       "description": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
       "language": "Rust",
-      "stars": 10965,
-      "forks": 870
+      "stars": 12524,
+      "forks": 1002
+    },
+    {
+      "name": "larpcity/larp",
+      "url": "https://github.com/larpcity/larp",
+      "description": "larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility layer source (commit 1c2a608). No game files, code, or assets.",
+      "language": "HLSL",
+      "stars": 8821,
+      "forks": 1533
     },
     {
       "name": "nvdriver/nvdriver",
       "url": "https://github.com/nvdriver/nvdriver",
       "description": "Açıklama bulunamadı.",
       "language": "Rust",
-      "stars": 7279,
-      "forks": 932
+      "stars": 7539,
+      "forks": 959
     },
     {
       "name": "alesha-pro/llm.asm",
       "url": "https://github.com/alesha-pro/llm.asm",
       "description": "Beyond Linux, CUDA, and the OS: bare-metal UEFI Ring-0 self-evolving AI OS running Qwen4-35B-A3B on a single RTX 3090 in pure x86-64 NASM & SM86 SASS (150 tok/s, 64K ctx in 22 GB VRAM, Tiny C + hot-reload).",
       "language": "Assembly",
-      "stars": 6311,
-      "forks": 928
+      "stars": 6554,
+      "forks": 968
     },
     {
       "name": "nexu-io/opengame",
       "url": "https://github.com/nexu-io/opengame",
       "description": "The Super Game Agent — ship your first $100K game with AI. Unity & Unreal for 20+ coding agents (Claude Code, Codex, DeepSeek) with 100+ viral games to remix. Publish 3D & mini-games to TapTap, WeChat, Douyin, Telegram & itch.io, and playable ads to 9 networks (AppLovin, Meta, TikTok & more).",
       "language": "TypeScript",
-      "stars": 5792,
-      "forks": 885
-    },
-    {
-      "name": "Reukix/Reloc",
-      "url": "https://github.com/Reukix/Reloc",
-      "description": "iOS accessory-level location simulator(iAP2 / MFi-v3 / NMEA)",
-      "language": "Swift",
-      "stars": 4978,
-      "forks": 1459
+      "stars": 6026,
+      "forks": 920
     }
   ],
   "huggingface": [
     {
-      "title": "Agentic Geometric Perception",
-      "url": "https://huggingface.co/papers/2612.06322",
-      "authors": "Seokju Cho, Chan Hee Song vb.",
-      "upvotes": 80,
-      "num_comments": 3,
-      "summary": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure."
+      "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+      "url": "https://huggingface.co/papers/2612.04464",
+      "authors": "Yingpeng Ma, Yifei Leng vb.",
+      "upvotes": 79,
+      "num_comments": 4,
+      "summary": "Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints."
     },
     {
-      "title": "AnyFlow 2.0: Large-Scale Video Diffusion Distillation with Distributional Trajectory Regression",
-      "url": "https://huggingface.co/papers/2612.05524",
-      "authors": "Yuchao Gu, Guian Fang vb.",
-      "upvotes": 50,
+      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "url": "https://huggingface.co/papers/2612.07395",
+      "authors": "Xunhao Lai, Vito Zhang vb.",
+      "upvotes": 45,
       "num_comments": 2,
-      "summary": "Joint trajectory and distribution distillation aims to preserve teacher dynamics and diversity while correcting distributional drift in few-step diffusion models. However, prior joint distillation methods such as AnyFlow still suffer from diversity loss."
+      "summary": "Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computation, communication, and memory access."
     },
     {
-      "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
-      "url": "https://huggingface.co/papers/2612.05163",
-      "authors": "Zhe Hu, Rui Jiang vb.",
-      "upvotes": 42,
-      "num_comments": 3,
-      "summary": "Embodied agents must acquire and interpret visual evidence to act reliably in changing environments. While perception and spatial tools can supply such evidence, effective use requires learning when to invoke them, how to combine their outputs, and how to respond to execution feedback."
-    },
-    {
-      "title": "Signals, Not Verdicts: Stateful Runtime Protection for Tool-Using Agents",
-      "url": "https://huggingface.co/papers/2612.06137",
-      "authors": "Tiancheng Zhu, Mingjie Chen vb.",
-      "upvotes": 39,
+      "title": "CodeV: Taming Video Generation via Agentic Coding",
+      "url": "https://huggingface.co/papers/2612.07890",
+      "authors": "Longbin Ji, Wenxue Li vb.",
+      "upvotes": 36,
       "num_comments": 2,
-      "summary": "Tool-using agents run multi-step workflows under varying risk tolerances, yet existing monitors couple context handling with verdict generation: growing or truncated transcripts drop early constraints and raise false alarms, while slow autoregressive decoding hardcodes one blocking policy."
+      "summary": "Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control."
     },
     {
-      "title": "Divide and Accelerate: Exploiting Source-Target Asymmetry for Efficient Video Editing",
-      "url": "https://huggingface.co/papers/2612.06310",
-      "authors": "Hao Phung, Matan Levy vb.",
-      "upvotes": 35,
-      "num_comments": 5,
-      "summary": "Modern video editing models are typically built upon pretrained video generation models, inheriting their substantial computational demands while introducing additional overhead to process the source video."
+      "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
+      "url": "https://huggingface.co/papers/2611.35062",
+      "authors": "Zoooo Team, Zeyu Zhang vb.",
+      "upvotes": 30,
+      "num_comments": 1,
+      "summary": "We envision social world models that sustain persistent, evolving virtual societies, where autonomous characters accumulate experiences, develop relationships, and create stories that people can watch, enter, and influence. Realizing this vision requires preserving the social causes and consequences that connect events, relationships, and user actions over time."
+    },
+    {
+      "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+      "url": "https://huggingface.co/papers/2612.07628",
+      "authors": "Minhyuk Hwang, Joonghyuk Shin vb.",
+      "upvotes": 28,
+      "num_comments": 1,
+      "summary": "Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history. To our knowledge, we are the first to study this gap over hours of play: in Pokémon Emerald, choices made minutes to hours earlier determine what appears on screen or whether a story event should occur."
     }
   ],
   "arxiv": [
     {
-      "title": "Agentic Geometric Perception",
-      "link": "https://arxiv.org/abs/2612.06322v1",
-      "authors": "Seokju Cho, Chan Hee Song, Abhishek Badki vb.",
+      "title": "Predicting Final Model Behavior with Function Coordinates is Feasible",
+      "link": "https://arxiv.org/abs/2612.07984v1",
+      "authors": "George Stoica, Yashas Samaga, Ali Farhadi vb.",
+      "category": "cs.LG",
+      "published_date": "2026-12-04",
+      "summary": "Forecasting a model's final performance from partial training trajectories can reduce the cost of large-scale pretraining. Existing approaches typically predict aggregate metrics such as accuracy or loss, but these metrics provide an incomplete picture of how a model will behave on individual examples.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "AOPSI: Assisted On-Policy Self-Improvement for World Action Models",
+      "link": "https://arxiv.org/abs/2612.07980v1",
+      "authors": "Jaden Park, Yiqun Mei, Yong Jae Lee vb.",
+      "category": "cs.RO",
+      "published_date": "2026-12-04",
+      "summary": "Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "Manifold-Weighted Neural Networks",
+      "link": "https://arxiv.org/abs/2612.07950v1",
+      "authors": "Junyu Ren, Lek-Heng Lim",
+      "category": "cs.LG",
+      "published_date": "2026-12-04",
+      "summary": "We establish universal approximation for neural networks whose weight matrices take values in matrix manifolds. The nonlinear matrix manifolds considered here arise as orbits of classical Lie group actions and are embedded in an ambient space of matrices.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "PANAME: An Open-Source Library for Evaluating the Privacy of AI Models",
+      "link": "https://arxiv.org/abs/2612.07943v1",
+      "authors": "Raphaël Couronné, Nicolas Berkouk, Benoît Marion vb.",
+      "category": "cs.CR",
+      "published_date": "2026-12-04",
+      "summary": "We introduce PANAME (Privacy AuditiNg of AI ModEls), an open-source Python library to evaluate the privacy of AI models. PANAME provides a unified and modular framework based on model wrappers, supporting models accessed locally or remotely through APIs, across different frameworks and tasks.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "Denoising Predictive Coding: End-to-End Generative World Models",
+      "link": "https://arxiv.org/abs/2612.07941v1",
+      "authors": "Dongwon Kim, Yeho Gwon, Gawon Seo vb.",
       "category": "cs.CV",
-      "published_date": "2026-12-03",
-      "summary": "AI agents enable a new paradigm of problem solving in which they dynamically compose tools, inspect intermediate results, and adapt their strategies rather than following a fixed procedure.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Linear? Representation? Hypothesis?",
-      "link": "https://arxiv.org/abs/2612.06321v1",
-      "authors": "Benjamin Heinzerling, Kentaro Inui",
-      "category": "cs.CL",
-      "published_date": "2026-12-03",
-      "summary": "Uses of the linear representation hypothesis (LRH) combine different, often implicit assumptions about what \"linear\" and \"representation\" mean, yielding hypotheses with distinct empirical claims. Building on prior work, we develop a framework that organizes these claims into seven categories and defines assessment criteria for each.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Learning to Learn Experiential Knowledge",
-      "link": "https://arxiv.org/abs/2612.06319v1",
-      "authors": "Tong Chen, Teng Xiao, Mohan Cao vb.",
-      "category": "cs.CL",
-      "published_date": "2026-12-03",
-      "summary": "Language models remain limited at improving across a stream of tasks by learning from experience. We study experiential knowledge accumulation: converting earlier task trajectories into reusable knowledge in free-form text that improves performance on later tasks.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "LiteCa: Memory-Efficient Feature Caching for Diffusion Acceleration",
-      "link": "https://arxiv.org/abs/2612.06318v1",
-      "authors": "Mian-Heng Shan, Cheng-De Fan, Cheng-Yu Yang vb.",
-      "category": "cs.CV",
-      "published_date": "2026-12-03",
-      "summary": "Feature caching accelerates Diffusion Transformers (DiTs) by reusing intermediate features across timesteps. Recently, forecasting-based methods have shown that module features evolve predictably across timesteps, enabling temporal extrapolation for feature forecasting.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours",
-      "link": "https://arxiv.org/abs/2612.06312v1",
-      "authors": "Jerry Xiong, Ying Shen, Ismini Lourentzou",
-      "category": "cs.CV",
-      "published_date": "2026-12-03",
-      "summary": "Autoregressive video diffusion has emerged as a promising approach for training expressive world models which can simulate complex interactions in dynamic environments.",
+      "published_date": "2026-12-04",
+      "summary": "World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with the dynamics.",
       "is_archived_fallback": false
     }
   ]
