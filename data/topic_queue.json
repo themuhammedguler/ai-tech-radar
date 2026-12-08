@@ -1,12 +1,6 @@
 {
   "queue": [
     {
-      "topic": "Speculative Decoding",
-      "category": "Inference & Sistem",
-      "priority": "normal",
-      "added_by": "seed"
-    },
-    {
       "topic": "State Space Models (SSM / Mamba)",
       "category": "Model Mimarileri",
       "priority": "normal",
@@ -191,6 +185,24 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:sparse-attention"
+    },
+    {
+      "topic": "Medusa Decoding",
+      "category": "Inference & Sistem",
+      "priority": "normal",
+      "added_by": "related:speculative-decoding-and-loopmax-optimization"
+    },
+    {
+      "topic": "Rejection Sampling",
+      "category": "Inference & Sistem",
+      "priority": "normal",
+      "added_by": "related:speculative-decoding-and-loopmax-optimization"
+    },
+    {
+      "topic": "TensorRT-LLM",
+      "category": "Inference & Sistem",
+      "priority": "normal",
+      "added_by": "related:speculative-decoding-and-loopmax-optimization"
     }
   ]
 }

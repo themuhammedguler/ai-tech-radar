@@ -1,6 +1,139 @@
 {
   "concepts": [
     {
+      "slug": "speculative-decoding-and-loopmax-optimization",
+      "title": "Speculative Decoding and LoopMax Optimization",
+      "short_name": "Speculative Decoding",
+      "category": "Inference & Sistem",
+      "difficulty": "İleri",
+      "created_date": "2026-12-08",
+      "source_type": "trend",
+      "source_context": "LoopMax: Aggressive Speculative Decoding for Looped Transformers makalesiyle doğrudan ilişkilidir.",
+      "one_liner": "Büyük bir LLM'in çıkarım hızını, ucuz ve küçük bir 'Draft Model' veya 'Looped' mimari yardımıyla paralel token doğrulaması yaparak dramatik biçimde artıran sistem optimizasyon tekniğidir.",
+      "analogy": "Deneyimli bir yazarın (Target Model) yazdığı kalın bir romanı, hızlı ama zaman zaman hata yapabilen bir çırağın (Draft Model) önceden taslak olarak kaleme alması gibidir. Çırak, bir seferde 5-6 kelimelik bir paragrafı aceleyle uydurur ve yazarın önüne koyar. Yazar, kelime kelime ağır bir şekilde düşünmek yerine, taslağa tek bir bakışta (tek bir paralel Attention forward pass ile) göz gezdirir. Uyuşan ilk 4 kelimeyi doğrudan onaylar, hatanın başladığı 5. kelimede ise durup kendi doğrusunu yazar. Böylece yazar tek başına yazmaktan katbekat hızlı bir çıktı elde eder.\n\nLoopMax gibi gelişmiş varyantlarda ise, tek bir harici model yerine ana modelin kendi içi döngüsel (looped) mekanizmaları kullanılarak ek bir draft modele gerek kalmadan bu hızlandırma yakalanır. Bu yaklaşım, sistem mühendisliğinde bellek bant genişliği (memory bandwidth) darboğazını aşmanın en zarif yollarından biridir.",
+      "technical_explanation": "Büyük Dil Modelleri'nde (LLM) çıkarım (inference) maliyeti iki temel bileşene dayanır: Hesaplama (Compute) ve Bellek Bant Genişliği (Memory Bandwidth). Özellikle oto-regresif üretimde, her bir token için KV-Cache yüklemesi RAM'den GPU çekirdeklerine taşınır ve bu durum GPU'nun işlem gücünün çok altında kalmasına (memory-bound problem) yol açar. Speculative Decoding, bu mimari darboğazı aşmak için 'Draft-then-Verify' (Taslakla ve Doğrula) paradigmasını benimser.\n\nSistem mimarisinde süreç iki ana aktörle yürütülür: Target Model (büyük, pahalı, yüksek kaliteli model) ve Draft Model (küçük, ucuz, hızlı model). Draft model, ardışık olarak $K$ adet token'ı hızlıca üretir. Ardından, bu $K$ adet token ve orijinal bağlam (context), Target Model'e tek bir toplu girdi (batch) olarak verilir. Target Model, bu token dizisi üzerindeki olasılık dağılımını tek bir paralel forward pass ile hesaplar. Kabul/ret (acceptance/rejection) kriteri olarak rastgele örnekleme veya greedy algoritmalar kullanılarak, hangi token'ların geçerli olduğu matematiksel bir olasılık testiyle (örn. rejection sampling) anında belirlenir.\n\nLoopMax gibi yeni nesil yaklaşımlar, harici bir draft model yüklemenin getirdiği ek VRAM maliyetini ve mimari uyumsuzluk sorunlarını ortadan kaldırmak için transformer katmanlarının döngüsel (looped) olarak tekrar kullanılmasını sağlar. Bu sayede model, ek bir ağırlık seti taşımadan kendi içinde küçük taslak adımları atabilir. Çıkarım zamanında latens (latency) değerleri %50 ila %250 oranında iyileştirilirken, modelin nihai çıktı kalitesinden (perplexity) asla ödün verilmez çünkü doğrulama yine Target Model tarafından yapılır.",
+      "why_it_matters": "Üretim ortamlarında (production) LLM servis maliyetlerinin en büyük kalemi GPU saatleridir ve kullanıcılar milisaniyeler mertebesinde yanıt süreleri (Time to First Token / Inter-Token Latency) talep etmektedir. Geleneksel yaklaşımlarda modeli büyütmek kaliteyi artırırken gecikmeyi katlar, küçültmek ise kaliteyi düşürür. Speculative Decoding, bu ödünleşimi (trade-off) ortadan kaldırarak hem büyük modelin doğruluk seviyesini korur hem de küçük modelin hız avantajını sisteme entegre eder.",
+      "core_components": [
+        {
+          "name": "Target Model",
+          "role": "Nihai token doğrulamasını ve olasılık dağılımı hesaplamasını yapan ana ve büyük LLM.",
+          "detail": "Yüksek parametre sayısına sahip, çıktı kalitesini garanti eden ancak tek başına çalıştırıldığında bellek bant genişliği nedeniyle yavaş kalan ana modeldir."
+        },
+        {
+          "name": "Draft Model / Loop Mechanism",
+          "role": "Hedef modelden çok daha hızlı bir şekilde aday token dizileri üreten hafif alt bileşen.",
+          "detail": "Harici küçük bir model olabileceği gibi, LoopMax mimarisinde olduğu gibi ana modelin katmanlarının döngüsel olarak koşturulmasıyla da elde edilebilir."
+        },
+        {
+          "name": "Verification Engine",
+          "role": "Üretilen taslak token'ları Target Model'in olasılıklarıyla karşılaştıran kabul/ret mekanizması.",
+          "detail": "İstatistiksel rejection sampling algoritması kullanarak taslak token'ların target model tarafından kabul edilip edilmeyeceğine karar verir ve KV-Cache güncellemelerini yönetir."
+        },
+        {
+          "name": "Parallel KV-Cache Manager",
+          "role": "Taslak ve doğrulama aşamalarındaki bellek durumlarını ve önbellek tutarlılığını yöneten alt sistem.",
+          "detail": "Reddedilen token'ların KV-Cache üzerindeki izlerini anında temizler ve kabul edilen valid token'ların state'lerini ana önbelleğe kusursuz şekilde entegre eder."
+        }
+      ],
+      "step_by_step_flow": [
+        "Adım 1: Draft model (veya loop mekanzimesi), mevcut bağlam üzerinden ardışık olarak K adet aday token üretir.",
+        "Adım 2: Üretilen K adet aday token, Target Model'e tek bir paralel forward pass girdisi olarak beslenir.",
+        "Adım 3: Target Model, bu K token için tam dağılım olasılıklarını (logits) tek seferde hesaplar.",
+        "Adım 4: Verification Engine, her bir aday token için olasılık oranlarını kontrol eder ve rejection sampling uygular.",
+        "Adım 5: Doğrulama sonucunda kabul edilen M adet token kesinleştirilir, reddedilen ilk token'dan sonraki tüm süreç kesilir.",
+        "Adım 6: Kabul edilen token'lar ve düzeltilmiş ek token KV-Cache'e yazılır ve döngü bir sonraki batch için tekrarlanır."
+      ],
+      "math_or_mechanics_intuition": "Speculative Decoding'in temel matematiksel sezgisi, olasılık dağılımlarının örneklenmesi sırasında iki model arasındaki sapmanın rejection sampling ile denetlenmesine dayanır. Eğer taslak modelin önerdiği bir token'ın olasılığı, hedef modelin o token'a verdiği olasılıktan küçük veya eşitse ($q(x) \\le p(x)$), bu token kesinlikle kabul edilir. Aksi takdirde, aradaki farka dayalı olasılıksal bir düzeltme adımı işletilir.\n\nBu mekanizma sayesinde, çıkarım hızı matematiksel olarak garanti altına alınır; çünkü hedef model her halükarda tek bir forward pass maliyetiyle $K$ adet token'ı birden değerlendirme fırsatı yakalar. Bellek bant genişliği darboğazından muzdarip GPU'lar, boşta kalan işlem kapasitelerini bu paralel doğrulama adımlarıyla verimli bir şekilde doldurur.",
+      "comparisons": [
+        {
+          "alternative": "Standard Autoregressive Inference",
+          "difference": "Her token için tek tek seri forward pass çalıştırır; bellek bant genişliği sınırlıdır.",
+          "when_to_choose": "Draft model ile target model arasında dil uyumu/dağılım uyuşmazlığı çok yüksekse."
+        },
+        {
+          "alternative": "Quantization (AWQ/GPTQ)",
+          "difference": "Model ağırlıklarını bit seviyesinde küçülterek VRAM kullanımını ve hesaplama maliyetini düşürür.",
+          "when_to_choose": "Donanım kısıtları nedeniyle büyük modeli tek başına çalıştırmak imkansız olduğunda."
+        },
+        {
+          "alternative": "Medusa / Multi-Head Decoding",
+          "difference": "Ek bir draft model yerine ana modelin çıkışına eklenen ek başlıklarla (heads) çoklu token üretir.",
+          "when_to_choose": "Ek VRAM harcamadan model içi hızlandırma istendiğinde."
+        }
+      ],
+      "mermaid_diagram": "flowchart TD\n  A[\"Input Context\"] --> B[\"Draft Model Generates K Tokens\"]\n  B --> C[\"Target Model Parallel Forward Pass\"]\n  C --> D[\"Verification Engine (Rejection Sampling)\"]\n  D --> E{\"Are Tokens Accepted?\"}\n  E -- \"Yes\" --> F[\"Commit M Tokens to KV-Cache\"]\n  E -- \"No\" --> G[\"Rollback KV-Cache & Correct Token\"]\n  F --> H[\"Next Generation Step\"]\n  G --> H",
+      "how_to_code_lang": "python",
+      "how_to_code": "import torch\n\nclass SpeculativeDecoder:\n    def __init__(self, target_model, draft_model, k_speculations=5):\n        self.target_model = target_model\n        self.draft_model = draft_model\n        self.k = k_speculations\n\n    @torch.no_grad()\n    def speculative_generate(self, input_ids: torch.Tensor, max_new_tokens: int) -> torch.Tensor:\n        generated = input_ids.clone()\n        \n        while generated.shape[1] < input_ids.shape[1] + max_new_tokens:\n            # 1. Aşama: Draft model ile K adet taslak token üret\n            draft_tokens = []\n            current_context = generated.clone()\n            for _ in range(self.k):\n                draft_logits = self.draft_model(current_context)\n                next_token = torch.argmax(draft_logits[:, -1, :], dim=-1, keepdim=True)\n                draft_tokens.append(next_token)\n                current_context = torch.cat([current_context, next_token], dim=1)\n            \n            # 2. Aşama: Target model ile taslakları paralel doğrula\n            target_logits = self.target_model(current_context)\n            \n            accepted_count = 0\n            for i in range(self.k):\n                target_prob = torch.softmax(target_logits[:, -(self.k - i + 1), :], dim=-1)\n                draft_token = draft_tokens[i]\n                \n                # Basitleştirilmiş kabul testi (Greedy/Matching check)\n                target_token = torch.argmax(target_prob, dim=-1, keepdim=True)\n                if torch.equal(draft_token, target_token):\n                    accepted_count += 1\n                else:\n                    # Reddedildiğinde hedef modelin token'ını kabul et ve döngüyü kır\n                    draft_tokens[i] = target_token\n                    accepted_count += 1\n                    break\n            \n            # 3. Aşama: Kabul edilen token'ları ana diziye ekle\n            valid_tokens = torch.cat(draft_tokens[:accepted_count], dim=1)\n            generated = torch.cat([generated, valid_tokens], dim=1)\n            \n        return generated",
+      "how_to_explanation": "Yukarıdaki Python sınıfı, Speculative Decoding döngüsünün temel mantığını somutlaştırmaktadır. İlk aşamada, `draft_model` kullanılarak ardışık $K$ adet token hızlı bir şekilde üretilir ve geçici bir bağlamda toplanır. İkinci aşamada ise bu taslak dizi, `target_model`'e tek bir toplu işlem (batch) olarak gönderilerek doğrulama mantığı isletilir.\n\nKodun kritik noktası, taslak modelin ürettiği token'ların hedef modelin olasılık uzayıyla karşılaştırılmasıdır. Kabul edilen token'lar ana metin havuzuna eklenirken, reddedilme durumunda hedef modelin doğru token'ı devreye sokulur. Bu yapı, gereksiz ardışık çağrıları ortadan kaldırarak GPU bellek bant genişliği verimliliğini maksimum seviyeye çıkarır ve çıkarım gecikmesini ciddi oranda düşürür.",
+      "real_world_uses": [
+        "Yüksek trafikli yapay zeka sohbet botu (chatbot) servislerinde inter-token gecikmelerin (latency) düşürülmesi.",
+        "Kod tamamlama ve IDE entegrasyonlarında (örn. Copilot benzeri sistemler) anlık öneri sunulması.",
+        "Büyük ölçekli toplu metin üretim pipeline'larında GPU maliyetlerinin optimize edilmesi.",
+        "Gerçek zamanlı sesli asistan sistemlerinde kullanıcı bekleme süresinin (Time to First Token) minimize edilmesi."
+      ],
+      "when_not_to_use": [
+        "Draft model ile Target model arasında güçlü bir dil/eğitim uyumsuzluğu varsa (acceptance rate çok düşükse performans düşer).",
+        "Çok küçük batch boyutlarında ve bellek sınırlarının kritik olmadığı çok düşük ölçekli sistemlerde ek karmaşıklık yaratır.",
+        "Model ağırlıklarının VRAM'e sığmadığı durumlarda ekstra draft model VRAM tüketimini artırarak taşmaya yol açabilir."
+      ],
+      "production_pitfalls": [
+        {
+          "pitfall": "Düşük Acceptance Rate (Kabul Oranı) nedeniyle performansın standart çıkarımdan bile yavaş hale gelmesi.",
+          "solution": "Draft modelin, target model ile aynı tokenizer ve benzer veri dağılımıyla eğitildiğinden emin olunmalı; kabul oranı izlenerek dinamik K (speculation length) ayarlanmalıdır."
+        },
+        {
+          "pitfall": "KV-Cache senkronizasyon hataları ve bellek sızıntıları (memory leaks).",
+          "solution": "Doğrulama aşamasında reddedilen token'ların KV-Cache state'leri titizlikle budanmalı, vLLM veya TensorRT-LLM gibi optimize edilmiş inference engine'lerin yerleşik speculative decoding modülleri kullanılmalıdır."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Speculative Decoding kullanırken Draft Model'in doğruluk oranı çok düşük çıkarsa sistem neden yavaşlar?",
+          "answer": "Çünkü hedef model her adımda taslakları reddeder ve fazladan bir paralel doğrulama maliyeti ödedikten sonra kendi token'ını baştan üretmek zorunda kalır; bu da ek overhead yaratır."
+        },
+        {
+          "question": "LoopMax mimarisinin geleneksel Speculative Decoding'e göre en büyük operasyonel avantajı nedir?",
+          "answer": "Harici ikinci bir model (draft model) yükleme gereksinimini ortadan kaldırarak VRAM tasarrufu sağlaması ve model ağırlık uyumsuzluğu sorunlarını çözmesidir."
+        },
+        {
+          "question": "Rejection sampling adımında hedef modelin olasılığı taslak modelinkinden yüksekse neden ek düzeltme yapılır?",
+          "answer": "Hedef modelin nihai çıktı kalitesi dağılımının (target distribution) bozulmaması ve modelin orijinal matematiksel çıktısından sapma olmaması için istatistiksel dengeleme yapılır."
+        },
+        {
+          "question": "Üretim ortamında K (speculation length) değerini çok yüksek seçmek hangi sistemsel soruna yol açar?",
+          "answer": "Uzun taslak dizilerinin hedef model tarafından reddedilme olasılığı katlanarak artar ve her doğrulama turunda boşa harcanan hesaplama gücü (compute overhead) sistemi yavaşlatır."
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "Fast Inference from Transformers via Speculative Decoding",
+          "resource_type": "Makale",
+          "why_read": "Spekülatif kod çözme paradigmasını literatüre kazandıran orijinal ve temel akademik çalışmadır."
+        },
+        {
+          "title": "LoopMax: Aggressive Speculative Decoding for Looped Transformers",
+          "resource_type": "Makale",
+          "why_read": "Döngüsel transformer mimarileriyle ek model maliyeti olmaksızın agresif hızlandırma sağlayan son teknoloji yaklaşımı inceler."
+        },
+        {
+          "title": "vLLM Speculative Decoding Documentation",
+          "resource_type": "Dokümantasyon",
+          "why_read": "Üretim ortamında speculative decoding'in KV-Cache ve bellek yönetimiyle nasıl entegre edildiğini pratik düzeyde gösterir."
+        }
+      ],
+      "related_concepts": [
+        "KV-Cache Optimization",
+        "Medusa Decoding",
+        "Rejection Sampling",
+        "TensorRT-LLM"
+      ],
+      "aliases": [
+        "Assistive Generation",
+        "Lookahead Decoding",
+        "Speculative Decoding"
+      ]
+    },
+    {
       "slug": "sparse-attention",
       "title": "Sparse Attention (MiniMax Sparse Attention 2)",
       "short_name": "Sparse Attention",
@@ -726,6 +859,10 @@
     "minimax-sparse-attention-2": "sparse-attention",
     "minimax-sparse-attention": "sparse-attention",
     "long-context-sparse-attention": "sparse-attention",
-    "sparse-attention-minimax-sparse-attention-2": "sparse-attention"
+    "sparse-attention-minimax-sparse-attention-2": "sparse-attention",
+    "speculative-decoding": "speculative-decoding-and-loopmax-optimization",
+    "lookahead-decoding": "speculative-decoding-and-loopmax-optimization",
+    "assistive-generation": "speculative-decoding-and-loopmax-optimization",
+    "speculative-decoding-and-loopmax-optimization": "speculative-decoding-and-loopmax-optimization"
   }
 }

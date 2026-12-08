@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `5` | **Mini Sözlük Terimi:** `5` | **Sıradaki Kuyruk:** `32` kavram  
+> **Toplam Derin Rehber:** `6` | **Mini Sözlük Terimi:** `7` | **Sıradaki Kuyruk:** `34` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -26,10 +26,11 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 |--------|:------:|:-----:|-------------------|
 | [**Model Context Protocol (MCP)**](model-context-protocol.md) | `İleri` | `2026-12-06` | LLM'lerin dış veri kaynaklarına ve araçlara güvenli, standartlaştırılmış ve ölçeklenebilir bir şekilde bağlanmasını sağlayan açık bir protokoldür. |
 
-## 📂 Inference & Sistem (1)
+## 📂 Inference & Sistem (2)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**Speculative Decoding and LoopMax Optimization**](speculative-decoding-and-loopmax-optimization.md) | `İleri` | `2026-12-08` | Büyük bir LLM'in çıkarım hızını, ucuz ve küçük bir 'Draft Model' veya 'Looped' mimari yardımıyla paralel token doğrulaması yaparak dramatik biçimde artıran sistem optimizasyon tekniğidir. |
 | [**KV-Cache ve PagedAttention**](kv-cache-ve-pagedattention.md) | `İleri` | `2026-12-06` | Transformer tabanlı LLM'lerde çıkarım hızını artıran Key-Value önbellekleme mekanizması ile bellek fragmentasyonunu sıfırlayan PagedAttention sisteminin uçtan uca mimarisi. |
 
 ---
@@ -38,6 +39,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Speculative Decoding** | `Inference & Sistem` | Büyük dil modellerinde çıkarım hızını artırmak için kullanılan, daha küçük ve hızlı bir yardımcı modelin önceden tahminler ürettiği ve ana modelin bu tahminleri tek seferde paralel olarak doğruladığı bir optimizasyon tekniğidir. Bu yöntem, model çıktısının kalitesinden ödün vermeden gecikmeyi ciddi oranlarda düşürür. | `2026-12-08` |
+| **Gaussian Reconstruction** | `Model Mimarileri` | 3D sahne ve nesne modellemesinde 3B Gauss dağılımlarını (Gaussian Splatting) kullanarak yüksek kaliteli ve gerçek zamanlı görselleştirme sağlayan ileri düzey bir yeniden oluşturma teknolojisidir. Özellikle yapay zeka ajanları ve robotik simülasyonlar için karmaşık ortamların hızlıca taranıp işlenmesine olanak tanır. | `2026-12-08` |
 | **World Action Models** | `Model Mimarileri` | Yapay zeka ajanlarının fiziksel veya dijital bir ortamda gerçekleştirdikleri eylemlerin sonuçlarını ve gelecekteki durumlarını tahmin edebilen üretken dünya modelleridir. Bu modeller, ajana bir sonraki adımda ne olacağını simüle etme yeteneği vererek daha akıllı planlama ve karar alma süreçleri sunar. | `2026-12-07` |
 | **ML-DSA** | `Protokoller & Araçlar` | Kuşaklararası kriptografik tehditlere karşı tasarlanmış, kuantum bilgisayarlara dayanıklı post-kuantum dijital imza algoritması standardıdır. OpenSSH gibi kritik sistemlere entegre edilerek geleceğin güvenli haberleşme altyapısını bugünden kurmayı amaçlar. | `2026-12-06` |
 | **Video Diffusion World Models** | `Model Mimarileri` | Fiziksel dünyanın kurallarını, nesne etkileşimlerini ve dinamiklerini video verileri üzerinden öğrenerek simüle eden üretken yapay zeka modelleridir. Bu modeller, ajanların çevrelerini anlaması ve gelecekteki durumları tahmin etmesi için bir dünya simülatörü görevi görür. | `2026-12-06` |
@@ -48,7 +51,6 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 ## 🧭 Sıradaki Öğrenme Kuyruğu (İlk 10)
 
-- **Speculative Decoding** (`Inference & Sistem`) — *⏳ Kuyrukta*
 - **State Space Models (SSM / Mamba)** (`Model Mimarileri`) — *⏳ Kuyrukta*
 - **Mixture of Experts (MoE)** (`Model Mimarileri`) — *⏳ Kuyrukta*
 - **Reinforcement Learning with Verifiable Rewards (RLVR)** (`Eğitim & Hizalama`) — *⏳ Kuyrukta*
@@ -58,3 +60,4 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 - **GraphRAG vs Vector RAG** (`Veri & RAG`) — *⏳ Kuyrukta*
 - **LoRA & QLoRA Fine-Tuning** (`Eğitim & Hizalama`) — *⏳ Kuyrukta*
 - **Test-Time Compute Scaling** (`Model Mimarileri`) — *⏳ Kuyrukta*
+- **Flow Matching vs Diffusion Models** (`Model Mimarileri`) — *⏳ Kuyrukta*

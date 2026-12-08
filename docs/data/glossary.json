@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-07",
-  "total_terms": 5,
+  "updated_at": "2026-12-08",
+  "total_terms": 7,
   "terms": [
+    {
+      "term": "Speculative Decoding",
+      "slug": "speculative-decoding",
+      "category": "Inference & Sistem",
+      "definition": "Büyük dil modellerinde çıkarım hızını artırmak için kullanılan, daha küçük ve hızlı bir yardımcı modelin önceden tahminler ürettiği ve ana modelin bu tahminleri tek seferde paralel olarak doğruladığı bir optimizasyon tekniğidir. Bu yöntem, model çıktısının kalitesinden ödün vermeden gecikmeyi ciddi oranlarda düşürür.",
+      "example": "LoopMax gibi yaklaşımlar, döngüsel transformer mimarilerinde bu tekniği daha agresif hale getirerek çıkarım sürelerini minimuma indirir.",
+      "date_str": "2026-12-08"
+    },
+    {
+      "term": "Gaussian Reconstruction",
+      "slug": "gaussian-reconstruction",
+      "category": "Model Mimarileri",
+      "definition": "3D sahne ve nesne modellemesinde 3B Gauss dağılımlarını (Gaussian Splatting) kullanarak yüksek kaliteli ve gerçek zamanlı görselleştirme sağlayan ileri düzey bir yeniden oluşturma teknolojisidir. Özellikle yapay zeka ajanları ve robotik simülasyonlar için karmaşık ortamların hızlıca taranıp işlenmesine olanak tanır.",
+      "example": "PointSplatV2, sorgu tabanlı beslemeli ileri mimarisiyle 4 boyutlu Gauss yeniden oluşturma işlemlerini çok daha verimli hale getirmektedir.",
+      "date_str": "2026-12-08"
+    },
     {
       "term": "World Action Models",
       "slug": "world-action-models",

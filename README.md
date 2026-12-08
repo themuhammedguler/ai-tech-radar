@@ -19,60 +19,61 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-07`
+### ⚡ Son Güncelleme: `2026-12-08`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-07.md`)](reports/2026-12-07.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-08.md`)](reports/2026-12-08.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** DoorDash'te yaşanan 274 milyon hesaplık devasa veri sızıntısı ve TeamViewer istemcilerindeki kritik güvenlik açığı zinciri, kurumsal ekosistemlerde tedarikçi risk yönetiminin ve siber güvenlik denetimlerinin aciliyetini bir kez daha gözler önüne serdi.
-- 🛠️ **Yazılım & Açık Kaynak:** Yapay zeka ajanlarının 3D modelleme süreçlerine entegrasyonunu sağlayan 1.2 MB boyutundaki saf Rust tabanlı headless Blender projesi (`sculta`) ve tarayıcı içinde WebAssembly ile çalışan Android 17 gibi yenilikçi altyapı araçları geliştirici ekosisteminde öne çıkıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka modellerinin gerçekçi şirket ortamlarında iş arkadaşı olarak performansını ölçen ORGWorld ve donanım verimli uzun bağlam modellemesi sunan MiniMax Sparse Attention 2 gibi çalışmalar, yapay zeka ajanlarının iş birliği ve dünya modelleme yeteneklerini hızla geliştiriyor.
+- 🌐 **Sektör & Büyük Olaylar:** Jensen Huang'ın senato oturumundaki bağış tartışmaları ve Anthropic'in devasa uzlaşma ödemesi teknoloji dünyasında mali ve politik baskıların arttığını gösterirken; AB'nin gizlilik odaklı tartışmalı "Chat Control" tasarısı ile Avustralya Postası'nın 5 milyon müşteriyi etkileyen büyük veri ihlali, küresel ölçekte dijital gözetim ve siber güvenlik krizlerini derinleştiriyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde; yapay zeka ajanları için tasarlanan 1.2 MB'lık saf Rust tabanlı 3D modelleme motoru (sculta), Xbox oyunlarını Windows'a taşıyan D3D12 uyumluluk katmanı (larp) ve doğrudan bare-metal UEFI üzerinde çalışan kendi kendine evrilen yapay zeka işletim sistemi (llm.asm) gibi çığır açıcı açık kaynak projeleri öne çıkıyor.
+- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmalarında, gerçek dünya sokaklarını programlanabilir sürüş dünyalarına dönüştüren "Seoul Drive Model" ve bilgisayar kullanımına yönelik yeni "Action Decision Models" öne çıkarken; görsel üretimde test zamanı ölçeklendirme stratejileri ile Looped Transformer'lar için geliştirilen "LoopMax" gibi spekülatif kodlama teknikleri model verimliliğini zirveye taşıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Sparse Attention (MiniMax Sparse Attention 2)](concepts/sparse-attention.md)** `Model Mimarileri` · `İleri`  
-> Standart Transformer modellerinin kuadratik ($O(N^2)$) zaman ve bellek karmaşıklığını, her tokenin yalnızca en alakalı KV (Key-Value) bloklarıyla etkileşime girmesini sağlayarak doğrusal ($O(N)$) seviyeye indiren donanım verimli uzun bağlam modelleme tekniğidir.  
-> 👉 **[Tam Rehberi Oku](concepts/sparse-attention.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[Speculative Decoding and LoopMax Optimization](concepts/speculative-decoding-and-loopmax-optimization.md)** `Inference & Sistem` · `İleri`  
+> Büyük bir LLM'in çıkarım hızını, ucuz ve küçük bir 'Draft Model' veya 'Looped' mimari yardımıyla paralel token doğrulaması yaparak dramatik biçimde artıran sistem optimizasyon tekniğidir.  
+> 👉 **[Tam Rehberi Oku](concepts/speculative-decoding-and-loopmax-optimization.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **World Action Models** (`Model Mimarileri`): Yapay zeka ajanlarının fiziksel veya dijital bir ortamda gerçekleştirdikleri eylemlerin sonuçlarını ve gelecekteki durumlarını tahmin edebilen üretken dünya modelleridir. Bu modeller, ajana bir sonraki adımda ne olacağını simüle etme yeteneği vererek daha akıllı planlama ve karar alma süreçleri sunar.
+- 📖 **Speculative Decoding** (`Inference & Sistem`): Büyük dil modellerinde çıkarım hızını artırmak için kullanılan, daha küçük ve hızlı bir yardımcı modelin önceden tahminler ürettiği ve ana modelin bu tahminleri tek seferde paralel olarak doğruladığı bir optimizasyon tekniğidir. Bu yöntem, model çıktısının kalitesinden ödün vermeden gecikmeyi ciddi oranlarda düşürür.
+- 📖 **Gaussian Reconstruction** (`Model Mimarileri`): 3D sahne ve nesne modellemesinde 3B Gauss dağılımlarını (Gaussian Splatting) kullanarak yüksek kaliteli ve gerçek zamanlı görselleştirme sağlayan ileri düzey bir yeniden oluşturma teknolojisidir. Özellikle yapay zeka ajanları ve robotik simülasyonlar için karmaşık ortamların hızlıca taranıp işlenmesine olanak tanır.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `💻 Yazılım & Geliştirme` | [Materia-UI: A Final Fantasy VII UI component library](https://www.materia-ui.com/) | ⭐ 614 | 💬 124 | [Tartışma](https://news.ycombinator.com/item?id=50795676) |
-| `⚙️ Sistem & Altyapı` | [Electronic hardware design rules](https://predictabledesigns.com/hardware-design-rules-never-break/) | ⭐ 511 | 💬 153 | [Tartışma](https://news.ycombinator.com/item?id=50753954) |
-| `🛡️ Güvenlik` | [Critical Vulnerability Chain in TeamViewer Clients](https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/) | ⭐ 463 | 💬 125 | [Tartışma](https://news.ycombinator.com/item?id=50793983) |
-| `🛡️ Güvenlik` | [Ask HN: Were you notified by DoorDash about its 274M-account data breach?](https://news.ycombinator.com/item?id=50795410) | ⭐ 430 | 💬 127 | [Tartışma](https://news.ycombinator.com/item?id=50795410) |
-| `💻 Yazılım & Geliştirme` | [So all software is free as in money now?](https://matduggan.com/so-all-software-is-free-as-in-money-now/) | ⭐ 349 | 💬 282 | [Tartışma](https://news.ycombinator.com/item?id=50792816) |
+| `⚙️ Sistem & Altyapı` | [Unprivileged users can hijack TCP ports on Linux kernels since 4.11](https://www.openwall.com/lists/oss-security/2026/12/07/3) | ⭐ 740 | 💬 167 | [Tartışma](https://news.ycombinator.com/item?id=50800677) |
+| `🛡️ Güvenlik` | [Security Update Regarding HashiCorp CI Systems](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) | ⭐ 668 | 💬 264 | [Tartışma](https://news.ycombinator.com/item?id=50807594) |
+| `🤖 AI / ML` | [On Donald Knuth’s lecture “Claude and The Art of Computer Programming”](https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end) | ⭐ 340 | 💬 241 | [Tartışma](https://news.ycombinator.com/item?id=50809071) |
+| `🤖 AI / ML` | [Copilot Fusion: #1 among coding agents, at one-third the cost](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) | ⭐ 29 | 💬 2 | [Tartışma](https://news.ycombinator.com/item?id=50811663) |
+| `🛡️ Güvenlik` | [The EU is sneaking Chat Control mass surveillance through the backdoor](https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance) | ⭐ 145 | 💬 64 | [Tartışma](https://news.ycombinator.com/item?id=50810882) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 12,524 | A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep mo... |
-| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 8,821 | larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility l... |
-| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,539 | Açıklama bulunamadı. |
+| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 13,708 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
+| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 11,508 | larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility l... |
+| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,703 | Açıklama bulunamadı. |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments](https://huggingface.co/papers/2612.04464)** `HuggingFace` *(🔺 79 oy · Yingpeng Ma, Yifei Leng vb.)*
-  Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints.
+- 🤗 **[Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](https://huggingface.co/papers/2612.11222)** `HuggingFace` *(🔺 102 oy · Hyunwook Choi, Jungho Lee vb.)*
+  For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers to one another never appear in a static street-view image, so these models capture how a city looks but not how its traffic moves.
 
-- 🤗 **[MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale](https://huggingface.co/papers/2612.07395)** `HuggingFace` *(🔺 45 oy · Xunhao Lai, Vito Zhang vb.)*
-  Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computation, communication, and memory access.
+- 🤗 **[LoopMax: Aggressive Speculative Decoding for Looped Transformers](https://huggingface.co/papers/2612.11533)** `HuggingFace` *(🔺 61 oy · Haiquan Lu, Zigeng Chen vb.)*
+  Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher decoding latency than standard Transformer models of comparable parameter size.
 
-- 🤖 **[Predicting Final Model Behavior with Function Coordinates is Feasible](https://arxiv.org/abs/2612.07984v1)** `cs.LG` *(Yazarlar: George Stoica, Yashas Samaga, Ali Farhadi vb.)*
-  *📅 Yayın: 2026-12-04* — Forecasting a model's final performance from partial training trajectories can reduce the cost of large-scale pretraining. Existing approaches typically predict aggregate metrics such as accuracy or loss, but these metrics provide an incomplete picture of how a model will behave on individual examples.
+- 🤖 **[EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders](https://arxiv.org/abs/2612.11716v1)** `cs.CV` *(Yazarlar: Ananta R. Bhattarai, Helge Rhodin, Vladislav Golyanik vb.)*
+  *📅 Yayın: 2026-12-07* — Speech-driven 3D facial animation is a one-to-many problem. Speech largely determines the lip motion, whereas upper-face expressions and head pose vary freely. Deterministic methods cannot model this one-to-many mapping. Generative methods can, but they trade lip accuracy against sample diversity, and latency against animation quality.
 
-- 🤖 **[AOPSI: Assisted On-Policy Self-Improvement for World Action Models](https://arxiv.org/abs/2612.07980v1)** `cs.RO` *(Yazarlar: Jaden Park, Yiqun Mei, Yong Jae Lee vb.)*
-  *📅 Yayın: 2026-12-04* — Robot learning relies heavily on expert demonstrations, which are costly to collect and often limited in diversity.
+- 🤖 **[PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction](https://arxiv.org/abs/2612.11717v1)** `cs.CV` *(Yazarlar: Yujie Guo, Lingteng Qiu, Yihui Yang vb.)*
+  *📅 Yayın: 2026-12-07* — On-the-fly dynamic reconstruction is crucial for real-time spatial computing and immersive applications, requiring 4D representations that render stably from free viewpoints. Existing feed-forward methods rapidly reconstruct scenes by predicting Gaussian representations aligned with individual input observations, such as views or timesteps.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-08 Raporu](reports/2026-12-08.md)
 - [📅 2026-12-07 Raporu](reports/2026-12-07.md)
 - [📅 2026-12-06 Raporu](reports/2026-12-06.md)
 - [📅 2026-12-05 Raporu](reports/2026-12-05.md)
 - [📅 2026-12-04 Raporu](reports/2026-12-04.md)
 - [📅 2026-12-03 Raporu](reports/2026-12-03.md)
 - [📅 2026-12-02 Raporu](reports/2026-12-02.md)
-- [📅 2026-11-30 Raporu](reports/2026-11-30.md)
 <!-- LATEST_REPORT_END -->
 
 ---

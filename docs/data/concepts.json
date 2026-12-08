@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-07",
-  "total_concepts": 5,
+  "updated_at": "2026-12-08",
+  "total_concepts": 6,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,47 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "speculative-decoding-and-loopmax-optimization",
+      "title": "Speculative Decoding and LoopMax Optimization",
+      "short_name": "Speculative Decoding",
+      "category": "Inference & Sistem",
+      "difficulty": "İleri",
+      "created_date": "2026-12-08",
+      "source_type": "trend",
+      "one_liner": "Büyük bir LLM'in çıkarım hızını, ucuz ve küçük bir 'Draft Model' veya 'Looped' mimari yardımıyla paralel token doğrulaması yaparak dramatik biçimde artıran sistem optimizasyon tekniğidir.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "KV-Cache Optimization",
+        "Medusa Decoding",
+        "Rejection Sampling",
+        "TensorRT-LLM"
+      ],
+      "aliases": [
+        "Assistive Generation",
+        "Lookahead Decoding",
+        "Speculative Decoding"
+      ],
+      "quiz": [
+        {
+          "question": "Speculative Decoding kullanırken Draft Model'in doğruluk oranı çok düşük çıkarsa sistem neden yavaşlar?",
+          "answer": "Çünkü hedef model her adımda taslakları reddeder ve fazladan bir paralel doğrulama maliyeti ödedikten sonra kendi token'ını baştan üretmek zorunda kalır; bu da ek overhead yaratır."
+        },
+        {
+          "question": "LoopMax mimarisinin geleneksel Speculative Decoding'e göre en büyük operasyonel avantajı nedir?",
+          "answer": "Harici ikinci bir model (draft model) yükleme gereksinimini ortadan kaldırarak VRAM tasarrufu sağlaması ve model ağırlık uyumsuzluğu sorunlarını çözmesidir."
+        },
+        {
+          "question": "Rejection sampling adımında hedef modelin olasılığı taslak modelinkinden yüksekse neden ek düzeltme yapılır?",
+          "answer": "Hedef modelin nihai çıktı kalitesi dağılımının (target distribution) bozulmaması ve modelin orijinal matematiksel çıktısından sapma olmaması için istatistiksel dengeleme yapılır."
+        },
+        {
+          "question": "Üretim ortamında K (speculation length) değerini çok yüksek seçmek hangi sistemsel soruna yol açar?",
+          "answer": "Uzun taslak dizilerinin hedef model tarafından reddedilme olasılığı katlanarak artar ve her doğrulama turunda boşa harcanan hesaplama gücü (compute overhead) sistemi yavaşlatır."
+        }
+      ],
+      "detail_url": "data/concepts/speculative-decoding-and-loopmax-optimization.json"
+    },
     {
       "slug": "sparse-attention",
       "title": "Sparse Attention (MiniMax Sparse Attention 2)",
@@ -218,11 +259,6 @@
   ],
   "queue_preview": [
     {
-      "topic": "Speculative Decoding",
-      "category": "Inference & Sistem",
-      "priority": "normal"
-    },
-    {
       "topic": "State Space Models (SSM / Mamba)",
       "category": "Model Mimarileri",
       "priority": "normal"
@@ -339,6 +375,11 @@
     },
     {
       "topic": "Agentic Workflows & Harness",
+      "category": "Protokoller & Araçlar",
+      "priority": "normal"
+    },
+    {
+      "topic": "Retrieval-Augmented Generation (RAG)",
       "category": "Protokoller & Araçlar",
       "priority": "normal"
     }

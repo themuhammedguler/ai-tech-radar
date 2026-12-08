@@ -247,7 +247,7 @@ Copy-on-Write ve bellek paylaşımı (memory sharing) mekanizmaları sayesinde, 
 - **Continuous Batching** *(Öğrenme Kuyruğuna Eklendi)*
 - **FlashAttention** *(Öğrenme Kuyruğuna Eklendi)*
 - **Quantization (AWQ / GPTQ / FP8)** *(Öğrenme Kuyruğuna Eklendi)*
-- **Speculative Decoding** *(Öğrenme Kuyruğuna Eklendi)*
+- **[Speculative Decoding](speculative-decoding-and-loopmax-optimization.md)** *(Bilgi Bankasında Mevcut)*
 
 ---
 *Bu rehber `AI & Tech Daily Radar` otonom öğrenme motoru tarafından Masterclass AI Mühendisi seviyesinde üretilmiştir.*
