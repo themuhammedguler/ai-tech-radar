@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08",
-  "total_concepts": 6,
+  "updated_at": "2026-12-09",
+  "total_concepts": 7,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "recursive-self-improvement",
+      "title": "Recursive Self-Improvement",
+      "short_name": "RSI",
+      "category": "Eğitim & Hizalama",
+      "difficulty": "İleri",
+      "created_date": "2026-12-09",
+      "source_type": "trend",
+      "one_liner": "Yapay zeka sistemlerinin kendi ürettikleri veriler, kodlar ve değerlendirmeler üzerinden yinelemeli olarak kendi yeteneklerini ve performanslarını optimize etme döngüsüdür.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Inference-Time Scaling",
+        "Direct Preference Optimization (DPO)",
+        "AI Feedback (RLAIF)",
+        "Process Reward Models (PRM)"
+      ],
+      "aliases": [
+        "Self-Referential Learning",
+        "Autonomous Improvement Loop",
+        "Bootstrap AI Training",
+        "Recursive Self-Improvement"
+      ],
+      "quiz": [
+        {
+          "question": "RSI döngüsünde 'Verification Harness' bileşeninin birincil mühendislik fonksiyonu nedir?",
+          "answer": "Modelin ürettiği çok sayıda aday çözümü katı kural tabanlı testler, derleyiciler veya formal solverlar ile test ederek doğru olanları ('Chosen') hatalı olanlardan ('Rejected') ayırmaktır."
+        },
+        {
+          "question": "Neden RSI sürecinde tek bir aday çözüm yerine birden fazla roll-out (solution candidate) üretmek zorunludur?",
+          "answer": "Çünkü modelin kendi hatalarından öğrenebilmesi ve kontrast oluşturabilmesi için hem başarılı hem de başarısız örneklerin (Chosen/Rejected pairs) kontrastlı bir veri setine dönüştürülmesi gerekir."
+        },
+        {
+          "question": "RSI uygulanan bir sistemde 'Model Collapse' riskini önlemek için hangi strateji izlenmelidir?",
+          "answer": "Çıkarım aşamasında yüksek çeşitlilik (high temperature / diverse sampling) sağlanmalı ve doğrulama setleri her iterasyonda taze problemlerle güncellenmelidir."
+        },
+        {
+          "question": "RSI ile geleneksel Supervised Fine-Tuning (SFT) arasındaki en temel mimari fark nedir?",
+          "answer": "SFT statik insan etiketli verilere dayanırken, RSI modelin kendi ürettiği ve otonom olarak doğruladığı dinamik veriler üzerinden yinelemeli olarak gelişir."
+        }
+      ],
+      "detail_url": "data/concepts/recursive-self-improvement.json"
+    },
     {
       "slug": "speculative-decoding-and-loopmax-optimization",
       "title": "Speculative Decoding and LoopMax Optimization",

@@ -203,6 +203,30 @@
       "category": "Inference & Sistem",
       "priority": "normal",
       "added_by": "related:speculative-decoding-and-loopmax-optimization"
+    },
+    {
+      "topic": "Inference-Time Scaling",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal",
+      "added_by": "related:recursive-self-improvement"
+    },
+    {
+      "topic": "Direct Preference Optimization (DPO)",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal",
+      "added_by": "related:recursive-self-improvement"
+    },
+    {
+      "topic": "AI Feedback (RLAIF)",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal",
+      "added_by": "related:recursive-self-improvement"
+    },
+    {
+      "topic": "Process Reward Models (PRM)",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal",
+      "added_by": "related:recursive-self-improvement"
     }
   ]
 }

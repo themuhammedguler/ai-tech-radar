@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `6` | **Mini Sözlük Terimi:** `7` | **Sıradaki Kuyruk:** `34` kavram  
+> **Toplam Derin Rehber:** `7` | **Mini Sözlük Terimi:** `8` | **Sıradaki Kuyruk:** `38` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -33,12 +33,19 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 | [**Speculative Decoding and LoopMax Optimization**](speculative-decoding-and-loopmax-optimization.md) | `İleri` | `2026-12-08` | Büyük bir LLM'in çıkarım hızını, ucuz ve küçük bir 'Draft Model' veya 'Looped' mimari yardımıyla paralel token doğrulaması yaparak dramatik biçimde artıran sistem optimizasyon tekniğidir. |
 | [**KV-Cache ve PagedAttention**](kv-cache-ve-pagedattention.md) | `İleri` | `2026-12-06` | Transformer tabanlı LLM'lerde çıkarım hızını artıran Key-Value önbellekleme mekanizması ile bellek fragmentasyonunu sıfırlayan PagedAttention sisteminin uçtan uca mimarisi. |
 
+## 📂 Eğitim & Hizalama (1)
+
+| Kavram | Seviye | Tarih | Tek Cümlelik Özet |
+|--------|:------:|:-----:|-------------------|
+| [**Recursive Self-Improvement**](recursive-self-improvement.md) | `İleri` | `2026-12-09` | Yapay zeka sistemlerinin kendi ürettikleri veriler, kodlar ve değerlendirmeler üzerinden yinelemeli olarak kendi yeteneklerini ve performanslarını optimize etme döngüsüdür. |
+
 ---
 
 ## 📖 Mini Sözlük (Hızlı Terimler)
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Full-Duplex Voice Model** | `Model Mimarileri` | Kullanıcının konuşması bittikten sonra yanıt vermeyi bekleyen klasik sıralı (half-duplex) yapıların aksine, eş zamanlı olarak hem dinleyip hem konuşabilen gelişmiş sesli yapay zeka modelleridir. Bu mimariler, konuşma esnasında düşünme ve ses üretme süreçlerini (Anchor-Producer mimarisi gibi yaklaşımlarla) optimize ederek kesintisiz ve insansı bir diyalog deneyimi sunar. | `2026-12-09` |
 | **Speculative Decoding** | `Inference & Sistem` | Büyük dil modellerinde çıkarım hızını artırmak için kullanılan, daha küçük ve hızlı bir yardımcı modelin önceden tahminler ürettiği ve ana modelin bu tahminleri tek seferde paralel olarak doğruladığı bir optimizasyon tekniğidir. Bu yöntem, model çıktısının kalitesinden ödün vermeden gecikmeyi ciddi oranlarda düşürür. | `2026-12-08` |
 | **Gaussian Reconstruction** | `Model Mimarileri` | 3D sahne ve nesne modellemesinde 3B Gauss dağılımlarını (Gaussian Splatting) kullanarak yüksek kaliteli ve gerçek zamanlı görselleştirme sağlayan ileri düzey bir yeniden oluşturma teknolojisidir. Özellikle yapay zeka ajanları ve robotik simülasyonlar için karmaşık ortamların hızlıca taranıp işlenmesine olanak tanır. | `2026-12-08` |
 | **World Action Models** | `Model Mimarileri` | Yapay zeka ajanlarının fiziksel veya dijital bir ortamda gerçekleştirdikleri eylemlerin sonuçlarını ve gelecekteki durumlarını tahmin edebilen üretken dünya modelleridir. Bu modeller, ajana bir sonraki adımda ne olacağını simüle etme yeteneği vererek daha akıllı planlama ve karar alma süreçleri sunar. | `2026-12-07` |

@@ -19,61 +19,60 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-08`
+### ⚡ Son Güncelleme: `2026-12-09`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-08.md`)](reports/2026-12-08.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-09.md`)](reports/2026-12-09.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Jensen Huang'ın senato oturumundaki bağış tartışmaları ve Anthropic'in devasa uzlaşma ödemesi teknoloji dünyasında mali ve politik baskıların arttığını gösterirken; AB'nin gizlilik odaklı tartışmalı "Chat Control" tasarısı ile Avustralya Postası'nın 5 milyon müşteriyi etkileyen büyük veri ihlali, küresel ölçekte dijital gözetim ve siber güvenlik krizlerini derinleştiriyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde; yapay zeka ajanları için tasarlanan 1.2 MB'lık saf Rust tabanlı 3D modelleme motoru (sculta), Xbox oyunlarını Windows'a taşıyan D3D12 uyumluluk katmanı (larp) ve doğrudan bare-metal UEFI üzerinde çalışan kendi kendine evrilen yapay zeka işletim sistemi (llm.asm) gibi çığır açıcı açık kaynak projeleri öne çıkıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmalarında, gerçek dünya sokaklarını programlanabilir sürüş dünyalarına dönüştüren "Seoul Drive Model" ve bilgisayar kullanımına yönelik yeni "Action Decision Models" öne çıkarken; görsel üretimde test zamanı ölçeklendirme stratejileri ile Looped Transformer'lar için geliştirilen "LoopMax" gibi spekülatif kodlama teknikleri model verimliliğini zirveye taşıyor.
+- 🌐 **Sektör & Büyük Olaylar:** Anthropic, güvenlik açıklarını istismar etme potansiyeli taşıyan siber saldırı amaçlı kullanımları engellemek için Claude modellerine yeni kısıtlamalar getirirken; yapay zeka entegrasyonlu yeni siber güvenlik poligonu testleri, Kimi K3.1 Pro gibi modellerin üst düzey rekabet gücüne ulaştığını gösteriyor. Google Chrome ise gelecekteki kuantum tehditlerine karşı şifreleme altyapısını hibrit MLDSA ve P-256 standardına geçirerek güvenlik protokollerini güncellemektedir.
+- 🛠️ **Yazılım & Açık Kaynak:** Yapay zeka ajanlarının doğrudan kullanımına yönelik geliştirilen 1.2 MB boyutundaki saf Rust tabanlı 3D modelleme motoru (Sculta) ve Xbox Series oyunlarını Windows D3D12 katmanında çalıştırmayı hedefleyen açık kaynaklı uyumluluk katmanları ekosistemde dikkat çekiyor. Ayrıca, Lean 4 üzerinde çalışan Rust formal doğrulama aracı Anneal ve veri broker'larından otomatik veri silme betikleri, modern geliştirme süreçlerinde güvenilirlik ve veri gizliliğine verilen önemi artırıyor.
+- 🔬 **Yapay Zeka & Araştırma:** Güncel akademik çalışmalar, yapay zekanın kendi altyapısını özyinelemeli olarak geliştirmesi (RSI-Exam ve Armil), tam çift yönlü sesli etkileşim ajanları (AmphionLive) ve stratejik müzakere/ikna yeteneklerinin ölçümlenmesi üzerine yoğunlaşıyor. Ayrıca, nöral ağ ağırlıkları doğrudan eğitilen yeni nesil temel modeller (Theta) ve kontrollü video üretiminde görsel programları birleştiren yenilikçi yaklaşımlar (Program2Video) öne çıkmaktadır.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Speculative Decoding and LoopMax Optimization](concepts/speculative-decoding-and-loopmax-optimization.md)** `Inference & Sistem` · `İleri`  
-> Büyük bir LLM'in çıkarım hızını, ucuz ve küçük bir 'Draft Model' veya 'Looped' mimari yardımıyla paralel token doğrulaması yaparak dramatik biçimde artıran sistem optimizasyon tekniğidir.  
-> 👉 **[Tam Rehberi Oku](concepts/speculative-decoding-and-loopmax-optimization.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[Recursive Self-Improvement](concepts/recursive-self-improvement.md)** `Eğitim & Hizalama` · `İleri`  
+> Yapay zeka sistemlerinin kendi ürettikleri veriler, kodlar ve değerlendirmeler üzerinden yinelemeli olarak kendi yeteneklerini ve performanslarını optimize etme döngüsüdür.  
+> 👉 **[Tam Rehberi Oku](concepts/recursive-self-improvement.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Speculative Decoding** (`Inference & Sistem`): Büyük dil modellerinde çıkarım hızını artırmak için kullanılan, daha küçük ve hızlı bir yardımcı modelin önceden tahminler ürettiği ve ana modelin bu tahminleri tek seferde paralel olarak doğruladığı bir optimizasyon tekniğidir. Bu yöntem, model çıktısının kalitesinden ödün vermeden gecikmeyi ciddi oranlarda düşürür.
-- 📖 **Gaussian Reconstruction** (`Model Mimarileri`): 3D sahne ve nesne modellemesinde 3B Gauss dağılımlarını (Gaussian Splatting) kullanarak yüksek kaliteli ve gerçek zamanlı görselleştirme sağlayan ileri düzey bir yeniden oluşturma teknolojisidir. Özellikle yapay zeka ajanları ve robotik simülasyonlar için karmaşık ortamların hızlıca taranıp işlenmesine olanak tanır.
+- 📖 **Full-Duplex Voice Model** (`Model Mimarileri`): Kullanıcının konuşması bittikten sonra yanıt vermeyi bekleyen klasik sıralı (half-duplex) yapıların aksine, eş zamanlı olarak hem dinleyip hem konuşabilen gelişmiş sesli yapay zeka modelleridir. Bu mimariler, konuşma esnasında düşünme ve ses üretme süreçlerini (Anchor-Producer mimarisi gibi yaklaşımlarla) optimize ederek kesintisiz ve insansı bir diyalog deneyimi sunar.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `⚙️ Sistem & Altyapı` | [Unprivileged users can hijack TCP ports on Linux kernels since 4.11](https://www.openwall.com/lists/oss-security/2026/12/07/3) | ⭐ 740 | 💬 167 | [Tartışma](https://news.ycombinator.com/item?id=50800677) |
-| `🛡️ Güvenlik` | [Security Update Regarding HashiCorp CI Systems](https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems/78844) | ⭐ 668 | 💬 264 | [Tartışma](https://news.ycombinator.com/item?id=50807594) |
-| `🤖 AI / ML` | [On Donald Knuth’s lecture “Claude and The Art of Computer Programming”](https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end) | ⭐ 340 | 💬 241 | [Tartışma](https://news.ycombinator.com/item?id=50809071) |
-| `🤖 AI / ML` | [Copilot Fusion: #1 among coding agents, at one-third the cost](https://blog.github.com/ai-and-ml/copilot-fusion-1-among-coding-agents-at-one-third-the-cost/) | ⭐ 29 | 💬 2 | [Tartışma](https://news.ycombinator.com/item?id=50811663) |
-| `🛡️ Güvenlik` | [The EU is sneaking Chat Control mass surveillance through the backdoor](https://www.thomasfazi.com/p/the-eu-is-sneaking-mass-surveillance) | ⭐ 145 | 💬 64 | [Tartışma](https://news.ycombinator.com/item?id=50810882) |
+| `🤖 AI / ML` | [On Donald Knuth’s lecture “Claude and The Art of Computer Programming”](https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end) | ⭐ 1063 | 💬 664 | [Tartışma](https://news.ycombinator.com/item?id=50809071) |
+| `🤖 AI / ML` | [I am curious about the anti-AI motivations](https://twitter.com/ID_AA_Carmack/status/2130364067005251907) | ⭐ 478 | 💬 1202 | [Tartışma](https://news.ycombinator.com/item?id=50812260) |
+| `💻 Yazılım & Geliştirme` | [Anneal – Formal verification for Rust programs in Lean 4](https://github.com/google/anneal) | ⭐ 715 | 💬 205 | [Tartışma](https://news.ycombinator.com/item?id=50818064) |
+| `🤖 AI / ML` | [Theta – A foundation model trained on neural network weights directly](https://weightspacelabs.ai/theta/) | ⭐ 402 | 💬 148 | [Tartışma](https://news.ycombinator.com/item?id=50823377) |
+| `🤖 AI / ML` | [State of AI, 2026](https://openrouter.ai/state-of-ai/2026) | ⭐ 599 | 💬 193 | [Tartışma](https://news.ycombinator.com/item?id=50810899) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 13,708 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
-| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 11,508 | larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility l... |
-| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,703 | Açıklama bulunamadı. |
+| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 15,654 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
+| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 13,926 | larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility l... |
+| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,830 | Açıklama bulunamadı. |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds](https://huggingface.co/papers/2612.11222)** `HuggingFace` *(🔺 102 oy · Hyunwook Choi, Jungho Lee vb.)*
-  For world models of real cities, grounding has so far covered only appearance, by conditioning video generation on street-view images. Yet signal changes, traffic flows, and the reactions of drivers to one another never appear in a static street-view image, so these models capture how a city looks but not how its traffic moves.
+- 🤗 **[ECOS: Exploration-Calibrated On-Policy Self-Distillation](https://huggingface.co/papers/2612.09310)** `HuggingFace` *(🔺 78 oy · Chengxiang Huang, Haopeng Zhang vb.)*
+  On-policy self-distillation (OPSD) provides dense token-level supervision on a student's own trajectories. Reward extrapolation strengthens this supervision by amplifying teacher--student log-probability gaps, producing more discriminative targets that can improve student learning.
 
-- 🤗 **[LoopMax: Aggressive Speculative Decoding for Looped Transformers](https://huggingface.co/papers/2612.11533)** `HuggingFace` *(🔺 61 oy · Haiquan Lu, Zigeng Chen vb.)*
-  Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, this recurrence incurs higher decoding latency than standard Transformer models of comparable parameter size.
+- 🤗 **[Armil: Verifiable Recursive Self-Improvement of AI Infrastructure](https://huggingface.co/papers/2612.11567)** `HuggingFace` *(🔺 70 oy · Xingyu Yi, Chen Zhao vb.)*
+  Large language models can now optimize the kernels and runtimes that execute them, enabling an optimizer to accelerate its own infrastructure across rounds. Yet when a model runs on and inherits its own modifications, gating promotions solely by aggregate metrics admits silent numerical errors that corrupt the baseline and lock out later repairs.
 
-- 🤖 **[EVATalk: Accurate and Diverse Speech-driven 3D Facial Animation Synthesis with Empirical Variational Autoencoders](https://arxiv.org/abs/2612.11716v1)** `cs.CV` *(Yazarlar: Ananta R. Bhattarai, Helge Rhodin, Vladislav Golyanik vb.)*
-  *📅 Yayın: 2026-12-07* — Speech-driven 3D facial animation is a one-to-many problem. Speech largely determines the lip motion, whereas upper-face expressions and head pose vary freely. Deterministic methods cannot model this one-to-many mapping. Generative methods can, but they trade lip accuracy against sample diversity, and latency against animation quality.
+- 🤖 **[AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent](https://arxiv.org/abs/2612.13684v1)** `cs.CL` *(Yazarlar: Jiaqi Li, Yutong Bian, Yanglin Zhang vb.)*
+  *📅 Yayın: 2026-12-08* — We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent, handling direct conversation and tool calls while letting users hear progress, interrupt, or steer ongoing tasks.
 
-- 🤖 **[PointSplatV2: Query-Based Feed-Forward 4D Gaussian Reconstruction](https://arxiv.org/abs/2612.11717v1)** `cs.CV` *(Yazarlar: Yujie Guo, Lingteng Qiu, Yihui Yang vb.)*
-  *📅 Yayın: 2026-12-07* — On-the-fly dynamic reconstruction is crucial for real-time spatial computing and immersive applications, requiring 4D representations that render stably from free viewpoints. Existing feed-forward methods rapidly reconstruct scenes by predicting Gaussian representations aligned with individual input observations, such as views or timesteps.
+- 🤖 **[Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation](https://arxiv.org/abs/2612.13678v1)** `cs.CV` *(Yazarlar: Niladri Shekhar Dutt, Hyeonho Jeong, Niloy J. Mitra vb.)*
+  *📅 Yayın: 2026-12-08* — Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably when several objects move together.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-09 Raporu](reports/2026-12-09.md)
 - [📅 2026-12-08 Raporu](reports/2026-12-08.md)
 - [📅 2026-12-07 Raporu](reports/2026-12-07.md)
 - [📅 2026-12-06 Raporu](reports/2026-12-06.md)
 - [📅 2026-12-05 Raporu](reports/2026-12-05.md)
 - [📅 2026-12-04 Raporu](reports/2026-12-04.md)
 - [📅 2026-12-03 Raporu](reports/2026-12-03.md)
-- [📅 2026-12-02 Raporu](reports/2026-12-02.md)
 <!-- LATEST_REPORT_END -->
 
 ---
