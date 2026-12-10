@@ -19,60 +19,61 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-09`
+### ⚡ Son Güncelleme: `2026-12-10`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-09.md`)](reports/2026-12-09.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-10.md`)](reports/2026-12-10.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Anthropic, güvenlik açıklarını istismar etme potansiyeli taşıyan siber saldırı amaçlı kullanımları engellemek için Claude modellerine yeni kısıtlamalar getirirken; yapay zeka entegrasyonlu yeni siber güvenlik poligonu testleri, Kimi K3.1 Pro gibi modellerin üst düzey rekabet gücüne ulaştığını gösteriyor. Google Chrome ise gelecekteki kuantum tehditlerine karşı şifreleme altyapısını hibrit MLDSA ve P-256 standardına geçirerek güvenlik protokollerini güncellemektedir.
-- 🛠️ **Yazılım & Açık Kaynak:** Yapay zeka ajanlarının doğrudan kullanımına yönelik geliştirilen 1.2 MB boyutundaki saf Rust tabanlı 3D modelleme motoru (Sculta) ve Xbox Series oyunlarını Windows D3D12 katmanında çalıştırmayı hedefleyen açık kaynaklı uyumluluk katmanları ekosistemde dikkat çekiyor. Ayrıca, Lean 4 üzerinde çalışan Rust formal doğrulama aracı Anneal ve veri broker'larından otomatik veri silme betikleri, modern geliştirme süreçlerinde güvenilirlik ve veri gizliliğine verilen önemi artırıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Güncel akademik çalışmalar, yapay zekanın kendi altyapısını özyinelemeli olarak geliştirmesi (RSI-Exam ve Armil), tam çift yönlü sesli etkileşim ajanları (AmphionLive) ve stratejik müzakere/ikna yeteneklerinin ölçümlenmesi üzerine yoğunlaşıyor. Ayrıca, nöral ağ ağırlıkları doğrudan eğitilen yeni nesil temel modeller (Theta) ve kontrollü video üretiminde görsel programları birleştiren yenilikçi yaklaşımlar (Program2Video) öne çıkmaktadır.
+- 🌐 **Sektör & Büyük Olaylar:** DeepSeek'in Şanghay'daki olası halka arzı için 250 milyar dolarlık devasa bir değerleme hedeflemesi ve Cloudflare'in Belçika'daki DNS operasyonlarında yaşadığı zorluklar, yapay zeka ekosistemindeki ekonomik büyümenin küresel regülasyonlar ve altyapı krizleriyle karşılaştığı yeni bir döneme işaret ediyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Yapay zeka ajanları için geliştirilen 1.2 MB boyutundaki saf Rust tabanlı 3D modelleme motoru (sculta) ve macOS uygulamalarını Windows'ta çalıştırmayı sağlayan WSM gibi yenilikçi araçlar, geliştirici ekosisteminde donanımdan bağımsız ve hafif altyapılara duyulan yönelimi hızlandırıyor.
+- 🔬 **Yapay Zeka & Araştırma:** Milyon-token ölçeğinde çalışan yerel nedensel görme kodlayıcıları (CausalViT) ile çok modlu gömme sınırlarını zorlayan WeMM-Embedding-Omni gibi yeni nesil çalışmalar, yapay zeka modellerinin görsel ve davranışsal spesifikasyonları işleme kapasitesini kökten dönüştürüyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Recursive Self-Improvement](concepts/recursive-self-improvement.md)** `Eğitim & Hizalama` · `İleri`  
-> Yapay zeka sistemlerinin kendi ürettikleri veriler, kodlar ve değerlendirmeler üzerinden yinelemeli olarak kendi yeteneklerini ve performanslarını optimize etme döngüsüdür.  
-> 👉 **[Tam Rehberi Oku](concepts/recursive-self-improvement.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[GUI Grounding ve Eyleme Dönüştürülebilirlik](concepts/gui-grounding-ve-eyleme-donusturulebilirlik.md)** `Ajanlar & Harness` · `İleri`  
+> Yapay zeka ajanlarının ekran üzerindeki görsel pikselleri veya arayüz elemanlarını anlamlı, etkileşime geçilebilir programatik koordinatlara ve eylemlere dönüştürme yeteneği.  
+> 👉 **[Tam Rehberi Oku](concepts/gui-grounding-ve-eyleme-donusturulebilirlik.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Full-Duplex Voice Model** (`Model Mimarileri`): Kullanıcının konuşması bittikten sonra yanıt vermeyi bekleyen klasik sıralı (half-duplex) yapıların aksine, eş zamanlı olarak hem dinleyip hem konuşabilen gelişmiş sesli yapay zeka modelleridir. Bu mimariler, konuşma esnasında düşünme ve ses üretme süreçlerini (Anchor-Producer mimarisi gibi yaklaşımlarla) optimize ederek kesintisiz ve insansı bir diyalog deneyimi sunar.
+- 📖 **Causal Vision Encoder** (`Model Mimarileri`): Görsel verileri işlerken nedensellik (causality) kısıtlarını koruyan ve milyonlarca token ölçeğinde çalışabilen gelişmiş bir görsel kodlayıcı mimarisidir. Bu yapı, özellikle zamansal veya yönlü bağımlılıkların kritik olduğu büyük ölçekli çok modlu yapay zeka modellerinde verinin tutarlı bir şekilde temsil edilmesini sağlar.
+- 📖 **GUI Grounding** (`Ajanlar & Harness`): Yapay zeka ajanlarının ekran üzerindeki grafik arayüz (GUI) elemanlarını (butonlar, metin kutuları vb.) görsel olarak algılayıp anlamlandırması ve bu unsurlar üzerinde eylem gerçekleştirebilmesidir. Sadece hedef nesnenin varlığını tespit etmekle kalmaz, aynı zamanda kullanıcının veya ajanın o arayüzle etkileşime girmesini sağlayacak eyleme dönüştürülebilir sonuçlar üretir.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [On Donald Knuth’s lecture “Claude and The Art of Computer Programming”](https://www.lesswrong.com/posts/g4fRpj6S9joAhSkWk/donald-knuth-near-the-end) | ⭐ 1063 | 💬 664 | [Tartışma](https://news.ycombinator.com/item?id=50809071) |
-| `🤖 AI / ML` | [I am curious about the anti-AI motivations](https://twitter.com/ID_AA_Carmack/status/2130364067005251907) | ⭐ 478 | 💬 1202 | [Tartışma](https://news.ycombinator.com/item?id=50812260) |
-| `💻 Yazılım & Geliştirme` | [Anneal – Formal verification for Rust programs in Lean 4](https://github.com/google/anneal) | ⭐ 715 | 💬 205 | [Tartışma](https://news.ycombinator.com/item?id=50818064) |
-| `🤖 AI / ML` | [Theta – A foundation model trained on neural network weights directly](https://weightspacelabs.ai/theta/) | ⭐ 402 | 💬 148 | [Tartışma](https://news.ycombinator.com/item?id=50823377) |
-| `🤖 AI / ML` | [State of AI, 2026](https://openrouter.ai/state-of-ai/2026) | ⭐ 599 | 💬 193 | [Tartışma](https://news.ycombinator.com/item?id=50810899) |
+| `💻 Yazılım & Geliştirme` | [GitHub Sponsors took a $1k fee on a $1k donation](https://hyperknot.com/blog/github-sponsors-fee-bug/) | ⭐ 2802 | 💬 767 | [Tartışma](https://news.ycombinator.com/item?id=50837118) |
+| `💻 Yazılım & Geliştirme` | [Cloudflare's forced withdrawal of 1.1.1.1 from Belgium](https://blog.cloudflare.com/1111-withdrawal-from-belgium/) | ⭐ 1032 | 💬 632 | [Tartışma](https://news.ycombinator.com/item?id=50836021) |
+| `🤖 AI / ML` | [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG) | ⭐ 587 | 💬 82 | [Tartışma](https://news.ycombinator.com/item?id=50837516) |
+| `🤖 AI / ML` | [Gemini Transcribe 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/) | ⭐ 344 | 💬 203 | [Tartışma](https://news.ycombinator.com/item?id=50841026) |
+| `🤖 AI / ML` | [DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO](https://maccus.fr/en/deepseek-ipo-250-billion/) | ⭐ 313 | 💬 182 | [Tartışma](https://news.ycombinator.com/item?id=50842707) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 15,654 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
-| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 13,926 | larp (CNF Build) - GPL-3.0-or-later Xbox Series to Windows D3D12 compatibility l... |
-| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,830 | Açıklama bulunamadı. |
+| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 17,392 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
+| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 15,567 | Mirror (read-only). LarpCity development moved to https://git.larpcity.xyz/larpc... |
+| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,938 | Açıklama bulunamadı. |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[ECOS: Exploration-Calibrated On-Policy Self-Distillation](https://huggingface.co/papers/2612.09310)** `HuggingFace` *(🔺 78 oy · Chengxiang Huang, Haopeng Zhang vb.)*
-  On-policy self-distillation (OPSD) provides dense token-level supervision on a student's own trajectories. Reward extrapolation strengthens this supervision by amplifying teacher--student log-probability gaps, producing more discriminative targets that can improve student learning.
+- 🤗 **[CausalViT: A Native Causal Vision Encoder at Million-Token Scale](https://huggingface.co/papers/2612.11463)** `HuggingFace` *(🔺 153 oy · Muxi Diao, Lele Yang vb.)*
+  We introduce CausalViT, a native causal vision encoder that scales to millions of visual tokens under constant history memory while preserving fine-grained spatial semantics.
 
-- 🤗 **[Armil: Verifiable Recursive Self-Improvement of AI Infrastructure](https://huggingface.co/papers/2612.11567)** `HuggingFace` *(🔺 70 oy · Xingyu Yi, Chen Zhao vb.)*
-  Large language models can now optimize the kernels and runtimes that execute them, enabling an optimizer to accelerate its own infrastructure across rounds. Yet when a model runs on and inherits its own modifications, gating promotions solely by aggregate metrics admits silent numerical errors that corrupt the baseline and lock out later repairs.
+- 🤗 **[WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales](https://huggingface.co/papers/2612.15097)** `HuggingFace` *(🔺 51 oy · Junjie Zhou, Ke Mei vb.)*
+  In this report, we present WeMM-Embedding-Omni, a family of universal omnimodal embedding models that advances the WeMM-Embedding series across modalities, tasks, and scales.
 
-- 🤖 **[AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent](https://arxiv.org/abs/2612.13684v1)** `cs.CL` *(Yazarlar: Jiaqi Li, Yutong Bian, Yanglin Zhang vb.)*
-  *📅 Yayın: 2026-12-08* — We introduce AmphionLive, an open-source full-duplex voice interaction agent, releasing the data, models, and a live agent harness. Following the interaction model paradigm, AmphionLive pairs a fast, always-on spoken frontend with an asynchronous backend LLM agent, handling direct conversation and tool calls while letting users hear progress, interrupt, or steer ongoing tasks.
+- 🤖 **[Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers](https://arxiv.org/abs/2612.15491v1)** `cs.LG` *(Yazarlar: Yunjae Won, Hyeonbin Hwang, Minjoon Seo vb.)*
+  *📅 Yayın: 2026-12-09* — Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation.
 
-- 🤖 **[Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation](https://arxiv.org/abs/2612.13678v1)** `cs.CV` *(Yazarlar: Niladri Shekhar Dutt, Hyeonho Jeong, Niloy J. Mitra vb.)*
-  *📅 Yayın: 2026-12-08* — Precise spatiotemporal control is essential for creative video generation, yet text and image prompts leave layout, motion, and timing largely underspecified. Denser controls such as point tracks or 3D proxies over time are hard to author and edit predictably when several objects move together.
+- 🤖 **[On the science of autonomous research and discovery I](https://arxiv.org/abs/2612.15488v1)** `cs.AI` *(Yazarlar: Tianze Jiang, Dayal Singh Kalra, Dhruva Karkada vb.)*
+  *📅 Yayın: 2026-12-09* — We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-10 Raporu](reports/2026-12-10.md)
 - [📅 2026-12-09 Raporu](reports/2026-12-09.md)
 - [📅 2026-12-08 Raporu](reports/2026-12-08.md)
 - [📅 2026-12-07 Raporu](reports/2026-12-07.md)
 - [📅 2026-12-06 Raporu](reports/2026-12-06.md)
 - [📅 2026-12-05 Raporu](reports/2026-12-05.md)
 - [📅 2026-12-04 Raporu](reports/2026-12-04.md)
-- [📅 2026-12-03 Raporu](reports/2026-12-03.md)
 <!-- LATEST_REPORT_END -->
 
 ---

@@ -227,6 +227,30 @@
       "category": "Eğitim & Hizalama",
       "priority": "normal",
       "added_by": "related:recursive-self-improvement"
+    },
+    {
+      "topic": "Vision-Language Models (VLM)",
+      "category": "Ajanlar & Harness",
+      "priority": "normal",
+      "added_by": "related:gui-grounding-ve-eyleme-donusturulebilirlik"
+    },
+    {
+      "topic": "Multimodal Agent Harness",
+      "category": "Ajanlar & Harness",
+      "priority": "normal",
+      "added_by": "related:gui-grounding-ve-eyleme-donusturulebilirlik"
+    },
+    {
+      "topic": "Cross-Attention Alignment",
+      "category": "Ajanlar & Harness",
+      "priority": "normal",
+      "added_by": "related:gui-grounding-ve-eyleme-donusturulebilirlik"
+    },
+    {
+      "topic": "Spatial Object Detection",
+      "category": "Ajanlar & Harness",
+      "priority": "normal",
+      "added_by": "related:gui-grounding-ve-eyleme-donusturulebilirlik"
     }
   ]
 }

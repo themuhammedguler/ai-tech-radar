@@ -1,6 +1,22 @@
 {
   "terms": [
     {
+      "term": "Causal Vision Encoder",
+      "slug": "causal-vision-encoder",
+      "category": "Model Mimarileri",
+      "definition": "Görsel verileri işlerken nedensellik (causality) kısıtlarını koruyan ve milyonlarca token ölçeğinde çalışabilen gelişmiş bir görsel kodlayıcı mimarisidir. Bu yapı, özellikle zamansal veya yönlü bağımlılıkların kritik olduğu büyük ölçekli çok modlu yapay zeka modellerinde verinin tutarlı bir şekilde temsil edilmesini sağlar.",
+      "example": "CausalViT modeli, milyon token ölçeğinde nedensel görsel işleme yeteneği sunarak büyük ölçekli çok modlu görevlerde kullanılmaktadır.",
+      "date_str": "2026-12-10"
+    },
+    {
+      "term": "GUI Grounding",
+      "slug": "gui-grounding",
+      "category": "Ajanlar & Harness",
+      "definition": "Yapay zeka ajanlarının ekran üzerindeki grafik arayüz (GUI) elemanlarını (butonlar, metin kutuları vb.) görsel olarak algılayıp anlamlandırması ve bu unsurlar üzerinde eylem gerçekleştirebilmesidir. Sadece hedef nesnenin varlığını tespit etmekle kalmaz, aynı zamanda kullanıcının veya ajanın o arayüzle etkileşime girmesini sağlayacak eyleme dönüştürülebilir sonuçlar üretir.",
+      "example": "ClickWise gibi yaklaşımlar, GUI grounding süreçlerinde ajanların sadece hedef nesneyi bulmasını değil, aynı zamanda doğru tıklama ve eylem adımlarını gerçekleştirmesini sağlar.",
+      "date_str": "2026-12-10"
+    },
+    {
       "term": "Full-Duplex Voice Model",
       "slug": "full-duplex-voice-model",
       "category": "Model Mimarileri",

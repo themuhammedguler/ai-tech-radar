@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-09",
-  "total_concepts": 7,
+  "updated_at": "2026-12-10",
+  "total_concepts": 8,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "gui-grounding-ve-eyleme-donusturulebilirlik",
+      "title": "GUI Grounding ve Eyleme Dönüştürülebilirlik",
+      "short_name": "GUI Grounding",
+      "category": "Ajanlar & Harness",
+      "difficulty": "İleri",
+      "created_date": "2026-12-10",
+      "source_type": "trend",
+      "one_liner": "Yapay zeka ajanlarının ekran üzerindeki görsel pikselleri veya arayüz elemanlarını anlamlı, etkileşime geçilebilir programatik koordinatlara ve eylemlere dönüştürme yeteneği.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Vision-Language Models (VLM)",
+        "Multimodal Agent Harness",
+        "Cross-Attention Alignment",
+        "Spatial Object Detection"
+      ],
+      "aliases": [
+        "Visual GUI Grounding",
+        "Screen-to-Action Grounding",
+        "UI Element Localization",
+        "GUI Grounding"
+      ],
+      "quiz": [
+        {
+          "question": "GUI Grounding sistemlerinde geleneksel DOM tabanlı otomasyona kıyasla en büyük mimari avantaj nedir?",
+          "answer": "DOM yapısının şifreli, kapalı kaynak veya sürekli değişen olduğu durumlarda bile (Canvas, mobil uygulamalar, remote desktop), sadece görsel pikselleri analiz ederek evrensel bir etkileşim katmanı sunmasıdır."
+        },
+        {
+          "question": "Yüksek çözünürlüklü 4K bir ekran üzerinde çalışan VLM tabanlı bir grounding ajanında GPU bellek taşmasını (OOM) önlemek için hangi mühendislik stratejisi izlenmelidir?",
+          "answer": "Tüm ekranı tek parça ve ham yüksek çözünürlükte modelin KV-Cache'ine yüklemek yerine, hiyerarşik tarama (ilk aşamada düşük çözünürlüklü genel bakış, ikinci aşamada ilgili bölgeye odaklanarak crop yapma) mimarisi kullanılmalıdır."
+        },
+        {
+          "question": "Modelin ürettiği [ymin, xmin, ymax, xmax] bounding box koordinatları ile tıklama motoru (harness) arasında dönüştürme yapılırken en sık yapılan hata nedir ve nasıl çözülür?",
+          "answer": "En yaygın hata köşe koordinatlarının doğrudan tıklama noktası olarak alınmasıdır. Çözüm, bounding box'ın matematiksel merkez noktasını (`center_x = (xmin + xmax) / 2`) hesaplayarak elementin tam ortasına tıklama emri göndermektir."
+        },
+        {
+          "question": "Dinamik ve arka planda animasyonları süren bir web sayfasında GUI Grounding ajanı neden döngüsel hatalara (infinite loop) düşer?",
+          "answer": "Ajan, element henüz tam yüklenip render olmadan önceki ara görsel state üzerinden koordinat hesabı yapar. Çözüm, ekranın 'network idle' veya 'visual idle' durumuna gelmesini bekleyen bir senkronizasyon bariyeri koymaktır."
+        }
+      ],
+      "detail_url": "data/concepts/gui-grounding-ve-eyleme-donusturulebilirlik.json"
+    },
     {
       "slug": "recursive-self-improvement",
       "title": "Recursive Self-Improvement",
