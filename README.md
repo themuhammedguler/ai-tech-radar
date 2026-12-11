@@ -19,61 +19,61 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-10`
+### ⚡ Son Güncelleme: `2026-12-11`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-10.md`)](reports/2026-12-10.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-11.md`)](reports/2026-12-11.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** DeepSeek'in Şanghay'daki olası halka arzı için 250 milyar dolarlık devasa bir değerleme hedeflemesi ve Cloudflare'in Belçika'daki DNS operasyonlarında yaşadığı zorluklar, yapay zeka ekosistemindeki ekonomik büyümenin küresel regülasyonlar ve altyapı krizleriyle karşılaştığı yeni bir döneme işaret ediyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Yapay zeka ajanları için geliştirilen 1.2 MB boyutundaki saf Rust tabanlı 3D modelleme motoru (sculta) ve macOS uygulamalarını Windows'ta çalıştırmayı sağlayan WSM gibi yenilikçi araçlar, geliştirici ekosisteminde donanımdan bağımsız ve hafif altyapılara duyulan yönelimi hızlandırıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Milyon-token ölçeğinde çalışan yerel nedensel görme kodlayıcıları (CausalViT) ile çok modlu gömme sınırlarını zorlayan WeMM-Embedding-Omni gibi yeni nesil çalışmalar, yapay zeka modellerinin görsel ve davranışsal spesifikasyonları işleme kapasitesini kökten dönüştürüyor.
+- 🌐 **Sektör & Büyük Olaylar:** Anthropic CEO'su Dario Amodei'nin açık kaynaklı dil modellerini hedef alan TRACE Yasası hamlesi ve DeepSeek'in 250 milyar dolarlık devasa halka arz hazırlığı, yapay zeka ekosisteminde regülasyon ve ticarileşme savaşlarının hızlandığını gösteriyor. Öte yandan OpenAI'ın maliyet avantajlı yeni modeli GPT-6.3 Astra pazar rekabetini kızıştırırken, Claude gibi yapay zeka asistanlarının telif ve DRM algoritmalarıyla kendi kendini devre dışı bırakması güvenlik ve etik sınırların katılaştığını ortaya koyuyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde yapay zeka ajanlarının doğrudan entegre çalışabildiği, Rust tabanlı 1.2 MB'lık hafif 3D modelleme motoru Sculta gibi ultra kompakt ve bağımsız altyapı araçları öne çıkıyor. Ayrıca, platform sınırlarını ortadan kaldıran iOS ve macOS uygulamalarını Windows ortamında çalıştırmaya imkan tanımayan modern C++ tabanlı çözümler yazılım dünyasında entegrasyon trendini güçlendiriyor.
+- 🔬 **Yapay Zeka & Araştırma:** Güncel akademik araştırmalar; çok modlu ajanların web'de ve görsel dünyada daha etkin arama yapabilmesi, fiziksel kurallara uygun video üretimi ve yapay zeka ajanlarının sıfırdan dil modeli eğiterek araştırma süreçlerini otomatikleştirmesi üzerine yoğunlaşıyor. Ayrıca, saf kod temsilleriyle birleştirilmiş çoklu ortam üretimleri ve kuantum tabanlı biyolojik modellemeler yapay zeka mimarilerindeki yeni sınırları belirliyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[GUI Grounding ve Eyleme Dönüştürülebilirlik](concepts/gui-grounding-ve-eyleme-donusturulebilirlik.md)** `Ajanlar & Harness` · `İleri`  
-> Yapay zeka ajanlarının ekran üzerindeki görsel pikselleri veya arayüz elemanlarını anlamlı, etkileşime geçilebilir programatik koordinatlara ve eylemlere dönüştürme yeteneği.  
-> 👉 **[Tam Rehberi Oku](concepts/gui-grounding-ve-eyleme-donusturulebilirlik.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[Evolution Strategies in Large Language Models](concepts/evolution-strategies-in-large-language-models.md)** `Eğitim & Hizalama` · `İleri`  
+> Gradyan hesaplamaya ve Backpropagation maliyetine ihtiyaç duymadan, popülasyon tabanlı rastgele mutasyonlar ve fitness değerlendirmesiyle LLM ağırlıklarını optimize eden ölçeklenebilir bir optimizasyon metodolojisidir.  
+> 👉 **[Tam Rehberi Oku](concepts/evolution-strategies-in-large-language-models.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Causal Vision Encoder** (`Model Mimarileri`): Görsel verileri işlerken nedensellik (causality) kısıtlarını koruyan ve milyonlarca token ölçeğinde çalışabilen gelişmiş bir görsel kodlayıcı mimarisidir. Bu yapı, özellikle zamansal veya yönlü bağımlılıkların kritik olduğu büyük ölçekli çok modlu yapay zeka modellerinde verinin tutarlı bir şekilde temsil edilmesini sağlar.
-- 📖 **GUI Grounding** (`Ajanlar & Harness`): Yapay zeka ajanlarının ekran üzerindeki grafik arayüz (GUI) elemanlarını (butonlar, metin kutuları vb.) görsel olarak algılayıp anlamlandırması ve bu unsurlar üzerinde eylem gerçekleştirebilmesidir. Sadece hedef nesnenin varlığını tespit etmekle kalmaz, aynı zamanda kullanıcının veya ajanın o arayüzle etkileşime girmesini sağlayacak eyleme dönüştürülebilir sonuçlar üretir.
+- 📖 **Evolution Strategies** (`Eğitim & Hizalama`): Geleneksel gradyan tabanlı optimizasyon yöntemlerine ihtiyaç duymadan, popülasyon tabanlı mutasyon ve seçim mekanizmalarıyla büyük dil modellerini ve karmaşık sistemleri optimize etmeyi sağlayan türevsiz bir öğrenme yaklaşımıdır. Özellikle pekiştirmeli öğrenmenin maliyetli ve karmaşık olduğu senaryolarda model ince ayarı için ölçeklenebilir bir alternatif sunar.
+- 📖 **Agentic Video Motion Editing** (`Ajanlar & Harness`): Yapay zeka ajanlarının nokta takipleri (point tracks) ve görsel ipuçlarını kullanarak video içerisindeki nesne hareketlerini hassas bir şekilde düzenlemesini ve yönlendirmesini sağlayan gelişmiş bir video işleme teknolojisidir. Bu yöntem, metin komutlarını piksel düzeyinde fiziksel olarak tutarlı hareket değişikliklerine dönüştürür.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `💻 Yazılım & Geliştirme` | [GitHub Sponsors took a $1k fee on a $1k donation](https://hyperknot.com/blog/github-sponsors-fee-bug/) | ⭐ 2802 | 💬 767 | [Tartışma](https://news.ycombinator.com/item?id=50837118) |
-| `💻 Yazılım & Geliştirme` | [Cloudflare's forced withdrawal of 1.1.1.1 from Belgium](https://blog.cloudflare.com/1111-withdrawal-from-belgium/) | ⭐ 1032 | 💬 632 | [Tartışma](https://news.ycombinator.com/item?id=50836021) |
-| `🤖 AI / ML` | [Qwen-SVG](https://github.com/QwenLM/Qwen-SVG) | ⭐ 587 | 💬 82 | [Tartışma](https://news.ycombinator.com/item?id=50837516) |
-| `🤖 AI / ML` | [Gemini Transcribe 1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/) | ⭐ 344 | 💬 203 | [Tartışma](https://news.ycombinator.com/item?id=50841026) |
-| `🤖 AI / ML` | [DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO](https://maccus.fr/en/deepseek-ipo-250-billion/) | ⭐ 313 | 💬 182 | [Tartışma](https://news.ycombinator.com/item?id=50842707) |
+| `🤖 AI / ML` | [Dario Amodei wants to destroy open LLMs through the TRACE Act?](https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants) | ⭐ 1741 | 💬 860 | [Tartışma](https://news.ycombinator.com/item?id=50852005) |
+| `🤖 AI / ML` | [OpenFace – A permanent archive for open-source AI models](https://openface.co/) | ⭐ 837 | 💬 167 | [Tartışma](https://news.ycombinator.com/item?id=50850418) |
+| `🤖 AI / ML` | [GPT-6.3 Astra](https://openai.com/index/introducing-gpt-6-3-astra/) | ⭐ 930 | 💬 529 | [Tartışma](https://news.ycombinator.com/item?id=50857431) |
+| `🤖 AI / ML` | [DeepSeek weighs $250B IPO, filing by February](https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/) | ⭐ 454 | 💬 435 | [Tartışma](https://news.ycombinator.com/item?id=50836838) |
+| `🤖 AI / ML` | [Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning](https://arxiv.org/abs/2509.24372) | ⭐ 162 | 💬 36 | [Tartışma](https://news.ycombinator.com/item?id=50855968) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 17,392 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
-| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 15,567 | Mirror (read-only). LarpCity development moved to https://git.larpcity.xyz/larpc... |
-| [**nvdriver/nvdriver**](https://github.com/nvdriver/nvdriver) | `Rust` | ⭐ 7,938 | Açıklama bulunamadı. |
+| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 18,450 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
+| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 16,077 | LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp |
+| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 8,007 | Open an app. You're in iOS. |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[CausalViT: A Native Causal Vision Encoder at Million-Token Scale](https://huggingface.co/papers/2612.11463)** `HuggingFace` *(🔺 153 oy · Muxi Diao, Lele Yang vb.)*
-  We introduce CausalViT, a native causal vision encoder that scales to millions of visual tokens under constant history memory while preserving fine-grained spatial semantics.
+- 🤗 **[3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://huggingface.co/papers/2612.17181)** `HuggingFace` *(🔺 116 oy · Junwei He, Hongbo Ma vb.)*
+  Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior.
 
-- 🤗 **[WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales](https://huggingface.co/papers/2612.15097)** `HuggingFace` *(🔺 51 oy · Junjie Zhou, Ke Mei vb.)*
-  In this report, we present WeMM-Embedding-Omni, a family of universal omnimodal embedding models that advances the WeMM-Embedding series across modalities, tasks, and scales.
+- 🤗 **[Object Anchor:Scaling Instance-Centric Generative Video Rendering](https://huggingface.co/papers/2612.14777)** `HuggingFace` *(🔺 86 oy · Liujia Ma, Yiming Hao vb.)*
+  Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model.
 
-- 🤖 **[Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers](https://arxiv.org/abs/2612.15491v1)** `cs.LG` *(Yazarlar: Yunjae Won, Hyeonbin Hwang, Minjoon Seo vb.)*
-  *📅 Yayın: 2026-12-09* — Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation.
+- 🤖 **[MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](https://arxiv.org/abs/2612.17347v1)** `cs.CV` *(Yazarlar: Kartik Narayan, Tian Cao, Zhen Yang vb.)*
+  *📅 Yayın: 2026-12-10* — Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain.
 
-- 🤖 **[On the science of autonomous research and discovery I](https://arxiv.org/abs/2612.15488v1)** `cs.AI` *(Yazarlar: Tianze Jiang, Dayal Singh Kalra, Dhruva Karkada vb.)*
-  *📅 Yayın: 2026-12-09* — We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup.
+- 🤖 **[SoPhy: Physically Plausible Video Generation via Self-Distillation](https://arxiv.org/abs/2612.17344v1)** `cs.CV` *(Yazarlar: Md Haider Zama, David Romero, Salman Khan vb.)*
+  *📅 Yayın: 2026-12-10* — Video diffusion models can synthesize visually realistic scenes but often struggle to generate physically plausible motion and interactions. Recent approaches address this limitation by transferring knowledge from separately pretrained video understanding models. We investigate whether useful physical guidance can instead be obtained from the generative model itself.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-11 Raporu](reports/2026-12-11.md)
 - [📅 2026-12-10 Raporu](reports/2026-12-10.md)
 - [📅 2026-12-09 Raporu](reports/2026-12-09.md)
 - [📅 2026-12-08 Raporu](reports/2026-12-08.md)
 - [📅 2026-12-07 Raporu](reports/2026-12-07.md)
 - [📅 2026-12-06 Raporu](reports/2026-12-06.md)
 - [📅 2026-12-05 Raporu](reports/2026-12-05.md)
-- [📅 2026-12-04 Raporu](reports/2026-12-04.md)
 <!-- LATEST_REPORT_END -->
 
 ---

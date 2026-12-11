@@ -1,6 +1,140 @@
 {
   "concepts": [
     {
+      "slug": "evolution-strategies-in-large-language-models",
+      "title": "Evolution Strategies in Large Language Models",
+      "short_name": "ES",
+      "category": "Eğitim & Hizalama",
+      "difficulty": "İleri",
+      "created_date": "2026-12-11",
+      "source_type": "trend",
+      "source_context": "Büyük dil modellerinde pekiştirmeli öğrenmenin ötesinde ince ayar yapmak için ölçeklenebilir evrimsel stratejilerin tartışılmasıyla ilişkilidir.",
+      "one_liner": "Gradyan hesaplamaya ve Backpropagation maliyetine ihtiyaç duymadan, popülasyon tabanlı rastgele mutasyonlar ve fitness değerlendirmesiyle LLM ağırlıklarını optimize eden ölçeklenebilir bir optimizasyon metodolojisidir.",
+      "analogy": "Yazılım mühendisliğinde bir mimariyi refactor ederken hiç unit test yazmadığınızı, bunun yerine aynı anda 100 farklı geliştiriciye kodun küçük varyasyonlarını yazdırıp, her birinin çıkardığı ürünü otomatik bir benchmark testine soktuğunuzu hayal edin. Hangi varyasyon en yüksek skoru alırsa, bir sonraki iterasyonda o kodun üzerine küçük mutasyonlar ekleyerek devam edersiniz. Kodun içindeki mantığı matematiksel olarak türevleyerek bulmak yerine, tamamen deneme-yanılma ve 'hayatta kalma' mekanizmasıyla en optimal kod tabanına ulaşırsınız. Evolution Strategies tam olarak LLM ağırlıkları için bu dağıtık ve türevsiz optimizasyon sürecini işletir.",
+      "technical_explanation": "Evolution Strategies (ES), geleneksel Reinforcement Learning (RL) veya Supervised Fine-Tuning (SFT) süreçlerinde kullanılan türev tabanlı Backpropagation mekanizmalarına güçlü ve sıfırdan farklı bir alternatif sunar. LLM'ler milyarlarca parametreye sahip olduğu için, standart RLHF (Reinforcement Learning from Human Feedback) süreçlerinde Policy Gradient hesaplamak, Actor-Critic ağlarını bellekte tutmak ve KV-Cache ile devasa grafikler (computation graphs) üzerinde forward-backward pass çalıştırmak muazzam bir VRAM ve hesaplama maliyeti doğurur. ES ise modeli adeta bir 'kara kutu' (black-box) olarak ele alır; model ağırlıklarına küçük Gauss gürültüleri (perturbations) ekleyerek yüzlerce farklı model varyasyonu (population) üretir ve bunları paralel Inference cluster'larında koşturur.\n\nEğitim (Training) ve çıkarım (Inference) dinamikleri açısından ES, Backpropagation'ın aksine katmanlar arası bellek tüketimini (Activation Memory) sıfıra indirir. Geleneksel eğitimde tüm ara aktivasyonlar VRAM'de saklanırken, ES sadece ağırlık vektörlerini ve üretilen gürültü skorlarını tutar. Dağıtık sistemler (distributed systems) mimarisinde, master node sadece rastgele sayı üreteci (RNG) tohumlarını (seeds) worker node'lara gönderir; worker'lar kendi yerel cihazlarında bu tohumları kullanarak ağırlıkları mutasyona uğratır ve hızlı bir batarya testinden (fitness evaluation) geçirir. Bu sayede iletişim darboğazı (communication overhead) minimuma iner ve binlerce GPU üzerinde lineere yakın bir ölçeklenebilirlik elde edilir.\n\nBellek, gecikme (latency) ve throughput açısından ES, özellikle çok büyük LLM'lerin prompt optimizasyonu, system prompt evrimi veya adapter (LoRA) ağırlıklarının türevsiz hizalanmasında devasa avantajlar sağlar. Inference aşamasında model standart bir transformer olarak çalışırken, eğitim aşamasında GPU'lar arası gradyan senkronizasyonu (AllReduce) yerine sadece scalar skorların toplanması gerekir. Bu durum, özellikle cluster içi ağ bant genişliğinin sınırlı olduğu ortamlarda eğitim hızını dramatik ölçüde artırır.\n\nBununla birlikte, ES'in en büyük teknik zorluğu yüksek boyutlu uzaylarda (milyarlarca parametre) rastgele aramanın verimsizleşmesidir. Bu yüzden güncel mühendislik uygulamalarında tüm modeli evrimleştirmek yerine, LoRA rank matrisleri veya özel prompt token dizileri gibi düşük boyutlu alt uzaylar (low-dimensional subspaces) hedef alınır.",
+      "why_it_matters": "Geleneksel RLHF ve DPO yöntemleri, türev alınabilirlik (differentiability) zorunluluğu nedeniyle kapalı kaynaklı veya türevi alınamayan harici API tabanlı LLM'lerin optimize edilmesini imkansız kılar. Ayrıca milyonlarca tokenlık context window'lara sahip modern modellerde Backpropagation yapmak VRAM sınırlarını zorlar. Evolution Strategies, gradyan gerektirmeyen yapısı sayesinde hem donanım kısıtlarını aşar hem de harici black-box API'leri optimize etme yeteneğiyle yapay zeka mühendisliğinde yeni bir ufuk açar.",
+      "core_components": [
+        {
+          "name": "Population Generator",
+          "role": "Ana model ağırlıklarına Gauss gürültüsü ekleyerek model varyasyonları üretir.",
+          "detail": "RNG seed'lerini kullanarak merkezi bir depolama maliyeti olmaksızın binlerce paralel model klonu için mutasyon vektörleri oluşturur."
+        },
+        {
+          "name": "Distributed Worker Pool",
+          "role": "Mutasyona uğramış model varyasyonlarını paralel inference cluster'larında koşturur.",
+          "detail": "vLLM veya TensorRT-LLM altyapılarını kullanarak batch inference gerçekleştirir ve Throughput'u maksimize eder."
+        },
+        {
+          "name": "Fitness Evaluator / Reward Harness",
+          "role": "Her bir model varyasyonunun çıktı kalitesini ölçer.",
+          "detail": "LLM-as-a-judge, unit test execution veya unit-based reward function kullanarak her modele bir skaler fitness değeri atar."
+        },
+        {
+          "name": "Weight Update Synthesizer",
+          "role": "Skorlara göre ağırlık vektörlerini günceller.",
+          "detail": "En yüksek fitness skoruna sahip varyasyonların gürültü yönlerini skorsal ağırlıklarıyla (weights) birleştirerek ana modeli bir sonraki nesle taşır."
+        }
+      ],
+      "step_by_step_flow": [
+        "Adım 1: Master node, ana LLM ağırlık vektörüne eklenecek rastgele gürültü vektörleri için bir dizi RNG seed üretir.",
+        "Adım 2: Worker node'lar seed'leri alarak kendi yerel belleklerinde mutasyona uğramış model kopyalarını (perturbations) anlık olarak oluşturur.",
+        "Adım 3: Her bir worker, mutasyona uğramış modeli kullanarak değerlendirme veri setindeki prompt'lar üzerinde paralel inference çalıştırır.",
+        "Adım 4: Fitness Evaluator, her modelin çıktılarını önceden tanımlanmış bir ödül fonksiyonuna (reward harness) sokarak skaler skorlar üretir.",
+        "Adım 5: Master node, tüm worker'lardan gelen skorları toplar ve skorların ortalamasına göre en iyi performansı gösteren yönleri weighted sum ile birleştirir.",
+        "Adım 6: Ana model ağırlıkları, bu birleştirilmiş yön ve öğrenme oranı (learning rate) ile güncellenerek yeni nesil modele geçilir."
+      ],
+      "math_or_mechanics_intuition": "Evolution Strategies, amaç fonksiyonunun (objective function) beklenen değerinin gradyanını, türev almadan Monte Carlo simülasyonu yoluyla tahmin eder. Temel sezgi şudur: Eğer ağırlık uzayında rastgele yönlerde oklar atar ve her okun ucundaki modelin ne kadar iyi performans gösterdiğini (fitness) ölçebilirsek, en iyi performans gösteren okların yönüne doğru ağırlıklarımızı kaydırabiliriz. \n\nBu mekanizma, loss landscape içinde lokal minimumlara veya türevlenebilirliğin bozulduğu dik kayalıklara takılan Backpropagation'a kıyasla çok daha robust (dayanıklı) bir keşif (exploration) sağlar. Ağırlık güncellemesi, skaler ödüllerle ağırlıklandırılmış gürültü vektörlerinin ortalaması olarak hesaplandığı için, GPU'lar arası devasa gradyan matrisleri yerine sadece küçük skaler değerler transfer edilir.",
+      "comparisons": [
+        {
+          "alternative": "Reinforcement Learning from Human Feedback (RLHF / PPO)",
+          "difference": "RLHF actor, critic ve reward ağları ile türevlenebilir policy gradient kullanır; ES ise türevsiz, popülasyon tabanlı rastgele mutasyonlar uygular.",
+          "when_to_choose": "Yüksek boyutlu tam model ince ayarında RLHF; black-box optimizasyon, prompt evrimi veya aşırı büyük modellerde VRAM tasarrufu için ES seçilmelidir."
+        },
+        {
+          "alternative": "Direct Preference Optimization (DPO)",
+          "difference": "DPO, reward modeline ihtiyaç duymadan doğrudan tercih veri seti üzerinden cross-entropy kaybı ile optimize eder.",
+          "when_to_choose": "Statik tercih verileriniz varsa DPO; dinamik bir ortamda veya harici API'ler üzerinden model davranışını evrimleştirecekseniz ES tercih edilmelidir."
+        },
+        {
+          "alternative": "Supervised Fine-Tuning (SFT)",
+          "difference": "SFT, hedef metinleri doğrudan taklit etmeye dayalı klasik backpropagation eğitimdir.",
+          "when_to_choose": "Temel model yeteneklerini kazanmak için SFT; mevcut bir modelin belirli bir metrik üzerindeki performansını türevsiz iyileştirmek için ES kullanılır."
+        }
+      ],
+      "mermaid_diagram": "flowchart TD\n  A[\"Master Node (Seed Generator)\"] -->|Seed Listesi| B[\"Worker Node 1\"]\n  A -->|Seed Listesi| C[\"Worker Node 2\"]\n  B -->|Mutasyona Uğramış Ağırlık| D[\"Inference & Fitness 1\"]\n  C -->|Mutasyona Uğramış Ağırlık| E[\"Inference & Fitness 2\"]\n  D -->|Skaler Skor 1| F[\"Weight Update Synthesizer\"]\n  E -->|Skaler Skor 2| F\n  F -->|Güncellenmiş Ana Ağırlık| A",
+      "how_to_code_lang": "python",
+      "how_to_code": "import numpy as np\n\nclass EvolutionStrategyOptimizer:\n    def __init__(self, initial_weights, population_size=50, sigma=0.1, lr=0.01):\n        self.weights = initial_weights\n        self.pop_size = population_size\n        self.sigma = sigma  # Gürültü şiddeti (Noise scale)\n        self.lr = lr        # Öğrenme oranı\n\n    def mutate(self):\n        # Rastgele gürültü vektörleri (perturbations) üretilir\n        noise = [np.random.randn(*self.weights.shape) for _ in range(self.pop_size)]\n        return noise\n\n    def step(self, rewards, noise):\n        # Ödülleri normalize etme (Zero-mean, unit-variance)\n        normalized_rewards = (rewards - np.mean(rewards)) / (np.std(rewards) + 1e-8)\n        \n        # Ağırlık güncellemesi: En iyi ödülü alan gürültü yönlerinin ağırlıklı ortalaması\n        weighted_sum = np.zeros_like(self.weights)\n        for r, eps in zip(normalized_rewards, noise):\n            weighted_sum += r * eps\n            \n        self.weights += (self.lr / (self.pop_size * self.sigma)) * weighted_sum\n\n# Örnek Kullanım Simülasyonu\nif __name__ == \"__main__\":\n    np.random.seed(42)\n    target_weights = np.array([1.5, -2.0, 3.2]) # Hedef optimal ağırlıklar\n    initial_weights = np.array([0.0, 0.0, 0.0])\n    \n    es = EvolutionStrategyOptimizer(initial_weights, population_size=100, sigma=0.1, lr=0.05)\n    \n    for generation in range(50):\n        noise_list = es.mutate()\n        rewards = np.zeros(es.pop_size)\n        \n        # Her mutasyonun fitness değerini hesapla (Hedef ağırlığa olan L2 mesafesinin negatifi)\n        for i, noise in enumerate(noise_list):\n            candidate_weights = es.weights + es.sigma * noise\n            rewards[i] = -np.sum((candidate_weights - target_weights) ** 2)\n            \n        es.step(rewards, noise_list)\n        if generation % 10 == 0:\n            print(f\"Generation {generation}, Current Weights: {es.weights}\")",
+      "how_to_explanation": "Yukarıdaki Python kod tabanı, Evolution Strategies mantığının çekirdeğini oluşturan popülasyon tabanlı mutasyon ve ödül tabanlı ağırlık güncelleme mekanizmasını simüle eder. `mutate` fonksiyonu, model ağırlık uzayında Gauss dağılımına uygun rastgele yönler (gürültüler) üretirken, `step` fonksiyonu bu gürültülerin getirdiği skaler ödülleri normalize ederek (fitness shaping) en verimli yönleri ana ağırlıklara entegre eder. Bu yapı, herhangi bir gradyan hesabı veya backward pass yapmaksızın optimizasyonun gerçekleştirilebileceğini gösterir.",
+      "real_world_uses": [
+        "Harici ve kapalı kaynaklı (Black-Box) LLM API'lerinin prompt mühendisliği ve system prompt optimizasyonu",
+        "LoRA (Low-Rank Adaptation) ağırlık matrislerinin türevsiz ve dağıtık sistemlerde ölçeklenebilir hizalanması",
+        "LLM ajan tabanlı sistemlerde (Agentic Workflows) ajan davranış parametrelerinin evrimsel olarak optimize edilmesi",
+        "Donanım kısıtlı Edge cihazlarında çalışan küçük dil modellerinin (SLM) bellek dostu adaptasyonu"
+      ],
+      "when_not_to_use": [
+        "Model parametre boyutu çok büyükken (örn. 70B+) tüm model ağırlıklarının ES ile sıfırdan eğtilmeye çalışılması (Arama uzayı çok büyük kalır)",
+        "Yüksek hassasiyetli ve anlık türev tabanlı hassas ayarın gerekli olduğu kritik güvenlik senaryoları",
+        "Paralel inference yapacak yeterli GPU cluster veya worker altyapısının bulunmadığı bütçe kısıtlı ortamlar"
+      ],
+      "production_pitfalls": [
+        {
+          "pitfall": "Popülasyon boyutunun (Population Size) yetersiz tutulması nedeniyle modelin lokal minimumlara sıkışması",
+          "solution": "Worker havuzunu yatayda ölçeklendirerek popülasyon boyutunu artırın ve fitness shaping uygulayarak aşırı uçlardaki skorların optimizasyonu domine etmesini engelleyin."
+        },
+        {
+          "pitfall": "Gürültü şiddetinin (Sigma) yanlış ayarlanması sebebiyle keşif (exploration) ve sömürü (exploitation) dengesinin bozulması",
+          "solution": "Eğitim ilerledikçe sigma değerini dinamik olarak düşüren (annealing schedule) bir mekanizma entegre edin."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Evolution Strategies yönteminin standart Backpropagation tabanlı RLHF'e kıyasla VRAM tüketimi açısından en temel mimari avantajı nedir?",
+          "answer": "ES, model katmanları arasındaki ara aktivasyonları (activations) bellekte tutma zorunluluğunu ortadan kaldırır çünkü türev (backward pass) hesaplaması yapmaz; sadece ağırlıklar ve skaler skorlar işlenir."
+        },
+        {
+          "question": "Binlerce parametreye sahip bir LLM üzerinde ES çalıştırırken, tüm model ağırlıkları yerine niçin genellikle LoRA veya prompt embedding'ler hedef alınır?",
+          "answer": "Yüksek boyutlu tam model uzayında rastgele mutasyonlarla optimumu bulmak lanetin laneti (curse of dimensionality) nedeniyle aşırı verimsizdir; düşük boyutlu alt uzaylar arama verimliliğini katbekat artırır."
+        },
+        {
+          "question": "Dağıtık bir ES eğitim cluster'ında master node ile worker node'lar arasında devasa gradyan matrisleri yerine neden sadece RNG seed'leri transfer edilir?",
+          "answer": "Ağ bant genişliği darboğazını (communication overhead) sıfıra indirmek için; her worker kendi yerelinde aynı seed ile gürültüyü rekonstrakte ederek iletişim maliyetini minimuma indirir."
+        },
+        {
+          "question": "Fitness Evaluator aşamasında model çıktıları değerlendirilirken skaler skorların normalize edilmesi (Zero-mean, unit-variance) neden kritiktir?",
+          "answer": "Farklı nesillerdeki ödül ölçeklerinin dalgalanmasını önlemek ve aşırı yüksek/düşük skora sahip tekil mutasyonların (outliers) tüm ağırlık güncelleme vektörünü manipüle etmesini engellemek için."
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "Evolution Strategies as a Scalable Alternative to Reinforcement Learning",
+          "resource_type": "Makale",
+          "why_read": "OpenAI'ın ES'in derin öğrenmede RL'e nasıl ölçeklenebilir bir alternatif olabileceğini kanıtladığı seminal makaledir."
+        },
+        {
+          "title": "Natural Evolution Strategies (NES)",
+          "resource_type": "Makale",
+          "why_read": "Evrimsel stratejilerin gradyan tabanlı optimizasyon yöntemleriyle matematiksel köprüsünü ve bilgi teorik temellerini açıklar."
+        },
+        {
+          "title": "Distributed ES Frameworks in JAX / PyTorch",
+          "resource_type": "Açık Kaynak Repo",
+          "why_read": "Modern GPU cluster'larında yüksek performanslı dağıtık ES implementasyonlarını incelemek için en iyi pratik reposudur."
+        }
+      ],
+      "related_concepts": [
+        "Direct Preference Optimization (DPO)",
+        "Policy Gradient Methods",
+        "Black-Box Optimization",
+        "Parameter-Efficient Fine-Tuning (PEFT)"
+      ],
+      "aliases": [
+        "ES Optimization",
+        "Natural Evolution Strategies",
+        "Evolutionary Reinforcement Learning",
+        "Evolution Strategies"
+      ]
+    },
+    {
       "slug": "gui-grounding-ve-eyleme-donusturulebilirlik",
       "title": "GUI Grounding ve Eyleme Dönüştürülebilirlik",
       "short_name": "GUI Grounding",
@@ -1150,6 +1284,12 @@
     "ui-element-localization": "gui-grounding-ve-eyleme-donusturulebilirlik",
     "gui-grounding-ve-eyleme-donusturulebilirlik": "gui-grounding-ve-eyleme-donusturulebilirlik",
     "screen-to-action-grounding": "gui-grounding-ve-eyleme-donusturulebilirlik",
-    "visual-gui-grounding": "gui-grounding-ve-eyleme-donusturulebilirlik"
+    "visual-gui-grounding": "gui-grounding-ve-eyleme-donusturulebilirlik",
+    "evolution-strategies": "evolution-strategies-in-large-language-models",
+    "es": "evolution-strategies-in-large-language-models",
+    "evolution-strategies-in-large-language-models": "evolution-strategies-in-large-language-models",
+    "evolutionary-reinforcement-learning": "evolution-strategies-in-large-language-models",
+    "natural-evolution-strategies": "evolution-strategies-in-large-language-models",
+    "es-optimization": "evolution-strategies-in-large-language-models"
   }
 }

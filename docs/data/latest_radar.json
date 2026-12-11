@@ -1,118 +1,118 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "DeepSeek'in Şanghay'daki olası halka arzı için 250 milyar dolarlık devasa bir değerleme hedeflemesi ve Cloudflare'in Belçika'daki DNS operasyonlarında yaşadığı zorluklar, yapay zeka ekosistemindeki ekonomik büyümenin küresel regülasyonlar ve altyapı krizleriyle karşılaştığı yeni bir döneme işaret ediyor.",
-    "software_opensource": "Yapay zeka ajanları için geliştirilen 1.2 MB boyutundaki saf Rust tabanlı 3D modelleme motoru (sculta) ve macOS uygulamalarını Windows'ta çalıştırmayı sağlayan WSM gibi yenilikçi araçlar, geliştirici ekosisteminde donanımdan bağımsız ve hafif altyapılara duyulan yönelimi hızlandırıyor.",
-    "ai_research": "Milyon-token ölçeğinde çalışan yerel nedensel görme kodlayıcıları (CausalViT) ile çok modlu gömme sınırlarını zorlayan WeMM-Embedding-Omni gibi yeni nesil çalışmalar, yapay zeka modellerinin görsel ve davranışsal spesifikasyonları işleme kapasitesini kökten dönüştürüyor.",
+    "sector_events": "Anthropic CEO'su Dario Amodei'nin açık kaynaklı dil modellerini hedef alan TRACE Yasası hamlesi ve DeepSeek'in 250 milyar dolarlık devasa halka arz hazırlığı, yapay zeka ekosisteminde regülasyon ve ticarileşme savaşlarının hızlandığını gösteriyor. Öte yandan OpenAI'ın maliyet avantajlı yeni modeli GPT-6.3 Astra pazar rekabetini kızıştırırken, Claude gibi yapay zeka asistanlarının telif ve DRM algoritmalarıyla kendi kendini devre dışı bırakması güvenlik ve etik sınırların katılaştığını ortaya koyuyor.",
+    "software_opensource": "Geliştirici ekosisteminde yapay zeka ajanlarının doğrudan entegre çalışabildiği, Rust tabanlı 1.2 MB'lık hafif 3D modelleme motoru Sculta gibi ultra kompakt ve bağımsız altyapı araçları öne çıkıyor. Ayrıca, platform sınırlarını ortadan kaldıran iOS ve macOS uygulamalarını Windows ortamında çalıştırmaya imkan tanımayan modern C++ tabanlı çözümler yazılım dünyasında entegrasyon trendini güçlendiriyor.",
+    "ai_research": "Güncel akademik araştırmalar; çok modlu ajanların web'de ve görsel dünyada daha etkin arama yapabilmesi, fiziksel kurallara uygun video üretimi ve yapay zeka ajanlarının sıfırdan dil modeli eğiterek araştırma süreçlerini otomatikleştirmesi üzerine yoğunlaşıyor. Ayrıca, saf kod temsilleriyle birleştirilmiş çoklu ortam üretimleri ve kuantum tabanlı biyolojik modellemeler yapay zeka mimarilerindeki yeni sınırları belirliyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
   "spotlight_concept": {
-    "slug": "gui-grounding-ve-eyleme-donusturulebilirlik",
-    "title": "GUI Grounding ve Eyleme Dönüştürülebilirlik",
-    "category": "Ajanlar & Harness",
+    "slug": "evolution-strategies-in-large-language-models",
+    "title": "Evolution Strategies in Large Language Models",
+    "category": "Eğitim & Hizalama",
     "difficulty": "İleri",
-    "one_liner": "Yapay zeka ajanlarının ekran üzerindeki görsel pikselleri veya arayüz elemanlarını anlamlı, etkileşime geçilebilir programatik koordinatlara ve eylemlere dönüştürme yeteneği."
+    "one_liner": "Gradyan hesaplamaya ve Backpropagation maliyetine ihtiyaç duymadan, popülasyon tabanlı rastgele mutasyonlar ve fitness değerlendirmesiyle LLM ağırlıklarını optimize eden ölçeklenebilir bir optimizasyon metodolojisidir."
   },
   "daily_glossary": [
     {
-      "term": "Causal Vision Encoder",
-      "slug": "causal-vision-encoder",
-      "category": "Model Mimarileri",
-      "definition": "Görsel verileri işlerken nedensellik (causality) kısıtlarını koruyan ve milyonlarca token ölçeğinde çalışabilen gelişmiş bir görsel kodlayıcı mimarisidir. Bu yapı, özellikle zamansal veya yönlü bağımlılıkların kritik olduğu büyük ölçekli çok modlu yapay zeka modellerinde verinin tutarlı bir şekilde temsil edilmesini sağlar.",
-      "example": "CausalViT modeli, milyon token ölçeğinde nedensel görsel işleme yeteneği sunarak büyük ölçekli çok modlu görevlerde kullanılmaktadır.",
-      "date_str": "2026-12-10"
+      "term": "Evolution Strategies",
+      "slug": "evolution-strategies",
+      "category": "Eğitim & Hizalama",
+      "definition": "Geleneksel gradyan tabanlı optimizasyon yöntemlerine ihtiyaç duymadan, popülasyon tabanlı mutasyon ve seçim mekanizmalarıyla büyük dil modellerini ve karmaşık sistemleri optimize etmeyi sağlayan türevsiz bir öğrenme yaklaşımıdır. Özellikle pekiştirmeli öğrenmenin maliyetli ve karmaşık olduğu senaryolarda model ince ayarı için ölçeklenebilir bir alternatif sunar.",
+      "example": "Evolution strategies, milyarlarca parametreli bir LLM'in ince ayar sürecinde türev hesaplamadan model performansını artırmak için toplu mutasyon döngüleri çalıştırır.",
+      "date_str": "2026-12-11"
     },
     {
-      "term": "GUI Grounding",
-      "slug": "gui-grounding",
+      "term": "Agentic Video Motion Editing",
+      "slug": "agentic-video-motion-editing",
       "category": "Ajanlar & Harness",
-      "definition": "Yapay zeka ajanlarının ekran üzerindeki grafik arayüz (GUI) elemanlarını (butonlar, metin kutuları vb.) görsel olarak algılayıp anlamlandırması ve bu unsurlar üzerinde eylem gerçekleştirebilmesidir. Sadece hedef nesnenin varlığını tespit etmekle kalmaz, aynı zamanda kullanıcının veya ajanın o arayüzle etkileşime girmesini sağlayacak eyleme dönüştürülebilir sonuçlar üretir.",
-      "example": "ClickWise gibi yaklaşımlar, GUI grounding süreçlerinde ajanların sadece hedef nesneyi bulmasını değil, aynı zamanda doğru tıklama ve eylem adımlarını gerçekleştirmesini sağlar.",
-      "date_str": "2026-12-10"
+      "definition": "Yapay zeka ajanlarının nokta takipleri (point tracks) ve görsel ipuçlarını kullanarak video içerisindeki nesne hareketlerini hassas bir şekilde düzenlemesini ve yönlendirmesini sağlayan gelişmiş bir video işleme teknolojisidir. Bu yöntem, metin komutlarını piksel düzeyinde fiziksel olarak tutarlı hareket değişikliklerine dönüştürür.",
+      "example": "Agentic video motion editing, bir videodaki koşan karakterin yörüngesini ajan tabanlı komutlarla milimetrik olarak değiştirmek için kullanılır.",
+      "date_str": "2026-12-11"
     }
   ],
   "hackernews": [
     {
-      "title": "GitHub Sponsors took a $1k fee on a $1k donation",
-      "url": "https://hyperknot.com/blog/github-sponsors-fee-bug/",
-      "hn_url": "https://news.ycombinator.com/item?id=50837118",
-      "points": 2802,
-      "comments": 767,
+      "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
+      "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+      "hn_url": "https://news.ycombinator.com/item?id=50852005",
+      "points": 1741,
+      "comments": 860,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "OpenFace – A permanent archive for open-source AI models",
+      "url": "https://openface.co/",
+      "hn_url": "https://news.ycombinator.com/item?id=50850418",
+      "points": 837,
+      "comments": 167,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "GPT-6.3 Astra",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "hn_url": "https://news.ycombinator.com/item?id=50857431",
+      "points": 930,
+      "comments": 529,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "DeepSeek weighs $250B IPO, filing by February",
+      "url": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
+      "hn_url": "https://news.ycombinator.com/item?id=50836838",
+      "points": 454,
+      "comments": 435,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
+      "url": "https://arxiv.org/abs/2509.24372",
+      "hn_url": "https://news.ycombinator.com/item?id=50855968",
+      "points": 162,
+      "comments": 36,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Claude suspected I was removing DRM from Kindle books I own and shut itself down",
+      "url": "https://twitter.com/jcenters/status/2131159012800626885",
+      "hn_url": "https://news.ycombinator.com/item?id=50855390",
+      "points": 284,
+      "comments": 226,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
+      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
+      "hn_url": "https://news.ycombinator.com/item?id=50859326",
+      "points": 124,
+      "comments": 47,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Crush v1.0",
+      "url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
+      "hn_url": "https://news.ycombinator.com/item?id=50856699",
+      "points": 159,
+      "comments": 110,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "Cloudflare's forced withdrawal of 1.1.1.1 from Belgium",
-      "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
-      "hn_url": "https://news.ycombinator.com/item?id=50836021",
-      "points": 1032,
-      "comments": 632,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Qwen-SVG",
-      "url": "https://github.com/QwenLM/Qwen-SVG",
-      "hn_url": "https://news.ycombinator.com/item?id=50837516",
-      "points": 587,
-      "comments": 82,
+      "title": "Ask HN: Technical books for learning AI?",
+      "url": "https://news.ycombinator.com/item?id=50854831",
+      "hn_url": "https://news.ycombinator.com/item?id=50854831",
+      "points": 79,
+      "comments": 72,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Gemini Transcribe 1",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
-      "hn_url": "https://news.ycombinator.com/item?id=50841026",
-      "points": 344,
-      "comments": 203,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "DeepSeek reportedly seeks a $250B valuation in a Shanghai IPO",
-      "url": "https://maccus.fr/en/deepseek-ipo-250-billion/",
-      "hn_url": "https://news.ycombinator.com/item?id=50842707",
-      "points": 313,
-      "comments": 182,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "The Vulnerability Flood Is 40 Years of Technical Debt by Gene Spafford [pdf]",
-      "url": "https://spaf.cerias.purdue.edu/pers/Spafford-DontBlameTheAuditor-preprint.pdf",
-      "hn_url": "https://news.ycombinator.com/item?id=50842801",
-      "points": 148,
-      "comments": 126,
-      "category": "🛡️ Güvenlik"
-    },
-    {
-      "title": "Programming Vehicles in Games",
-      "url": "https://wassimulator.com/blog/programming-vehicles-in-games",
-      "hn_url": "https://news.ycombinator.com/item?id=50837498",
-      "points": 164,
-      "comments": 45,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "OpenWrt: Changes to the Security Support Policy",
-      "url": "https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000091.html",
-      "hn_url": "https://news.ycombinator.com/item?id=50814585",
-      "points": 105,
-      "comments": 27,
-      "category": "🛡️ Güvenlik"
-    },
-    {
-      "title": "Grafana introduces open-weight models for Observability",
-      "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
-      "hn_url": "https://news.ycombinator.com/item?id=50843120",
-      "points": 96,
-      "comments": 7,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Show HN: Cekura – Benchmarking emotional intelligence in voice AI",
-      "url": "https://news.ycombinator.com/item?id=50840628",
-      "hn_url": "https://news.ycombinator.com/item?id=50840628",
-      "points": 43,
-      "comments": 31,
-      "category": "🤖 AI / ML"
+      "title": "Compromising Global Passport, Visa and Immigration Systems",
+      "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
+      "hn_url": "https://news.ycombinator.com/item?id=50850084",
+      "points": 459,
+      "comments": 160,
+      "category": "⚡ Teknoloji"
     }
   ],
   "github": [
@@ -121,128 +121,128 @@
       "url": "https://github.com/wrong-nebula/sculta",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "language": "Rust",
-      "stars": 17392,
-      "forks": 1398
+      "stars": 18450,
+      "forks": 1465
     },
     {
       "name": "larpcity/larp",
       "url": "https://github.com/larpcity/larp",
-      "description": "Mirror (read-only). LarpCity development moved to https://git.larpcity.xyz/larpcity/larp",
+      "description": "LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp",
       "language": "HLSL",
-      "stars": 15567,
-      "forks": 2476
+      "stars": 16077,
+      "forks": 2557
     },
     {
-      "name": "nvdriver/nvdriver",
-      "url": "https://github.com/nvdriver/nvdriver",
-      "description": "Açıklama bulunamadı.",
-      "language": "Rust",
-      "stars": 7938,
-      "forks": 1007
+      "name": "tiann/iDroid",
+      "url": "https://github.com/tiann/iDroid",
+      "description": "Open an app. You're in iOS.",
+      "language": "C++",
+      "stars": 8007,
+      "forks": 855
     },
     {
       "name": "mxhm11cr/WSM",
       "url": "https://github.com/mxhm11cr/WSM",
       "description": "Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integration. macOS 27 support is experimental.",
       "language": "C++",
-      "stars": 6933,
-      "forks": 452
+      "stars": 7096,
+      "forks": 464
     },
     {
       "name": "HKUDS/Game-Anything",
       "url": "https://github.com/HKUDS/Game-Anything",
       "description": "Game-Anything: Play Games. Learn Anything",
       "language": "JavaScript",
-      "stars": 5761,
-      "forks": 531
+      "stars": 6210,
+      "forks": 577
     }
   ],
   "huggingface": [
     {
-      "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
-      "url": "https://huggingface.co/papers/2612.11463",
-      "authors": "Muxi Diao, Lele Yang vb.",
-      "upvotes": 153,
+      "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
+      "url": "https://huggingface.co/papers/2612.17181",
+      "authors": "Junwei He, Hongbo Ma vb.",
+      "upvotes": 116,
       "num_comments": 1,
-      "summary": "We introduce CausalViT, a native causal vision encoder that scales to millions of visual tokens under constant history memory while preserving fine-grained spatial semantics."
+      "summary": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior."
     },
     {
-      "title": "WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales",
-      "url": "https://huggingface.co/papers/2612.15097",
-      "authors": "Junjie Zhou, Ke Mei vb.",
-      "upvotes": 51,
+      "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
+      "url": "https://huggingface.co/papers/2612.14777",
+      "authors": "Liujia Ma, Yiming Hao vb.",
+      "upvotes": 86,
       "num_comments": 1,
-      "summary": "In this report, we present WeMM-Embedding-Omni, a family of universal omnimodal embedding models that advances the WeMM-Embedding series across modalities, tasks, and scales."
+      "summary": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model."
     },
     {
-      "title": "Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications",
-      "url": "https://huggingface.co/papers/2612.13254",
-      "authors": "Chuan Xiao, Zhengbo Jiao vb.",
-      "upvotes": 34,
-      "num_comments": 3,
-      "summary": "Coding agents are increasingly expected to build software from scratch, working from a natural language description of the program and making every design decision themselves. A benchmark in this setting should leave the design to the agent and use unit tests to check the correctness of the code."
-    },
-    {
-      "title": "SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale",
-      "url": "https://huggingface.co/papers/2612.14240",
-      "authors": "Haobo Yuan, Yueyi Sun vb.",
-      "upvotes": 34,
+      "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
+      "url": "https://huggingface.co/papers/2612.17246",
+      "authors": "Fei Shen, Linrui Xu vb.",
+      "upvotes": 83,
       "num_comments": 1,
-      "summary": "Pixel-level abilities let a multimodal large language model (MLLM) perceive and refer to image regions. SAMTok shows that two discrete tokens can represent an object, enabling an unchanged MLLM to learn region understanding and mask generation through next-token prediction."
+      "summary": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image."
     },
     {
-      "title": "ClickWise: From Target Presence to Actionability in GUI Grounding",
-      "url": "https://huggingface.co/papers/2612.11116",
-      "authors": "Yoonsik Park, Doohyuk Jang vb.",
-      "upvotes": 29,
+      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "url": "https://huggingface.co/papers/2612.17172",
+      "authors": "Ruiyang Si, Guodong Lv vb.",
+      "upvotes": 49,
       "num_comments": 2,
-      "summary": "GUI agents complete tasks by grounding each instruction to a click. Each click sets up the screen for the next step, so one wrong click can derail the whole task. An agent must therefore know not only where to click but also when not to click."
+      "summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation."
+    },
+    {
+      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
+      "url": "https://huggingface.co/papers/2612.15631",
+      "authors": "Zekai Zhang, Yanran Zhang vb.",
+      "upvotes": 47,
+      "num_comments": 1,
+      "summary": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language."
     }
   ],
   "arxiv": [
     {
-      "title": "Let's Fail Step by Step: Better Contrastive Distillation with Reliable Worse Teachers",
-      "link": "https://arxiv.org/abs/2612.15491v1",
-      "authors": "Yunjae Won, Hyeonbin Hwang, Minjoon Seo vb.",
-      "category": "cs.LG",
-      "published_date": "2026-12-09",
-      "summary": "Contrastive Distillation, which trains a student policy using a reward defined by the log-probability gap between two teacher policies, has recently gained attention as an alternative to On-Policy Distillation.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "On the science of autonomous research and discovery I",
-      "link": "https://arxiv.org/abs/2612.15488v1",
-      "authors": "Tianze Jiang, Dayal Singh Kalra, Dhruva Karkada vb.",
-      "category": "cs.AI",
-      "published_date": "2026-12-09",
-      "summary": "We present a framework designed to evaluate Multiagent Autonomous Research Systems (MARS), where an agent or a system of many agents hill-climb code optimization tasks. We break down the performance of MARS into measurable quantities: (i) continual learning, (ii) idea diversity, and (iii) multiagent speedup.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "AHa-3D: 3D-Based Feedback and Refinement Loop for Agentic Real2Sim",
-      "link": "https://arxiv.org/abs/2612.15487v1",
-      "authors": "Congrong Xu, Siyuan Bian, Jun Gao",
+      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
+      "link": "https://arxiv.org/abs/2612.17347v1",
+      "authors": "Kartik Narayan, Tian Cao, Zhen Yang vb.",
       "category": "cs.CV",
-      "published_date": "2026-12-09",
-      "summary": "Frontier coding agents such as GPT-6 Astra can now write a whole room as a Blender program, which makes them a promising route to real-to-sim (Real2Sim) reconstruction from a photo or a video. These agents work in a feedback-refinement loop: they render the scene, compare it with the input and edit the scene program.",
+      "published_date": "2026-12-10",
+      "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain.",
       "is_archived_fallback": false
     },
     {
-      "title": "CLEER-Text: An Empirical Framework for Estimating Closed-Model Inference Energy from Pruned Proxies",
-      "link": "https://arxiv.org/abs/2612.15475v1",
-      "authors": "Nidhal Jegham, Chan Young Koh, Boris Gamazaychikov vb.",
+      "title": "SoPhy: Physically Plausible Video Generation via Self-Distillation",
+      "link": "https://arxiv.org/abs/2612.17344v1",
+      "authors": "Md Haider Zama, David Romero, Salman Khan vb.",
+      "category": "cs.CV",
+      "published_date": "2026-12-10",
+      "summary": "Video diffusion models can synthesize visually realistic scenes but often struggle to generate physically plausible motion and interactions. Recent approaches address this limitation by transferring knowledge from separately pretrained video understanding models. We investigate whether useful physical guidance can instead be obtained from the generative model itself.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "Learning Electron Densities for Quantum-Informed Modeling of Biological Systems",
+      "link": "https://arxiv.org/abs/2612.17340v1",
+      "authors": "Alejandro J. Garza, Duccio Malinverni, Nidhin Thomas vb.",
+      "category": "physics.chem-ph",
+      "published_date": "2026-12-10",
+      "summary": "All ground-state properties of a molecular system are encoded in its electron density. However, accurately predicting these properties requires computationally expensive ab initio methods to calculate the density, restricting simulations to small systems and short timescales.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "Agentic Video Motion Editing with Point Tracks",
+      "link": "https://arxiv.org/abs/2612.17336v1",
+      "authors": "Cheng-De Fan, Mian-Heng Shan, Ming-Lun Lee vb.",
+      "category": "cs.CV",
+      "published_date": "2026-12-10",
+      "summary": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation models struggle with these tasks.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
+      "link": "https://arxiv.org/abs/2612.17333v1",
+      "authors": "Jiacheng Zhu, Yuxiang Wei, Fred Zhang vb.",
       "category": "cs.AI",
-      "published_date": "2026-12-09",
-      "summary": "As the usage of artificial intelligence (AI) models grows, it becomes crucial to quantify and track their ensuing environmental impacts. The CLEER (Closed-model Latent Energy Estimation Range) methodology aims to estimate the energy consumption of closed AI models, expressed as a mean and standard deviation, for both prefill and output tokens.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Phycoder: Physical Coding Model via Efficient Reinforcement Learning for Generalizable and Native Robot-Use",
-      "link": "https://arxiv.org/abs/2612.15470v1",
-      "authors": "Xvyuan Liu, Honglin Zhang, Zhiheng Zheng vb.",
-      "category": "cs.RO",
-      "published_date": "2026-12-09",
-      "summary": "Turning generalist vision-language models into native robot-use agents via online reinforcement learning promises to unify reasoning and physical control without demonstrations or bespoke action heads.",
+      "published_date": "2026-12-10",
+      "summary": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access.",
       "is_archived_fallback": false
     }
   ]

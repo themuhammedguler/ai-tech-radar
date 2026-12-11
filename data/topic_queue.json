@@ -251,6 +251,24 @@
       "category": "Ajanlar & Harness",
       "priority": "normal",
       "added_by": "related:gui-grounding-ve-eyleme-donusturulebilirlik"
+    },
+    {
+      "topic": "Policy Gradient Methods",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal",
+      "added_by": "related:evolution-strategies-in-large-language-models"
+    },
+    {
+      "topic": "Black-Box Optimization",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal",
+      "added_by": "related:evolution-strategies-in-large-language-models"
+    },
+    {
+      "topic": "Parameter-Efficient Fine-Tuning (PEFT)",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal",
+      "added_by": "related:evolution-strategies-in-large-language-models"
     }
   ]
 }

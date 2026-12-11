@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-10",
-  "total_concepts": 8,
+  "updated_at": "2026-12-11",
+  "total_concepts": 9,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "evolution-strategies-in-large-language-models",
+      "title": "Evolution Strategies in Large Language Models",
+      "short_name": "ES",
+      "category": "Eğitim & Hizalama",
+      "difficulty": "İleri",
+      "created_date": "2026-12-11",
+      "source_type": "trend",
+      "one_liner": "Gradyan hesaplamaya ve Backpropagation maliyetine ihtiyaç duymadan, popülasyon tabanlı rastgele mutasyonlar ve fitness değerlendirmesiyle LLM ağırlıklarını optimize eden ölçeklenebilir bir optimizasyon metodolojisidir.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Direct Preference Optimization (DPO)",
+        "Policy Gradient Methods",
+        "Black-Box Optimization",
+        "Parameter-Efficient Fine-Tuning (PEFT)"
+      ],
+      "aliases": [
+        "ES Optimization",
+        "Natural Evolution Strategies",
+        "Evolutionary Reinforcement Learning",
+        "Evolution Strategies"
+      ],
+      "quiz": [
+        {
+          "question": "Evolution Strategies yönteminin standart Backpropagation tabanlı RLHF'e kıyasla VRAM tüketimi açısından en temel mimari avantajı nedir?",
+          "answer": "ES, model katmanları arasındaki ara aktivasyonları (activations) bellekte tutma zorunluluğunu ortadan kaldırır çünkü türev (backward pass) hesaplaması yapmaz; sadece ağırlıklar ve skaler skorlar işlenir."
+        },
+        {
+          "question": "Binlerce parametreye sahip bir LLM üzerinde ES çalıştırırken, tüm model ağırlıkları yerine niçin genellikle LoRA veya prompt embedding'ler hedef alınır?",
+          "answer": "Yüksek boyutlu tam model uzayında rastgele mutasyonlarla optimumu bulmak lanetin laneti (curse of dimensionality) nedeniyle aşırı verimsizdir; düşük boyutlu alt uzaylar arama verimliliğini katbekat artırır."
+        },
+        {
+          "question": "Dağıtık bir ES eğitim cluster'ında master node ile worker node'lar arasında devasa gradyan matrisleri yerine neden sadece RNG seed'leri transfer edilir?",
+          "answer": "Ağ bant genişliği darboğazını (communication overhead) sıfıra indirmek için; her worker kendi yerelinde aynı seed ile gürültüyü rekonstrakte ederek iletişim maliyetini minimuma indirir."
+        },
+        {
+          "question": "Fitness Evaluator aşamasında model çıktıları değerlendirilirken skaler skorların normalize edilmesi (Zero-mean, unit-variance) neden kritiktir?",
+          "answer": "Farklı nesillerdeki ödül ölçeklerinin dalgalanmasını önlemek ve aşırı yüksek/düşük skora sahip tekil mutasyonların (outliers) tüm ağırlık güncelleme vektörünü manipüle etmesini engellemek için."
+        }
+      ],
+      "detail_url": "data/concepts/evolution-strategies-in-large-language-models.json"
+    },
     {
       "slug": "gui-grounding-ve-eyleme-donusturulebilirlik",
       "title": "GUI Grounding ve Eyleme Dönüştürülebilirlik",

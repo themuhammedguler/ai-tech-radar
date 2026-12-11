@@ -1,6 +1,22 @@
 {
   "terms": [
     {
+      "term": "Evolution Strategies",
+      "slug": "evolution-strategies",
+      "category": "Eğitim & Hizalama",
+      "definition": "Geleneksel gradyan tabanlı optimizasyon yöntemlerine ihtiyaç duymadan, popülasyon tabanlı mutasyon ve seçim mekanizmalarıyla büyük dil modellerini ve karmaşık sistemleri optimize etmeyi sağlayan türevsiz bir öğrenme yaklaşımıdır. Özellikle pekiştirmeli öğrenmenin maliyetli ve karmaşık olduğu senaryolarda model ince ayarı için ölçeklenebilir bir alternatif sunar.",
+      "example": "Evolution strategies, milyarlarca parametreli bir LLM'in ince ayar sürecinde türev hesaplamadan model performansını artırmak için toplu mutasyon döngüleri çalıştırır.",
+      "date_str": "2026-12-11"
+    },
+    {
+      "term": "Agentic Video Motion Editing",
+      "slug": "agentic-video-motion-editing",
+      "category": "Ajanlar & Harness",
+      "definition": "Yapay zeka ajanlarının nokta takipleri (point tracks) ve görsel ipuçlarını kullanarak video içerisindeki nesne hareketlerini hassas bir şekilde düzenlemesini ve yönlendirmesini sağlayan gelişmiş bir video işleme teknolojisidir. Bu yöntem, metin komutlarını piksel düzeyinde fiziksel olarak tutarlı hareket değişikliklerine dönüştürür.",
+      "example": "Agentic video motion editing, bir videodaki koşan karakterin yörüngesini ajan tabanlı komutlarla milimetrik olarak değiştirmek için kullanılır.",
+      "date_str": "2026-12-11"
+    },
+    {
       "term": "Causal Vision Encoder",
       "slug": "causal-vision-encoder",
       "category": "Model Mimarileri",
