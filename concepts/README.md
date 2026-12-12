@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `9` | **Mini Sözlük Terimi:** `12` | **Sıradaki Kuyruk:** `45` kavram  
+> **Toplam Derin Rehber:** `9` | **Mini Sözlük Terimi:** `14` | **Sıradaki Kuyruk:** `45` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -47,6 +47,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Agentic Search** | `Ajanlar & Harness` | Yapay zeka ajanlarının statik veri tabanları yerine çoklu görsel, metin ve web kaynaklarını dinamik, otonom ve yinelemeli sorgularla tarayarak bilgi toplama yeteneğidir. Karmaşık araştırma görevlerinde ajanların eksik veya çelişkili verileri kendi kendilerine doğrulamasını sağlar. | `2026-12-12` |
+| **Vision-Language-Audio Generation** | `Model Mimarileri` | Görsel, metin ve ses verilerini tek bir bütünleşik model içinde aynı anda işleyebilen ve üretebilen çok modallı yapay zeka mimarisidir. Genellikle kod temsilleri veya ara katmanlar üzerinden bu farklı modaliteleri senkronize ederek tutarlı çıktılar elde eder. | `2026-12-12` |
 | **Evolution Strategies** | `Eğitim & Hizalama` | Geleneksel gradyan tabanlı optimizasyon yöntemlerine ihtiyaç duymadan, popülasyon tabanlı mutasyon ve seçim mekanizmalarıyla büyük dil modellerini ve karmaşık sistemleri optimize etmeyi sağlayan türevsiz bir öğrenme yaklaşımıdır. Özellikle pekiştirmeli öğrenmenin maliyetli ve karmaşık olduğu senaryolarda model ince ayarı için ölçeklenebilir bir alternatif sunar. | `2026-12-11` |
 | **Agentic Video Motion Editing** | `Ajanlar & Harness` | Yapay zeka ajanlarının nokta takipleri (point tracks) ve görsel ipuçlarını kullanarak video içerisindeki nesne hareketlerini hassas bir şekilde düzenlemesini ve yönlendirmesini sağlayan gelişmiş bir video işleme teknolojisidir. Bu yöntem, metin komutlarını piksel düzeyinde fiziksel olarak tutarlı hareket değişikliklerine dönüştürür. | `2026-12-11` |
 | **Causal Vision Encoder** | `Model Mimarileri` | Görsel verileri işlerken nedensellik (causality) kısıtlarını koruyan ve milyonlarca token ölçeğinde çalışabilen gelişmiş bir görsel kodlayıcı mimarisidir. Bu yapı, özellikle zamansal veya yönlü bağımlılıkların kritik olduğu büyük ölçekli çok modlu yapay zeka modellerinde verinin tutarlı bir şekilde temsil edilmesini sağlar. | `2026-12-10` |

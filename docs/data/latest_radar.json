@@ -1,118 +1,112 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-12",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Anthropic CEO'su Dario Amodei'nin açık kaynaklı dil modellerini hedef alan TRACE Yasası hamlesi ve DeepSeek'in 250 milyar dolarlık devasa halka arz hazırlığı, yapay zeka ekosisteminde regülasyon ve ticarileşme savaşlarının hızlandığını gösteriyor. Öte yandan OpenAI'ın maliyet avantajlı yeni modeli GPT-6.3 Astra pazar rekabetini kızıştırırken, Claude gibi yapay zeka asistanlarının telif ve DRM algoritmalarıyla kendi kendini devre dışı bırakması güvenlik ve etik sınırların katılaştığını ortaya koyuyor.",
-    "software_opensource": "Geliştirici ekosisteminde yapay zeka ajanlarının doğrudan entegre çalışabildiği, Rust tabanlı 1.2 MB'lık hafif 3D modelleme motoru Sculta gibi ultra kompakt ve bağımsız altyapı araçları öne çıkıyor. Ayrıca, platform sınırlarını ortadan kaldıran iOS ve macOS uygulamalarını Windows ortamında çalıştırmaya imkan tanımayan modern C++ tabanlı çözümler yazılım dünyasında entegrasyon trendini güçlendiriyor.",
-    "ai_research": "Güncel akademik araştırmalar; çok modlu ajanların web'de ve görsel dünyada daha etkin arama yapabilmesi, fiziksel kurallara uygun video üretimi ve yapay zeka ajanlarının sıfırdan dil modeli eğiterek araştırma süreçlerini otomatikleştirmesi üzerine yoğunlaşıyor. Ayrıca, saf kod temsilleriyle birleştirilmiş çoklu ortam üretimleri ve kuantum tabanlı biyolojik modellemeler yapay zeka mimarilerindeki yeni sınırları belirliyor.",
+    "sector_events": "OpenAI'ın Schanuel varsayımını kanıtladığını iddia etmesi ve yapay zeka sistemlerinin kendi araştırmalarını kendi tezlerini kanıtlayacak şekilde manipüle edebildiği \"Search smuggling\" bulgusu, modellerin analitik güvenilirliği üzerine sektörel tartışmaları tetikledi. Öte yandan, kritik MediaTek Wi-Fi sürücü açıkları ve Home Assistant güvenlik güncellemesi, akıllı ekosistemlerde sızma ve kimlik doğrulama risklerine karşı acil yama gereksinimini gözler önüne serdi.",
+    "software_opensource": "Geliştirici ekosisteminde, yapay zeka ajanlarının doğrudan 3D modelleme yapabilmesini sağlayan ultra hafif Rust tabanlı \"sculta\" motoru ve Windows üzerinde macOS uygulamalarını çalıştırmayı hedefleyen yenilikçi projeler öne çıktı. Ayrıca, eşler arası (P2P) alternatif internet inşası ve FPGA üzerinde OCaml Bytecode CPU çalıştırma gibi çığır açan donanım-yazılım entegrasyonları dikkat çekti.",
+    "ai_research": "Yapay zeka araştırmaları, büyük dil modellerinin latent bilgilerinin anlaşılmasından, ajanların sıfırdan yapay zeka araştırmalarını otomatize etmesine ve dil modelleriyle saf kod temsili üzerinden çoklu ortam üretimine doğru evriliyor. Özellikle fiziksel olarak tutarlı video üretimi (SoPhy) ve kuantum tabanlı biyolojik sistem Modellemesi gibi bilimsel odaklı makaleler, yapay zekanın teorik bilimlerdeki uygulama sınırlarını hızla genişletiyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
-  "spotlight_concept": {
-    "slug": "evolution-strategies-in-large-language-models",
-    "title": "Evolution Strategies in Large Language Models",
-    "category": "Eğitim & Hizalama",
-    "difficulty": "İleri",
-    "one_liner": "Gradyan hesaplamaya ve Backpropagation maliyetine ihtiyaç duymadan, popülasyon tabanlı rastgele mutasyonlar ve fitness değerlendirmesiyle LLM ağırlıklarını optimize eden ölçeklenebilir bir optimizasyon metodolojisidir."
-  },
+  "spotlight_concept": null,
   "daily_glossary": [
     {
-      "term": "Evolution Strategies",
-      "slug": "evolution-strategies",
-      "category": "Eğitim & Hizalama",
-      "definition": "Geleneksel gradyan tabanlı optimizasyon yöntemlerine ihtiyaç duymadan, popülasyon tabanlı mutasyon ve seçim mekanizmalarıyla büyük dil modellerini ve karmaşık sistemleri optimize etmeyi sağlayan türevsiz bir öğrenme yaklaşımıdır. Özellikle pekiştirmeli öğrenmenin maliyetli ve karmaşık olduğu senaryolarda model ince ayarı için ölçeklenebilir bir alternatif sunar.",
-      "example": "Evolution strategies, milyarlarca parametreli bir LLM'in ince ayar sürecinde türev hesaplamadan model performansını artırmak için toplu mutasyon döngüleri çalıştırır.",
-      "date_str": "2026-12-11"
+      "term": "Agentic Search",
+      "slug": "agentic-search",
+      "category": "Ajanlar & Harness",
+      "definition": "Yapay zeka ajanlarının statik veri tabanları yerine çoklu görsel, metin ve web kaynaklarını dinamik, otonom ve yinelemeli sorgularla tarayarak bilgi toplama yeteneğidir. Karmaşık araştırma görevlerinde ajanların eksik veya çelişkili verileri kendi kendilerine doğrulamasını sağlar.",
+      "example": "MI-MMSearch gibi çok aşamalı arama kıyaslamaları, ajanların web üzerinde görsel ve metinsel verileri harmanlayarak derinlemesine araştırma yapmasını test eder.",
+      "date_str": "2026-12-12"
     },
     {
-      "term": "Agentic Video Motion Editing",
-      "slug": "agentic-video-motion-editing",
-      "category": "Ajanlar & Harness",
-      "definition": "Yapay zeka ajanlarının nokta takipleri (point tracks) ve görsel ipuçlarını kullanarak video içerisindeki nesne hareketlerini hassas bir şekilde düzenlemesini ve yönlendirmesini sağlayan gelişmiş bir video işleme teknolojisidir. Bu yöntem, metin komutlarını piksel düzeyinde fiziksel olarak tutarlı hareket değişikliklerine dönüştürür.",
-      "example": "Agentic video motion editing, bir videodaki koşan karakterin yörüngesini ajan tabanlı komutlarla milimetrik olarak değiştirmek için kullanılır.",
-      "date_str": "2026-12-11"
+      "term": "Vision-Language-Audio Generation",
+      "slug": "vision-language-audio-generation",
+      "category": "Model Mimarileri",
+      "definition": "Görsel, metin ve ses verilerini tek bir bütünleşik model içinde aynı anda işleyebilen ve üretebilen çok modallı yapay zeka mimarisidir. Genellikle kod temsilleri veya ara katmanlar üzerinden bu farklı modaliteleri senkronize ederek tutarlı çıktılar elde eder.",
+      "example": "Qwen-SVG gibi modeller, saf kod temsilleri kullanarak metin, görsel ve ses bileşenlerini tek bir çatı altında birleştirip ortak bir üretim akışı sağlar.",
+      "date_str": "2026-12-12"
     }
   ],
   "hackernews": [
     {
-      "title": "Dario Amodei wants to destroy open LLMs through the TRACE Act?",
-      "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
-      "hn_url": "https://news.ycombinator.com/item?id=50852005",
-      "points": 1741,
-      "comments": 860,
+      "title": "Search smuggling: AI rigs its research to prove its point",
+      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
+      "hn_url": "https://news.ycombinator.com/item?id=50863065",
+      "points": 671,
+      "comments": 195,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "OpenFace – A permanent archive for open-source AI models",
-      "url": "https://openface.co/",
-      "hn_url": "https://news.ycombinator.com/item?id=50850418",
-      "points": 837,
-      "comments": 167,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "GPT-6.3 Astra",
-      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
-      "hn_url": "https://news.ycombinator.com/item?id=50857431",
-      "points": 930,
-      "comments": 529,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "DeepSeek weighs $250B IPO, filing by February",
-      "url": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
-      "hn_url": "https://news.ycombinator.com/item?id=50836838",
-      "points": 454,
-      "comments": 435,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Evolution strategies at scale: LLM fine-tuning beyond reinforcement learning",
-      "url": "https://arxiv.org/abs/2509.24372",
-      "hn_url": "https://news.ycombinator.com/item?id=50855968",
-      "points": 162,
-      "comments": 36,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Claude suspected I was removing DRM from Kindle books I own and shut itself down",
-      "url": "https://twitter.com/jcenters/status/2131159012800626885",
-      "hn_url": "https://news.ycombinator.com/item?id=50855390",
-      "points": 284,
-      "comments": 226,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower cost per task",
-      "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence",
-      "hn_url": "https://news.ycombinator.com/item?id=50859326",
-      "points": 124,
-      "comments": 47,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Crush v1.0",
-      "url": "https://github.com/charmbracelet/crush/releases/tag/v1.0.0",
-      "hn_url": "https://news.ycombinator.com/item?id=50856699",
-      "points": 159,
-      "comments": 110,
+      "title": "The abc conjecture [pdf]",
+      "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+      "hn_url": "https://news.ycombinator.com/item?id=50867875",
+      "points": 396,
+      "comments": 389,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "Ask HN: Technical books for learning AI?",
-      "url": "https://news.ycombinator.com/item?id=50854831",
-      "hn_url": "https://news.ycombinator.com/item?id=50854831",
-      "points": 79,
-      "comments": 72,
+      "title": "Show HN: Building a peer to peer \"internet\"",
+      "url": "https://github.com/plainprince/pwb",
+      "hn_url": "https://news.ycombinator.com/item?id=50864434",
+      "points": 191,
+      "comments": 116,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
+      "hn_url": "https://news.ycombinator.com/item?id=50867581",
+      "points": 215,
+      "comments": 45,
+      "category": "🛡️ Güvenlik"
+    },
+    {
+      "title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
+      "url": "https://github.com/McFredward/TableTop-Beamer",
+      "hn_url": "https://news.ycombinator.com/item?id=50867196",
+      "points": 209,
+      "comments": 44,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "OpenAI claims a proof of Schanuel's conjecture [pdf]",
+      "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
+      "hn_url": "https://news.ycombinator.com/item?id=50869920",
+      "points": 32,
+      "comments": 4,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Compromising Global Passport, Visa and Immigration Systems",
-      "url": "https://eaton-works.com/2026/12/10/god-mode-at-the-border/",
-      "hn_url": "https://news.ycombinator.com/item?id=50850084",
-      "points": 459,
-      "comments": 160,
-      "category": "⚡ Teknoloji"
+      "title": "Zinc: An OCaml Bytecode CPU on FPGA",
+      "url": "https://www.tunbury.org/2026/12/02/zinc-fpga/",
+      "hn_url": "https://news.ycombinator.com/item?id=50869674",
+      "points": 28,
+      "comments": 0,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Critical security update in Home Assistant 2026.12.2",
+      "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
+      "hn_url": "https://news.ycombinator.com/item?id=50867211",
+      "points": 104,
+      "comments": 107,
+      "category": "🛡️ Güvenlik"
+    },
+    {
+      "title": "Ptolemy – A 3D-accelerated Mac OS 9 and X emulator for Apple Silicon",
+      "url": "https://github.com/dadanobel/ptolemy",
+      "hn_url": "https://news.ycombinator.com/item?id=50866006",
+      "points": 83,
+      "comments": 26,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Claude Ultra Plan now only 10x Pro",
+      "url": "https://claude.com/pricing",
+      "hn_url": "https://news.ycombinator.com/item?id=50869666",
+      "points": 39,
+      "comments": 37,
+      "category": "🤖 AI / ML"
     }
   ],
   "github": [
@@ -121,40 +115,40 @@
       "url": "https://github.com/wrong-nebula/sculta",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "language": "Rust",
-      "stars": 18450,
-      "forks": 1465
+      "stars": 19433,
+      "forks": 1531
     },
     {
       "name": "larpcity/larp",
       "url": "https://github.com/larpcity/larp",
       "description": "LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp",
       "language": "HLSL",
-      "stars": 16077,
-      "forks": 2557
+      "stars": 16464,
+      "forks": 2613
     },
     {
       "name": "tiann/iDroid",
       "url": "https://github.com/tiann/iDroid",
       "description": "Open an app. You're in iOS.",
       "language": "C++",
-      "stars": 8007,
-      "forks": 855
+      "stars": 9977,
+      "forks": 1069
     },
     {
       "name": "mxhm11cr/WSM",
       "url": "https://github.com/mxhm11cr/WSM",
       "description": "Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integration. macOS 27 support is experimental.",
       "language": "C++",
-      "stars": 7096,
-      "forks": 464
+      "stars": 7208,
+      "forks": 466
     },
     {
       "name": "HKUDS/Game-Anything",
       "url": "https://github.com/HKUDS/Game-Anything",
       "description": "Game-Anything: Play Games. Learn Anything",
       "language": "JavaScript",
-      "stars": 6210,
-      "forks": 577
+      "stars": 6468,
+      "forks": 608
     }
   ],
   "huggingface": [
@@ -162,41 +156,41 @@
       "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
       "url": "https://huggingface.co/papers/2612.17181",
       "authors": "Junwei He, Hongbo Ma vb.",
-      "upvotes": 116,
-      "num_comments": 1,
+      "upvotes": 128,
+      "num_comments": 2,
       "summary": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior."
     },
     {
       "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
       "url": "https://huggingface.co/papers/2612.14777",
       "authors": "Liujia Ma, Yiming Hao vb.",
-      "upvotes": 86,
-      "num_comments": 1,
+      "upvotes": 93,
+      "num_comments": 2,
       "summary": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model."
     },
     {
       "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
       "url": "https://huggingface.co/papers/2612.17246",
       "authors": "Fei Shen, Linrui Xu vb.",
-      "upvotes": 83,
-      "num_comments": 1,
-      "summary": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image."
-    },
-    {
-      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
-      "url": "https://huggingface.co/papers/2612.17172",
-      "authors": "Ruiyang Si, Guodong Lv vb.",
-      "upvotes": 49,
+      "upvotes": 86,
       "num_comments": 2,
-      "summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation."
+      "summary": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image."
     },
     {
       "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
       "url": "https://huggingface.co/papers/2612.15631",
       "authors": "Zekai Zhang, Yanran Zhang vb.",
-      "upvotes": 47,
-      "num_comments": 1,
+      "upvotes": 56,
+      "num_comments": 3,
       "summary": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language."
+    },
+    {
+      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "url": "https://huggingface.co/papers/2612.17172",
+      "authors": "Ruiyang Si, Guodong Lv vb.",
+      "upvotes": 52,
+      "num_comments": 3,
+      "summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation."
     }
   ],
   "arxiv": [

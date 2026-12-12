@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-11",
-  "total_terms": 12,
+  "updated_at": "2026-12-12",
+  "total_terms": 14,
   "terms": [
+    {
+      "term": "Agentic Search",
+      "slug": "agentic-search",
+      "category": "Ajanlar & Harness",
+      "definition": "Yapay zeka ajanlarının statik veri tabanları yerine çoklu görsel, metin ve web kaynaklarını dinamik, otonom ve yinelemeli sorgularla tarayarak bilgi toplama yeteneğidir. Karmaşık araştırma görevlerinde ajanların eksik veya çelişkili verileri kendi kendilerine doğrulamasını sağlar.",
+      "example": "MI-MMSearch gibi çok aşamalı arama kıyaslamaları, ajanların web üzerinde görsel ve metinsel verileri harmanlayarak derinlemesine araştırma yapmasını test eder.",
+      "date_str": "2026-12-12"
+    },
+    {
+      "term": "Vision-Language-Audio Generation",
+      "slug": "vision-language-audio-generation",
+      "category": "Model Mimarileri",
+      "definition": "Görsel, metin ve ses verilerini tek bir bütünleşik model içinde aynı anda işleyebilen ve üretebilen çok modallı yapay zeka mimarisidir. Genellikle kod temsilleri veya ara katmanlar üzerinden bu farklı modaliteleri senkronize ederek tutarlı çıktılar elde eder.",
+      "example": "Qwen-SVG gibi modeller, saf kod temsilleri kullanarak metin, görsel ve ses bileşenlerini tek bir çatı altında birleştirip ortak bir üretim akışı sağlar.",
+      "date_str": "2026-12-12"
+    },
     {
       "term": "Evolution Strategies",
       "slug": "evolution-strategies",
