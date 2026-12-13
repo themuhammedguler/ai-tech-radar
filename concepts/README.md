@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `9` | **Mini Sözlük Terimi:** `14` | **Sıradaki Kuyruk:** `45` kavram  
+> **Toplam Derin Rehber:** `10` | **Mini Sözlük Terimi:** `16` | **Sıradaki Kuyruk:** `49` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -21,10 +21,11 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 | [**GUI Grounding ve Eyleme Dönüştürülebilirlik**](gui-grounding-ve-eyleme-donusturulebilirlik.md) | `İleri` | `2026-12-10` | Yapay zeka ajanlarının ekran üzerindeki görsel pikselleri veya arayüz elemanlarını anlamlı, etkileşime geçilebilir programatik koordinatlara ve eylemlere dönüştürme yeteneği. |
 | [**AI Agent Harness**](ai-agent-harness.md) | `İleri` | `2026-12-06` | LLM'lerin etrafına örülen, yürütme bağlamını (execution context), hafızayı, hata toleransını, gözlem döngülerini ve güvenlik sınırlarını yöneten kurumsal düzeyde yazılım iskeletidir. |
 
-## 📂 Protokoller & Araçlar (1)
+## 📂 Protokoller & Araçlar (2)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**Deterministic BitTorrent Infohashes for Open-Weights AI Models**](deterministic-bittorrent-infohashes-for-open-weights-ai-models.md) | `İleri` | `2026-12-13` | Açık ağırlıklı yapay zeka modellerinin dosya yapısını ve meta verilerini değiştirmeden, eşler arası (P2P) ağlarda kriptografik olarak benzersiz ve deterministik bir şekilde adreslenebilir kılan BitTorrent infohash mekanizması. |
 | [**Model Context Protocol (MCP)**](model-context-protocol.md) | `İleri` | `2026-12-06` | LLM'lerin dış veri kaynaklarına ve araçlara güvenli, standartlaştırılmış ve ölçeklenebilir bir şekilde bağlanmasını sağlayan açık bir protokoldür. |
 
 ## 📂 Inference & Sistem (2)
@@ -47,6 +48,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Deterministic BitTorrent Infohashes** | `Protokoller & Araçlar` | Açık ağırlıklı yapay zeka modellerinin dağıtımında, model dosyalarının içeriğine dayalı tutarlı ve sabit torrent infohash'leri oluşturulmasını sağlayan bir yöntemdir. Bu yaklaşım, ağ üzerindeki büyük model dosyalarının doğrulanmasını ve merkeziyetsiz bir şekilde güvenle paylaşılmasını kolaylaştırır. | `2026-12-13` |
+| **Memory Safe C and C++** | `Inference & Sistem` | Geleneksel olarak bellek yönetimi hatalarına açık olan C ve C++ dillerinin, derleme zamanında yapılan sıkı kontrollerle güvenli hale getirilmesi sürecidir. Bu yaklaşım, tampon taşması ve bellek sızıntısı gibi kritik güvenlik açıkları, kod henüz makine koduna çevrilmeden önlenir. | `2026-12-13` |
 | **Agentic Search** | `Ajanlar & Harness` | Yapay zeka ajanlarının statik veri tabanları yerine çoklu görsel, metin ve web kaynaklarını dinamik, otonom ve yinelemeli sorgularla tarayarak bilgi toplama yeteneğidir. Karmaşık araştırma görevlerinde ajanların eksik veya çelişkili verileri kendi kendilerine doğrulamasını sağlar. | `2026-12-12` |
 | **Vision-Language-Audio Generation** | `Model Mimarileri` | Görsel, metin ve ses verilerini tek bir bütünleşik model içinde aynı anda işleyebilen ve üretebilen çok modallı yapay zeka mimarisidir. Genellikle kod temsilleri veya ara katmanlar üzerinden bu farklı modaliteleri senkronize ederek tutarlı çıktılar elde eder. | `2026-12-12` |
 | **Evolution Strategies** | `Eğitim & Hizalama` | Geleneksel gradyan tabanlı optimizasyon yöntemlerine ihtiyaç duymadan, popülasyon tabanlı mutasyon ve seçim mekanizmalarıyla büyük dil modellerini ve karmaşık sistemleri optimize etmeyi sağlayan türevsiz bir öğrenme yaklaşımıdır. Özellikle pekiştirmeli öğrenmenin maliyetli ve karmaşık olduğu senaryolarda model ince ayarı için ölçeklenebilir bir alternatif sunar. | `2026-12-11` |

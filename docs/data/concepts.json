@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12",
-  "total_concepts": 9,
+  "updated_at": "2026-12-13",
+  "total_concepts": 10,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,47 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "deterministic-bittorrent-infohashes-for-open-weights-ai-models",
+      "title": "Deterministic BitTorrent Infohashes for Open-Weights AI Models",
+      "short_name": "Deterministic Infohashes",
+      "category": "Protokoller & Araçlar",
+      "difficulty": "İleri",
+      "created_date": "2026-12-13",
+      "source_type": "trend",
+      "one_liner": "Açık ağırlıklı yapay zeka modellerinin dosya yapısını ve meta verilerini değiştirmeden, eşler arası (P2P) ağlarda kriptografik olarak benzersiz ve deterministik bir şekilde adreslenebilir kılan BitTorrent infohash mekanizması.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Content-Addressable Storage (CAS)",
+        "Distributed Hash Table (DHT)",
+        "Model Supply Chain Security",
+        "Merkle Tree Verification"
+      ],
+      "aliases": [
+        "Torrent Infohash for AI",
+        "Deterministic Model Hashing",
+        "Deterministic BitTorrent Infohashes"
+      ],
+      "quiz": [
+        {
+          "question": "Dağıtık bir AI cluster'ında iki farklı node aynı model ağırlıklarını indirdiğinde neden farklı infohash değerleri üretebilir?",
+          "answer": "Dosyaların disk üzerindeki tarama ve okuma sırası işletim sistemine bağlı olarak farklılık gösterdiyse ve kod içinde deterministik bir sıralama (sorting) yapılmadıysa, birleştirilen parça dizileri farklı olacağından infohash de farklı çıkar."
+        },
+        {
+          "question": "Deterministik BitTorrent infohash mekanizması Hugging Face Hub gibi merkezi HTTP kayıtlarına kıyasla hangi güvenlik avantajını sağlar?",
+          "answer": "İçerik adreslenebilirliği (content-addressability) sunar. Model dosyalarının içeriğinde yapılacak en küçük kötü niyetli değişiklik veya bozulma infohash'i tamamen değiştireceği için, indirme anında manipülasyonlar anında tespit edilir ve engellenir."
+        },
+        {
+          "question": "Çok büyük bir model (örn. 70B parametreli) için parça boyutu (piece size) çok küçük seçilirse sistem performansını nasıl etkiler?",
+          "answer": "Parça boyutu çok küçük olduğunda parça listesi ve meta veri (torrent file size) aşırı derecede büyür, bu da ağ üzerinden meta veri alışverişini yavaşlatır ve bellek tüketimini artırır."
+        },
+        {
+          "question": "Inference (çıkarım) aşamasında bu protokolün en kritik darboğazı nedir ve nasıl çözülür?",
+          "answer": "En kritik darboğaz soğuk başlangıç (cold start) sırasında eş (peer) bulma ve DHT bootstrapping gecikmesidir. Bu durum, yerel önbellekleme (local caching) ve güvenilir bootstrap node'larının önceden tanımlanmasıyla çözülür."
+        }
+      ],
+      "detail_url": "data/concepts/deterministic-bittorrent-infohashes-for-open-weights-ai-models.json"
+    },
     {
       "slug": "evolution-strategies-in-large-language-models",
       "title": "Evolution Strategies in Large Language Models",

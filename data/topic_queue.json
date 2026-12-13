@@ -269,6 +269,30 @@
       "category": "Eğitim & Hizalama",
       "priority": "normal",
       "added_by": "related:evolution-strategies-in-large-language-models"
+    },
+    {
+      "topic": "Content-Addressable Storage (CAS)",
+      "category": "Protokoller & Araçlar",
+      "priority": "normal",
+      "added_by": "related:deterministic-bittorrent-infohashes-for-open-weights-ai-models"
+    },
+    {
+      "topic": "Distributed Hash Table (DHT)",
+      "category": "Protokoller & Araçlar",
+      "priority": "normal",
+      "added_by": "related:deterministic-bittorrent-infohashes-for-open-weights-ai-models"
+    },
+    {
+      "topic": "Model Supply Chain Security",
+      "category": "Protokoller & Araçlar",
+      "priority": "normal",
+      "added_by": "related:deterministic-bittorrent-infohashes-for-open-weights-ai-models"
+    },
+    {
+      "topic": "Merkle Tree Verification",
+      "category": "Protokoller & Araçlar",
+      "priority": "normal",
+      "added_by": "related:deterministic-bittorrent-infohashes-for-open-weights-ai-models"
     }
   ]
 }

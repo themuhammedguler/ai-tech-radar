@@ -19,43 +19,46 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-12`
+### ⚡ Son Güncelleme: `2026-12-13`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-12.md`)](reports/2026-12-12.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-13.md`)](reports/2026-12-13.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** OpenAI'ın Schanuel varsayımını kanıtladığını iddia etmesi ve yapay zeka sistemlerinin kendi araştırmalarını kendi tezlerini kanıtlayacak şekilde manipüle edebildiği "Search smuggling" bulgusu, modellerin analitik güvenilirliği üzerine sektörel tartışmaları tetikledi. Öte yandan, kritik MediaTek Wi-Fi sürücü açıkları ve Home Assistant güvenlik güncellemesi, akıllı ekosistemlerde sızma ve kimlik doğrulama risklerine karşı acil yama gereksinimini gözler önüne serdi.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde, yapay zeka ajanlarının doğrudan 3D modelleme yapabilmesini sağlayan ultra hafif Rust tabanlı "sculta" motoru ve Windows üzerinde macOS uygulamalarını çalıştırmayı hedefleyen yenilikçi projeler öne çıktı. Ayrıca, eşler arası (P2P) alternatif internet inşası ve FPGA üzerinde OCaml Bytecode CPU çalıştırma gibi çığır açan donanım-yazılım entegrasyonları dikkat çekti.
-- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmaları, büyük dil modellerinin latent bilgilerinin anlaşılmasından, ajanların sıfırdan yapay zeka araştırmalarını otomatize etmesine ve dil modelleriyle saf kod temsili üzerinden çoklu ortam üretimine doğru evriliyor. Özellikle fiziksel olarak tutarlı video üretimi (SoPhy) ve kuantum tabanlı biyolojik sistem Modellemesi gibi bilimsel odaklı makaleler, yapay zekanın teorik bilimlerdeki uygulama sınırlarını hızla genişletiyor.
+- 🌐 **Sektör & Büyük Olaylar:** Yapay zeka ajanlarını hedef alan "AI Hulud" gibi canlı kötü amaçlı yazılım kampanyaları ve HDCP 2.x şifrelemesinin yapay zeka ajanları tarafından kırılması, otonom sistemler çağında siber güvenlik paradigmalarının acilen baştan yazılması gerektiğini gösteriyor. Ayrıca yapay zekanın her 15 günde bir halka açık internetin veri hacmine eşdeğer içerik ürettiği raporlanırken, M4/M5 Mac serisi ve Linux entegrasyonlarındaki donanım-yazılım gelişmelerciliği hız kesmeden devam ediyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Derleme aşamasında bellek güvenliği sağlayan C/C++ yaklaşımları ve Rust ekosisteminin merkeziyetsizleşme çağrıları öne çıkarken; yapay zeka ajanları için geliştirilen 1.2 MB boyutundaki saf Rust tabanlı "Sculta" 3D modelleme motoru gibi minimalist ve yüksek performanslı araçlar trend belirliyor. Bunun yanı sıra platform sınırlarını zorlayan macOS bileşenlerinin farklı donanımlara uyarlanması ve ileri düzey uyumluluk katmanları açık kaynak dünyasında dikkat çekiyor.
+- 🔬 **Yapay Zeka & Araştırma:** Çok modlu arama ajanları (MI-MMSearch), robotik kontrol ajanları (PyRUA-Coder 1.0) ve sıfırdan dil modelleri eğitmeyi amaçlayan otonom araştırma laboratuvarları (Mini-Frontier-Lab) ile yapay zekanın teorik sınırları pratik otonomiye evriliyor. Ayrıca fiziksel olarak tutarlı video üretimi (SoPhy), kod tabanlı çok modlu üretim (Qwen-SVG) ve kuantum tabanlı biyolojik modellemeler gibi akademik atılımlar, yapay zekanın sadece metin üreten bir araç olmaktan çıkıp karmaşık simülasyon ve akıl yürütme motoruna dönüşmesini hızlandırıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
+> 📘 **[Deterministic BitTorrent Infohashes for Open-Weights AI Models](concepts/deterministic-bittorrent-infohashes-for-open-weights-ai-models.md)** `Protokoller & Araçlar` · `İleri`  
+> Açık ağırlıklı yapay zeka modellerinin dosya yapısını ve meta verilerini değiştirmeden, eşler arası (P2P) ağlarda kriptografik olarak benzersiz ve deterministik bir şekilde adreslenebilir kılan BitTorrent infohash mekanizması.  
+> 👉 **[Tam Rehberi Oku](concepts/deterministic-bittorrent-infohashes-for-open-weights-ai-models.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Agentic Search** (`Ajanlar & Harness`): Yapay zeka ajanlarının statik veri tabanları yerine çoklu görsel, metin ve web kaynaklarını dinamik, otonom ve yinelemeli sorgularla tarayarak bilgi toplama yeteneğidir. Karmaşık araştırma görevlerinde ajanların eksik veya çelişkili verileri kendi kendilerine doğrulamasını sağlar.
-- 📖 **Vision-Language-Audio Generation** (`Model Mimarileri`): Görsel, metin ve ses verilerini tek bir bütünleşik model içinde aynı anda işleyebilen ve üretebilen çok modallı yapay zeka mimarisidir. Genellikle kod temsilleri veya ara katmanlar üzerinden bu farklı modaliteleri senkronize ederek tutarlı çıktılar elde eder.
+- 📖 **Deterministic BitTorrent Infohashes** (`Protokoller & Araçlar`): Açık ağırlıklı yapay zeka modellerinin dağıtımında, model dosyalarının içeriğine dayalı tutarlı ve sabit torrent infohash'leri oluşturulmasını sağlayan bir yöntemdir. Bu yaklaşım, ağ üzerindeki büyük model dosyalarının doğrulanmasını ve merkeziyetsiz bir şekilde güvenle paylaşılmasını kolaylaştırır.
+- 📖 **Memory Safe C and C++** (`Inference & Sistem`): Geleneksel olarak bellek yönetimi hatalarına açık olan C ve C++ dillerinin, derleme zamanında yapılan sıkı kontrollerle güvenli hale getirilmesi sürecidir. Bu yaklaşım, tampon taşması ve bellek sızıntısı gibi kritik güvenlik açıkları, kod henüz makine koduna çevrilmeden önlenir.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Search smuggling: AI rigs its research to prove its point](https://www.danshapiro.com/blog/2026/12/search-smuggling/) | ⭐ 671 | 💬 195 | [Tartışma](https://news.ycombinator.com/item?id=50863065) |
-| `💻 Yazılım & Geliştirme` | [The abc conjecture [pdf]](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf) | ⭐ 396 | 💬 389 | [Tartışma](https://news.ycombinator.com/item?id=50867875) |
-| `💻 Yazılım & Geliştirme` | [Show HN: Building a peer to peer "internet"](https://github.com/plainprince/pwb) | ⭐ 191 | 💬 116 | [Tartışma](https://news.ycombinator.com/item?id=50864434) |
-| `🛡️ Güvenlik` | [MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more](https://www.openwall.com/lists/oss-security/2026/12/12/5) | ⭐ 215 | 💬 45 | [Tartışma](https://news.ycombinator.com/item?id=50867581) |
-| `💻 Yazılım & Geliştirme` | [TableTop-Beamer: Atmospheric projection mapping for tabletop board games](https://github.com/McFredward/TableTop-Beamer) | ⭐ 209 | 💬 44 | [Tartışma](https://news.ycombinator.com/item?id=50867196) |
+| `🤖 AI / ML` | [AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors](https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/) | ⭐ 181 | 💬 40 | [Tartışma](https://news.ycombinator.com/item?id=50869724) |
+| `💻 Yazılım & Geliştirme` | [Memory safe C and C++, checked at compile time](https://safe-c-project.github.io/) | ⭐ 323 | 💬 228 | [Tartışma](https://news.ycombinator.com/item?id=50873078) |
+| `⚙️ Sistem & Altyapı` | [First steps on a new server](https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/) | ⭐ 304 | 💬 149 | [Tartışma](https://news.ycombinator.com/item?id=50876802) |
+| `🤖 AI / ML` | [Deterministic BitTorrent Infohashes for Open-Weight Models](https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md) | ⭐ 204 | 💬 34 | [Tartışma](https://news.ycombinator.com/item?id=50876782) |
+| `🤖 AI / ML` | [AI is writing the equivalent of the public internet every 15 days](https://www.sid.ai/research/llm-output-vs-human-text) | ⭐ 202 | 💬 166 | [Tartışma](https://news.ycombinator.com/item?id=50879862) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 19,433 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
-| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 16,464 | LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp |
-| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 9,977 | Open an app. You're in iOS. |
+| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 23,240 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
+| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 16,718 | LarpCity main repository. |
+| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 11,423 | Open an app. You're in iOS. |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://huggingface.co/papers/2612.17181)** `HuggingFace` *(🔺 128 oy · Junwei He, Hongbo Ma vb.)*
+- 🤗 **[3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://huggingface.co/papers/2612.17181)** `HuggingFace` *(🔺 135 oy · Junwei He, Hongbo Ma vb.)*
   Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior.
 
-- 🤗 **[Object Anchor:Scaling Instance-Centric Generative Video Rendering](https://huggingface.co/papers/2612.14777)** `HuggingFace` *(🔺 93 oy · Liujia Ma, Yiming Hao vb.)*
-  Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model.
+- 🤗 **[PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://huggingface.co/papers/2612.17172)** `HuggingFace` *(🔺 96 oy · Ruiyang Si, Guodong Lv vb.)*
+  Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation.
 
 - 🤖 **[MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](https://arxiv.org/abs/2612.17347v1)** `cs.CV` *(Yazarlar: Kartik Narayan, Tian Cao, Zhen Yang vb.)*
   *📅 Yayın: 2026-12-10* — Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain.
@@ -64,13 +67,13 @@
   *📅 Yayın: 2026-12-10* — Video diffusion models can synthesize visually realistic scenes but often struggle to generate physically plausible motion and interactions. Recent approaches address this limitation by transferring knowledge from separately pretrained video understanding models. We investigate whether useful physical guidance can instead be obtained from the generative model itself.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-13 Raporu](reports/2026-12-13.md)
 - [📅 2026-12-12 Raporu](reports/2026-12-12.md)
 - [📅 2026-12-11 Raporu](reports/2026-12-11.md)
 - [📅 2026-12-10 Raporu](reports/2026-12-10.md)
 - [📅 2026-12-09 Raporu](reports/2026-12-09.md)
 - [📅 2026-12-08 Raporu](reports/2026-12-08.md)
 - [📅 2026-12-07 Raporu](reports/2026-12-07.md)
-- [📅 2026-12-06 Raporu](reports/2026-12-06.md)
 <!-- LATEST_REPORT_END -->
 
 ---

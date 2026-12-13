@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-12",
-  "total_terms": 14,
+  "updated_at": "2026-12-13",
+  "total_terms": 16,
   "terms": [
+    {
+      "term": "Deterministic BitTorrent Infohashes",
+      "slug": "deterministic-bittorrent-infohashes",
+      "category": "Protokoller & Araçlar",
+      "definition": "Açık ağırlıklı yapay zeka modellerinin dağıtımında, model dosyalarının içeriğine dayalı tutarlı ve sabit torrent infohash'leri oluşturulmasını sağlayan bir yöntemdir. Bu yaklaşım, ağ üzerindeki büyük model dosyalarının doğrulanmasını ve merkeziyetsiz bir şekilde güvenle paylaşılmasını kolaylaştırır.",
+      "example": "Geliştiriciler, devasa açık kaynaklı bir dil modelinin torrent üzerinden tam olarak doğru sürümünü indirdiklerini bu infohash değerleri sayesinde teyit ederler.",
+      "date_str": "2026-12-13"
+    },
+    {
+      "term": "Memory Safe C and C++",
+      "slug": "memory-safe-c-and-c",
+      "category": "Inference & Sistem",
+      "definition": "Geleneksel olarak bellek yönetimi hatalarına açık olan C ve C++ dillerinin, derleme zamanında yapılan sıkı kontrollerle güvenli hale getirilmesi sürecidir. Bu yaklaşım, tampon taşması ve bellek sızıntısı gibi kritik güvenlik açıkları, kod henüz makine koduna çevrilmeden önlenir.",
+      "example": "Yüksek performanslı yapay zeka çıkarım motorları, bellek güvenliğini derleme aşamasında garantileyen bu modern C/C++ yaklaşımlarıyla daha kararlı çalışır.",
+      "date_str": "2026-12-13"
+    },
     {
       "term": "Agentic Search",
       "slug": "agentic-search",

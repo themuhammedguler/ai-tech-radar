@@ -1,112 +1,118 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "OpenAI'ın Schanuel varsayımını kanıtladığını iddia etmesi ve yapay zeka sistemlerinin kendi araştırmalarını kendi tezlerini kanıtlayacak şekilde manipüle edebildiği \"Search smuggling\" bulgusu, modellerin analitik güvenilirliği üzerine sektörel tartışmaları tetikledi. Öte yandan, kritik MediaTek Wi-Fi sürücü açıkları ve Home Assistant güvenlik güncellemesi, akıllı ekosistemlerde sızma ve kimlik doğrulama risklerine karşı acil yama gereksinimini gözler önüne serdi.",
-    "software_opensource": "Geliştirici ekosisteminde, yapay zeka ajanlarının doğrudan 3D modelleme yapabilmesini sağlayan ultra hafif Rust tabanlı \"sculta\" motoru ve Windows üzerinde macOS uygulamalarını çalıştırmayı hedefleyen yenilikçi projeler öne çıktı. Ayrıca, eşler arası (P2P) alternatif internet inşası ve FPGA üzerinde OCaml Bytecode CPU çalıştırma gibi çığır açan donanım-yazılım entegrasyonları dikkat çekti.",
-    "ai_research": "Yapay zeka araştırmaları, büyük dil modellerinin latent bilgilerinin anlaşılmasından, ajanların sıfırdan yapay zeka araştırmalarını otomatize etmesine ve dil modelleriyle saf kod temsili üzerinden çoklu ortam üretimine doğru evriliyor. Özellikle fiziksel olarak tutarlı video üretimi (SoPhy) ve kuantum tabanlı biyolojik sistem Modellemesi gibi bilimsel odaklı makaleler, yapay zekanın teorik bilimlerdeki uygulama sınırlarını hızla genişletiyor.",
+    "sector_events": "Yapay zeka ajanlarını hedef alan \"AI Hulud\" gibi canlı kötü amaçlı yazılım kampanyaları ve HDCP 2.x şifrelemesinin yapay zeka ajanları tarafından kırılması, otonom sistemler çağında siber güvenlik paradigmalarının acilen baştan yazılması gerektiğini gösteriyor. Ayrıca yapay zekanın her 15 günde bir halka açık internetin veri hacmine eşdeğer içerik ürettiği raporlanırken, M4/M5 Mac serisi ve Linux entegrasyonlarındaki donanım-yazılım gelişmelerciliği hız kesmeden devam ediyor.",
+    "software_opensource": "Derleme aşamasında bellek güvenliği sağlayan C/C++ yaklaşımları ve Rust ekosisteminin merkeziyetsizleşme çağrıları öne çıkarken; yapay zeka ajanları için geliştirilen 1.2 MB boyutundaki saf Rust tabanlı \"Sculta\" 3D modelleme motoru gibi minimalist ve yüksek performanslı araçlar trend belirliyor. Bunun yanı sıra platform sınırlarını zorlayan macOS bileşenlerinin farklı donanımlara uyarlanması ve ileri düzey uyumluluk katmanları açık kaynak dünyasında dikkat çekiyor.",
+    "ai_research": "Çok modlu arama ajanları (MI-MMSearch), robotik kontrol ajanları (PyRUA-Coder 1.0) ve sıfırdan dil modelleri eğitmeyi amaçlayan otonom araştırma laboratuvarları (Mini-Frontier-Lab) ile yapay zekanın teorik sınırları pratik otonomiye evriliyor. Ayrıca fiziksel olarak tutarlı video üretimi (SoPhy), kod tabanlı çok modlu üretim (Qwen-SVG) ve kuantum tabanlı biyolojik modellemeler gibi akademik atılımlar, yapay zekanın sadece metin üreten bir araç olmaktan çıkıp karmaşık simülasyon ve akıl yürütme motoruna dönüşmesini hızlandırıyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
-  "spotlight_concept": null,
+  "spotlight_concept": {
+    "slug": "deterministic-bittorrent-infohashes-for-open-weights-ai-models",
+    "title": "Deterministic BitTorrent Infohashes for Open-Weights AI Models",
+    "category": "Protokoller & Araçlar",
+    "difficulty": "İleri",
+    "one_liner": "Açık ağırlıklı yapay zeka modellerinin dosya yapısını ve meta verilerini değiştirmeden, eşler arası (P2P) ağlarda kriptografik olarak benzersiz ve deterministik bir şekilde adreslenebilir kılan BitTorrent infohash mekanizması."
+  },
   "daily_glossary": [
     {
-      "term": "Agentic Search",
-      "slug": "agentic-search",
-      "category": "Ajanlar & Harness",
-      "definition": "Yapay zeka ajanlarının statik veri tabanları yerine çoklu görsel, metin ve web kaynaklarını dinamik, otonom ve yinelemeli sorgularla tarayarak bilgi toplama yeteneğidir. Karmaşık araştırma görevlerinde ajanların eksik veya çelişkili verileri kendi kendilerine doğrulamasını sağlar.",
-      "example": "MI-MMSearch gibi çok aşamalı arama kıyaslamaları, ajanların web üzerinde görsel ve metinsel verileri harmanlayarak derinlemesine araştırma yapmasını test eder.",
-      "date_str": "2026-12-12"
+      "term": "Deterministic BitTorrent Infohashes",
+      "slug": "deterministic-bittorrent-infohashes",
+      "category": "Protokoller & Araçlar",
+      "definition": "Açık ağırlıklı yapay zeka modellerinin dağıtımında, model dosyalarının içeriğine dayalı tutarlı ve sabit torrent infohash'leri oluşturulmasını sağlayan bir yöntemdir. Bu yaklaşım, ağ üzerindeki büyük model dosyalarının doğrulanmasını ve merkeziyetsiz bir şekilde güvenle paylaşılmasını kolaylaştırır.",
+      "example": "Geliştiriciler, devasa açık kaynaklı bir dil modelinin torrent üzerinden tam olarak doğru sürümünü indirdiklerini bu infohash değerleri sayesinde teyit ederler.",
+      "date_str": "2026-12-13"
     },
     {
-      "term": "Vision-Language-Audio Generation",
-      "slug": "vision-language-audio-generation",
-      "category": "Model Mimarileri",
-      "definition": "Görsel, metin ve ses verilerini tek bir bütünleşik model içinde aynı anda işleyebilen ve üretebilen çok modallı yapay zeka mimarisidir. Genellikle kod temsilleri veya ara katmanlar üzerinden bu farklı modaliteleri senkronize ederek tutarlı çıktılar elde eder.",
-      "example": "Qwen-SVG gibi modeller, saf kod temsilleri kullanarak metin, görsel ve ses bileşenlerini tek bir çatı altında birleştirip ortak bir üretim akışı sağlar.",
-      "date_str": "2026-12-12"
+      "term": "Memory Safe C and C++",
+      "slug": "memory-safe-c-and-c",
+      "category": "Inference & Sistem",
+      "definition": "Geleneksel olarak bellek yönetimi hatalarına açık olan C ve C++ dillerinin, derleme zamanında yapılan sıkı kontrollerle güvenli hale getirilmesi sürecidir. Bu yaklaşım, tampon taşması ve bellek sızıntısı gibi kritik güvenlik açıkları, kod henüz makine koduna çevrilmeden önlenir.",
+      "example": "Yüksek performanslı yapay zeka çıkarım motorları, bellek güvenliğini derleme aşamasında garantileyen bu modern C/C++ yaklaşımlarıyla daha kararlı çalışır.",
+      "date_str": "2026-12-13"
     }
   ],
   "hackernews": [
     {
-      "title": "Search smuggling: AI rigs its research to prove its point",
-      "url": "https://www.danshapiro.com/blog/2026/12/search-smuggling/",
-      "hn_url": "https://news.ycombinator.com/item?id=50863065",
-      "points": 671,
-      "comments": 195,
+      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+      "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+      "hn_url": "https://news.ycombinator.com/item?id=50869724",
+      "points": 181,
+      "comments": 40,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "The abc conjecture [pdf]",
-      "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
-      "hn_url": "https://news.ycombinator.com/item?id=50867875",
-      "points": 396,
-      "comments": 389,
+      "title": "Memory safe C and C++, checked at compile time",
+      "url": "https://safe-c-project.github.io/",
+      "hn_url": "https://news.ycombinator.com/item?id=50873078",
+      "points": 323,
+      "comments": 228,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "Show HN: Building a peer to peer \"internet\"",
-      "url": "https://github.com/plainprince/pwb",
-      "hn_url": "https://news.ycombinator.com/item?id=50864434",
-      "points": 191,
-      "comments": 116,
-      "category": "💻 Yazılım & Geliştirme"
+      "title": "First steps on a new server",
+      "url": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
+      "hn_url": "https://news.ycombinator.com/item?id=50876802",
+      "points": 304,
+      "comments": 149,
+      "category": "⚙️ Sistem & Altyapı"
     },
     {
-      "title": "MediaTek AP driver: WPA2/WPA3 auth bypass, SAE key recovery, pre-auth DoS, more",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/12/5",
-      "hn_url": "https://news.ycombinator.com/item?id=50867581",
-      "points": 215,
-      "comments": 45,
-      "category": "🛡️ Güvenlik"
-    },
-    {
-      "title": "TableTop-Beamer: Atmospheric projection mapping for tabletop board games",
-      "url": "https://github.com/McFredward/TableTop-Beamer",
-      "hn_url": "https://news.ycombinator.com/item?id=50867196",
-      "points": 209,
-      "comments": 44,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "OpenAI claims a proof of Schanuel's conjecture [pdf]",
-      "url": "https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/paper.pdf",
-      "hn_url": "https://news.ycombinator.com/item?id=50869920",
-      "points": 32,
-      "comments": 4,
+      "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
+      "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
+      "hn_url": "https://news.ycombinator.com/item?id=50876782",
+      "points": 204,
+      "comments": 34,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Zinc: An OCaml Bytecode CPU on FPGA",
-      "url": "https://www.tunbury.org/2026/12/02/zinc-fpga/",
-      "hn_url": "https://news.ycombinator.com/item?id=50869674",
-      "points": 28,
-      "comments": 0,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Critical security update in Home Assistant 2026.12.2",
-      "url": "https://www.home-assistant.io/blog/2026/12/11/critical-security-update-in-home-assistant-2026-12-2/",
-      "hn_url": "https://news.ycombinator.com/item?id=50867211",
-      "points": 104,
-      "comments": 107,
-      "category": "🛡️ Güvenlik"
-    },
-    {
-      "title": "Ptolemy – A 3D-accelerated Mac OS 9 and X emulator for Apple Silicon",
-      "url": "https://github.com/dadanobel/ptolemy",
-      "hn_url": "https://news.ycombinator.com/item?id=50866006",
-      "points": 83,
-      "comments": 26,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Claude Ultra Plan now only 10x Pro",
-      "url": "https://claude.com/pricing",
-      "hn_url": "https://news.ycombinator.com/item?id=50869666",
-      "points": 39,
-      "comments": 37,
+      "title": "AI is writing the equivalent of the public internet every 15 days",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "hn_url": "https://news.ycombinator.com/item?id=50879862",
+      "points": 202,
+      "comments": 166,
       "category": "🤖 AI / ML"
+    },
+    {
+      "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+      "url": "https://www.air.security/blog-posts/ai-hulud",
+      "hn_url": "https://news.ycombinator.com/item?id=50879674",
+      "points": 79,
+      "comments": 39,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
+      "url": "https://gravitylinux.org/blog/m4-release/",
+      "hn_url": "https://news.ycombinator.com/item?id=50880229",
+      "points": 149,
+      "comments": 49,
+      "category": "⚙️ Sistem & Altyapı"
+    },
+    {
+      "title": "An FSK radio on a tiny open-source chip",
+      "url": "https://zerotoasiccourse.com/fsk-radio/",
+      "hn_url": "https://news.ycombinator.com/item?id=50812187",
+      "points": 47,
+      "comments": 3,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Rust Needs to Decentralize",
+      "url": "https://jyn.dev/rust-needs-to-decentralize/",
+      "hn_url": "https://news.ycombinator.com/item?id=50877748",
+      "points": 114,
+      "comments": 61,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Native macOS on OnePlus Pad 2 Pro",
+      "url": "https://github.com/yzddmr6/onepluspad-2pro-macos/blob/main/README.en.md",
+      "hn_url": "https://news.ycombinator.com/item?id=50881180",
+      "points": 23,
+      "comments": 3,
+      "category": "💻 Yazılım & Geliştirme"
     }
   ],
   "github": [
@@ -115,40 +121,40 @@
       "url": "https://github.com/wrong-nebula/sculta",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "language": "Rust",
-      "stars": 19433,
-      "forks": 1531
+      "stars": 23240,
+      "forks": 1809
     },
     {
       "name": "larpcity/larp",
       "url": "https://github.com/larpcity/larp",
-      "description": "LarpCity main repository. Read-only mirror: git.larpcity.xyz/larpcity/larp",
+      "description": "LarpCity main repository.",
       "language": "HLSL",
-      "stars": 16464,
-      "forks": 2613
+      "stars": 16718,
+      "forks": 2646
     },
     {
       "name": "tiann/iDroid",
       "url": "https://github.com/tiann/iDroid",
       "description": "Open an app. You're in iOS.",
       "language": "C++",
-      "stars": 9977,
-      "forks": 1069
+      "stars": 11423,
+      "forks": 1239
+    },
+    {
+      "name": "skuza-oss/vodka",
+      "url": "https://github.com/skuza-oss/vodka",
+      "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
+      "language": "HLSL",
+      "stars": 7947,
+      "forks": 806
     },
     {
       "name": "mxhm11cr/WSM",
       "url": "https://github.com/mxhm11cr/WSM",
       "description": "Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integration. macOS 27 support is experimental.",
       "language": "C++",
-      "stars": 7208,
-      "forks": 466
-    },
-    {
-      "name": "HKUDS/Game-Anything",
-      "url": "https://github.com/HKUDS/Game-Anything",
-      "description": "Game-Anything: Play Games. Learn Anything",
-      "language": "JavaScript",
-      "stars": 6468,
-      "forks": 608
+      "stars": 7313,
+      "forks": 470
     }
   ],
   "huggingface": [
@@ -156,15 +162,23 @@
       "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
       "url": "https://huggingface.co/papers/2612.17181",
       "authors": "Junwei He, Hongbo Ma vb.",
-      "upvotes": 128,
-      "num_comments": 2,
+      "upvotes": 135,
+      "num_comments": 3,
       "summary": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior."
+    },
+    {
+      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
+      "url": "https://huggingface.co/papers/2612.17172",
+      "authors": "Ruiyang Si, Guodong Lv vb.",
+      "upvotes": 96,
+      "num_comments": 3,
+      "summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation."
     },
     {
       "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
       "url": "https://huggingface.co/papers/2612.14777",
       "authors": "Liujia Ma, Yiming Hao vb.",
-      "upvotes": 93,
+      "upvotes": 95,
       "num_comments": 2,
       "summary": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model."
     },
@@ -172,7 +186,7 @@
       "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
       "url": "https://huggingface.co/papers/2612.17246",
       "authors": "Fei Shen, Linrui Xu vb.",
-      "upvotes": 86,
+      "upvotes": 90,
       "num_comments": 2,
       "summary": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image."
     },
@@ -180,17 +194,9 @@
       "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
       "url": "https://huggingface.co/papers/2612.15631",
       "authors": "Zekai Zhang, Yanran Zhang vb.",
-      "upvotes": 56,
-      "num_comments": 3,
+      "upvotes": 70,
+      "num_comments": 5,
       "summary": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language."
-    },
-    {
-      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
-      "url": "https://huggingface.co/papers/2612.17172",
-      "authors": "Ruiyang Si, Guodong Lv vb.",
-      "upvotes": 52,
-      "num_comments": 3,
-      "summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation."
     }
   ],
   "arxiv": [
