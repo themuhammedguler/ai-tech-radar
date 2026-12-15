@@ -19,61 +19,58 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-13`
+### ⚡ Son Güncelleme: `2026-12-15`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-13.md`)](reports/2026-12-13.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-15.md`)](reports/2026-12-15.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Yapay zeka ajanlarını hedef alan "AI Hulud" gibi canlı kötü amaçlı yazılım kampanyaları ve HDCP 2.x şifrelemesinin yapay zeka ajanları tarafından kırılması, otonom sistemler çağında siber güvenlik paradigmalarının acilen baştan yazılması gerektiğini gösteriyor. Ayrıca yapay zekanın her 15 günde bir halka açık internetin veri hacmine eşdeğer içerik ürettiği raporlanırken, M4/M5 Mac serisi ve Linux entegrasyonlarındaki donanım-yazılım gelişmelerciliği hız kesmeden devam ediyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Derleme aşamasında bellek güvenliği sağlayan C/C++ yaklaşımları ve Rust ekosisteminin merkeziyetsizleşme çağrıları öne çıkarken; yapay zeka ajanları için geliştirilen 1.2 MB boyutundaki saf Rust tabanlı "Sculta" 3D modelleme motoru gibi minimalist ve yüksek performanslı araçlar trend belirliyor. Bunun yanı sıra platform sınırlarını zorlayan macOS bileşenlerinin farklı donanımlara uyarlanması ve ileri düzey uyumluluk katmanları açık kaynak dünyasında dikkat çekiyor.
-- 🔬 **Yapay Zeka & Araştırma:** Çok modlu arama ajanları (MI-MMSearch), robotik kontrol ajanları (PyRUA-Coder 1.0) ve sıfırdan dil modelleri eğitmeyi amaçlayan otonom araştırma laboratuvarları (Mini-Frontier-Lab) ile yapay zekanın teorik sınırları pratik otonomiye evriliyor. Ayrıca fiziksel olarak tutarlı video üretimi (SoPhy), kod tabanlı çok modlu üretim (Qwen-SVG) ve kuantum tabanlı biyolojik modellemeler gibi akademik atılımlar, yapay zekanın sadece metin üreten bir araç olmaktan çıkıp karmaşık simülasyon ve akıl yürütme motoruna dönüşmesini hızlandırıyor.
+- 🌐 **Sektör & Büyük Olaylar:** Google ve DeepSeek gibi lider aktörlerin yeni nesil ajan sistemleri ile video/3D modelleme odaklı yapay zeka duyuruları hız kesmezken, geliştiriciler yapay zekanın akademik ve ruhsal etkilerini tartışmaya başladı. Öte yandan, donanımsal güvenlik açıklarından arka plan log yönetimine kadar geniş bir yelpazede yerel sistem güvenliğinin önemi yeniden tescillendi.
+- 🛠️ **Yazılım & Açık Kaynak:** Rust tabanlı hafif 3D modelleme motorlarından açık kaynaklı son eğitim yığınlarına ve yüksek performanslı uyumluluk katmanlarına kadar geliştirici ekosistemi, yapay zeka ajanlarının ihtiyaçlarına özel optimize edilmiş araçlarla hızla zenginleşiyor.
+- 🔬 **Yapay Zeka & Araştırma:** Güncel akademik çalışmalar; tıp zekası, uzun soluklu robotik manipülasyonlar ve çok ajanlı sistemlerde norm içselleştirme gibi alanlarda gerçek zamanlı genelleme yeteneklerini ve görsel dil modellerinin endüstriyel doğrulama kapasitelerini artırmaya odaklanıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Deterministic BitTorrent Infohashes for Open-Weights AI Models](concepts/deterministic-bittorrent-infohashes-for-open-weights-ai-models.md)** `Protokoller & Araçlar` · `İleri`  
-> Açık ağırlıklı yapay zeka modellerinin dosya yapısını ve meta verilerini değiştirmeden, eşler arası (P2P) ağlarda kriptografik olarak benzersiz ve deterministik bir şekilde adreslenebilir kılan BitTorrent infohash mekanizması.  
-> 👉 **[Tam Rehberi Oku](concepts/deterministic-bittorrent-infohashes-for-open-weights-ai-models.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Deterministic BitTorrent Infohashes** (`Protokoller & Araçlar`): Açık ağırlıklı yapay zeka modellerinin dağıtımında, model dosyalarının içeriğine dayalı tutarlı ve sabit torrent infohash'leri oluşturulmasını sağlayan bir yöntemdir. Bu yaklaşım, ağ üzerindeki büyük model dosyalarının doğrulanmasını ve merkeziyetsiz bir şekilde güvenle paylaşılmasını kolaylaştırır.
-- 📖 **Memory Safe C and C++** (`Inference & Sistem`): Geleneksel olarak bellek yönetimi hatalarına açık olan C ve C++ dillerinin, derleme zamanında yapılan sıkı kontrollerle güvenli hale getirilmesi sürecidir. Bu yaklaşım, tampon taşması ve bellek sızıntısı gibi kritik güvenlik açıkları, kod henüz makine koduna çevrilmeden önlenir.
+- 📖 **Action-Conditioned Video World Model** (`Model Mimarileri`): Verilen eylem girdilerine dayanarak gelecekteki video karelerini ve fiziksel dinamikleri tahmin eden yapay zeka modelidir. Robotik ve simülasyon alanlarında, yapay zekanın kendi eylemlerinin fiziksel dünyada nasıl bir sonuca yol açacağını önceden simüle etmesini sağlar.
+- 📖 **Neural Operators** (`Model Mimarileri`): Fiziksel sistemleri modelleyen kısmi diferansiyel denklemleri (PDE) çözmek için kullanılan, çözünürlükten bağımsız sinir ağı türüdür. Geleneksel sayısal yöntemlere göre çok daha hızlı çalışarak karmaşık akışkanlar mekaniği ve mühendislik simülasyonlarını gerçekleştirir.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors](https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/) | ⭐ 181 | 💬 40 | [Tartışma](https://news.ycombinator.com/item?id=50869724) |
-| `💻 Yazılım & Geliştirme` | [Memory safe C and C++, checked at compile time](https://safe-c-project.github.io/) | ⭐ 323 | 💬 228 | [Tartışma](https://news.ycombinator.com/item?id=50873078) |
-| `⚙️ Sistem & Altyapı` | [First steps on a new server](https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/) | ⭐ 304 | 💬 149 | [Tartışma](https://news.ycombinator.com/item?id=50876802) |
-| `🤖 AI / ML` | [Deterministic BitTorrent Infohashes for Open-Weight Models](https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md) | ⭐ 204 | 💬 34 | [Tartışma](https://news.ycombinator.com/item?id=50876782) |
-| `🤖 AI / ML` | [AI is writing the equivalent of the public internet every 15 days](https://www.sid.ai/research/llm-output-vs-human-text) | ⭐ 202 | 💬 166 | [Tartışma](https://news.ycombinator.com/item?id=50879862) |
+| `🤖 AI / ML` | [DeepSeek-v4.1-Flash-1214](https://api-docs.deepseek.com/zh-cn/updates/) | ⭐ 1882 | 💬 815 | [Tartışma](https://news.ycombinator.com/item?id=50889013) |
+| `🤖 AI / ML` | [Ask HN: How do you deal with AI anxiety?](https://news.ycombinator.com/item?id=50890747) | ⭐ 524 | 💬 650 | [Tartışma](https://news.ycombinator.com/item?id=50890747) |
+| `🤖 AI / ML` | [Gemini Agent](https://gemini.google/overview/agent/) | ⭐ 410 | 💬 208 | [Tartışma](https://news.ycombinator.com/item?id=50893169) |
+| `💻 Yazılım & Geliştirme` | [Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log](https://github.com/google-antigravity/antigravity-cli/issues/1641) | ⭐ 491 | 💬 205 | [Tartışma](https://news.ycombinator.com/item?id=50888073) |
+| `🛡️ Güvenlik` | [I got hacked and now treat local security with more care](https://mrlokans.work/posts/towards-a-more-secure-local-environment/) | ⭐ 171 | 💬 65 | [Tartışma](https://news.ycombinator.com/item?id=50895210) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 23,240 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
-| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 16,718 | LarpCity main repository. |
-| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 11,423 | Open an app. You're in iOS. |
+| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 26,281 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
+| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 17,001 | LarpCity main repository. |
+| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 13,057 | Open an app. You're in iOS. |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications](https://huggingface.co/papers/2612.17181)** `HuggingFace` *(🔺 135 oy · Junwei He, Hongbo Ma vb.)*
-  Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior.
+- 🤗 **[LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence](https://huggingface.co/papers/2612.16318)** `HuggingFace` *(🔺 127 oy · LingSante Team)*
+  We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities.
 
-- 🤗 **[PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://huggingface.co/papers/2612.17172)** `HuggingFace` *(🔺 96 oy · Ruiyang Si, Guodong Lv vb.)*
-  Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation.
+- 🤗 **[From My Robot to Yours: Turning Local Experience into Transferable Robot Skills](https://huggingface.co/papers/2612.17072)** `HuggingFace` *(🔺 65 oy · Peiyan Li, Tianyi Xia vb.)*
+  Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights.
 
-- 🤖 **[MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](https://arxiv.org/abs/2612.17347v1)** `cs.CV` *(Yazarlar: Kartik Narayan, Tian Cao, Zhen Yang vb.)*
-  *📅 Yayın: 2026-12-10* — Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain.
+- 🤖 **[SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images](https://arxiv.org/abs/2612.19037v1)** `cs.CV` *(Yazarlar: Qinpei Luo, Ruichun Ma, Xinyu Zhang vb.)*
+  *📅 Yayın: 2026-12-11* — Vision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs.
 
-- 🤖 **[SoPhy: Physically Plausible Video Generation via Self-Distillation](https://arxiv.org/abs/2612.17344v1)** `cs.CV` *(Yazarlar: Md Haider Zama, David Romero, Salman Khan vb.)*
-  *📅 Yayın: 2026-12-10* — Video diffusion models can synthesize visually realistic scenes but often struggle to generate physically plausible motion and interactions. Recent approaches address this limitation by transferring knowledge from separately pretrained video understanding models. We investigate whether useful physical guidance can instead be obtained from the generative model itself.
+- 🤖 **[PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](https://arxiv.org/abs/2612.19034v1)** `cs.RO` *(Yazarlar: Sara Pieri, Paul Pacaud, Josef Sivic vb.)*
+  *📅 Yayın: 2026-12-11* — Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-15 Raporu](reports/2026-12-15.md)
 - [📅 2026-12-13 Raporu](reports/2026-12-13.md)
 - [📅 2026-12-12 Raporu](reports/2026-12-12.md)
 - [📅 2026-12-11 Raporu](reports/2026-12-11.md)
 - [📅 2026-12-10 Raporu](reports/2026-12-10.md)
 - [📅 2026-12-09 Raporu](reports/2026-12-09.md)
 - [📅 2026-12-08 Raporu](reports/2026-12-08.md)
-- [📅 2026-12-07 Raporu](reports/2026-12-07.md)
 <!-- LATEST_REPORT_END -->
 
 ---

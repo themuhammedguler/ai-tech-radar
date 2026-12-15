@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-13",
-  "total_terms": 16,
+  "updated_at": "2026-12-15",
+  "total_terms": 18,
   "terms": [
+    {
+      "term": "Action-Conditioned Video World Model",
+      "slug": "action-conditioned-video-world-model",
+      "category": "Model Mimarileri",
+      "definition": "Verilen eylem girdilerine dayanarak gelecekteki video karelerini ve fiziksel dinamikleri tahmin eden yapay zeka modelidir. Robotik ve simülasyon alanlarında, yapay zekanın kendi eylemlerinin fiziksel dünyada nasıl bir sonuca yol açacağını önceden simüle etmesini sağlar.",
+      "example": "Bir robot kolunun yapacağı hareketin sonucunu gerçek dünyada test etmeden önce video olarak üretmek için Action-Conditioned Video World Model kullanılır.",
+      "date_str": "2026-12-15"
+    },
+    {
+      "term": "Neural Operators",
+      "slug": "neural-operators",
+      "category": "Model Mimarileri",
+      "definition": "Fiziksel sistemleri modelleyen kısmi diferansiyel denklemleri (PDE) çözmek için kullanılan, çözünürlükten bağımsız sinir ağı türüdür. Geleneksel sayısal yöntemlere göre çok daha hızlı çalışarak karmaşık akışkanlar mekaniği ve mühendislik simülasyonlarını gerçekleştirir.",
+      "example": "Havacılık simülasyonlarında rüzgar tüneli testlerini saniyeler içinde simüle etmek için Paradifferential Neural Operators tercih edilir.",
+      "date_str": "2026-12-15"
+    },
     {
       "term": "Deterministic BitTorrent Infohashes",
       "slug": "deterministic-bittorrent-infohashes",

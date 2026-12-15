@@ -1,118 +1,112 @@
 {
-  "date": "2026-12-13",
+  "date": "2026-12-15",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Yapay zeka ajanlarını hedef alan \"AI Hulud\" gibi canlı kötü amaçlı yazılım kampanyaları ve HDCP 2.x şifrelemesinin yapay zeka ajanları tarafından kırılması, otonom sistemler çağında siber güvenlik paradigmalarının acilen baştan yazılması gerektiğini gösteriyor. Ayrıca yapay zekanın her 15 günde bir halka açık internetin veri hacmine eşdeğer içerik ürettiği raporlanırken, M4/M5 Mac serisi ve Linux entegrasyonlarındaki donanım-yazılım gelişmelerciliği hız kesmeden devam ediyor.",
-    "software_opensource": "Derleme aşamasında bellek güvenliği sağlayan C/C++ yaklaşımları ve Rust ekosisteminin merkeziyetsizleşme çağrıları öne çıkarken; yapay zeka ajanları için geliştirilen 1.2 MB boyutundaki saf Rust tabanlı \"Sculta\" 3D modelleme motoru gibi minimalist ve yüksek performanslı araçlar trend belirliyor. Bunun yanı sıra platform sınırlarını zorlayan macOS bileşenlerinin farklı donanımlara uyarlanması ve ileri düzey uyumluluk katmanları açık kaynak dünyasında dikkat çekiyor.",
-    "ai_research": "Çok modlu arama ajanları (MI-MMSearch), robotik kontrol ajanları (PyRUA-Coder 1.0) ve sıfırdan dil modelleri eğitmeyi amaçlayan otonom araştırma laboratuvarları (Mini-Frontier-Lab) ile yapay zekanın teorik sınırları pratik otonomiye evriliyor. Ayrıca fiziksel olarak tutarlı video üretimi (SoPhy), kod tabanlı çok modlu üretim (Qwen-SVG) ve kuantum tabanlı biyolojik modellemeler gibi akademik atılımlar, yapay zekanın sadece metin üreten bir araç olmaktan çıkıp karmaşık simülasyon ve akıl yürütme motoruna dönüşmesini hızlandırıyor.",
+    "sector_events": "Google ve DeepSeek gibi lider aktörlerin yeni nesil ajan sistemleri ile video/3D modelleme odaklı yapay zeka duyuruları hız kesmezken, geliştiriciler yapay zekanın akademik ve ruhsal etkilerini tartışmaya başladı. Öte yandan, donanımsal güvenlik açıklarından arka plan log yönetimine kadar geniş bir yelpazede yerel sistem güvenliğinin önemi yeniden tescillendi.",
+    "software_opensource": "Rust tabanlı hafif 3D modelleme motorlarından açık kaynaklı son eğitim yığınlarına ve yüksek performanslı uyumluluk katmanlarına kadar geliştirici ekosistemi, yapay zeka ajanlarının ihtiyaçlarına özel optimize edilmiş araçlarla hızla zenginleşiyor.",
+    "ai_research": "Güncel akademik çalışmalar; tıp zekası, uzun soluklu robotik manipülasyonlar ve çok ajanlı sistemlerde norm içselleştirme gibi alanlarda gerçek zamanlı genelleme yeteneklerini ve görsel dil modellerinin endüstriyel doğrulama kapasitelerini artırmaya odaklanıyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
-  "spotlight_concept": {
-    "slug": "deterministic-bittorrent-infohashes-for-open-weights-ai-models",
-    "title": "Deterministic BitTorrent Infohashes for Open-Weights AI Models",
-    "category": "Protokoller & Araçlar",
-    "difficulty": "İleri",
-    "one_liner": "Açık ağırlıklı yapay zeka modellerinin dosya yapısını ve meta verilerini değiştirmeden, eşler arası (P2P) ağlarda kriptografik olarak benzersiz ve deterministik bir şekilde adreslenebilir kılan BitTorrent infohash mekanizması."
-  },
+  "spotlight_concept": null,
   "daily_glossary": [
     {
-      "term": "Deterministic BitTorrent Infohashes",
-      "slug": "deterministic-bittorrent-infohashes",
-      "category": "Protokoller & Araçlar",
-      "definition": "Açık ağırlıklı yapay zeka modellerinin dağıtımında, model dosyalarının içeriğine dayalı tutarlı ve sabit torrent infohash'leri oluşturulmasını sağlayan bir yöntemdir. Bu yaklaşım, ağ üzerindeki büyük model dosyalarının doğrulanmasını ve merkeziyetsiz bir şekilde güvenle paylaşılmasını kolaylaştırır.",
-      "example": "Geliştiriciler, devasa açık kaynaklı bir dil modelinin torrent üzerinden tam olarak doğru sürümünü indirdiklerini bu infohash değerleri sayesinde teyit ederler.",
-      "date_str": "2026-12-13"
+      "term": "Action-Conditioned Video World Model",
+      "slug": "action-conditioned-video-world-model",
+      "category": "Model Mimarileri",
+      "definition": "Verilen eylem girdilerine dayanarak gelecekteki video karelerini ve fiziksel dinamikleri tahmin eden yapay zeka modelidir. Robotik ve simülasyon alanlarında, yapay zekanın kendi eylemlerinin fiziksel dünyada nasıl bir sonuca yol açacağını önceden simüle etmesini sağlar.",
+      "example": "Bir robot kolunun yapacağı hareketin sonucunu gerçek dünyada test etmeden önce video olarak üretmek için Action-Conditioned Video World Model kullanılır.",
+      "date_str": "2026-12-15"
     },
     {
-      "term": "Memory Safe C and C++",
-      "slug": "memory-safe-c-and-c",
-      "category": "Inference & Sistem",
-      "definition": "Geleneksel olarak bellek yönetimi hatalarına açık olan C ve C++ dillerinin, derleme zamanında yapılan sıkı kontrollerle güvenli hale getirilmesi sürecidir. Bu yaklaşım, tampon taşması ve bellek sızıntısı gibi kritik güvenlik açıkları, kod henüz makine koduna çevrilmeden önlenir.",
-      "example": "Yüksek performanslı yapay zeka çıkarım motorları, bellek güvenliğini derleme aşamasında garantileyen bu modern C/C++ yaklaşımlarıyla daha kararlı çalışır.",
-      "date_str": "2026-12-13"
+      "term": "Neural Operators",
+      "slug": "neural-operators",
+      "category": "Model Mimarileri",
+      "definition": "Fiziksel sistemleri modelleyen kısmi diferansiyel denklemleri (PDE) çözmek için kullanılan, çözünürlükten bağımsız sinir ağı türüdür. Geleneksel sayısal yöntemlere göre çok daha hızlı çalışarak karmaşık akışkanlar mekaniği ve mühendislik simülasyonlarını gerçekleştirir.",
+      "example": "Havacılık simülasyonlarında rüzgar tüneli testlerini saniyeler içinde simüle etmek için Paradifferential Neural Operators tercih edilir.",
+      "date_str": "2026-12-15"
     }
   ],
   "hackernews": [
     {
-      "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
-      "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
-      "hn_url": "https://news.ycombinator.com/item?id=50869724",
-      "points": 181,
-      "comments": 40,
+      "title": "DeepSeek-v4.1-Flash-1214",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "hn_url": "https://news.ycombinator.com/item?id=50889013",
+      "points": 1882,
+      "comments": 815,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Memory safe C and C++, checked at compile time",
-      "url": "https://safe-c-project.github.io/",
-      "hn_url": "https://news.ycombinator.com/item?id=50873078",
-      "points": 323,
-      "comments": 228,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "First steps on a new server",
-      "url": "https://david.alvarezrosa.com/posts/first-steps-on-a-new-server/",
-      "hn_url": "https://news.ycombinator.com/item?id=50876802",
-      "points": 304,
-      "comments": 149,
-      "category": "⚙️ Sistem & Altyapı"
-    },
-    {
-      "title": "Deterministic BitTorrent Infohashes for Open-Weight Models",
-      "url": "https://github.com/pirateface/pirateface_cli/blob/main/docs/PACKING_SPEC.md",
-      "hn_url": "https://news.ycombinator.com/item?id=50876782",
-      "points": 204,
-      "comments": 34,
+      "title": "Ask HN: How do you deal with AI anxiety?",
+      "url": "https://news.ycombinator.com/item?id=50890747",
+      "hn_url": "https://news.ycombinator.com/item?id=50890747",
+      "points": 524,
+      "comments": 650,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "AI is writing the equivalent of the public internet every 15 days",
-      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
-      "hn_url": "https://news.ycombinator.com/item?id=50879862",
-      "points": 202,
-      "comments": 166,
+      "title": "Gemini Agent",
+      "url": "https://gemini.google/overview/agent/",
+      "hn_url": "https://news.ycombinator.com/item?id=50893169",
+      "points": 410,
+      "comments": 208,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
-      "url": "https://www.air.security/blog-posts/ai-hulud",
-      "hn_url": "https://news.ycombinator.com/item?id=50879674",
-      "points": 79,
-      "comments": 39,
+      "title": "Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1641",
+      "hn_url": "https://news.ycombinator.com/item?id=50888073",
+      "points": 491,
+      "comments": 205,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "I got hacked and now treat local security with more care",
+      "url": "https://mrlokans.work/posts/towards-a-more-secure-local-environment/",
+      "hn_url": "https://news.ycombinator.com/item?id=50895210",
+      "points": 171,
+      "comments": 65,
+      "category": "🛡️ Güvenlik"
+    },
+    {
+      "title": "Show HN: Grad – open-source post-training stack for developers",
+      "url": "https://github.com/gradiated/grad",
+      "hn_url": "https://news.ycombinator.com/item?id=50893397",
+      "points": 159,
+      "comments": 16,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "GPUI Kit 1.0",
+      "url": "https://github.com/longbridge/gpui-kit/releases/tag/v1.0.0",
+      "hn_url": "https://news.ycombinator.com/item?id=50890140",
+      "points": 194,
+      "comments": 50,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "MacBooks can feel what you type: read keystrokes from the built-in motion sensor",
+      "url": "https://github.com/ds-kimi/keytremor",
+      "hn_url": "https://news.ycombinator.com/item?id=50896804",
+      "points": 180,
+      "comments": 59,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Wait till AI turns its attention to papers in the humanities and social sciences",
+      "url": "https://twitter.com/paulg/status/2132515722815316160",
+      "hn_url": "https://news.ycombinator.com/item?id=50894420",
+      "points": 66,
+      "comments": 86,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Linux for M4 Macs with Vulkan 1.4; M5 Launch Imminent; Gravity Linux Release",
-      "url": "https://gravitylinux.org/blog/m4-release/",
-      "hn_url": "https://news.ycombinator.com/item?id=50880229",
-      "points": 149,
-      "comments": 49,
-      "category": "⚙️ Sistem & Altyapı"
-    },
-    {
-      "title": "An FSK radio on a tiny open-source chip",
-      "url": "https://zerotoasiccourse.com/fsk-radio/",
-      "hn_url": "https://news.ycombinator.com/item?id=50812187",
-      "points": 47,
-      "comments": 3,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Rust Needs to Decentralize",
-      "url": "https://jyn.dev/rust-needs-to-decentralize/",
-      "hn_url": "https://news.ycombinator.com/item?id=50877748",
-      "points": 114,
-      "comments": 61,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Native macOS on OnePlus Pad 2 Pro",
-      "url": "https://github.com/yzddmr6/onepluspad-2pro-macos/blob/main/README.en.md",
-      "hn_url": "https://news.ycombinator.com/item?id=50881180",
-      "points": 23,
-      "comments": 3,
-      "category": "💻 Yazılım & Geliştirme"
+      "title": "GPT-6.3 Astra is a beast at video creation and 3D modeling",
+      "url": "https://simonwillison.net/2026/Dec/13/astra-is-a-beast/",
+      "hn_url": "https://news.ycombinator.com/item?id=50899404",
+      "points": 67,
+      "comments": 23,
+      "category": "🤖 AI / ML"
     }
   ],
   "github": [
@@ -121,128 +115,128 @@
       "url": "https://github.com/wrong-nebula/sculta",
       "description": "A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative to headless Blender: B-rep modeling, CLI, and MCP server",
       "language": "Rust",
-      "stars": 23240,
-      "forks": 1809
+      "stars": 26281,
+      "forks": 2043
     },
     {
       "name": "larpcity/larp",
       "url": "https://github.com/larpcity/larp",
       "description": "LarpCity main repository.",
       "language": "HLSL",
-      "stars": 16718,
-      "forks": 2646
+      "stars": 17001,
+      "forks": 2696
     },
     {
       "name": "tiann/iDroid",
       "url": "https://github.com/tiann/iDroid",
       "description": "Open an app. You're in iOS.",
       "language": "C++",
-      "stars": 11423,
-      "forks": 1239
+      "stars": 13057,
+      "forks": 1428
     },
     {
       "name": "skuza-oss/vodka",
       "url": "https://github.com/skuza-oss/vodka",
       "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
       "language": "HLSL",
-      "stars": 7947,
-      "forks": 806
+      "stars": 10051,
+      "forks": 1057
     },
     {
       "name": "mxhm11cr/WSM",
       "url": "https://github.com/mxhm11cr/WSM",
-      "description": "Run macOS apps on Windows in their own windows. WSM manages the runtime, with Xcode, iOS Simulator, USB device forwarding and desktop integration. macOS 27 support is experimental.",
+      "description": "Run Mac apps on Windows in their own windows, with Xcode, iOS Simulator and desktop integration. macOS 27 support is experimental. Download only from the official repository: https://github.com/mxhm11cr/WSM/releases",
       "language": "C++",
-      "stars": 7313,
-      "forks": 470
+      "stars": 7461,
+      "forks": 481
     }
   ],
   "huggingface": [
     {
-      "title": "3D Coding: Foundations, Representations, Methods, Benchmarks, and Applications",
-      "url": "https://huggingface.co/papers/2612.17181",
-      "authors": "Junwei He, Hongbo Ma vb.",
-      "upvotes": 135,
-      "num_comments": 3,
-      "summary": "Modern 3D generative models produce realistic meshes, radiance fields, and Gaussian splats, but these outputs lack explicit structure for editing, simulation, and manufacturing. 3D coding instead represents spatial and dynamic content as executable programs that host software turns into geometry, appearance, and behavior."
+      "title": "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
+      "url": "https://huggingface.co/papers/2612.16318",
+      "authors": "LingSante Team",
+      "upvotes": 127,
+      "num_comments": 4,
+      "summary": "We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities."
     },
     {
-      "title": "PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent",
-      "url": "https://huggingface.co/papers/2612.17172",
-      "authors": "Ruiyang Si, Guodong Lv vb.",
-      "upvotes": 96,
-      "num_comments": 3,
-      "summary": "Robot-use agents must reconcile two seemingly competing objectives: real-time execution and open-world generalization. We observe that the need for explicit reasoning is intrinsically tied to text-based action representation. Things become different when it comes to code-based action representation."
-    },
-    {
-      "title": "Object Anchor:Scaling Instance-Centric Generative Video Rendering",
-      "url": "https://huggingface.co/papers/2612.14777",
-      "authors": "Liujia Ma, Yiming Hao vb.",
-      "upvotes": 95,
+      "title": "From My Robot to Yours: Turning Local Experience into Transferable Robot Skills",
+      "url": "https://huggingface.co/papers/2612.17072",
+      "authors": "Peiyan Li, Tianyi Xia vb.",
+      "upvotes": 65,
       "num_comments": 2,
-      "summary": "Generative rendering transforms coarse 3D renderings into photorealistic videos, combining the precise spatial and motion control of 3D graphics with the realism of video generation model."
+      "summary": "Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights."
     },
     {
-      "title": "Understanding and Harnessing Latent Knowledge in Large Foundation Models",
-      "url": "https://huggingface.co/papers/2612.17246",
-      "authors": "Fei Shen, Linrui Xu vb.",
-      "upvotes": 90,
+      "title": "Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces",
+      "url": "https://huggingface.co/papers/2612.18627",
+      "authors": "Yixian Zhang, Yi Nie vb.",
+      "upvotes": 52,
       "num_comments": 2,
-      "summary": "Large foundation models (LFMs) acquire knowledge that they do not always express or use reliably. For example, rephrasing a question can disrupt factual recall, while a model can answer a visual question correctly without using the image."
+      "summary": "Robot-use agents (RUAs) built on large proprietary vision-language models (VLMs) generalize beyond specialist visuomotor policies, yet remain too slow for real-time control due to remote APIs, verbose chain-of-thought (CoT) code, and growing visual histories."
     },
     {
-      "title": "Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation",
-      "url": "https://huggingface.co/papers/2612.15631",
-      "authors": "Zekai Zhang, Yanran Zhang vb.",
-      "upvotes": 70,
-      "num_comments": 5,
-      "summary": "Language conveys meaning through characters, images and videos capture appearance and motion in pixels, and audio records sound as a waveform. Of these representations, only language has explicit semantics at the level of words and phrases. Multimodal models typically compress visual and acoustic signals into latent representations and then learn to align them with language."
+      "title": "Benchmarking and Improving Robot Policies under Timing Shifts of Uncontrolled Partners",
+      "url": "https://huggingface.co/papers/2612.17541",
+      "authors": "Hyeongmin Lee, Seonghu Jeon vb.",
+      "upvotes": 41,
+      "num_comments": 3,
+      "summary": "A robot arm that works with an uncontrolled partner, such as another robot or a person, must keep pace with that partner. We ask whether a policy learned from demonstrations can keep pace with a partner whose timing differs from that of its demonstrations."
+    },
+    {
+      "title": "Action-Conditioned Video World Model as a Generalist Robotic Data Platform",
+      "url": "https://huggingface.co/papers/2612.18985",
+      "authors": "Weiyang Jin, Haoyu Wu vb.",
+      "upvotes": 37,
+      "num_comments": 2,
+      "summary": "A realistic robot video does not tell a learner which actions were commanded or whether task success was verified. We build Echo-RoboWorld, a robotic data platform that adapts an action-conditioned video world model to head-camera views and projects synchronized end-effector targets into each view to guide both arms."
     }
   ],
   "arxiv": [
     {
-      "title": "MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search",
-      "link": "https://arxiv.org/abs/2612.17347v1",
-      "authors": "Kartik Narayan, Tian Cao, Zhen Yang vb.",
+      "title": "SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images",
+      "link": "https://arxiv.org/abs/2612.19037v1",
+      "authors": "Qinpei Luo, Ruichun Ma, Xinyu Zhang vb.",
       "category": "cs.CV",
-      "published_date": "2026-12-10",
-      "summary": "Multimodal large language models (MLLMs) are now capable of leveraging external search tools for visual question answering. However, existing multimodal deep research systems still exhibit shallow multimodal reasoning. Current benchmarks typically rely on a single image, after which retrieval and reasoning proceed largely in the textual domain.",
+      "published_date": "2026-12-11",
+      "summary": "Vision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs.",
       "is_archived_fallback": false
     },
     {
-      "title": "SoPhy: Physically Plausible Video Generation via Self-Distillation",
-      "link": "https://arxiv.org/abs/2612.17344v1",
-      "authors": "Md Haider Zama, David Romero, Salman Khan vb.",
-      "category": "cs.CV",
-      "published_date": "2026-12-10",
-      "summary": "Video diffusion models can synthesize visually realistic scenes but often struggle to generate physically plausible motion and interactions. Recent approaches address this limitation by transferring knowledge from separately pretrained video understanding models. We investigate whether useful physical guidance can instead be obtained from the generative model itself.",
+      "title": "PLAMI: Efficient Robot Agents for Long-Horizon Manipulation",
+      "link": "https://arxiv.org/abs/2612.19034v1",
+      "authors": "Sara Pieri, Paul Pacaud, Josef Sivic vb.",
+      "category": "cs.RO",
+      "published_date": "2026-12-11",
+      "summary": "Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead.",
       "is_archived_fallback": false
     },
     {
-      "title": "Learning Electron Densities for Quantum-Informed Modeling of Biological Systems",
-      "link": "https://arxiv.org/abs/2612.17340v1",
-      "authors": "Alejandro J. Garza, Duccio Malinverni, Nidhin Thomas vb.",
-      "category": "physics.chem-ph",
-      "published_date": "2026-12-10",
-      "summary": "All ground-state properties of a molecular system are encoded in its electron density. However, accurately predicting these properties requires computationally expensive ab initio methods to calculate the density, restricting simulations to small systems and short timescales.",
+      "title": "Beyond Compliance: Norm Internalisation in Multi-Agent Systems",
+      "link": "https://arxiv.org/abs/2612.19031v1",
+      "authors": "Yining Yuan, Weiru Liu, Nirav Ajmeri",
+      "category": "cs.MA",
+      "published_date": "2026-12-11",
+      "summary": "Social norms in multi-agent systems specify expected behaviours, and sanctions promote compliance with them. However, compliance under enforcement does not imply internalisation. A norm is internalised when agents continue to follow it after enforcement stops. We ask whether, and under what sanctioning regimes, learning agents can internalise a norm.",
       "is_archived_fallback": false
     },
     {
-      "title": "Agentic Video Motion Editing with Point Tracks",
-      "link": "https://arxiv.org/abs/2612.17336v1",
-      "authors": "Cheng-De Fan, Mian-Heng Shan, Ming-Lun Lee vb.",
-      "category": "cs.CV",
-      "published_date": "2026-12-10",
-      "summary": "Many video edits change what happens rather than how things look: a pass should reach another player, or a ball should knock down all ten pins. Such motion edits must change the actions and the events they cause while keeping the rest of the video intact. Yet existing instruction-based editors and video generation models struggle with these tasks.",
+      "title": "EigenMark : Robust and Undetectable Image Watermarking",
+      "link": "https://arxiv.org/abs/2612.19030v1",
+      "authors": "Syamantak Kumar, Brian Jiang, Noah Golowich vb.",
+      "category": "cs.CR",
+      "published_date": "2026-12-11",
+      "summary": "We study robust and computationally undetectable image watermarking for diffusion models. Edits such as crop-resize can preserve visible image content while substantially perturbing the recovered latent, making watermark detection difficult.",
       "is_archived_fallback": false
     },
     {
-      "title": "Mini-Frontier-Lab: Can Agents Automate AI Research and Train Language Models from Scratch?",
-      "link": "https://arxiv.org/abs/2612.17333v1",
-      "authors": "Jiacheng Zhu, Yuxiang Wei, Fred Zhang vb.",
-      "category": "cs.AI",
-      "published_date": "2026-12-10",
-      "summary": "AI systems are becoming increasingly capable of building their successors, turning recursive self-improvement (RSI) from an idea into a measurable capability. However, most existing benchmarks on RSI cover only limited settings with a focus on small models and limited GPU access.",
+      "title": "Paradifferential Neural Operators: Better Call Bony for Non-Linear PDEs",
+      "link": "https://arxiv.org/abs/2612.19029v1",
+      "authors": "Daniel Sanchez, Tolga Birdal, Stefanos Zafeiriou vb.",
+      "category": "cs.LG",
+      "published_date": "2026-12-11",
+      "summary": "Neural Operators have emerged as powerful architectures for learning mappings between infinite-dimensional function spaces. While predominantly deployed as PDE surrogates, their broader promise in data-driven AI for Science requires models capable of rigorously resolving complex non-linear interactions.",
       "is_archived_fallback": false
     }
   ]
