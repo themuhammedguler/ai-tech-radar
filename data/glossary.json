@@ -1,6 +1,22 @@
 {
   "terms": [
     {
+      "term": "Joint-Embedding Predictive Architecture (JEPA)",
+      "slug": "joint-embedding-predictive-architecture",
+      "category": "Model Mimarileri",
+      "definition": "Verileri piksel düzeyinde yeniden üretmek yerine soyut temsil alanında (latent space) tahmin yapmaya odaklanan bir yapay zeka mimarisidir. Girdilerin ayrıntılı pikselleri yerine yüksek seviyeli anlamsal özelliklerini öğrenerek modellerin dünyayı daha verimli ve mantıklı bir şekilde modellemesini sağlar.",
+      "example": "Görsel dünya modellerinde pikselleri tek tek tahmin etmek yerine nesnelerin gelecekteki konumlarını soyut temsil düzeyinde öngörmek için kullanılır.",
+      "date_str": "2026-12-16"
+    },
+    {
+      "term": "Model Pruning (Model Budama)",
+      "slug": "model-pruning",
+      "category": "Inference & Sistem",
+      "definition": "Eğitilmiş bir derin öğrenme modelindeki önemsiz veya düşük etkili ağırlıkları ve nöronları sistemden çıkarma işlemidir. Bu yöntem, doğruluk kaybını en aza indirirken bellek tüketimini azaltır ve çıkarım (inference) hızını önemli ölçüde artırır.",
+      "example": "Büyük bir görsel üretim modelinin uç cihazlarda daha az kaynak harcayarak hızlı çalışabilmesi için gereksiz parametrelerinin temizlenmesi.",
+      "date_str": "2026-12-16"
+    },
+    {
       "term": "Test-Time Search",
       "slug": "test-time-search",
       "category": "Inference & Sistem",

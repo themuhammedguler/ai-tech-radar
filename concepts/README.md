@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `11` | **Mini Sözlük Terimi:** `19` | **Sıradaki Kuyruk:** `52` kavram  
+> **Toplam Derin Rehber:** `11` | **Mini Sözlük Terimi:** `21` | **Sıradaki Kuyruk:** `52` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -49,6 +49,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Joint-Embedding Predictive Architecture (JEPA)** | `Model Mimarileri` | Verileri piksel düzeyinde yeniden üretmek yerine soyut temsil alanında (latent space) tahmin yapmaya odaklanan bir yapay zeka mimarisidir. Girdilerin ayrıntılı pikselleri yerine yüksek seviyeli anlamsal özelliklerini öğrenerek modellerin dünyayı daha verimli ve mantıklı bir şekilde modellemesini sağlar. | `2026-12-16` |
+| **Model Pruning (Model Budama)** | `Inference & Sistem` | Eğitilmiş bir derin öğrenme modelindeki önemsiz veya düşük etkili ağırlıkları ve nöronları sistemden çıkarma işlemidir. Bu yöntem, doğruluk kaybını en aza indirirken bellek tüketimini azaltır ve çıkarım (inference) hızını önemli ölçüde artırır. | `2026-12-16` |
 | **Test-Time Search** | `Inference & Sistem` | Yapay zeka modellerinin eğitim sonrasında, yani çalışma zamanında (inference) farklı çözüm yollarını, mantıksal ağaçları veya deneme-yanılma stratejilerini arayarak en doğru sonuca ulaşmasını sağlayan bir optimizasyon tekniğidir. Modelin anlık muhakeme gücünü artırarak daha karmaşık problemlerde doğru yanıtı bulmasına yardımcı olur. | `2026-12-16` |
 | **Action-Conditioned Video World Model** | `Model Mimarileri` | Verilen eylem girdilerine dayanarak gelecekteki video karelerini ve fiziksel dinamikleri tahmin eden yapay zeka modelidir. Robotik ve simülasyon alanlarında, yapay zekanın kendi eylemlerinin fiziksel dünyada nasıl bir sonuca yol açacağını önceden simüle etmesini sağlar. | `2026-12-15` |
 | **Neural Operators** | `Model Mimarileri` | Fiziksel sistemleri modelleyen kısmi diferansiyel denklemleri (PDE) çözmek için kullanılan, çözünürlükten bağımsız sinir ağı türüdür. Geleneksel sayısal yöntemlere göre çok daha hızlı çalışarak karmaşık akışkanlar mekaniği ve mühendislik simülasyonlarını gerçekleştirir. | `2026-12-15` |

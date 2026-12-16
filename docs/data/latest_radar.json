@@ -2,26 +2,28 @@
   "date": "2026-12-16",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Bağımsız araştırmacıların Apple'a bildirilmesine rağmen yayımlanan kritik iOS sıfır gün (zero-day) açıkları mobil güvenlik dünyasında tedirginlik yaratırken, yapay zeka entegrasyonlarının yüksek maliyetleri ve SDK şişkinlikleri şirketleri stratejik optimizasyona zorluyor.",
-    "software_opensource": "Geliştirici ekosisteminde Zig ile yazılan ZRuby gibi performans odaklı alternatifler ve yeni bellek yöneticileri ön plana çıkarken; C++ tabanlı iDroid ile iOS deneyimi sunan projeler ve açık kaynaklı sesli/ekran tabanlı yapay zeka ajanları büyük ilgi görüyor.",
-    "ai_research": "Yapay zeka araştırmalarında modellerin sahte evrenler ve fizik simülasyonları üzerinden yaratıcı düşünme becerileri test edilirken; insansı robotların güvenli kontrolü (SuperSafe) ve hatalı denemelerden öğrenme (Test-Time Search) odaklı yeni nesil mimariler geliştiriliyor.",
+    "sector_events": "Güvenlik araştırmacılarının Apple'a yanıt alamayınca iOS zero-day açığını kamuoyuyla paylaşması, mobil güvenlik ve üretici şeffaflığı konularında kritik tartışmaları yeniden alevlendirdi. Yapay zeka destekli saldırı araçlarının teknik borçları hızla tahsil etmeye başlaması ise kurumsal siber güvenlik stratejilerinin acilen güncellenmesini zorunlu kılıyor.",
+    "software_opensource": "GitHub trendlerinde, OpenAI Skydive’a açık kaynaklı alternatif olan ses ve ekran tabanlı yapay zeka ajanları (freefall/Opensky) ile bilgisayar veya telefonda tek komutla çalışan sansürsüz yerel LLM çözümleri (all-uncensored-ai) öne çıkıyor. Ayrıca C++ ile geliştirilen iDroid projesi, mobil ekosistemler arası entegrasyon araçlarında yeni bir hareketlilik yaratıyor.",
+    "ai_research": "Yapay zeka araştırmaları fiziksel dünya modellemesine, ajansal (agentic) sistemlere ve tam çift yönlü ses-görüntü etkileşimlerine odaklanıyor; özellikle telefonla çekilen videolardan fiziksel olarak çalıştırılabilir dijital ikizler üreten PokeBot ve nesne takibini manipülasyon politikalarına dönüştüren Track Action Model dikkat çekiyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
-  "spotlight_concept": {
-    "slug": "world-models",
-    "title": "World Models",
-    "category": "Model Mimarileri",
-    "difficulty": "İleri",
-    "one_liner": "Yapay zeka ajanlarının fiziksel veya mantıksal çevrelerinin dinamiklerini simüle ederek gelecekteki durumları tahmin etmesini ve planlama yapmasını sağlayan içsel modelleme mimarisi."
-  },
+  "spotlight_concept": null,
   "daily_glossary": [
     {
-      "term": "Test-Time Search",
-      "slug": "test-time-search",
+      "term": "Joint-Embedding Predictive Architecture (JEPA)",
+      "slug": "joint-embedding-predictive-architecture",
+      "category": "Model Mimarileri",
+      "definition": "Verileri piksel düzeyinde yeniden üretmek yerine soyut temsil alanında (latent space) tahmin yapmaya odaklanan bir yapay zeka mimarisidir. Girdilerin ayrıntılı pikselleri yerine yüksek seviyeli anlamsal özelliklerini öğrenerek modellerin dünyayı daha verimli ve mantıklı bir şekilde modellemesini sağlar.",
+      "example": "Görsel dünya modellerinde pikselleri tek tek tahmin etmek yerine nesnelerin gelecekteki konumlarını soyut temsil düzeyinde öngörmek için kullanılır.",
+      "date_str": "2026-12-16"
+    },
+    {
+      "term": "Model Pruning (Model Budama)",
+      "slug": "model-pruning",
       "category": "Inference & Sistem",
-      "definition": "Yapay zeka modellerinin eğitim sonrasında, yani çalışma zamanında (inference) farklı çözüm yollarını, mantıksal ağaçları veya deneme-yanılma stratejilerini arayarak en doğru sonuca ulaşmasını sağlayan bir optimizasyon tekniğidir. Modelin anlık muhakeme gücünü artırarak daha karmaşık problemlerde doğru yanıtı bulmasına yardımcı olur.",
-      "example": "Bir kodlama asistanının yazdığı hatalı kodu çalıştırıp hatadan ders çıkararak doğru çözümü bulması Test-Time Search yaklaşımıyla gerçekleştirilir.",
+      "definition": "Eğitilmiş bir derin öğrenme modelindeki önemsiz veya düşük etkili ağırlıkları ve nöronları sistemden çıkarma işlemidir. Bu yöntem, doğruluk kaybını en aza indirirken bellek tüketimini azaltır ve çıkarım (inference) hızını önemli ölçüde artırır.",
+      "example": "Büyük bir görsel üretim modelinin uç cihazlarda daha az kaynak harcayarak hızlı çalışabilmesi için gereksiz parametrelerinin temizlenmesi.",
       "date_str": "2026-12-16"
     }
   ],
@@ -30,211 +32,211 @@
       "title": "Researcher releases iOS zero-day after no response from Apple",
       "url": "https://github.com/lostfnm/hotd0g",
       "hn_url": "https://news.ycombinator.com/item?id=50906571",
-      "points": 1811,
-      "comments": 925,
+      "points": 2434,
+      "comments": 1215,
       "category": "🛡️ Güvenlik"
     },
     {
-      "title": "Go Contributions in the LLM Era",
-      "url": "https://go.dev/blog/llm-era",
-      "hn_url": "https://news.ycombinator.com/item?id=50905666",
-      "points": 338,
-      "comments": 115,
+      "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
+      "url": "https://www.youtube.com/watch?v=1Lka-hNXP74",
+      "hn_url": "https://news.ycombinator.com/item?id=50912948",
+      "points": 936,
+      "comments": 291,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Gemini Decision 2",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
+      "hn_url": "https://news.ycombinator.com/item?id=50911482",
+      "points": 559,
+      "comments": 165,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "AI attack tools are making margin calls on tech debt",
+      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+      "hn_url": "https://news.ycombinator.com/item?id=50914441",
+      "points": 407,
+      "comments": 248,
       "category": "🤖 AI / ML"
     },
     {
       "title": "Privacy and Security Notice: Health100 Personal Health Records Privacy Policy",
       "url": "https://www.health100.com/phr_privacy_policy",
       "hn_url": "https://news.ycombinator.com/item?id=50910525",
-      "points": 334,
-      "comments": 99,
+      "points": 396,
+      "comments": 112,
       "category": "🛡️ Güvenlik"
     },
     {
-      "title": "The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB",
-      "url": "https://jo3-l.dev/posts/chonky-sdk/",
-      "hn_url": "https://news.ycombinator.com/item?id=50906767",
-      "points": 169,
-      "comments": 103,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Gemini Decision 2",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-      "hn_url": "https://news.ycombinator.com/item?id=50911482",
-      "points": 207,
-      "comments": 67,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "ZRuby: A Ruby Implementation in Zig",
-      "url": "https://github.com/tenderlove/zruby",
-      "hn_url": "https://news.ycombinator.com/item?id=50906148",
-      "points": 207,
-      "comments": 38,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
-      "url": "https://www.youtube.com/watch?v=1Lka-hNXP74",
-      "hn_url": "https://news.ycombinator.com/item?id=50912948",
-      "points": 168,
-      "comments": 35,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Fibmalloc, the new fastest general-purpose memory allocator",
-      "url": "https://github.com/rfgplk/fibmalloc",
-      "hn_url": "https://news.ycombinator.com/item?id=50907779",
-      "points": 146,
+      "title": "Decoupling the Unix Dynamic Linker from the C Library",
+      "url": "https://arxiv.org/abs/2612.23815",
+      "hn_url": "https://news.ycombinator.com/item?id=50919789",
+      "points": 128,
       "comments": 43,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "Can AI Models Think Creatively? Scientists Fed Them Fake Universes to Find Out",
-      "url": "https://www.simonsfoundation.org/news/can-ai-models-think-creatively-scientists-fed-them-fake-universes-to-find-out/",
-      "hn_url": "https://news.ycombinator.com/item?id=50913292",
-      "points": 28,
-      "comments": 22,
+      "title": "Opensky – Open-source alternative to OpenAI Skydive",
+      "url": "https://github.com/saadkamal/opensky",
+      "hn_url": "https://news.ycombinator.com/item?id=50920909",
+      "points": 127,
+      "comments": 41,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "AI was cheap until we couldn't work without it",
-      "url": "https://www.thepricer.org/ai-was-cheap-until-we-couldnt-work-without-it/",
-      "hn_url": "https://news.ycombinator.com/item?id=50911359",
-      "points": 78,
-      "comments": 135,
+      "title": "Elliptic Curve Discrete Logarithms in L[1/2] Time",
+      "url": "https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026",
+      "hn_url": "https://news.ycombinator.com/item?id=50914594",
+      "points": 214,
+      "comments": 85,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Gemini Titanium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "hn_url": "https://news.ycombinator.com/item?id=50921547",
+      "points": 208,
+      "comments": 94,
       "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Ubiquiti Introduces UniFi Remote and Hardware KVM",
+      "url": "https://blog.ui.com/article/introducing-unifi-remote",
+      "hn_url": "https://news.ycombinator.com/item?id=50918356",
+      "points": 185,
+      "comments": 75,
+      "category": "⚙️ Sistem & Altyapı"
     }
   ],
   "github": [
+    {
+      "name": "walidboulanouar/freefall",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "language": "Python",
+      "stars": 16223,
+      "forks": 2876
+    },
     {
       "name": "tiann/iDroid",
       "url": "https://github.com/tiann/iDroid",
       "description": "Open an app. You're in iOS.",
       "language": "C++",
-      "stars": 14042,
-      "forks": 1553
+      "stars": 14614,
+      "forks": 1627
     },
     {
       "name": "skuza-oss/vodka",
       "url": "https://github.com/skuza-oss/vodka",
       "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
       "language": "HLSL",
-      "stars": 11517,
-      "forks": 1240
+      "stars": 12194,
+      "forks": 1357
     },
     {
       "name": "HKUDS/Game-Anything",
       "url": "https://github.com/HKUDS/Game-Anything",
       "description": "Game-Anything: Play Games. Learn Anything",
       "language": "JavaScript",
-      "stars": 7808,
-      "forks": 744
-    },
-    {
-      "name": "walidboulanouar/freefall",
-      "url": "https://github.com/walidboulanouar/freefall",
-      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-      "language": "Python",
-      "stars": 7610,
-      "forks": 1331
+      "stars": 8006,
+      "forks": 762
     },
     {
       "name": "51bodila/all-uncensored-ai",
       "url": "https://github.com/51bodila/all-uncensored-ai",
       "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
       "language": "Python",
-      "stars": 7014,
-      "forks": 724
+      "stars": 7118,
+      "forks": 735
     }
   ],
   "huggingface": [
     {
-      "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
-      "url": "https://huggingface.co/papers/2612.18501",
-      "authors": "Yixiong Chen, Yue Ma vb.",
-      "upvotes": 136,
-      "num_comments": 2,
-      "summary": "Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown. We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems."
+      "title": "360°-JEPA: Latent Prediction Is All You Need",
+      "url": "https://huggingface.co/papers/2612.22573",
+      "authors": "Yao Zhang, Shijie Lian vb.",
+      "upvotes": 210,
+      "num_comments": 1,
+      "summary": "Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid."
     },
     {
-      "title": "ArcheOne-3D: Grounding Any 3D Object in the Wild",
-      "url": "https://huggingface.co/papers/2612.19038",
-      "authors": "Dingkang Liang, Sifan Tu vb.",
-      "upvotes": 70,
+      "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
+      "url": "https://huggingface.co/papers/2612.22396",
+      "authors": "Hao Ai, Qi Cai vb.",
+      "upvotes": 76,
       "num_comments": 2,
-      "summary": "Multimodal large language models (MLLMs) have established a general-purpose interface for visual-language understanding, enabling strong performance across various vision tasks. However, most existing MLLMs remain fundamentally 2D-centric."
+      "summary": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
     },
     {
-      "title": "NexTron: Next-Generation Training Engine for Frontier Models",
-      "url": "https://huggingface.co/papers/2612.20313",
-      "authors": "Zhengqing Yuan, Jiahao Li vb.",
-      "upvotes": 60,
+      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
+      "url": "https://huggingface.co/papers/2612.22951",
+      "authors": "Canyu Zhao, Xunzhi Xiang vb.",
+      "upvotes": 56,
       "num_comments": 2,
-      "summary": "The cost of advancing frontier intelligence depends as much on software as on hardware."
+      "summary": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view."
     },
     {
-      "title": "Thanks for Failing: Better Test-Time Search from Wrong Attempts",
-      "url": "https://huggingface.co/papers/2612.21487",
-      "authors": "Zirui Wang, Shishir G. Patil vb.",
-      "upvotes": 46,
-      "num_comments": 4,
-      "summary": "Test-time scaling (TTS) methods are central to both LLM evaluation and post-training pipelines. They not only improve inference-time accuracy but also support rejection sampling and search- or verifier-guided trajectory generation for reinforcement learning."
+      "title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
+      "url": "https://huggingface.co/papers/2612.11004",
+      "authors": "Yijing Chen, Shaojie Zhang vb.",
+      "upvotes": 37,
+      "num_comments": 1,
+      "summary": "Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it."
     },
     {
-      "title": "AuxGeoWAM: Auxiliary Geometry Denoising for World Action Models",
-      "url": "https://huggingface.co/papers/2612.21728",
-      "authors": "ZhiYuan Feng, Zhenhua Liu vb.",
-      "upvotes": 43,
-      "num_comments": 2,
-      "summary": "World action models (WAMs) learn robotic manipulation through joint visual prediction and action generation. Yet reconstructing scene appearance does not explicitly constrain the relative 3D positions of the gripper, the object, and the placement target. A depth error of just a few centimeters can lead to a missed grasp or a misplaced object."
+      "title": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
+      "url": "https://huggingface.co/papers/2612.22942",
+      "authors": "Jini Yang, Chenglin Cui vb.",
+      "upvotes": 34,
+      "num_comments": 1,
+      "summary": "We present Track Action Model (TAM), which repurposes a pretrained video-diffusion 3D point tracker into a manipulation policy."
     }
   ],
   "arxiv": [
     {
-      "title": "SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning",
-      "link": "https://arxiv.org/abs/2612.22962v1",
-      "authors": "Sangli Teng, Huixuan Cheng, Andy Yat Ho Liu vb.",
+      "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
+      "link": "https://arxiv.org/abs/2612.25148v1",
+      "authors": "Ardalan Aryashad, Parsa Razmara, Tina Khezresmaeilzadeh vb.",
+      "category": "cs.CV",
+      "published_date": "2026-12-15",
+      "summary": "Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
+      "link": "https://arxiv.org/abs/2612.25144v1",
+      "authors": "Yuze Cai, Zehao Wen, Justin Ely vb.",
       "category": "cs.RO",
-      "published_date": "2026-12-14",
-      "summary": "General and expressive humanoid whole-body control requires tracking diverse human motions while maintaining safety in the physical world. In this work, we present SuperSafe, a whole-body humanoid control framework that jointly synthesizes a safe tracking policy and its candidate forward invariant set as the safety certificate.",
+      "published_date": "2026-12-15",
+      "summary": "Visual reconstruction tools for real2sim recover object shapes, but appearance alone does not uniquely determine interaction physics properties like friction or mass distribution.",
       "is_archived_fallback": false
     },
     {
-      "title": "Jacobian-Based versus Unscented Nonlinear Recursive Input-Rejection Estimation: Joint Identification of Stiffness, Damping, and Bouc-Wen Hysteresis",
-      "link": "https://arxiv.org/abs/2612.22960v1",
-      "authors": "Ibrahim Engin Taze, Martin Masanes Didyk, Yashar Eftekhar Azam",
-      "category": "cs.LG",
-      "published_date": "2026-12-14",
-      "summary": "Output-only structural state-parameter identification is complicated by unknown excitation. This study develops an unscented realization of the nonlinear recursive input-rejection estimator (NRIRE), replacing first-order Jacobian moment propagation with two unscented transformations while preserving algebraic input rejection.",
+      "title": "SafeUMM: Safety Alignment of Unified Multimodal Models with Learned Refinement and Utility-Aware Rewards",
+      "link": "https://arxiv.org/abs/2612.25141v1",
+      "authors": "Viet Nguyen, Chi Tran, Anh Nguyen vb.",
+      "category": "cs.CV",
+      "published_date": "2026-12-15",
+      "summary": "Unified multimodal models (UMMs) integrate multimodal understanding and image generation within a single model, but improving safety across both capabilities while preserving utility remains challenging.",
       "is_archived_fallback": false
     },
     {
-      "title": "AtomHarness: Atomic-Level Harnessing for Efficient Agentic Robots",
-      "link": "https://arxiv.org/abs/2612.22959v1",
-      "authors": "Wenrui Bao, Anh Dao, Chetan Choudhary vb.",
-      "category": "cs.RO",
-      "published_date": "2026-12-14",
-      "summary": "Agentic robots have rapidly gained traction in robot manipulation. An LLM agent perceives the scene through tools and controls the arm with analytic primitives, often with a frozen vision-language-action model (VLA) as one more primitive. Such systems are robust where end-to-end policies are not.",
+      "title": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget",
+      "link": "https://arxiv.org/abs/2612.25139v1",
+      "authors": "Walter Simoncini, Dheeraj Varghese, Pedro M. P. Curvo vb.",
+      "category": "cs.CV",
+      "published_date": "2026-12-15",
+      "summary": "Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities.",
       "is_archived_fallback": false
     },
     {
-      "title": "Provenance Tracing for World Models: Was This Agent Trained in My World Model?",
-      "link": "https://arxiv.org/abs/2612.22953v1",
-      "authors": "Bihe Zhao, Xun Wang, Franziska Boenisch vb.",
-      "category": "cs.LG",
-      "published_date": "2026-12-14",
-      "summary": "World models have become foundational environments for agent training, as training in imagination is more efficient than collecting expensive real-world interactions. However, no existing mechanism can verify whether a deployed agent originated from a specific world model. We propose DreamPrint, the first method to trace agents to the world model they were trained in.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Silent Completion: What Language Models Do with Unstated Physical Premises",
-      "link": "https://arxiv.org/abs/2612.22952v1",
-      "authors": "Arkan Kautsar, Shibo Jin",
-      "category": "cs.CL",
-      "published_date": "2026-12-14",
-      "summary": "Physics problems often leave standard idealisations unstated, such as a frictionless ramp or a uniform rod, and a solver can match the reference key simply by filling in the usual convention. Final-answer grading cannot see that choice.",
+      "title": "The Case for Machine Cognition",
+      "link": "https://arxiv.org/abs/2612.25135v1",
+      "authors": "Adrian de Wynter, Mervat Abassy, Dominika Agnieszka Długosz vb.",
+      "category": "cs.AI",
+      "published_date": "2026-12-15",
+      "summary": "Learnt artificial systems now display capabilities that invite cognitive description (analogy, planning, apparent theory of mind) alongside failures that no human or animal would show. Research on these systems spans machine learning, psychology, neuroscience, linguistics, and philosophy, each with its own methods, definitions, and standards of evidence.",
       "is_archived_fallback": false
     }
   ]

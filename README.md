@@ -25,45 +25,43 @@
 > 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-16.md`)](reports/2026-12-16.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Bağımsız araştırmacıların Apple'a bildirilmesine rağmen yayımlanan kritik iOS sıfır gün (zero-day) açıkları mobil güvenlik dünyasında tedirginlik yaratırken, yapay zeka entegrasyonlarının yüksek maliyetleri ve SDK şişkinlikleri şirketleri stratejik optimizasyona zorluyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde Zig ile yazılan ZRuby gibi performans odaklı alternatifler ve yeni bellek yöneticileri ön plana çıkarken; C++ tabanlı iDroid ile iOS deneyimi sunan projeler ve açık kaynaklı sesli/ekran tabanlı yapay zeka ajanları büyük ilgi görüyor.
-- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmalarında modellerin sahte evrenler ve fizik simülasyonları üzerinden yaratıcı düşünme becerileri test edilirken; insansı robotların güvenli kontrolü (SuperSafe) ve hatalı denemelerden öğrenme (Test-Time Search) odaklı yeni nesil mimariler geliştiriliyor.
+- 🌐 **Sektör & Büyük Olaylar:** Güvenlik araştırmacılarının Apple'a yanıt alamayınca iOS zero-day açığını kamuoyuyla paylaşması, mobil güvenlik ve üretici şeffaflığı konularında kritik tartışmaları yeniden alevlendirdi. Yapay zeka destekli saldırı araçlarının teknik borçları hızla tahsil etmeye başlaması ise kurumsal siber güvenlik stratejilerinin acilen güncellenmesini zorunlu kılıyor.
+- 🛠️ **Yazılım & Açık Kaynak:** GitHub trendlerinde, OpenAI Skydive’a açık kaynaklı alternatif olan ses ve ekran tabanlı yapay zeka ajanları (freefall/Opensky) ile bilgisayar veya telefonda tek komutla çalışan sansürsüz yerel LLM çözümleri (all-uncensored-ai) öne çıkıyor. Ayrıca C++ ile geliştirilen iDroid projesi, mobil ekosistemler arası entegrasyon araçlarında yeni bir hareketlilik yaratıyor.
+- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmaları fiziksel dünya modellemesine, ajansal (agentic) sistemlere ve tam çift yönlü ses-görüntü etkileşimlerine odaklanıyor; özellikle telefonla çekilen videolardan fiziksel olarak çalıştırılabilir dijital ikizler üreten PokeBot ve nesne takibini manipülasyon politikalarına dönüştüren Track Action Model dikkat çekiyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[World Models](concepts/world-models.md)** `Model Mimarileri` · `İleri`  
-> Yapay zeka ajanlarının fiziksel veya mantıksal çevrelerinin dinamiklerini simüle ederek gelecekteki durumları tahmin etmesini ve planlama yapmasını sağlayan içsel modelleme mimarisi.  
-> 👉 **[Tam Rehberi Oku](concepts/world-models.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Test-Time Search** (`Inference & Sistem`): Yapay zeka modellerinin eğitim sonrasında, yani çalışma zamanında (inference) farklı çözüm yollarını, mantıksal ağaçları veya deneme-yanılma stratejilerini arayarak en doğru sonuca ulaşmasını sağlayan bir optimizasyon tekniğidir. Modelin anlık muhakeme gücünü artırarak daha karmaşık problemlerde doğru yanıtı bulmasına yardımcı olur.
+- 📖 **Joint-Embedding Predictive Architecture (JEPA)** (`Model Mimarileri`): Verileri piksel düzeyinde yeniden üretmek yerine soyut temsil alanında (latent space) tahmin yapmaya odaklanan bir yapay zeka mimarisidir. Girdilerin ayrıntılı pikselleri yerine yüksek seviyeli anlamsal özelliklerini öğrenerek modellerin dünyayı daha verimli ve mantıklı bir şekilde modellemesini sağlar.
+- 📖 **Model Pruning (Model Budama)** (`Inference & Sistem`): Eğitilmiş bir derin öğrenme modelindeki önemsiz veya düşük etkili ağırlıkları ve nöronları sistemden çıkarma işlemidir. Bu yöntem, doğruluk kaybını en aza indirirken bellek tüketimini azaltır ve çıkarım (inference) hızını önemli ölçüde artırır.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🛡️ Güvenlik` | [Researcher releases iOS zero-day after no response from Apple](https://github.com/lostfnm/hotd0g) | ⭐ 1811 | 💬 925 | [Tartışma](https://news.ycombinator.com/item?id=50906571) |
-| `🤖 AI / ML` | [Go Contributions in the LLM Era](https://go.dev/blog/llm-era) | ⭐ 338 | 💬 115 | [Tartışma](https://news.ycombinator.com/item?id=50905666) |
-| `🛡️ Güvenlik` | [Privacy and Security Notice: Health100 Personal Health Records Privacy Policy](https://www.health100.com/phr_privacy_policy) | ⭐ 334 | 💬 99 | [Tartışma](https://news.ycombinator.com/item?id=50910525) |
-| `🤖 AI / ML` | [The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB](https://jo3-l.dev/posts/chonky-sdk/) | ⭐ 169 | 💬 103 | [Tartışma](https://news.ycombinator.com/item?id=50906767) |
-| `🤖 AI / ML` | [Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) | ⭐ 207 | 💬 67 | [Tartışma](https://news.ycombinator.com/item?id=50911482) |
+| `🛡️ Güvenlik` | [Researcher releases iOS zero-day after no response from Apple](https://github.com/lostfnm/hotd0g) | ⭐ 2434 | 💬 1215 | [Tartışma](https://news.ycombinator.com/item?id=50906571) |
+| `💻 Yazılım & Geliştirme` | [Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]](https://www.youtube.com/watch?v=1Lka-hNXP74) | ⭐ 936 | 💬 291 | [Tartışma](https://news.ycombinator.com/item?id=50912948) |
+| `🤖 AI / ML` | [Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) | ⭐ 559 | 💬 165 | [Tartışma](https://news.ycombinator.com/item?id=50911482) |
+| `🤖 AI / ML` | [AI attack tools are making margin calls on tech debt](https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/) | ⭐ 407 | 💬 248 | [Tartışma](https://news.ycombinator.com/item?id=50914441) |
+| `🛡️ Güvenlik` | [Privacy and Security Notice: Health100 Personal Health Records Privacy Policy](https://www.health100.com/phr_privacy_policy) | ⭐ 396 | 💬 112 | [Tartışma](https://news.ycombinator.com/item?id=50910525) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 14,042 | Open an app. You're in iOS. |
-| [**skuza-oss/vodka**](https://github.com/skuza-oss/vodka) | `HLSL` | ⭐ 11,517 | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and deskt... |
-| [**HKUDS/Game-Anything**](https://github.com/HKUDS/Game-Anything) | `JavaScript` | ⭐ 7,808 | Game-Anything: Play Games. Learn Anything |
+| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 16,223 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
+| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 14,614 | Open an app. You're in iOS. |
+| [**skuza-oss/vodka**](https://github.com/skuza-oss/vodka) | `HLSL` | ⭐ 12,194 | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and deskt... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics](https://huggingface.co/papers/2612.18501)** `HuggingFace` *(🔺 136 oy · Yixiong Chen, Yue Ma vb.)*
-  Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown. We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems.
+- 🤗 **[360°-JEPA: Latent Prediction Is All You Need](https://huggingface.co/papers/2612.22573)** `HuggingFace` *(🔺 210 oy · Yao Zhang, Shijie Lian vb.)*
+  Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid.
 
-- 🤗 **[ArcheOne-3D: Grounding Any 3D Object in the Wild](https://huggingface.co/papers/2612.19038)** `HuggingFace` *(🔺 70 oy · Dingkang Liang, Sifan Tu vb.)*
-  Multimodal large language models (MLLMs) have established a general-purpose interface for visual-language understanding, enabling strong performance across various vision tasks. However, most existing MLLMs remain fundamentally 2D-centric.
+- 🤗 **[HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds](https://huggingface.co/papers/2612.22396)** `HuggingFace` *(🔺 76 oy · Hao Ai, Qi Cai vb.)*
+  Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective.
 
-- 🤖 **[SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning](https://arxiv.org/abs/2612.22962v1)** `cs.RO` *(Yazarlar: Sangli Teng, Huixuan Cheng, Andy Yat Ho Liu vb.)*
-  *📅 Yayın: 2026-12-14* — General and expressive humanoid whole-body control requires tracking diverse human motions while maintaining safety in the physical world. In this work, we present SuperSafe, a whole-body humanoid control framework that jointly synthesizes a safe tracking policy and its candidate forward invariant set as the safety certificate.
+- 🤖 **[ReSight: Agentic Tracking for Referring Video Object Segmentation](https://arxiv.org/abs/2612.25148v1)** `cs.CV` *(Yazarlar: Ardalan Aryashad, Parsa Razmara, Tina Khezresmaeilzadeh vb.)*
+  *📅 Yayın: 2026-12-15* — Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames.
 
-- 🤖 **[Jacobian-Based versus Unscented Nonlinear Recursive Input-Rejection Estimation: Joint Identification of Stiffness, Damping, and Bouc-Wen Hysteresis](https://arxiv.org/abs/2612.22960v1)** `cs.LG` *(Yazarlar: Ibrahim Engin Taze, Martin Masanes Didyk, Yashar Eftekhar Azam)*
-  *📅 Yayın: 2026-12-14* — Output-only structural state-parameter identification is complicated by unknown excitation. This study develops an unscented realization of the nonlinear recursive input-rejection estimator (NRIRE), replacing first-order Jacobian moment propagation with two unscented transformations while preserving algebraic input rejection.
+- 🤖 **[PokeBot: Physics-Ready Digital Twins from a Phone and a Poke](https://arxiv.org/abs/2612.25144v1)** `cs.RO` *(Yazarlar: Yuze Cai, Zehao Wen, Justin Ely vb.)*
+  *📅 Yayın: 2026-12-15* — Visual reconstruction tools for real2sim recover object shapes, but appearance alone does not uniquely determine interaction physics properties like friction or mass distribution.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
 - [📅 2026-12-16 Raporu](reports/2026-12-16.md)
