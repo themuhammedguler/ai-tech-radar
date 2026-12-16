@@ -1,0 +1,134 @@
+{
+  "slug": "world-models",
+  "title": "World Models",
+  "short_name": "WAM",
+  "category": "Model Mimarileri",
+  "difficulty": "İleri",
+  "created_date": "2026-12-16",
+  "source_type": "trend",
+  "source_context": "AuxGeoWAM makalesi ve dünyada ajan güvenliği/izlenebilirliği üzerine yapılan arXiv çalışmaları ile doğrudan bağlantılıdır.",
+  "one_liner": "Yapay zeka ajanlarının fiziksel veya mantıksal çevrelerinin dinamiklerini simüle ederek gelecekteki durumları tahmin etmesini ve planlama yapmasını sağlayan içsel modelleme mimarisi.",
+  "analogy": "Bir yazılım mühendisi düşünün; büyük bir mikroservis mimarisini canlıya almadan önce local ortamda veya bir staging cluster'da container'ları ayağa kaldırıp yük testi yapıyor, sistemin nerede patlayacağını simüle ediyor. İşte World Models tam olarak budışı sağlar. Ajan, dış dünyayla doğrudan etkileşime girip her seferinde hata yapmak yerine, zihnindeki içsel simülasyon motorunda (World Model) binlerce senaryoyu test eder, olası state değişimlerini hesaplar ve en güvenli, en verimli hamleyi seçerek üretim ortamına uygular.",
+  "technical_explanation": "World Models (Dünya Modelleri), bir ajanın (Agent) çevre dinamiklerini öğrenmesi ve bu dinamikleri kullanarak gelecekteki gözlemleri veya ödülleri öngörmesi esasına dayanır. AuxGeoWAM makaleleri ve modern ajan güvenliği çalışmalarında bu mimari, LLM tabanlı muhakeme ile fiziksel/mantıksal simülasyonun evlendirildiği bir çatı olarak karşımıza çıkar. Eğitim (Training) aşamasında, model genellikle geçmiş gözlem dizilerini ($o_1, o_2, ..., o_t$) ve aksiyonları ($a_t$) girdi olarak alır; öz denetimli (self-supervised) öğrenme ile gelecekteki gizli durumları ($s_{t+1}$) ve gözlemleri latent uzayda (latent space) tahmin etmek üzere optimize edilir. Bu süreç, yüksek boyutlu çevresel verinin sıkıştırılmış bir özetini çıkaran bir encoder ve dinamikleri evrimleştiren bir geçiş (transition) modelini içerir.\n\nÇalışma zamanında (Inference/Runtime) ise World Model, doğrudan çevreye (veya dış API'lere/Tool'lara) gitmek yerine, ajanın atacağı adımların sonuçlarını simüle eden bir \"sandbox\" görevi görür. Örneğin, bir LLM agent bir araç çağrısı (Tool Calling) yapmadan veya fiziksel bir robot kolunu hareket ettirmeden önce, World Model üzerinde bu aksiyonun olası sonuçlarını çalıştırır. Eğer model yüksek bir hata veya risk skoru üretirse, ajan planını revize eder. Bu mekanizma, geleneksel deneme-yanılma maliyetini sıfıra indirirken, ajan güvenliğini ve izlenebilirliğini (traceability) maksimize eder.\n\nBellek ve gecikme (Latency) dinamikleri açısından bakıldığında, World Models mimarisi iki uçlu bir bıçaktır. Inference anında ek bir modelin (simülasyon motorunun) çalıştırılması Throughput değerini düşürebilir ve Time-to-First-Token süresini uzatabilir. Ancak doğru tasarlanmış bir latent-space transition model, ham pikseller veya devasa metin logları üzerinde işlem yapmak yerine düşük boyutlu vektörler üzerinde çalıştığı için KV-Cache maliyetini optimize eder ve uzun vadeli planlamada API maliyetlerini dramatik ölçüde düşürür.\n\nSistem mimarisinde, World Model bileşeni genellikle Perception (Algılama), Representation (Temsil/Latent Space), Transition (Dinamik Geçiş) ve Policy (Politika/Aksiyon) modülleriyle entegre çalışır. AuxGeoWAM bağlamında, bu modeller coğrafi veya uzamsal ajanların güvenli rota planlaması yapabilmesi için dinamik engelleri ve coğrafi kısıtları anlık olarak simüle eden ağırlık matrisleriyle güçlendirilmiştir.",
+  "why_it_matters": "Geleneksel LLM tabanlı ajanlar, dış dünya ile etkileşime girerken \"reaktif\" bir döngü izlerler: Girdiyi al, düşün, araç çağır, hata al, düzelt. Bu reaktif döngü hem yüksek Token maliyetine yol açar hem de üretim ortamında (production) kritik sistemlerin çökmesine veya yanlış tool çağrılarının yapılmasına neden olur. World Models, ajanlara \"hareket etmeden önce düşünme\" (Deliberative Planning) yeteneği kazandırarak bu darboğazı çözer. Üretim ortamında ajan güvenliğini, izlenebilirliğini ve deterministik karar alma sürecini garantiler.",
+  "core_components": [
+    {
+      "name": "Perception Encoder",
+      "role": "Ham çevresel veriyi düşük boyutlu latent vektörlere dönüştürür.",
+      "detail": "Yüksek boyutlu girdileri (görsel, metinsel veya coğrafi loglar) modelin işleyebileceği kompakt bir state representation formatına sıkıştırır."
+    },
+    {
+      "name": "Transition Dynamics Model",
+      "role": "Mevcut state ve aksiyon ikilisinden gelecekteki state'i tahmin eder.",
+      "detail": "Çevrenin fiziksel veya mantıksal kurallarını latent uzayda simüle ederek s(t+1) = f(s_t, a_t) fonksiyonunu uygular."
+    },
+    {
+      "name": "Reward / Safety Predictor",
+      "role": "Simüle edilen gelecekteki durumun risk ve ödül skorunu hesaplar.",
+      "detail": "Ajanın planladığı eylemin güvenli sınırları içinde kalıp kalmadığını denetleyen bir Energy Function veya sınıflandırıcı görevi görür."
+    },
+    {
+      "name": "Controller / Policy Network",
+      "role": "Simülasyon sonuçlarına dayanarak en optimal aksiyonu seçer.",
+      "detail": "Transition modelden gelen simülasyon çıktılarını değerlendirerek LLM veya RL ajanı için en iyi sonraki hamleyi belirler."
+    }
+  ],
+  "step_by_step_flow": [
+    "Adım 1: Ajan, çevreden anlık gözlem verisini ($o_t$) alır.",
+    "Adım 2: Perception Encoder, bu veriyi işleyerek mevcut latent state ($s_t$) temsili oluşturur.",
+    "Adım 3: LLM veya Ajan politikası, olası aday aksiyonlar ($a_t$) üretir.",
+    "Adım 4: Transition Dynamics Model, her bir aday aksiyon için gelecekteki durumu ($s_{t+1}$) simüle eder.",
+    "Adım 5: Safety Predictor, simüle edilen durumları güvenlik ve başarı kriterlerine göre skorlar.",
+    "Adım 6: En yüksek skora sahip güvenli aksiyon seçilir ve gerçek dış dünyaya/sisteme uygulanır."
+  ],
+  "math_or_mechanics_intuition": "World Models mekanizmasının temelinde, çevre dinamiklerinin Markov Karar Süreci (MDP) çerçevesinde öğrenilmesi yatar. Model, doğrudan çevrenin sonsuz olasılıklarıyla uğraşmak yerine, çevreyi türevlenebilir (differentiable) bir latent uzayda taklit eder. Burada amaç, modelin öngörü hatasını minimize ederken, gelecekteki ödülleri maksimize eden bir policy gradient veya tree search (örneğin Monte Carlo Tree Search - MCTS) çalıştırmaktır. \n\nNeden işe yarıyor? Çünkü insan zihni de fiziksel dünyada her adımı körü körüne denemek yerine zihninde simüle eder. World Model, yapay zekaya bu bilişsel ara katmanı sağlar. Bu sayede model, dış dünyada maliyetli veya tehlikeli (fatal) hatalar yapmadan önce, içsel simülasyonda bu hataları türeterek ağırlıklarını günceller veya hatalı aksiyonları eler.",
+  "comparisons": [
+    {
+      "alternative": "Reactive LLM Agents (Standard ReAct)",
+      "difference": "ReAct ajanları simülasyon yapmadan doğrudan dış dünya/araç çağrısı yapar; World Models ise aksiyonu önce içsel simülatörde test eder.",
+      "when_to_choose": "Düşük riskli, hızlı metin tabanlı görevlerde ReAct yeterlidir; ancak yüksek riskli, maliyetli veya fiziksel/coğrafi ajan sistemlerinde World Models zorunludur."
+    },
+    {
+      "alternative": "Model-Free Reinforcement Learning",
+      "difference": "Model-free yöntemler sadece deneme-yanılma ile politika öğrenir, çevre modeline sahip değildir; World Models çevrenin dinamik modelini açıkça öğrenir.",
+      "when_to_choose": "Veri verimliliğinin kritik olduğu ve her denemenin pahalı olduğu senaryolarda World Models tercih edilmelidir."
+    },
+    {
+      "alternative": "Traditional Rule-Based Simulators",
+      "difference": "Klasik simülatörler el yazması kurallarla çalışır; World Models ise veriden öğrenilen veri odaklı (data-driven) simülatörlerdir.",
+      "when_to_choose": "Kuralların yazılması imkansız veya çok karmaşık olduğu dinamik ortamlarda öğrenilen World Models kullanılır."
+    }
+  ],
+  "mermaid_diagram": "flowchart TD\n  A[\"Environment Observation\"] --> B[\"Perception Encoder\"]\n  B --> C[\"Latent State st\"]\n  C --> D[\"Policy / LLM Agent\"]\n  D --> E[\"Candidate Actions at\"]\n  E --> F[\"Transition Dynamics Model\"]\n  F --> G[\"Simulated State st+1\"]\n  G --> H[\"Safety & Reward Predictor\"]\n  H --> I{\"Safe Choice?\"}\n  I -->|Yes| J[\"Execute in Real World\"]\n  I -->|No| D",
+  "how_to_code_lang": "python",
+  "how_to_code": "import torch\nimport torch.nn as nn\n\nclass WorldModelSimulator(nn.Module):\n    def __init__(self, state_dim: int, action_dim: int, latent_dim: int):\n        super().__init__()\n        # Çevresel gözlemi latent uzaya sıkıştıran encoder\n        self.encoder = nn.Linear(state_dim, latent_dim)\n        # Dinamik geçiş modeli: s_t ve a_t -> s_{t+1}\n        self.transition_model = nn.Sequential(\n            nn.Linear(latent_dim + action_dim, 128),\n            nn.ReLU(),\n            nn.Linear(128, latent_dim)\n        )\n        # Güvenlik ve ödül tahmin edici (Safety Predictor)\n        self.safety_predictor = nn.Sequential(\n            nn.Linear(latent_dim, 64),\n            nn.ReLU(),\n            nn.Linear(64, 1),\n            nn.Sigmoid() # 0 (Tehlikeli) ile 1 (Güvenli) arası skor\n        )\n\n    def forward(self, state: torch.Tensor, action: torch.Tensor):\n        # 1. State'i latent uzaya taşı\n        latent_state = self.encoder(state)\n        \n        # 2. State ve Action'ı birleştirip sonraki durumu simüle et\n        combined_input = torch.cat([latent_state, action], dim=-1)\n        next_latent_state = self.transition_model(combined_input)\n        \n        # 3. Sonraki durumun güvenlik skorunu hesapla\n        safety_score = self.safety_predictor(next_latent_state)\n        \n        return next_latent_state, safety_score\n\n# Örnek Kullanım\nstate_dim, action_dim, latent_dim = 64, 4, 32\nmodel = WorldModelSimulator(state_dim, action_dim, latent_dim)\n\n# Mock veri: Batch size 2, State/Action vektörleri\nmock_state = torch.randn(2, state_dim)\nmock_action = torch.randn(2, action_dim)\n\nnext_state, safety = model(mock_state, mock_action)\nprint(\"Simüle Edilmiş Latent State Boyutu:\", next_state.shape)\nprint(\"Güvenlik Skorları:\", safety.squeeze().tolist())",
+  "how_to_explanation": "Yukarıdaki Python kodunda, bir World Model mimarisinin en temel bileşenleri olan Perception Encoder, Transition Dynamics Model ve Safety Predictor sınıfları PyTorch kullanılarak sıfırdan implement edilmiştir. Model, mevcut durum ile ajanın gerçekleştirmek istediği eylemi alarak, bu eylemin latent uzayda yaratacağı gelecekteki durumu hesaplar ve ardından bir güvenlik skoru üretir.\n\nKodun üretim aşamasındaki kritik katmanı `safety_predictor` modülüdür. Bu modül, ajanın gerçekleştireceği hamlenin sistem sınırlarını ihlal edip etmeyeceğini 0 ile 1 arasında bir olasılıkla denetler. Eğer dönen skor eşik değerin altındaysa, ajan gerçek sisteme istek atmaz; böylece üretim ortamında (production) hata maliyeti sıfırlanmış olur.",
+  "real_world_uses": [
+    "Otonom araçlar için karmaşık yol koşullarında anlık çarpışma önleme ve rota simülasyonu",
+    "Kritik bulut altyapılarında otomatik ölçeklendirme (Auto-scaling) ve maliyet optimizasyonu simülasyonları",
+    "Robotik süreç otomasyonunda (RPA) fiziksel donanım hasarlarını önleyen sanal test ortamları",
+    "Finansal trading ajanlarının yüksek volatilite anındaki piyasa tepki simülasyonları"
+  ],
+  "when_not_to_use": [
+    "Çok basit ve statik veri tabanı sorgulama (CRUD) işlemleri yapan düz LLM uygulamaları",
+    "Simülasyon maliyetinin (computation overhead) gerçek dünya işlem maliyetinden çok daha yüksek olduğu anlık sohbet botları",
+    "Çevre dinamiklerinin tamamen rastgele (non-deterministic) ve öngörülemez olduğu kaos ortamları"
+  ],
+  "production_pitfalls": [
+    {
+      "pitfall": "Latent Drift (Gizli Uzay Kayması): Modelin eğitildiği veri dağılımı ile üretim ortamındaki anlık veri dağılımının zamanla kopması ve simülasyonların yanıltıcı hale gelmesi.",
+      "solution": "Düzenli online fine-tuning döngüleri kurun ve simülasyon hata metriklerini (prediction error) gerçek dünya çıktılarıyla sürekli karşılaştıran bir monitoring harness'ı devreye alın."
+    },
+    {
+      "pitfall": "Simülasyon Gecikmesi (Inference Latency): Her ajan adımında ağır bir transition model çalıştırmanın API yanıt sürelerini kabul edilemez seviyelere çıkarması.",
+      "solution": "Transition modelleri ONNX veya TensorRT ile compile edin, hafif latent boyutları seçin ve kritik olmayan yan görevlerde simülasyonu bypass eden hibrit mimariler kullanın."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Bir LLM ajanı üretim ortamında harici bir ödeme API'sine para transferi yapacaktır. World Models mimarisi bu senaryoda nasıl bir güvenlik katmanı sağlar?",
+      "answer": "World Model, ödeme talebini gerçek API'ye göndermeden önce transition dynamics ve safety predictor modülleri üzerinden simüle eder. API'nin dönebileceği olası hata kodlarını, bütçe sınır aşırımlarını veya dolandırıcılık risklerini latent uzayda hesaplar. Eğer güvenlik skoru düşük çıkarsa işlem engellenir."
+    },
+    {
+      "question": "Neden ham pikseller veya devasa metin logları üzerinde doğrudan World Model çalıştırmak yerine latent uzay (latent space) tercih edilir?",
+      "answer": "Ham yüksek boyutlu veriler üzerinde hesaplama yapmak aşırı yüksek bellek (KV-Cache/RAM) tüketimine ve yüksek gecikmeye yol açar. Latent uzay, verinin en kritik özniteliklerini düşük boyutlu vektörlerde sıkıştırarak simülasyonların çok daha hızlı ve düşük maliyetle çalışmasını sağlar."
+    },
+    {
+      "question": "Eğitim (Training) aşamasında World Model hangi öğrenme paradigmasını kullanır ve temel hedefi nedir?",
+      "answer": "Genellikle öz-denetimli (self-supervised) öğrenme kullanılır. Temel hedef, geçmiş gözlem ve aksiyon dizilerinden yola çıkarak gelecekteki durumları ($s_{t+1}$) en düşük öngörü hatasıyla tahmin eden transisyon fonksiyonunu optimize etmektir."
+    },
+    {
+      "question": "Model-free pekiştirmeli öğrenme ile World Models arasındaki en temel mimari fark nedir?",
+      "answer": "Model-free yöntemler sadece deneme-yanılma ile doğrudan aksiyon politikası öğrenir ve çevre hakkında dahili bir modele sahip değildir. World Models ise çevrenin dinamiklerini açıklayan açık bir simülasyon modeli kurarak ajanların planlama yapmasını sağlar."
+    }
+  ],
+  "further_reading": [
+    {
+      "title": "World Models (Ha & Schmidhuber, 2018)",
+      "resource_type": "Makale",
+      "why_read": "Modern World Models mimarisinin teorik temelini ve RNN/VAE entegrasyonunu anlatan öncü akademik çalışmadır."
+    },
+    {
+      "title": "Model-Based Reinforcement Learning with Latent Space Models (DreamerV3)",
+      "resource_type": "Makale",
+      "why_read": "Latent uzayda dünya modellemesi yaparak karmaşık ortamlarda üstün başarı gösteren en güncel mimarilerden birini inceler."
+    },
+    {
+      "title": "AuxGeoWAM: Spatial and Geographic World Models for Agent Safety",
+      "resource_type": "Makale",
+      "why_read": "Ajan güvenliği, coğrafi izlenebilirlik ve simülasyon tabanlı doğrula tekniklerinin modern LLM ajanlarındaki yerini gösterir."
+    }
+  ],
+  "related_concepts": [
+    "Energy-Based Models (EBM)",
+    "Model-Based Reinforcement Learning",
+    "Latent Space Dynamics",
+    "Monte Carlo Tree Search (MCTS)"
+  ],
+  "aliases": [
+    "WAM",
+    "Dünya Modelleri",
+    "Latent World Models",
+    "World Models"
+  ]
+}

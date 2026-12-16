@@ -19,58 +19,60 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-15`
+### ⚡ Son Güncelleme: `2026-12-16`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-15.md`)](reports/2026-12-15.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-16.md`)](reports/2026-12-16.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Google ve DeepSeek gibi lider aktörlerin yeni nesil ajan sistemleri ile video/3D modelleme odaklı yapay zeka duyuruları hız kesmezken, geliştiriciler yapay zekanın akademik ve ruhsal etkilerini tartışmaya başladı. Öte yandan, donanımsal güvenlik açıklarından arka plan log yönetimine kadar geniş bir yelpazede yerel sistem güvenliğinin önemi yeniden tescillendi.
-- 🛠️ **Yazılım & Açık Kaynak:** Rust tabanlı hafif 3D modelleme motorlarından açık kaynaklı son eğitim yığınlarına ve yüksek performanslı uyumluluk katmanlarına kadar geliştirici ekosistemi, yapay zeka ajanlarının ihtiyaçlarına özel optimize edilmiş araçlarla hızla zenginleşiyor.
-- 🔬 **Yapay Zeka & Araştırma:** Güncel akademik çalışmalar; tıp zekası, uzun soluklu robotik manipülasyonlar ve çok ajanlı sistemlerde norm içselleştirme gibi alanlarda gerçek zamanlı genelleme yeteneklerini ve görsel dil modellerinin endüstriyel doğrulama kapasitelerini artırmaya odaklanıyor.
+- 🌐 **Sektör & Büyük Olaylar:** Bağımsız araştırmacıların Apple'a bildirilmesine rağmen yayımlanan kritik iOS sıfır gün (zero-day) açıkları mobil güvenlik dünyasında tedirginlik yaratırken, yapay zeka entegrasyonlarının yüksek maliyetleri ve SDK şişkinlikleri şirketleri stratejik optimizasyona zorluyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde Zig ile yazılan ZRuby gibi performans odaklı alternatifler ve yeni bellek yöneticileri ön plana çıkarken; C++ tabanlı iDroid ile iOS deneyimi sunan projeler ve açık kaynaklı sesli/ekran tabanlı yapay zeka ajanları büyük ilgi görüyor.
+- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmalarında modellerin sahte evrenler ve fizik simülasyonları üzerinden yaratıcı düşünme becerileri test edilirken; insansı robotların güvenli kontrolü (SuperSafe) ve hatalı denemelerden öğrenme (Test-Time Search) odaklı yeni nesil mimariler geliştiriliyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
+> 📘 **[World Models](concepts/world-models.md)** `Model Mimarileri` · `İleri`  
+> Yapay zeka ajanlarının fiziksel veya mantıksal çevrelerinin dinamiklerini simüle ederek gelecekteki durumları tahmin etmesini ve planlama yapmasını sağlayan içsel modelleme mimarisi.  
+> 👉 **[Tam Rehberi Oku](concepts/world-models.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Action-Conditioned Video World Model** (`Model Mimarileri`): Verilen eylem girdilerine dayanarak gelecekteki video karelerini ve fiziksel dinamikleri tahmin eden yapay zeka modelidir. Robotik ve simülasyon alanlarında, yapay zekanın kendi eylemlerinin fiziksel dünyada nasıl bir sonuca yol açacağını önceden simüle etmesini sağlar.
-- 📖 **Neural Operators** (`Model Mimarileri`): Fiziksel sistemleri modelleyen kısmi diferansiyel denklemleri (PDE) çözmek için kullanılan, çözünürlükten bağımsız sinir ağı türüdür. Geleneksel sayısal yöntemlere göre çok daha hızlı çalışarak karmaşık akışkanlar mekaniği ve mühendislik simülasyonlarını gerçekleştirir.
+- 📖 **Test-Time Search** (`Inference & Sistem`): Yapay zeka modellerinin eğitim sonrasında, yani çalışma zamanında (inference) farklı çözüm yollarını, mantıksal ağaçları veya deneme-yanılma stratejilerini arayarak en doğru sonuca ulaşmasını sağlayan bir optimizasyon tekniğidir. Modelin anlık muhakeme gücünü artırarak daha karmaşık problemlerde doğru yanıtı bulmasına yardımcı olur.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [DeepSeek-v4.1-Flash-1214](https://api-docs.deepseek.com/zh-cn/updates/) | ⭐ 1882 | 💬 815 | [Tartışma](https://news.ycombinator.com/item?id=50889013) |
-| `🤖 AI / ML` | [Ask HN: How do you deal with AI anxiety?](https://news.ycombinator.com/item?id=50890747) | ⭐ 524 | 💬 650 | [Tartışma](https://news.ycombinator.com/item?id=50890747) |
-| `🤖 AI / ML` | [Gemini Agent](https://gemini.google/overview/agent/) | ⭐ 410 | 💬 208 | [Tartışma](https://news.ycombinator.com/item?id=50893169) |
-| `💻 Yazılım & Geliştirme` | [Google Antigravity CLI: 287 GB written in ~3.5h for a 25 MB background task log](https://github.com/google-antigravity/antigravity-cli/issues/1641) | ⭐ 491 | 💬 205 | [Tartışma](https://news.ycombinator.com/item?id=50888073) |
-| `🛡️ Güvenlik` | [I got hacked and now treat local security with more care](https://mrlokans.work/posts/towards-a-more-secure-local-environment/) | ⭐ 171 | 💬 65 | [Tartışma](https://news.ycombinator.com/item?id=50895210) |
+| `🛡️ Güvenlik` | [Researcher releases iOS zero-day after no response from Apple](https://github.com/lostfnm/hotd0g) | ⭐ 1811 | 💬 925 | [Tartışma](https://news.ycombinator.com/item?id=50906571) |
+| `🤖 AI / ML` | [Go Contributions in the LLM Era](https://go.dev/blog/llm-era) | ⭐ 338 | 💬 115 | [Tartışma](https://news.ycombinator.com/item?id=50905666) |
+| `🛡️ Güvenlik` | [Privacy and Security Notice: Health100 Personal Health Records Privacy Policy](https://www.health100.com/phr_privacy_policy) | ⭐ 334 | 💬 99 | [Tartışma](https://news.ycombinator.com/item?id=50910525) |
+| `🤖 AI / ML` | [The Anthropic and OpenAI SDKs blew up my Go binary size by 75 MB](https://jo3-l.dev/posts/chonky-sdk/) | ⭐ 169 | 💬 103 | [Tartışma](https://news.ycombinator.com/item?id=50906767) |
+| `🤖 AI / ML` | [Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) | ⭐ 207 | 💬 67 | [Tartışma](https://news.ycombinator.com/item?id=50911482) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**wrong-nebula/sculta**](https://github.com/wrong-nebula/sculta) | `Rust` | ⭐ 26,281 | A 1.2 MB pure-Rust 3D modeling engine for AI agents, an independent alternative ... |
-| [**larpcity/larp**](https://github.com/larpcity/larp) | `HLSL` | ⭐ 17,001 | LarpCity main repository. |
-| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 13,057 | Open an app. You're in iOS. |
+| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 14,042 | Open an app. You're in iOS. |
+| [**skuza-oss/vodka**](https://github.com/skuza-oss/vodka) | `HLSL` | ⭐ 11,517 | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and deskt... |
+| [**HKUDS/Game-Anything**](https://github.com/HKUDS/Game-Anything) | `JavaScript` | ⭐ 7,808 | Game-Anything: Play Games. Learn Anything |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence](https://huggingface.co/papers/2612.16318)** `HuggingFace` *(🔺 127 oy · LingSante Team)*
-  We introduce LingSante-3.1-flash, an open-weight mixture-of-experts model with 560B total parameters and 25B activated parameters per token, designed to strengthen medical reasoning and professional judgment while retaining general capabilities.
+- 🤗 **[OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics](https://huggingface.co/papers/2612.18501)** `HuggingFace` *(🔺 136 oy · Yixiong Chen, Yue Ma vb.)*
+  Can autonomous AI agents make verifiable advances on open problems in physics? Answering this question requires measuring scientific progress when the optimal solution is unknown. We introduce OpenPhysics-Bench, a benchmark of 50 research tasks across seven subdomains of physics, including 41 open research problems.
 
-- 🤗 **[From My Robot to Yours: Turning Local Experience into Transferable Robot Skills](https://huggingface.co/papers/2612.17072)** `HuggingFace` *(🔺 65 oy · Peiyan Li, Tianyi Xia vb.)*
-  Robot developers accumulate valuable experience when implementing and debugging tasks. To transfer this experience to a new embodiment, camera, or scene, learning-based approaches typically require new data and retraining of model weights.
+- 🤗 **[ArcheOne-3D: Grounding Any 3D Object in the Wild](https://huggingface.co/papers/2612.19038)** `HuggingFace` *(🔺 70 oy · Dingkang Liang, Sifan Tu vb.)*
+  Multimodal large language models (MLLMs) have established a general-purpose interface for visual-language understanding, enabling strong performance across various vision tasks. However, most existing MLLMs remain fundamentally 2D-centric.
 
-- 🤖 **[SCHetch: Benchmarking VLMs for Verifiable PCB Schematic Reconstruction from Images](https://arxiv.org/abs/2612.19037v1)** `cs.CV` *(Yazarlar: Qinpei Luo, Ruichun Ma, Xinyu Zhang vb.)*
-  *📅 Yayın: 2026-12-11* — Vision-language models (VLMs) have made promising progress in visual understanding, but it remains under-explored how well they can understand complex visual artifacts and construct practical engineering designs.
+- 🤖 **[SuperSafe: Safe Humanoid Whole-Body Control via Constrained Reinforcement Learning](https://arxiv.org/abs/2612.22962v1)** `cs.RO` *(Yazarlar: Sangli Teng, Huixuan Cheng, Andy Yat Ho Liu vb.)*
+  *📅 Yayın: 2026-12-14* — General and expressive humanoid whole-body control requires tracking diverse human motions while maintaining safety in the physical world. In this work, we present SuperSafe, a whole-body humanoid control framework that jointly synthesizes a safe tracking policy and its candidate forward invariant set as the safety certificate.
 
-- 🤖 **[PLAMI: Efficient Robot Agents for Long-Horizon Manipulation](https://arxiv.org/abs/2612.19034v1)** `cs.RO` *(Yazarlar: Sara Pieri, Paul Pacaud, Josef Sivic vb.)*
-  *📅 Yayın: 2026-12-11* — Vision-language-action models (VLAs) provide efficient action execution but remain limited in long-horizon reasoning and failure recovery. General-purpose agents offer complementary reasoning and adaptation capabilities, yet direct robot control incurs substantial inference overhead.
+- 🤖 **[Jacobian-Based versus Unscented Nonlinear Recursive Input-Rejection Estimation: Joint Identification of Stiffness, Damping, and Bouc-Wen Hysteresis](https://arxiv.org/abs/2612.22960v1)** `cs.LG` *(Yazarlar: Ibrahim Engin Taze, Martin Masanes Didyk, Yashar Eftekhar Azam)*
+  *📅 Yayın: 2026-12-14* — Output-only structural state-parameter identification is complicated by unknown excitation. This study develops an unscented realization of the nonlinear recursive input-rejection estimator (NRIRE), replacing first-order Jacobian moment propagation with two unscented transformations while preserving algebraic input rejection.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-16 Raporu](reports/2026-12-16.md)
 - [📅 2026-12-15 Raporu](reports/2026-12-15.md)
 - [📅 2026-12-13 Raporu](reports/2026-12-13.md)
 - [📅 2026-12-12 Raporu](reports/2026-12-12.md)
 - [📅 2026-12-11 Raporu](reports/2026-12-11.md)
 - [📅 2026-12-10 Raporu](reports/2026-12-10.md)
 - [📅 2026-12-09 Raporu](reports/2026-12-09.md)
-- [📅 2026-12-08 Raporu](reports/2026-12-08.md)
 <!-- LATEST_REPORT_END -->
 
 ---

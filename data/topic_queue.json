@@ -293,6 +293,24 @@
       "category": "Protokoller & Araçlar",
       "priority": "normal",
       "added_by": "related:deterministic-bittorrent-infohashes-for-open-weights-ai-models"
+    },
+    {
+      "topic": "Model-Based Reinforcement Learning",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:world-models"
+    },
+    {
+      "topic": "Latent Space Dynamics",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:world-models"
+    },
+    {
+      "topic": "Monte Carlo Tree Search (MCTS)",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:world-models"
     }
   ]
 }

@@ -1,16 +1,17 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `10` | **Mini Sözlük Terimi:** `18` | **Sıradaki Kuyruk:** `49` kavram  
+> **Toplam Derin Rehber:** `11` | **Mini Sözlük Terimi:** `19` | **Sıradaki Kuyruk:** `52` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
 
 ---
 
-## 📂 Model Mimarileri (2)
+## 📂 Model Mimarileri (3)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**World Models**](world-models.md) | `İleri` | `2026-12-16` | Yapay zeka ajanlarının fiziksel veya mantıksal çevrelerinin dinamiklerini simüle ederek gelecekteki durumları tahmin etmesini ve planlama yapmasını sağlayan içsel modelleme mimarisi. |
 | [**Sparse Attention (MiniMax Sparse Attention 2)**](sparse-attention.md) | `İleri` | `2026-12-07` | Standart Transformer modellerinin kuadratik ($O(N^2)$) zaman ve bellek karmaşıklığını, her tokenin yalnızca en alakalı KV (Key-Value) bloklarıyla etkileşime girmesini sağlayarak doğrusal ($O(N)$) seviyeye indiren donanım verimli uzun bağlam modelleme tekniğidir. |
 | [**Energy-Based Models (EBM)**](energy-based-models.md) | `İleri` | `2026-12-06` | Energy-Based Models, olası her yapılandırmaya veya çıktısına olasılık dağılımı yerine bir 'enerji skoru' atayarak karmaşık veri dağılımlarını modelleyen esnek bir makine öğrenimi mimarisidir. |
 
@@ -48,6 +49,7 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Test-Time Search** | `Inference & Sistem` | Yapay zeka modellerinin eğitim sonrasında, yani çalışma zamanında (inference) farklı çözüm yollarını, mantıksal ağaçları veya deneme-yanılma stratejilerini arayarak en doğru sonuca ulaşmasını sağlayan bir optimizasyon tekniğidir. Modelin anlık muhakeme gücünü artırarak daha karmaşık problemlerde doğru yanıtı bulmasına yardımcı olur. | `2026-12-16` |
 | **Action-Conditioned Video World Model** | `Model Mimarileri` | Verilen eylem girdilerine dayanarak gelecekteki video karelerini ve fiziksel dinamikleri tahmin eden yapay zeka modelidir. Robotik ve simülasyon alanlarında, yapay zekanın kendi eylemlerinin fiziksel dünyada nasıl bir sonuca yol açacağını önceden simüle etmesini sağlar. | `2026-12-15` |
 | **Neural Operators** | `Model Mimarileri` | Fiziksel sistemleri modelleyen kısmi diferansiyel denklemleri (PDE) çözmek için kullanılan, çözünürlükten bağımsız sinir ağı türüdür. Geleneksel sayısal yöntemlere göre çok daha hızlı çalışarak karmaşık akışkanlar mekaniği ve mühendislik simülasyonlarını gerçekleştirir. | `2026-12-15` |
 | **Deterministic BitTorrent Infohashes** | `Protokoller & Araçlar` | Açık ağırlıklı yapay zeka modellerinin dağıtımında, model dosyalarının içeriğine dayalı tutarlı ve sabit torrent infohash'leri oluşturulmasını sağlayan bir yöntemdir. Bu yaklaşım, ağ üzerindeki büyük model dosyalarının doğrulanmasını ve merkeziyetsiz bir şekilde güvenle paylaşılmasını kolaylaştırır. | `2026-12-13` |

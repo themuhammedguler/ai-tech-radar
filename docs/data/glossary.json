@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-15",
-  "total_terms": 18,
+  "updated_at": "2026-12-16",
+  "total_terms": 19,
   "terms": [
+    {
+      "term": "Test-Time Search",
+      "slug": "test-time-search",
+      "category": "Inference & Sistem",
+      "definition": "Yapay zeka modellerinin eğitim sonrasında, yani çalışma zamanında (inference) farklı çözüm yollarını, mantıksal ağaçları veya deneme-yanılma stratejilerini arayarak en doğru sonuca ulaşmasını sağlayan bir optimizasyon tekniğidir. Modelin anlık muhakeme gücünü artırarak daha karmaşık problemlerde doğru yanıtı bulmasına yardımcı olur.",
+      "example": "Bir kodlama asistanının yazdığı hatalı kodu çalıştırıp hatadan ders çıkararak doğru çözümü bulması Test-Time Search yaklaşımıyla gerçekleştirilir.",
+      "date_str": "2026-12-16"
+    },
     {
       "term": "Action-Conditioned Video World Model",
       "slug": "action-conditioned-video-world-model",

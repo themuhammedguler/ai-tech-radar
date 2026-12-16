@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15",
-  "total_concepts": 10,
+  "updated_at": "2026-12-16",
+  "total_concepts": 11,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "world-models",
+      "title": "World Models",
+      "short_name": "WAM",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-16",
+      "source_type": "trend",
+      "one_liner": "Yapay zeka ajanlarının fiziksel veya mantıksal çevrelerinin dinamiklerini simüle ederek gelecekteki durumları tahmin etmesini ve planlama yapmasını sağlayan içsel modelleme mimarisi.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Energy-Based Models (EBM)",
+        "Model-Based Reinforcement Learning",
+        "Latent Space Dynamics",
+        "Monte Carlo Tree Search (MCTS)"
+      ],
+      "aliases": [
+        "WAM",
+        "Dünya Modelleri",
+        "Latent World Models",
+        "World Models"
+      ],
+      "quiz": [
+        {
+          "question": "Bir LLM ajanı üretim ortamında harici bir ödeme API'sine para transferi yapacaktır. World Models mimarisi bu senaryoda nasıl bir güvenlik katmanı sağlar?",
+          "answer": "World Model, ödeme talebini gerçek API'ye göndermeden önce transition dynamics ve safety predictor modülleri üzerinden simüle eder. API'nin dönebileceği olası hata kodlarını, bütçe sınır aşırımlarını veya dolandırıcılık risklerini latent uzayda hesaplar. Eğer güvenlik skoru düşük çıkarsa işlem engellenir."
+        },
+        {
+          "question": "Neden ham pikseller veya devasa metin logları üzerinde doğrudan World Model çalıştırmak yerine latent uzay (latent space) tercih edilir?",
+          "answer": "Ham yüksek boyutlu veriler üzerinde hesaplama yapmak aşırı yüksek bellek (KV-Cache/RAM) tüketimine ve yüksek gecikmeye yol açar. Latent uzay, verinin en kritik özniteliklerini düşük boyutlu vektörlerde sıkıştırarak simülasyonların çok daha hızlı ve düşük maliyetle çalışmasını sağlar."
+        },
+        {
+          "question": "Eğitim (Training) aşamasında World Model hangi öğrenme paradigmasını kullanır ve temel hedefi nedir?",
+          "answer": "Genellikle öz-denetimli (self-supervised) öğrenme kullanılır. Temel hedef, geçmiş gözlem ve aksiyon dizilerinden yola çıkarak gelecekteki durumları ($s_{t+1}$) en düşük öngörü hatasıyla tahmin eden transisyon fonksiyonunu optimize etmektir."
+        },
+        {
+          "question": "Model-free pekiştirmeli öğrenme ile World Models arasındaki en temel mimari fark nedir?",
+          "answer": "Model-free yöntemler sadece deneme-yanılma ile doğrudan aksiyon politikası öğrenir ve çevre hakkında dahili bir modele sahip değildir. World Models ise çevrenin dinamiklerini açıklayan açık bir simülasyon modeli kurarak ajanların planlama yapmasını sağlar."
+        }
+      ],
+      "detail_url": "data/concepts/world-models.json"
+    },
     {
       "slug": "deterministic-bittorrent-infohashes-for-open-weights-ai-models",
       "title": "Deterministic BitTorrent Infohashes for Open-Weights AI Models",
