@@ -311,6 +311,30 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:world-models"
+    },
+    {
+      "topic": "Vision-Language-Action (VLA) Models",
+      "category": "Ajanlar & Harness",
+      "priority": "normal",
+      "added_by": "related:late-bound-robotic-manipulation"
+    },
+    {
+      "topic": "Sensorimotor Synchronization",
+      "category": "Ajanlar & Harness",
+      "priority": "normal",
+      "added_by": "related:late-bound-robotic-manipulation"
+    },
+    {
+      "topic": "Asynchronous Control Harness",
+      "category": "Ajanlar & Harness",
+      "priority": "normal",
+      "added_by": "related:late-bound-robotic-manipulation"
+    },
+    {
+      "topic": "Sim-to-Real Adaptation",
+      "category": "Ajanlar & Harness",
+      "priority": "normal",
+      "added_by": "related:late-bound-robotic-manipulation"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `11` | **Mini Sözlük Terimi:** `21` | **Sıradaki Kuyruk:** `52` kavram  
+> **Toplam Derin Rehber:** `12` | **Mini Sözlük Terimi:** `23` | **Sıradaki Kuyruk:** `56` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -15,10 +15,11 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 | [**Sparse Attention (MiniMax Sparse Attention 2)**](sparse-attention.md) | `İleri` | `2026-12-07` | Standart Transformer modellerinin kuadratik ($O(N^2)$) zaman ve bellek karmaşıklığını, her tokenin yalnızca en alakalı KV (Key-Value) bloklarıyla etkileşime girmesini sağlayarak doğrusal ($O(N)$) seviyeye indiren donanım verimli uzun bağlam modelleme tekniğidir. |
 | [**Energy-Based Models (EBM)**](energy-based-models.md) | `İleri` | `2026-12-06` | Energy-Based Models, olası her yapılandırmaya veya çıktısına olasılık dağılımı yerine bir 'enerji skoru' atayarak karmaşık veri dağılımlarını modelleyen esnek bir makine öğrenimi mimarisidir. |
 
-## 📂 Ajanlar & Harness (2)
+## 📂 Ajanlar & Harness (3)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**Late-Bound Robotic Manipulation**](late-bound-robotic-manipulation.md) | `İleri` | `2026-12-17` | Robotik manipülasyon görevlerinde eylem (action) yörüngelerinin erken aşamada katı bir şekilde planlanması yerine, algısal girdiler ve fiziksel geri bildirimler değiştikçe eylemlerin yürütme anında dinamik ve geç bağlanmasını (late-bound) sağlayan mimari yaklaşımdır. |
 | [**GUI Grounding ve Eyleme Dönüştürülebilirlik**](gui-grounding-ve-eyleme-donusturulebilirlik.md) | `İleri` | `2026-12-10` | Yapay zeka ajanlarının ekran üzerindeki görsel pikselleri veya arayüz elemanlarını anlamlı, etkileşime geçilebilir programatik koordinatlara ve eylemlere dönüştürme yeteneği. |
 | [**AI Agent Harness**](ai-agent-harness.md) | `İleri` | `2026-12-06` | LLM'lerin etrafına örülen, yürütme bağlamını (execution context), hafızayı, hata toleransını, gözlem döngülerini ve güvenlik sınırlarını yöneten kurumsal düzeyde yazılım iskeletidir. |
 
@@ -49,6 +50,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Pull-Push Vector Quantization** | `Inference & Sistem` | Sinir ağlarında sürekli latent temsilleri ayrık kodlara dönüştürürken yardımcı kayıp fonksiyonlarına (auxiliary losses) ihtiyaç duymadan her kodun öğrenilmesini sağlayan bir nicemleme tekniğidir. Bu yaklaşım, kod defterinin verimli kullanılmasını sağlayarak eğitim kararsızlıklarını azaltır ve model sıkıştırma süreçlerini optimize eder. | `2026-12-17` |
+| **Causal Parallel Decoding Distillation** | `Eğitim & Hizalama` | Otoregresif video ve metin üretim modellerinde çıkarım hızını dramatik ölçüde artırmak için kullanılan gelişmiş bir model damıtma (distillation) tekniğidir. Nedensellik (causality) kısıtlarını koruyarak paralel token veya kare üretimini mümkün kılar, böylece birkaç adımda yüksek kaliteli sıralı içerik üretimi sağlar. | `2026-12-17` |
 | **Joint-Embedding Predictive Architecture (JEPA)** | `Model Mimarileri` | Verileri piksel düzeyinde yeniden üretmek yerine soyut temsil alanında (latent space) tahmin yapmaya odaklanan bir yapay zeka mimarisidir. Girdilerin ayrıntılı pikselleri yerine yüksek seviyeli anlamsal özelliklerini öğrenerek modellerin dünyayı daha verimli ve mantıklı bir şekilde modellemesini sağlar. | `2026-12-16` |
 | **Model Pruning (Model Budama)** | `Inference & Sistem` | Eğitilmiş bir derin öğrenme modelindeki önemsiz veya düşük etkili ağırlıkları ve nöronları sistemden çıkarma işlemidir. Bu yöntem, doğruluk kaybını en aza indirirken bellek tüketimini azaltır ve çıkarım (inference) hızını önemli ölçüde artırır. | `2026-12-16` |
 | **Test-Time Search** | `Inference & Sistem` | Yapay zeka modellerinin eğitim sonrasında, yani çalışma zamanında (inference) farklı çözüm yollarını, mantıksal ağaçları veya deneme-yanılma stratejilerini arayarak en doğru sonuca ulaşmasını sağlayan bir optimizasyon tekniğidir. Modelin anlık muhakeme gücünü artırarak daha karmaşık problemlerde doğru yanıtı bulmasına yardımcı olur. | `2026-12-16` |

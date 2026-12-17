@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-16",
-  "total_terms": 21,
+  "updated_at": "2026-12-17",
+  "total_terms": 23,
   "terms": [
+    {
+      "term": "Pull-Push Vector Quantization",
+      "slug": "pull-push-vector-quantization",
+      "category": "Inference & Sistem",
+      "definition": "Sinir ağlarında sürekli latent temsilleri ayrık kodlara dönüştürürken yardımcı kayıp fonksiyonlarına (auxiliary losses) ihtiyaç duymadan her kodun öğrenilmesini sağlayan bir nicemleme tekniğidir. Bu yaklaşım, kod defterinin verimli kullanılmasını sağlayarak eğitim kararsızlıklarını azaltır ve model sıkıştırma süreçlerini optimize eder.",
+      "example": "Görsel ve ses sinyali üreten büyük ölçekli çok modlu modellerde, bellek tüketimini düşürmek ve model çıktılarının kalitesini artırmak için Pull-Push Vector Quantization yöntemi uygulanabilir.",
+      "date_str": "2026-12-17"
+    },
+    {
+      "term": "Causal Parallel Decoding Distillation",
+      "slug": "causal-parallel-decoding-distillation",
+      "category": "Eğitim & Hizalama",
+      "definition": "Otoregresif video ve metin üretim modellerinde çıkarım hızını dramatik ölçüde artırmak için kullanılan gelişmiş bir model damıtma (distillation) tekniğidir. Nedensellik (causality) kısıtlarını koruyarak paralel token veya kare üretimini mümkün kılar, böylece birkaç adımda yüksek kaliteli sıralı içerik üretimi sağlar.",
+      "example": "Gerçek zamanlı çalışan video üretim sistemlerinde ve akışkan yapay zeka ajanlarında gecikmeyi en aza indirmek için Causal Parallel Decoding Distillation mimarisi tercih edilir.",
+      "date_str": "2026-12-17"
+    },
     {
       "term": "Joint-Embedding Predictive Architecture (JEPA)",
       "slug": "joint-embedding-predictive-architecture",

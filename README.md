@@ -19,58 +19,61 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-16`
+### ⚡ Son Güncelleme: `2026-12-17`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-16.md`)](reports/2026-12-16.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-17.md`)](reports/2026-12-17.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Güvenlik araştırmacılarının Apple'a yanıt alamayınca iOS zero-day açığını kamuoyuyla paylaşması, mobil güvenlik ve üretici şeffaflığı konularında kritik tartışmaları yeniden alevlendirdi. Yapay zeka destekli saldırı araçlarının teknik borçları hızla tahsil etmeye başlaması ise kurumsal siber güvenlik stratejilerinin acilen güncellenmesini zorunlu kılıyor.
-- 🛠️ **Yazılım & Açık Kaynak:** GitHub trendlerinde, OpenAI Skydive’a açık kaynaklı alternatif olan ses ve ekran tabanlı yapay zeka ajanları (freefall/Opensky) ile bilgisayar veya telefonda tek komutla çalışan sansürsüz yerel LLM çözümleri (all-uncensored-ai) öne çıkıyor. Ayrıca C++ ile geliştirilen iDroid projesi, mobil ekosistemler arası entegrasyon araçlarında yeni bir hareketlilik yaratıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmaları fiziksel dünya modellemesine, ajansal (agentic) sistemlere ve tam çift yönlü ses-görüntü etkileşimlerine odaklanıyor; özellikle telefonla çekilen videolardan fiziksel olarak çalıştırılabilir dijital ikizler üreten PokeBot ve nesne takibini manipülasyon politikalarına dönüştüren Track Action Model dikkat çekiyor.
+- 🌐 **Sektör & Büyük Olaylar:** Yapay zeka sistemleri hem kurumsal güvenlik açıklarının hedefi haline geliyor hem de Gemini Titanium ve Live güncellemeleriyle Google ekosisteminde daha entegre bir yapıyla güçleniyor. Öte yandan, Allstate gibi büyük kurumların yapay zeka araçları tarafından sürekli saldırıya uğraması, siber güvenlik dünyasında yeni nesil tehdit protokollerinin acilen geliştirilmesini zorunlu kılıyor.
+- 🛠️ **Yazılım & Açık Kaynak:** OpenAI Skydive’a açık kaynaklı alternatif olan *freefall* ve iOS deneyimi sunan *iDroid* gibi yenilikçi projeler geliştirici ekosisteminde öne çıkarken, yapay zekayı yerel cihazlarda çalıştırma eğilimi hız kazanıyor. Buna karşın, Linux çekirdeğindeki kritik yetki yükseltme açıkları ve Redis veri ihlali, altyapı güvenliğinin en az yapay zeka kadar öncelikli olduğunu gösteriyor.
+- 🔬 **Yapay Zeka & Araştırma:** Çok modlu video üretimi, robotik manipülasyon kıyaslamaları (MOSAIC) ve insan merkezli yapay zeka güvenliği (Embodied-SafeWorld) odaklı araştırmalar, modellerin sadece metin/görsel üretmekle kalmayıp fiziksel dünya ve akışkan veriyle güvenli etkileşim kurmasını hedefliyor. Ayrıca, dil modellerinin ağırlıklarını bozarak örnekleme yapma gibi yenilikçi teknikler, model verimliliğini artırmada yeni bir evreye işaret ediyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
+> 📘 **[Late-Bound Robotic Manipulation](concepts/late-bound-robotic-manipulation.md)** `Ajanlar & Harness` · `İleri`  
+> Robotik manipülasyon görevlerinde eylem (action) yörüngelerinin erken aşamada katı bir şekilde planlanması yerine, algısal girdiler ve fiziksel geri bildirimler değiştikçe eylemlerin yürütme anında dinamik ve geç bağlanmasını (late-bound) sağlayan mimari yaklaşımdır.  
+> 👉 **[Tam Rehberi Oku](concepts/late-bound-robotic-manipulation.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Joint-Embedding Predictive Architecture (JEPA)** (`Model Mimarileri`): Verileri piksel düzeyinde yeniden üretmek yerine soyut temsil alanında (latent space) tahmin yapmaya odaklanan bir yapay zeka mimarisidir. Girdilerin ayrıntılı pikselleri yerine yüksek seviyeli anlamsal özelliklerini öğrenerek modellerin dünyayı daha verimli ve mantıklı bir şekilde modellemesini sağlar.
-- 📖 **Model Pruning (Model Budama)** (`Inference & Sistem`): Eğitilmiş bir derin öğrenme modelindeki önemsiz veya düşük etkili ağırlıkları ve nöronları sistemden çıkarma işlemidir. Bu yöntem, doğruluk kaybını en aza indirirken bellek tüketimini azaltır ve çıkarım (inference) hızını önemli ölçüde artırır.
+- 📖 **Pull-Push Vector Quantization** (`Inference & Sistem`): Sinir ağlarında sürekli latent temsilleri ayrık kodlara dönüştürürken yardımcı kayıp fonksiyonlarına (auxiliary losses) ihtiyaç duymadan her kodun öğrenilmesini sağlayan bir nicemleme tekniğidir. Bu yaklaşım, kod defterinin verimli kullanılmasını sağlayarak eğitim kararsızlıklarını azaltır ve model sıkıştırma süreçlerini optimize eder.
+- 📖 **Causal Parallel Decoding Distillation** (`Eğitim & Hizalama`): Otoregresif video ve metin üretim modellerinde çıkarım hızını dramatik ölçüde artırmak için kullanılan gelişmiş bir model damıtma (distillation) tekniğidir. Nedensellik (causality) kısıtlarını koruyarak paralel token veya kare üretimini mümkün kılar, böylece birkaç adımda yüksek kaliteli sıralı içerik üretimi sağlar.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🛡️ Güvenlik` | [Researcher releases iOS zero-day after no response from Apple](https://github.com/lostfnm/hotd0g) | ⭐ 2434 | 💬 1215 | [Tartışma](https://news.ycombinator.com/item?id=50906571) |
-| `💻 Yazılım & Geliştirme` | [Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]](https://www.youtube.com/watch?v=1Lka-hNXP74) | ⭐ 936 | 💬 291 | [Tartışma](https://news.ycombinator.com/item?id=50912948) |
-| `🤖 AI / ML` | [Gemini Decision 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/) | ⭐ 559 | 💬 165 | [Tartışma](https://news.ycombinator.com/item?id=50911482) |
-| `🤖 AI / ML` | [AI attack tools are making margin calls on tech debt](https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/) | ⭐ 407 | 💬 248 | [Tartışma](https://news.ycombinator.com/item?id=50914441) |
-| `🛡️ Güvenlik` | [Privacy and Security Notice: Health100 Personal Health Records Privacy Policy](https://www.health100.com/phr_privacy_policy) | ⭐ 396 | 💬 112 | [Tartışma](https://news.ycombinator.com/item?id=50910525) |
+| `🤖 AI / ML` | [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) | ⭐ 720 | 💬 328 | [Tartışma](https://news.ycombinator.com/item?id=50921547) |
+| `🤖 AI / ML` | [Opensky – Open-source alternative to OpenAI Skydive](https://github.com/saadkamal/opensky) | ⭐ 542 | 💬 142 | [Tartışma](https://news.ycombinator.com/item?id=50920909) |
+| `🛡️ Güvenlik` | [Linux privilege escalation on every kernel from v4.20](https://seclists.org/oss-sec/2026/q4/1214) | ⭐ 496 | 💬 196 | [Tartışma](https://news.ycombinator.com/item?id=50928210) |
+| `🤖 AI / ML` | [Allstate has been attacked almost continuously by AI tools](https://www.allstate.com/serviceupdate) | ⭐ 516 | 💬 385 | [Tartışma](https://news.ycombinator.com/item?id=50921788) |
+| `🤖 AI / ML` | [AI undermines decades of research on effective problem solving](https://www.fast.ai/posts/2026-12-09-problem-finding/) | ⭐ 538 | 💬 225 | [Tartışma](https://news.ycombinator.com/item?id=50921804) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 16,223 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
-| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 14,614 | Open an app. You're in iOS. |
-| [**skuza-oss/vodka**](https://github.com/skuza-oss/vodka) | `HLSL` | ⭐ 12,194 | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and deskt... |
+| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 23,234 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
+| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 15,142 | Open an app. You're in iOS. |
+| [**skuza-oss/vodka**](https://github.com/skuza-oss/vodka) | `HLSL` | ⭐ 12,894 | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and deskt... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[360°-JEPA: Latent Prediction Is All You Need](https://huggingface.co/papers/2612.22573)** `HuggingFace` *(🔺 210 oy · Yao Zhang, Shijie Lian vb.)*
-  Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid.
+- 🤗 **[Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI](https://huggingface.co/papers/2612.21936)** `HuggingFace` *(🔺 186 oy · Chaozhuo Li, Xin Yao vb.)*
+  As Embodied AI advances in perception, prediction, and control, safety evaluation becomes increasingly critical before real-world deployment.
 
-- 🤗 **[HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds](https://huggingface.co/papers/2612.22396)** `HuggingFace` *(🔺 76 oy · Hao Ai, Qi Cai vb.)*
-  Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective.
+- 🤗 **[What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction](https://huggingface.co/papers/2612.11568)** `HuggingFace` *(🔺 93 oy · Yang Liu, Bo Wang vb.)*
+  AI assistants often produce on-topic responses packed with content outside a user's immediate attention, forcing users to sift for what matters. This attention misalignment creates substantial communication friction and collaborative cost.
 
-- 🤖 **[ReSight: Agentic Tracking for Referring Video Object Segmentation](https://arxiv.org/abs/2612.25148v1)** `cs.CV` *(Yazarlar: Ardalan Aryashad, Parsa Razmara, Tina Khezresmaeilzadeh vb.)*
-  *📅 Yayın: 2026-12-15* — Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames.
+- 🤖 **[Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis](https://arxiv.org/abs/2612.27231v1)** `cs.CV` *(Yazarlar: Shilong Zhang, Shoufa Chen, Yatai Ji vb.)*
+  *📅 Yayın: 2026-12-16* — The variational autoencoder (VAE), a core component of latent diffusion models, is widely believed to suffer from a reconstruction-diffusability dilemma. Recent work has shown that aligning its clean latents with pretrained representations mitigates this tension.
 
-- 🤖 **[PokeBot: Physics-Ready Digital Twins from a Phone and a Poke](https://arxiv.org/abs/2612.25144v1)** `cs.RO` *(Yazarlar: Yuze Cai, Zehao Wen, Justin Ely vb.)*
-  *📅 Yayın: 2026-12-15* — Visual reconstruction tools for real2sim recover object shapes, but appearance alone does not uniquely determine interaction physics properties like friction or mass distribution.
+- 🤖 **[Sampling a Language Model by Perturbing Its Weights](https://arxiv.org/abs/2612.27227v1)** `cs.AI` *(Yazarlar: Akshat Gupta, Alexander Lu, Janice May Lin vb.)*
+  *📅 Yayın: 2026-12-16* — Language models do not have to be sampled in token space alone. They can also be sampled in weight space. Sampling from a language model usually means drawing tokens from its output distribution while the weights stay fixed.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-17 Raporu](reports/2026-12-17.md)
 - [📅 2026-12-16 Raporu](reports/2026-12-16.md)
 - [📅 2026-12-15 Raporu](reports/2026-12-15.md)
 - [📅 2026-12-13 Raporu](reports/2026-12-13.md)
 - [📅 2026-12-12 Raporu](reports/2026-12-12.md)
 - [📅 2026-12-11 Raporu](reports/2026-12-11.md)
 - [📅 2026-12-10 Raporu](reports/2026-12-10.md)
-- [📅 2026-12-09 Raporu](reports/2026-12-09.md)
 <!-- LATEST_REPORT_END -->
 
 ---

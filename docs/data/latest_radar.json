@@ -1,112 +1,118 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Güvenlik araştırmacılarının Apple'a yanıt alamayınca iOS zero-day açığını kamuoyuyla paylaşması, mobil güvenlik ve üretici şeffaflığı konularında kritik tartışmaları yeniden alevlendirdi. Yapay zeka destekli saldırı araçlarının teknik borçları hızla tahsil etmeye başlaması ise kurumsal siber güvenlik stratejilerinin acilen güncellenmesini zorunlu kılıyor.",
-    "software_opensource": "GitHub trendlerinde, OpenAI Skydive’a açık kaynaklı alternatif olan ses ve ekran tabanlı yapay zeka ajanları (freefall/Opensky) ile bilgisayar veya telefonda tek komutla çalışan sansürsüz yerel LLM çözümleri (all-uncensored-ai) öne çıkıyor. Ayrıca C++ ile geliştirilen iDroid projesi, mobil ekosistemler arası entegrasyon araçlarında yeni bir hareketlilik yaratıyor.",
-    "ai_research": "Yapay zeka araştırmaları fiziksel dünya modellemesine, ajansal (agentic) sistemlere ve tam çift yönlü ses-görüntü etkileşimlerine odaklanıyor; özellikle telefonla çekilen videolardan fiziksel olarak çalıştırılabilir dijital ikizler üreten PokeBot ve nesne takibini manipülasyon politikalarına dönüştüren Track Action Model dikkat çekiyor.",
+    "sector_events": "Yapay zeka sistemleri hem kurumsal güvenlik açıklarının hedefi haline geliyor hem de Gemini Titanium ve Live güncellemeleriyle Google ekosisteminde daha entegre bir yapıyla güçleniyor. Öte yandan, Allstate gibi büyük kurumların yapay zeka araçları tarafından sürekli saldırıya uğraması, siber güvenlik dünyasında yeni nesil tehdit protokollerinin acilen geliştirilmesini zorunlu kılıyor.",
+    "software_opensource": "OpenAI Skydive’a açık kaynaklı alternatif olan *freefall* ve iOS deneyimi sunan *iDroid* gibi yenilikçi projeler geliştirici ekosisteminde öne çıkarken, yapay zekayı yerel cihazlarda çalıştırma eğilimi hız kazanıyor. Buna karşın, Linux çekirdeğindeki kritik yetki yükseltme açıkları ve Redis veri ihlali, altyapı güvenliğinin en az yapay zeka kadar öncelikli olduğunu gösteriyor.",
+    "ai_research": "Çok modlu video üretimi, robotik manipülasyon kıyaslamaları (MOSAIC) ve insan merkezli yapay zeka güvenliği (Embodied-SafeWorld) odaklı araştırmalar, modellerin sadece metin/görsel üretmekle kalmayıp fiziksel dünya ve akışkan veriyle güvenli etkileşim kurmasını hedefliyor. Ayrıca, dil modellerinin ağırlıklarını bozarak örnekleme yapma gibi yenilikçi teknikler, model verimliliğini artırmada yeni bir evreye işaret ediyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
-  "spotlight_concept": null,
+  "spotlight_concept": {
+    "slug": "late-bound-robotic-manipulation",
+    "title": "Late-Bound Robotic Manipulation",
+    "category": "Ajanlar & Harness",
+    "difficulty": "İleri",
+    "one_liner": "Robotik manipülasyon görevlerinde eylem (action) yörüngelerinin erken aşamada katı bir şekilde planlanması yerine, algısal girdiler ve fiziksel geri bildirimler değiştikçe eylemlerin yürütme anında dinamik ve geç bağlanmasını (late-bound) sağlayan mimari yaklaşımdır."
+  },
   "daily_glossary": [
     {
-      "term": "Joint-Embedding Predictive Architecture (JEPA)",
-      "slug": "joint-embedding-predictive-architecture",
-      "category": "Model Mimarileri",
-      "definition": "Verileri piksel düzeyinde yeniden üretmek yerine soyut temsil alanında (latent space) tahmin yapmaya odaklanan bir yapay zeka mimarisidir. Girdilerin ayrıntılı pikselleri yerine yüksek seviyeli anlamsal özelliklerini öğrenerek modellerin dünyayı daha verimli ve mantıklı bir şekilde modellemesini sağlar.",
-      "example": "Görsel dünya modellerinde pikselleri tek tek tahmin etmek yerine nesnelerin gelecekteki konumlarını soyut temsil düzeyinde öngörmek için kullanılır.",
-      "date_str": "2026-12-16"
+      "term": "Pull-Push Vector Quantization",
+      "slug": "pull-push-vector-quantization",
+      "category": "Inference & Sistem",
+      "definition": "Sinir ağlarında sürekli latent temsilleri ayrık kodlara dönüştürürken yardımcı kayıp fonksiyonlarına (auxiliary losses) ihtiyaç duymadan her kodun öğrenilmesini sağlayan bir nicemleme tekniğidir. Bu yaklaşım, kod defterinin verimli kullanılmasını sağlayarak eğitim kararsızlıklarını azaltır ve model sıkıştırma süreçlerini optimize eder.",
+      "example": "Görsel ve ses sinyali üreten büyük ölçekli çok modlu modellerde, bellek tüketimini düşürmek ve model çıktılarının kalitesini artırmak için Pull-Push Vector Quantization yöntemi uygulanabilir.",
+      "date_str": "2026-12-17"
     },
     {
-      "term": "Model Pruning (Model Budama)",
-      "slug": "model-pruning",
-      "category": "Inference & Sistem",
-      "definition": "Eğitilmiş bir derin öğrenme modelindeki önemsiz veya düşük etkili ağırlıkları ve nöronları sistemden çıkarma işlemidir. Bu yöntem, doğruluk kaybını en aza indirirken bellek tüketimini azaltır ve çıkarım (inference) hızını önemli ölçüde artırır.",
-      "example": "Büyük bir görsel üretim modelinin uç cihazlarda daha az kaynak harcayarak hızlı çalışabilmesi için gereksiz parametrelerinin temizlenmesi.",
-      "date_str": "2026-12-16"
+      "term": "Causal Parallel Decoding Distillation",
+      "slug": "causal-parallel-decoding-distillation",
+      "category": "Eğitim & Hizalama",
+      "definition": "Otoregresif video ve metin üretim modellerinde çıkarım hızını dramatik ölçüde artırmak için kullanılan gelişmiş bir model damıtma (distillation) tekniğidir. Nedensellik (causality) kısıtlarını koruyarak paralel token veya kare üretimini mümkün kılar, böylece birkaç adımda yüksek kaliteli sıralı içerik üretimi sağlar.",
+      "example": "Gerçek zamanlı çalışan video üretim sistemlerinde ve akışkan yapay zeka ajanlarında gecikmeyi en aza indirmek için Causal Parallel Decoding Distillation mimarisi tercih edilir.",
+      "date_str": "2026-12-17"
     }
   ],
   "hackernews": [
     {
-      "title": "Researcher releases iOS zero-day after no response from Apple",
-      "url": "https://github.com/lostfnm/hotd0g",
-      "hn_url": "https://news.ycombinator.com/item?id=50906571",
-      "points": 2434,
-      "comments": 1215,
-      "category": "🛡️ Güvenlik"
-    },
-    {
-      "title": "Rtings discovers TV firmware mentioning their name, used to cheat during testing [video]",
-      "url": "https://www.youtube.com/watch?v=1Lka-hNXP74",
-      "hn_url": "https://news.ycombinator.com/item?id=50912948",
-      "points": 936,
-      "comments": 291,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Gemini Decision 2",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/",
-      "hn_url": "https://news.ycombinator.com/item?id=50911482",
-      "points": 559,
-      "comments": 165,
+      "title": "Gemini Titanium",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+      "hn_url": "https://news.ycombinator.com/item?id=50921547",
+      "points": 720,
+      "comments": 328,
       "category": "🤖 AI / ML"
-    },
-    {
-      "title": "AI attack tools are making margin calls on tech debt",
-      "url": "https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
-      "hn_url": "https://news.ycombinator.com/item?id=50914441",
-      "points": 407,
-      "comments": 248,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Privacy and Security Notice: Health100 Personal Health Records Privacy Policy",
-      "url": "https://www.health100.com/phr_privacy_policy",
-      "hn_url": "https://news.ycombinator.com/item?id=50910525",
-      "points": 396,
-      "comments": 112,
-      "category": "🛡️ Güvenlik"
-    },
-    {
-      "title": "Decoupling the Unix Dynamic Linker from the C Library",
-      "url": "https://arxiv.org/abs/2612.23815",
-      "hn_url": "https://news.ycombinator.com/item?id=50919789",
-      "points": 128,
-      "comments": 43,
-      "category": "💻 Yazılım & Geliştirme"
     },
     {
       "title": "Opensky – Open-source alternative to OpenAI Skydive",
       "url": "https://github.com/saadkamal/opensky",
       "hn_url": "https://news.ycombinator.com/item?id=50920909",
-      "points": 127,
-      "comments": 41,
+      "points": 542,
+      "comments": 142,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Elliptic Curve Discrete Logarithms in L[1/2] Time",
-      "url": "https://github.com/kzoacn/math/tree/main/preprints/Elliptic-Curve-Discrete-Logarithms-in-L-half-Time-December-16-2026",
-      "hn_url": "https://news.ycombinator.com/item?id=50914594",
-      "points": 214,
-      "comments": 85,
-      "category": "💻 Yazılım & Geliştirme"
+      "title": "Linux privilege escalation on every kernel from v4.20",
+      "url": "https://seclists.org/oss-sec/2026/q4/1214",
+      "hn_url": "https://news.ycombinator.com/item?id=50928210",
+      "points": 496,
+      "comments": 196,
+      "category": "🛡️ Güvenlik"
     },
     {
-      "title": "Gemini Titanium",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
-      "hn_url": "https://news.ycombinator.com/item?id=50921547",
-      "points": 208,
+      "title": "Allstate has been attacked almost continuously by AI tools",
+      "url": "https://www.allstate.com/serviceupdate",
+      "hn_url": "https://news.ycombinator.com/item?id=50921788",
+      "points": 516,
+      "comments": 385,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "AI undermines decades of research on effective problem solving",
+      "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+      "hn_url": "https://news.ycombinator.com/item?id=50921804",
+      "points": 538,
+      "comments": 225,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Opus5.5 safeguards trigger when asking about Huawei GPU and local models",
+      "url": "https://news.ycombinator.com/item?id=50933107",
+      "hn_url": "https://news.ycombinator.com/item?id=50933107",
+      "points": 267,
+      "comments": 107,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Redis confirms breach: 8.4 MB of backups from 26 customer databases taken",
+      "url": "https://redis.io/blog/security-incident-redis-development-systems-122026/",
+      "hn_url": "https://news.ycombinator.com/item?id=50923985",
+      "points": 388,
+      "comments": 97,
+      "category": "🛡️ Güvenlik"
+    },
+    {
+      "title": "Upcoming Critical PHP Security Release",
+      "url": "https://www.php.net/archive/2026.php",
+      "hn_url": "https://news.ycombinator.com/item?id=50925121",
+      "points": 318,
+      "comments": 194,
+      "category": "🛡️ Güvenlik"
+    },
+    {
+      "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+      "url": "https://wisdomtable.ai/",
+      "hn_url": "https://news.ycombinator.com/item?id=50927560",
+      "points": 349,
       "comments": 94,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Ubiquiti Introduces UniFi Remote and Hardware KVM",
-      "url": "https://blog.ui.com/article/introducing-unifi-remote",
-      "hn_url": "https://news.ycombinator.com/item?id=50918356",
-      "points": 185,
-      "comments": 75,
-      "category": "⚙️ Sistem & Altyapı"
+      "title": "Gemini Live 1 and Gemini Live Duplex 1",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+      "hn_url": "https://news.ycombinator.com/item?id=50925298",
+      "points": 331,
+      "comments": 121,
+      "category": "🤖 AI / ML"
     }
   ],
   "github": [
@@ -115,128 +121,128 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 16223,
-      "forks": 2876
+      "stars": 23234,
+      "forks": 4186
     },
     {
       "name": "tiann/iDroid",
       "url": "https://github.com/tiann/iDroid",
       "description": "Open an app. You're in iOS.",
       "language": "C++",
-      "stars": 14614,
-      "forks": 1627
+      "stars": 15142,
+      "forks": 1700
     },
     {
       "name": "skuza-oss/vodka",
       "url": "https://github.com/skuza-oss/vodka",
       "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
       "language": "HLSL",
-      "stars": 12194,
-      "forks": 1357
+      "stars": 12894,
+      "forks": 1464
     },
     {
       "name": "HKUDS/Game-Anything",
       "url": "https://github.com/HKUDS/Game-Anything",
       "description": "Game-Anything: Play Games. Learn Anything",
       "language": "JavaScript",
-      "stars": 8006,
-      "forks": 762
+      "stars": 8157,
+      "forks": 781
     },
     {
       "name": "51bodila/all-uncensored-ai",
       "url": "https://github.com/51bodila/all-uncensored-ai",
       "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
       "language": "Python",
-      "stars": 7118,
-      "forks": 735
+      "stars": 7250,
+      "forks": 753
     }
   ],
   "huggingface": [
     {
-      "title": "360°-JEPA: Latent Prediction Is All You Need",
-      "url": "https://huggingface.co/papers/2612.22573",
-      "authors": "Yao Zhang, Shijie Lian vb.",
-      "upvotes": 210,
+      "title": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
+      "url": "https://huggingface.co/papers/2612.21936",
+      "authors": "Chaozhuo Li, Xin Yao vb.",
+      "upvotes": 186,
       "num_comments": 1,
-      "summary": "Can plain pretrained visual encoders master 360^circ panoramic geometry through latent prediction alone? On a sphere, 3D camera rotation neither occludes surfaces nor depends on scene depth: every viewing direction retains its physical identity while undergoing nonlinear deformation on the 2D equirectangular grid."
+      "summary": "As Embodied AI advances in perception, prediction, and control, safety evaluation becomes increasingly critical before real-world deployment."
     },
     {
-      "title": "HiDream Video: Advancing Physical and Causal Intelligence from Native Generation to Agentic, Programmable, and Interactive Worlds",
-      "url": "https://huggingface.co/papers/2612.22396",
-      "authors": "Hao Ai, Qi Cai vb.",
-      "upvotes": 76,
+      "title": "What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction",
+      "url": "https://huggingface.co/papers/2612.11568",
+      "authors": "Yang Liu, Bo Wang vb.",
+      "upvotes": 93,
       "num_comments": 2,
-      "summary": "Video-generation intelligence depends not only on visual fidelity, but on faithful physical dynamics and causal consequences. This report introduces a series of HiDream Video models, namely HiDream-O1-Video and HiDream-A1, as complementary paths toward this objective."
+      "summary": "AI assistants often produce on-topic responses packed with content outside a user's immediate attention, forcing users to sift for what matters. This attention misalignment creates substantial communication friction and collaborative cost."
     },
     {
-      "title": "Just-in-Time Worlds: An Agentic World Model That Grows Where You Go",
-      "url": "https://huggingface.co/papers/2612.22951",
-      "authors": "Canyu Zhao, Xunzhi Xiang vb.",
-      "upvotes": 56,
+      "title": "Beyond Trial and Error: A Paradigm Shift toward Reliable Omni-Modal Video Generation",
+      "url": "https://huggingface.co/papers/2612.25958",
+      "authors": "Lionel Deng, Muyuan Lin vb.",
+      "upvotes": 52,
+      "num_comments": 1,
+      "summary": "We introduce PixVerse-Omni, to the best of our knowledge, the world's first video model to natively generate 90-second videos at 2K resolution. A single backbone supports generation and editing from text, images, and multimodal references without task- or modality-based routing to separate specialist models."
+    },
+    {
+      "title": "Harmonizing Past and Present: Streaming Video Understanding via Complementary On-Policy Self-Distillation",
+      "url": "https://huggingface.co/papers/2612.26075",
+      "authors": "Junwei Chen, Jinrui Zhang vb.",
+      "upvotes": 40,
       "num_comments": 2,
-      "summary": "We aim for a world that is not authored in advance but grows wherever the user goes. Such a just-in-time world must create new regions before the user arrives, respond to interactions, and keep evolving outside the current view."
+      "summary": "Streaming video understanding (SVU) requires multimodal large language models (MLLMs) to answer queries over an unbounded video stream under a fixed memory budget. While most methods rely on compressing and retrieving historical information, a simple baseline using only recent frames can match these complex memory systems, questioning the effectiveness of historical memory."
     },
     {
-      "title": "AV-DuplexBench: Benchmarking Interaction Dynamics in Full-Duplex Audio-Visual Dialogue",
-      "url": "https://huggingface.co/papers/2612.11004",
-      "authors": "Yijing Chen, Shaojie Zhang vb.",
-      "upvotes": 37,
+      "title": "Pull-Push Vector Quantization: Learning Every Code without Auxiliary Losses",
+      "url": "https://huggingface.co/papers/2612.21769",
+      "authors": "Joowon Kim, Jung Hyun Lee vb.",
+      "upvotes": 36,
       "num_comments": 1,
-      "summary": "Natural human-AI interaction in real-world settings is inherently audio-visual and full-duplex: whether speaking or silent, an assistant must continuously integrate incoming audio and visual streams to determine when to change its behavior and when to preserve it."
-    },
-    {
-      "title": "Track Action Model: Repurposing a 3D Point Tracker as a Generalizable Manipulation Policy",
-      "url": "https://huggingface.co/papers/2612.22942",
-      "authors": "Jini Yang, Chenglin Cui vb.",
-      "upvotes": 34,
-      "num_comments": 1,
-      "summary": "We present Track Action Model (TAM), which repurposes a pretrained video-diffusion 3D point tracker into a manipulation policy."
+      "summary": "Autoregressive (AR) image generators represent images as sequences of discrete tokens produced by a vector-quantized (VQ) tokenizer. Its nearest-code assignment passes no gradient to the codebook, so training requires auxiliary codebook and commitment losses that pull codes and encoder features toward each other."
     }
   ],
   "arxiv": [
     {
-      "title": "ReSight: Agentic Tracking for Referring Video Object Segmentation",
-      "link": "https://arxiv.org/abs/2612.25148v1",
-      "authors": "Ardalan Aryashad, Parsa Razmara, Tina Khezresmaeilzadeh vb.",
+      "title": "Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis",
+      "link": "https://arxiv.org/abs/2612.27231v1",
+      "authors": "Shilong Zhang, Shoufa Chen, Yatai Ji vb.",
       "category": "cs.CV",
-      "published_date": "2026-12-15",
-      "summary": "Referring video object segmentation aims to segment and follow the object described by a sentence throughout a video. A tracker must preserve the target's identity through motion, disappearance, and interactions with similar objects, since a mistaken association can persist across many frames.",
+      "published_date": "2026-12-16",
+      "summary": "The variational autoencoder (VAE), a core component of latent diffusion models, is widely believed to suffer from a reconstruction-diffusability dilemma. Recent work has shown that aligning its clean latents with pretrained representations mitigates this tension.",
       "is_archived_fallback": false
     },
     {
-      "title": "PokeBot: Physics-Ready Digital Twins from a Phone and a Poke",
-      "link": "https://arxiv.org/abs/2612.25144v1",
-      "authors": "Yuze Cai, Zehao Wen, Justin Ely vb.",
-      "category": "cs.RO",
-      "published_date": "2026-12-15",
-      "summary": "Visual reconstruction tools for real2sim recover object shapes, but appearance alone does not uniquely determine interaction physics properties like friction or mass distribution.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "SafeUMM: Safety Alignment of Unified Multimodal Models with Learned Refinement and Utility-Aware Rewards",
-      "link": "https://arxiv.org/abs/2612.25141v1",
-      "authors": "Viet Nguyen, Chi Tran, Anh Nguyen vb.",
-      "category": "cs.CV",
-      "published_date": "2026-12-15",
-      "summary": "Unified multimodal models (UMMs) integrate multimodal understanding and image generation within a single model, but improving safety across both capabilities while preserving utility remains challenging.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "BanDiT: Pruning Frozen Diffusion Transformers Once for Any Budget",
-      "link": "https://arxiv.org/abs/2612.25139v1",
-      "authors": "Walter Simoncini, Dheeraj Varghese, Pedro M. P. Curvo vb.",
-      "category": "cs.CV",
-      "published_date": "2026-12-15",
-      "summary": "Diffusion Transformers (DiTs) incur high inference costs by evaluating a large network at every sampling step. Pruning reduces this cost, but existing methods either correct the pretrained weights separately for each target sparsity, or train the network itself to support several sparsities.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "The Case for Machine Cognition",
-      "link": "https://arxiv.org/abs/2612.25135v1",
-      "authors": "Adrian de Wynter, Mervat Abassy, Dominika Agnieszka Długosz vb.",
+      "title": "Sampling a Language Model by Perturbing Its Weights",
+      "link": "https://arxiv.org/abs/2612.27227v1",
+      "authors": "Akshat Gupta, Alexander Lu, Janice May Lin vb.",
       "category": "cs.AI",
-      "published_date": "2026-12-15",
-      "summary": "Learnt artificial systems now display capabilities that invite cognitive description (analogy, planning, apparent theory of mind) alongside failures that no human or animal would show. Research on these systems spans machine learning, psychology, neuroscience, linguistics, and philosophy, each with its own methods, definitions, and standards of evidence.",
+      "published_date": "2026-12-16",
+      "summary": "Language models do not have to be sampled in token space alone. They can also be sampled in weight space. Sampling from a language model usually means drawing tokens from its output distribution while the weights stay fixed.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "MOSAIC: Benchmarking Late-Bound Robotic Manipulation",
+      "link": "https://arxiv.org/abs/2612.27226v1",
+      "authors": "Tingyi Yang, Yinghua Zhou, Hao Gu vb.",
+      "category": "cs.RO",
+      "published_date": "2026-12-16",
+      "summary": "Humans often experience daily events without knowing which details a later request will need. Motivated by this, we formulate late-bound manipulation, where a robot collects experience before receiving its task instruction. In this setting, the current observation alone is insufficient, and only a task-dependent part of history is useful.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "DeFormer: Latent-Based Music Source Separation Beyond Four Stems",
+      "link": "https://arxiv.org/abs/2612.27220v1",
+      "authors": "Or Tal, Yossi Adi",
+      "category": "cs.SD",
+      "published_date": "2026-12-16",
+      "summary": "In music source separation, we aim to decompose a stereo music recording into a set of individual audio tracks, each isolating a specific instrument or group of instruments. Currently, most systems separate a given mixture considering a four-stem convention: drums, bass, vocals and a residual other that absorbs every other instrument.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "Causal Parallel Decoding Distillation for Few-Step Autoregressive Video Generation",
+      "link": "https://arxiv.org/abs/2612.27215v1",
+      "authors": "Chao Liu, Ying Shen, Shaowei Liu vb.",
+      "category": "cs.CV",
+      "published_date": "2026-12-16",
+      "summary": "Autoregressive, few-step video diffusion models enable low-latency streaming by generating frames chunk by chunk, conditioned on a key-value (KV) cache of previous frames. Such causal generation, however, can suffer from visual drift and large context requirements over long time horizons.",
       "is_archived_fallback": false
     }
   ]

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-16",
-  "total_concepts": 11,
+  "updated_at": "2026-12-17",
+  "total_concepts": 12,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "late-bound-robotic-manipulation",
+      "title": "Late-Bound Robotic Manipulation",
+      "short_name": "Late-Bound Manipulation",
+      "category": "Ajanlar & Harness",
+      "difficulty": "İleri",
+      "created_date": "2026-12-17",
+      "source_type": "trend",
+      "one_liner": "Robotik manipülasyon görevlerinde eylem (action) yörüngelerinin erken aşamada katı bir şekilde planlanması yerine, algısal girdiler ve fiziksel geri bildirimler değiştikçe eylemlerin yürütme anında dinamik ve geç bağlanmasını (late-bound) sağlayan mimari yaklaşımdır.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Vision-Language-Action (VLA) Models",
+        "Sensorimotor Synchronization",
+        "Asynchronous Control Harness",
+        "Sim-to-Real Adaptation"
+      ],
+      "aliases": [
+        "Late-Binding Manipulation",
+        "Runtime Action Binding in Robotics",
+        "Dynamic Trajectory Harness",
+        "Late-Bound Robotic Manipulation"
+      ],
+      "quiz": [
+        {
+          "question": "Late-Bound Robotic Manipulation yaklaşımının geleneksel 'planla-ve-uygula' yöntemine kıyasla en temel mimari avantajı nedir?",
+          "answer": "Eylemlerin yürütme anına (runtime) kadar askıda tutulması ve anlık sensor verileriyle dinamik olarak birleştirilmesi sayesinde fiziksel ortamlardaki sapmalara ve dış müdahalelere anında adapte olabilmesidir."
+        },
+        {
+          "question": "Bir üretim ortamında sistem 50Hz motor kontrol frekansında çalışırken LLM tabanlı planlayıcı darboğaz yaratıyorsa, hangi mühendislik çözümü uygulanmalıdır?",
+          "answer": "Asenkron mimari benimsenmeli; ağır LLM semantik planlaması düşük frekansta (örn. 5Hz), hafif eylem bağlama ve motor komut üretimi ise yüksek frekansta (50Hz) çalıştırılarak ayrıştırılmalıdır."
+        },
+        {
+          "question": "Late-binding mekanizması çalışırken robot kolunda ani titreşimler ve sarsıntılar gözlemleniyorsa, bu sorun hangi katmanda çözülmelidir?",
+          "answer": "Eylem başlığı (Action Head) çıkışına düşük geçişli filtreleme (low-pass filter) veya hareket yumuşatma algoritmaları eklenerek ani vektör değişimleri fiziksel motorlara yansıtılmadan önce törpülenmelidir."
+        },
+        {
+          "question": "Hangi senaryoda Late-Bound yaklaşımını kullanmak gereksiz bir mühendislik karmaşıklığı yaratır?",
+          "answer": "Ortamın tamamen kontrollü, statik ve dış etkenlerden arındırılmış olduğu, sabit tekrarlı yörüngelerin yeterli olduğu basit otomasyon senaryolarında."
+        }
+      ],
+      "detail_url": "data/concepts/late-bound-robotic-manipulation.json"
+    },
     {
       "slug": "world-models",
       "title": "World Models",
