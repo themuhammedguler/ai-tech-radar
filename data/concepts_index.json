@@ -1,6 +1,140 @@
 {
   "concepts": [
     {
+      "slug": "joint-discrete-diffusion",
+      "title": "Joint Discrete Diffusion",
+      "short_name": "JDD",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-18",
+      "source_type": "trend",
+      "source_context": "Bugün ArXiv'de yayınlanan Joint Discrete Diffusion makalesi ile gündeme gelmiştir.",
+      "one_liner": "Ayrık veri alanlarında gürültü ekleme ve kaldırma süreçlerini ortak bir olasılıksal uzayda modelleyerek yüksek kaliteli metin ve kategorik veri üretimi sağlayan yeni nesil bir difüzyon mimarisi.",
+      "analogy": "Büyük bir kütüphanede binlerce kitabın rastgele karıştırılması ve her bir sayfanın üzerindeki kelimelerin yavaş yavaş silinip yeniden yazılması gibi düşünebilirsiniz. Geleneksel otoregresif modeller bir kitabı kelime kelime, soldan sağa doğru yazar; hata yaparsa geri dönmekte zorlanır. Joint Discrete Diffusion ise tüm kütüphanedeki sayfaları aynı anda bulanıklaştırır (gürültü ekler) ve daha sonra ortak bir bağlam kullanarak tüm kelimeleri iteratif olarak kusursuz bir şekilde yerine oturtur. Mühendislik açısından bu, seri bir veritabanı sorgusundan paralel bir transaksiyonel işlem havuzuna geçiş gibidir; her bir token bağımsız gibi görünse de ortak bir global state üzerinden senkronize edilir.",
+      "technical_explanation": "Joint Discrete Diffusion (JDD), sürekli uzaylar için tasarlanmış klasik difüzyon modellerinin (Diffusion Models) aksine, metin ve kategorik değişkenler gibi ayrık (discrete) veri uzaylarında çalışmak üzere geliştirilmiş gelişmiş bir model mimarisidir. Geleneksel dil modelleri (LLM) otoregresif (Autoregressive) bir yapıda çalışarak KV-Cache mekanizmasına bağımlı kalır ve uzun dizilerde Throughput düşüşleri yaşar. JDD ise veriye belirli bir maskeleme veya kategori değiştirme gürültüsü (noise transition matrix) uygulayarak ileri süreci (forward process) tanımlar, ardından ters süreçte (reverse process) bir sinir ağı (genellikle Transformer tabanlı bir score network) kullanarak bu gürültüyü iteratif olarak temizler.\n\nEğitim (Training) aşamasında, orijinal ayrık token dizisi rastgele zaman adımlarında (Timesteps) gürültüye maruz bırakılır ve modelden bu gürültüyü veya orijinal tokenleri tahmin etmesi beklenir. Bu süreç, çapraz entropi (Cross-Entropy) kayıp fonksiyonu veya skor tabanlı eşleşme kayıpları ile optimize edilir. Çıkarım (Inference) aşamasında ise model, tamamen gürültülü veya maskelenmiş bir diziden başlar ve belirlenen adım sayısı (Number of Function Evaluations - NFE) boyunca paralelleştirilmiş token güncellemeleri gerçekleştirir.\n\nBu mimari, özellikle uzun metin üretiminde veya karmaşık çok modlu (multimodal) görevlerde otoregresif modellerin maruz kaldığı hata yayılımı (error propagation) sorununu minimuma indirir. Bellek (Memory) dinamikleri açısından, KV-Cache yerine global attention havuzları kullandığı için uzun bağlamlarda farklı bir bellek optimizasyonuna ihtiyaç duyar; ancak paralelleştirilebilir çıkarım yeteneği sayesinde Inference Latency sürelerini dramatik ölçüde düşürme potansiyeli taşır.",
+      "why_it_matters": "Endüstriyel yapay zeka sistemlerinde otoregresif modellerin getirdiği doğrusal çıkarım maliyeti ($O(N)$) ve uzun bağlamlardaki gecikme (Latency) darboğazlarını kökten çözer. Kod tamamlama, toplu metin üretimi ve çok modlu veri sentezinde paralel işleme imkanı vererek maliyetleri düşürür.",
+      "core_components": [
+        {
+          "name": "Forward Noise Scheduler",
+          "role": "Veriye zaman adımına bağlı olarak ayrık gürültü enjekte eder.",
+          "detail": "Kategorik geçiş matrisleri veya maskeleme oranları kullanarak orijinal token dizisini kademeli olarak bozar ve modeli eğitmek için gereken bozulmuş veri setini üretir."
+        },
+        {
+          "name": "Joint Score Network",
+          "role": "Bozyzulmuş veriden orijinal verinin olasılıksal dağılımını tahmin eder.",
+          "detail": "Genellikle Attention mekanizmalarına sahip bir Transformer omurgasıdır ve tüm tokenler arasındaki ortak (joint) bağımlılıkları aynı anda değerlendirerek gürültüyü çözer."
+        },
+        {
+          "name": "Iterative Sampling Engine",
+          "role": "Ters süreci yöneterek gürültülü veriyi temiz metne dönüştürür.",
+          "detail": "Önceden belirlenmiş bir adım sayısı (NFE) boyunca çalışarak, her iterasyonda token tahminlerini günceller ve global tutarlılığı sağlar."
+        },
+        {
+          "name": "Transition Matrix Operator",
+          "role": "Ayrık uzayda tokenler arası geçiş olasılıklarını matematiksel olarak modeller.",
+          "detail": "Sürekli gürültü yerine kategorik durum değiştirmeyi (substitution) veya maskelemeyi (masking) yöneten Markov zinciri matrislerini uygular."
+        }
+      ],
+      "step_by_step_flow": [
+        "Adım 1: Giriş metni veya hedef ayrık veri kümesi alınır ve modelin embedding uzayına aktarılır.",
+        "Adım 2: Forward Noise Scheduler kullanılarak veriye rastgele bir zaman adımında ($t$) ayrık gürültü veya maskeleme uygulanır.",
+        "Adım 3: Bozulmuş veri Joint Score Network mimarisine beslenir.",
+        "Adım 4: Ağ, tüm diziyi aynı anda analiz ederek her bir pozisyon için orijinal token olasılık dağılımını hesaplar.",
+        "Adım 5: Iterative Sampling Engine, belirlenen örnekleme stratejisine göre gürültüyü kademeli olarak azaltır.",
+        "Adım 6: Nihai adımda temizlenmiş ve global olarak tutarlı ayrık veri dizisi çıktı olarak üretilir."
+      ],
+      "math_or_mechanics_intuition": "Ayrık difüzyonun temel sezgisi, sürekli uzaydaki Gauss gürültüsünün matematiksel karşılığını kategorik uzayda Markov geçişleri ile kurmaktır. Sürekli difüzyonda türevler ve integral denklemleri kullanılırken, ayrık difüzyonda olasılık matrisleri ve kategorik dağılım değişimleri kullanılır. Model, 'Bu token hangi olasılıkla hangi diğer tokene dönüşmüştür?' sorusunu tersine çevirerek öğrenir. Bu sayede, her adımda sadece tek bir tokeni değil, tüm cümlenin olasılıksal matrisini optimize eder.",
+      "comparisons": [
+        {
+          "alternative": "Autoregressive LLMs (GPT-style)",
+          "difference": "Otoregresif modeller tokenleri sırayla üretirken, JDD tüm diziyi paralel olarak iteratif üretir.",
+          "when_to_choose": "Standart sohbet ve akışkan metin üretimi için otoregresif; toplu veri sentezi ve paralel uzun metin üretimi için JDD seçilmelidir."
+        },
+        {
+          "alternative": "Continuous Diffusion Models",
+          "difference": "Sürekli difüzyon pikseller veya embedding vektörleri üzerinde çalışır, JDD ise doğrudan kelime/kategorik token uzayındadır.",
+          "when_to_choose": "Görsel ve ses üretimi için sürekli difüzyon, metin ve kategorik veri üretimi için JDD tercih edilmelidir."
+        },
+        {
+          "alternative": "Masked Language Models (BERT-style)",
+          "difference": "BERT sadece maskelenmiş yerleri tek seferde doldurur, JDD ise çok adımlı bir gürültü-temizleme süreci (difüzyon zinciri) izler.",
+          "when_to_choose": "Metin anlama ve gömme çıkarma için BERT, yaratıcı üretim ve sentez için JDD seçilmelidir."
+        }
+      ],
+      "mermaid_diagram": "flowchart TD\n  A[\"Input Data\"] --> B[\"Forward Noise Scheduler\"]\n  B --> C[\"Noisy Discrete State\"]\n  C --> D[\"Joint Score Network\"]\n  D --> E[\"Iterative Sampling Engine\"]\n  E --> F[\"Refinement Loop\"]\n  F --> |\"More Steps\"| D\n  F --> |\"Final Output\"| G[\"Clean Discrete Output\"]",
+      "how_to_code_lang": "python",
+      "how_to_code": "import torch\nimport torch.nn as nn\n\nclass SimpleJointDiscreteDiffusion(nn.Module):\n    def __init__(self, vocab_size: int, hidden_dim: int):\n        super().__init__()\n        self.embedding = nn.Embedding(vocab_size, hidden_dim)\n        self.transformer_backbone = nn.TransformerEncoder(\n            nn.TransformerEncoderLayer(d_model=hidden_dim, nhead=4),\n            num_layers=2\n        )\n        self.out_projection = nn.Linear(hidden_dim, vocab_size)\n        self.vocab_size = vocab_size\n\n    def forward_noise(self, x: torch.Tensor, noise_level: float) -> torch.Tensor:\n        # Basit maskeleme tabanlı ayrık gürültü simülasyonu\n        mask = torch.rand_like(x.float()) < noise_level\n        noisy_x = x.clone()\n        noisy_x[mask] = self.vocab_size - 1  # Mask token ID\n        return noisy_x\n\n    def forward(self, x: torch.Tensor, noise_level: float) -> torch.Tensor:\n        # Gürültülü girdiyi oluştur\n        noisy_input = self.forward_noise(x, noise_level)\n        \n        # Embedding ve Transformer işleme\n        emb = self.embedding(noisy_input)\n        features = self.transformer_backbone(emb)\n        logits = self.out_projection(features)\n        \n        return logits\n\n# Model testi\nvocab_size = 100\nhidden_dim = 64\nbatch_size = 2\nseq_len = 16\n\nmodel = SimpleJointDiscreteDiffusion(vocab_size, hidden_dim)\nsample_input = torch.randint(0, vocab_size - 1, (batch_size, seq_len))\nlogits = model(sample_input, noise_level=0.2)\nprint(\"Çıktı Logit Boyutu:\", logits.shape)",
+      "how_to_explanation": "Yukarıdaki kod, Joint Discrete Diffusion mimarisinin temel mantığını özetleyen basitleştirilmiş bir PyTorch implementasyonudur. `forward_noise` fonksiyonu, ayrık veri uzayında (örneğin kelime ID'lerinde) maskeleme tabanlı bir ileri gürültü süreci simüle eder. Model, bu bozulmuş veriyi alarak `transformer_backbone` üzerinden geçirir ve tüm dizideki orijinal token dağılımını aynı anda tahmin etmeye çalışır.\n\nİkinci kritik parça olan `forward` metodu, gürültülü girdinin model tarafından ortak bir bağlamda nasıl işlendiğini gösterir. Otoregresif modellerin aksine, burada geçmiş token maskesi (causal mask) kullanılmaz; bunun yerine tüm dizi aynı anda (bidirectional) işlenerek iteratif temizleme için gereken logit değerleri üretilir. Bu yapı, paralel çıkarım yapabilme yeteneğinin temelini oluşturur.",
+      "real_world_uses": [
+        "Yüksek hızlı toplu kod tamamlama ve kod sentezleme araçları",
+        "Çok modlu (Multimodal) sistemlerde metin ve kategorik etiketlerin eş zamanlı üretimi",
+        "Kompleks veri yapıları ve şemalarına (JSON, XML) uygun sentetik veri üretimi",
+        "Matematiksel ve mantıksal formüllerin iteratif olarak doğrulanarak üretilmesi"
+      ],
+      "when_not_to_use": [
+        "Düşük kaynaklı uç cihazlarda (Edge) gerçek zamanlı tekli kelime akışı gerektiren basit chatbot senaryoları",
+        "Çok kısa ve anlık yanıt süresi (ultra-low latency) kritik olan milisaniyelik API servisleri",
+        "Geleneksel otoregresif pipeline'lar ve KV-Cache altyapısına sıkı sıkıya bağımlı legacy sistemler"
+      ],
+      "production_pitfalls": [
+        {
+          "pitfall": "Yanlış zaman adımı (Timestep) ve gürültü programı (Noise Schedule) seçimi",
+          "solution": "Modelin eğitim dağılımına uygun linear veya cosine gürültü schedule'ları kullanılmalı, çıkarım adımları (NFE) validasyon setinde optimize edilmelidir."
+        },
+        {
+          "pitfall": "İteratif örnekleme sırasında biriken sayısal tutarsızlıklar",
+          "solution": "Her adımda sıcaklık (temperature) ve top-k/top-p filtreleme parametreleri dikkatle kalibre edilerek degeneratif çıktıların önüne geçilmelidir."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Joint Discrete Diffusion mimarisi, geleneksel otoregresif modellere kıyasla çıkarım (inference) aşamasında temel olarak hangi avantaja sahiptir?",
+          "answer": "Tüm diziyi tek bir otoregresif döngüye bağlı kalmaksızın, ortak bağlam kullanarak paralel ve iteratif bir şekilde üretebilmesi."
+        },
+        {
+          "question": "Ayrık difüzyon modellerinde ileri süreçte (forward process) sürekli uzaydaki Gauss gürültüsünün karşılığı olarak genellikle ne kullanılır?",
+          "answer": "Kategorik geçiş matrisleri (Transition matrices) veya belirli oranlarda token maskeleme / değiştirme operatörleri."
+        },
+        {
+          "question": "Eğer üretim ortamında JDD modeli çok düşük NFE (Number of Function Evaluations) ile çalıştırılırsa hangi mühendislik sorunu ortaya çıkar?",
+          "answer": "Yeterli temizleme adımı gerçekleşmediği için çıktılarda gürültü kalıntıları, mantıksal tutarsızlıklar ve bozulmuş tokenler görülür."
+        },
+        {
+          "question": "JDD mimarisi tasarlarken KV-Cache optimizasyonuna neden geleneksel LLM'lerdeki kadar bağımlı olunmaz?",
+          "answer": "Çünkü modeller çift yönlü (bidirectional) dikkat mekanizmaları ve iteratif blok işleme mantığıyla çalıştığından, geleneksel otoregresif geçmiş önbelleklemesine ihtiyaç duymazlar."
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "Diffusion Language Models, and Approximate Decoding",
+          "resource_type": "Makale",
+          "why_read": "Ayrık uzaylarda difüzyon temellerini ve yaklaşık kod çözme stratejilerini derinlemesine açıklar."
+        },
+        {
+          "title": "Structured Denoising Diffusion Models in Discrete State-Spaces",
+          "resource_type": "Makale",
+          "why_read": "Kategorik ve ayrık veriler için difüzyon matrislerinin teorik altyapısını sunan öncü çalışmadır."
+        },
+        {
+          "title": "Hugging Face Diffusers Library Documentation",
+          "resource_type": "Dokümantasyon",
+          "why_read": "Modern difüzyon pipeline'larının üretim ortamında nasıl yapılandırıldığına dair pratik rehber sağlar."
+        }
+      ],
+      "related_concepts": [
+        "Categorical Diffusion",
+        "Score-Based Generative Modeling",
+        "Masked Generative Models",
+        "Non-Autoregressive Generation"
+      ],
+      "aliases": [
+        "JDD",
+        "Discrete Diffusion",
+        "Joint Discrete Generative Models",
+        "Joint Discrete Diffusion"
+      ]
+    },
+    {
       "slug": "late-bound-robotic-manipulation",
       "title": "Late-Bound Robotic Manipulation",
       "short_name": "Late-Bound Manipulation",
@@ -1718,6 +1852,10 @@
     "late-bound-manipulation": "late-bound-robotic-manipulation",
     "late-binding-manipulation": "late-bound-robotic-manipulation",
     "late-bound-robotic-manipulation": "late-bound-robotic-manipulation",
-    "runtime-action-binding-in-robotics": "late-bound-robotic-manipulation"
+    "runtime-action-binding-in-robotics": "late-bound-robotic-manipulation",
+    "jdd": "joint-discrete-diffusion",
+    "discrete-diffusion": "joint-discrete-diffusion",
+    "joint-discrete-generative-models": "joint-discrete-diffusion",
+    "joint-discrete-diffusion": "joint-discrete-diffusion"
   }
 }

@@ -19,61 +19,60 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-17`
+### ⚡ Son Güncelleme: `2026-12-18`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-17.md`)](reports/2026-12-17.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-18.md`)](reports/2026-12-18.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Yapay zeka sistemleri hem kurumsal güvenlik açıklarının hedefi haline geliyor hem de Gemini Titanium ve Live güncellemeleriyle Google ekosisteminde daha entegre bir yapıyla güçleniyor. Öte yandan, Allstate gibi büyük kurumların yapay zeka araçları tarafından sürekli saldırıya uğraması, siber güvenlik dünyasında yeni nesil tehdit protokollerinin acilen geliştirilmesini zorunlu kılıyor.
-- 🛠️ **Yazılım & Açık Kaynak:** OpenAI Skydive’a açık kaynaklı alternatif olan *freefall* ve iOS deneyimi sunan *iDroid* gibi yenilikçi projeler geliştirici ekosisteminde öne çıkarken, yapay zekayı yerel cihazlarda çalıştırma eğilimi hız kazanıyor. Buna karşın, Linux çekirdeğindeki kritik yetki yükseltme açıkları ve Redis veri ihlali, altyapı güvenliğinin en az yapay zeka kadar öncelikli olduğunu gösteriyor.
-- 🔬 **Yapay Zeka & Araştırma:** Çok modlu video üretimi, robotik manipülasyon kıyaslamaları (MOSAIC) ve insan merkezli yapay zeka güvenliği (Embodied-SafeWorld) odaklı araştırmalar, modellerin sadece metin/görsel üretmekle kalmayıp fiziksel dünya ve akışkan veriyle güvenli etkileşim kurmasını hedefliyor. Ayrıca, dil modellerinin ağırlıklarını bozarak örnekleme yapma gibi yenilikçi teknikler, model verimliliğini artırmada yeni bir evreye işaret ediyor.
+- 🌐 **Sektör & Büyük Olaylar:** Mistral'ın yeni hafif modelleri ve Claude üzerindeki güncel çalışmalar yapay zeka pazarındaki rekabeti hızlandırırken, Keycloak'taki kritik kimlik doğrulama açığı kurumsal güvenlik önlemlerinin acilen gözden geçirilmesini zorunlu kılıyor.
+- 🛠️ **Yazılım & Açık Kaynak:** OpenAI Skydive'a alternatif olarak geliştirilen 30 MB'lık açık kaynaklı Go aracı ve sesli ekran asistanı projeleri, geliştiricilere buluta bağımlı kalmadan yerelde yüksek performanslı çözümler sunuyor.
+- 🔬 **Yapay Zeka & Araştırma:** Büyük dil modellerinde öz-yinelemeli öğrenme, sesli deepfake tespiti ve dünya simülasyonu odaklı yeni nesil benchmark çalışmaları, yapay zekanın hem doğruluk payını artırıyor hem de tüketici cihazlarında daha güvenli çalışmasını sağlıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Late-Bound Robotic Manipulation](concepts/late-bound-robotic-manipulation.md)** `Ajanlar & Harness` · `İleri`  
-> Robotik manipülasyon görevlerinde eylem (action) yörüngelerinin erken aşamada katı bir şekilde planlanması yerine, algısal girdiler ve fiziksel geri bildirimler değiştikçe eylemlerin yürütme anında dinamik ve geç bağlanmasını (late-bound) sağlayan mimari yaklaşımdır.  
-> 👉 **[Tam Rehberi Oku](concepts/late-bound-robotic-manipulation.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[Joint Discrete Diffusion](concepts/joint-discrete-diffusion.md)** `Model Mimarileri` · `İleri`  
+> Ayrık veri alanlarında gürültü ekleme ve kaldırma süreçlerini ortak bir olasılıksal uzayda modelleyerek yüksek kaliteli metin ve kategorik veri üretimi sağlayan yeni nesil bir difüzyon mimarisi.  
+> 👉 **[Tam Rehberi Oku](concepts/joint-discrete-diffusion.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Pull-Push Vector Quantization** (`Inference & Sistem`): Sinir ağlarında sürekli latent temsilleri ayrık kodlara dönüştürürken yardımcı kayıp fonksiyonlarına (auxiliary losses) ihtiyaç duymadan her kodun öğrenilmesini sağlayan bir nicemleme tekniğidir. Bu yaklaşım, kod defterinin verimli kullanılmasını sağlayarak eğitim kararsızlıklarını azaltır ve model sıkıştırma süreçlerini optimize eder.
-- 📖 **Causal Parallel Decoding Distillation** (`Eğitim & Hizalama`): Otoregresif video ve metin üretim modellerinde çıkarım hızını dramatik ölçüde artırmak için kullanılan gelişmiş bir model damıtma (distillation) tekniğidir. Nedensellik (causality) kısıtlarını koruyarak paralel token veya kare üretimini mümkün kılar, böylece birkaç adımda yüksek kaliteli sıralı içerik üretimi sağlar.
+- 📖 **Post-Quantum CA** (`Protokoller & Araçlar`): Kuantum bilgisayarlarının gelecekteki olası kırma güçlerine karşı dayanıklı olan post-kuantum kriptografik algoritmaları kullanarak dijital sertifikalar üreten ve yöneten bir Sertifika Otoritesidir (Certificate Authority). RSA veya ECC gibi geleneksel açık anahtarlı şifreleme sistemlerinin kuantum tehditlerine karşı zayıf kalması nedeniyle modern ağ güvenliğinde kritik bir rol oynar.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Gemini Titanium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/) | ⭐ 720 | 💬 328 | [Tartışma](https://news.ycombinator.com/item?id=50921547) |
-| `🤖 AI / ML` | [Opensky – Open-source alternative to OpenAI Skydive](https://github.com/saadkamal/opensky) | ⭐ 542 | 💬 142 | [Tartışma](https://news.ycombinator.com/item?id=50920909) |
-| `🛡️ Güvenlik` | [Linux privilege escalation on every kernel from v4.20](https://seclists.org/oss-sec/2026/q4/1214) | ⭐ 496 | 💬 196 | [Tartışma](https://news.ycombinator.com/item?id=50928210) |
-| `🤖 AI / ML` | [Allstate has been attacked almost continuously by AI tools](https://www.allstate.com/serviceupdate) | ⭐ 516 | 💬 385 | [Tartışma](https://news.ycombinator.com/item?id=50921788) |
-| `🤖 AI / ML` | [AI undermines decades of research on effective problem solving](https://www.fast.ai/posts/2026-12-09-problem-finding/) | ⭐ 538 | 💬 225 | [Tartışma](https://news.ycombinator.com/item?id=50921804) |
+| `🤖 AI / ML` | [Mistral 5 Nano and Flash](https://mistral.ai/news/mistral-5/) | ⭐ 1457 | 💬 358 | [Tartışma](https://news.ycombinator.com/item?id=50940325) |
+| `🤖 AI / ML` | [Claude Conjectures](https://www.anthropic.com/conjectures) | ⭐ 616 | 💬 366 | [Tartışma](https://news.ycombinator.com/item?id=50938868) |
+| `⚙️ Sistem & Altyapı` | [NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card](https://github.com/jonathanmuller/NoModem) | ⭐ 340 | 💬 91 | [Tartışma](https://news.ycombinator.com/item?id=50947421) |
+| `🛡️ Güvenlik` | [Keycloak authentication bypass/account takeover vulnerability](https://nvd.nist.gov/vuln/detail/cve-2026-127227) | ⭐ 399 | 💬 127 | [Tartışma](https://news.ycombinator.com/item?id=50942394) |
+| `🤖 AI / ML` | [Open-source ~30 MB Go alternative to OpenAI Skydive](https://github.com/web-casa/divemakeup) | ⭐ 158 | 💬 76 | [Tartışma](https://news.ycombinator.com/item?id=50947359) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 23,234 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
-| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 15,142 | Open an app. You're in iOS. |
-| [**skuza-oss/vodka**](https://github.com/skuza-oss/vodka) | `HLSL` | ⭐ 12,894 | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and deskt... |
+| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 28,569 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
+| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 15,962 | Open an app. You're in iOS. |
+| [**skuza-oss/vodka**](https://github.com/skuza-oss/vodka) | `HLSL` | ⭐ 13,690 | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and deskt... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI](https://huggingface.co/papers/2612.21936)** `HuggingFace` *(🔺 186 oy · Chaozhuo Li, Xin Yao vb.)*
-  As Embodied AI advances in perception, prediction, and control, safety evaluation becomes increasingly critical before real-world deployment.
+- 🤗 **[AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks](https://huggingface.co/papers/2612.23279)** `HuggingFace` *(🔺 229 oy · Kirill Borodin, Maxim Maslov vb.)*
+  Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages.
 
-- 🤗 **[What Matters Right Now? Unpacking Attention Misalignment in Multi-Turn Human-AI Interaction](https://huggingface.co/papers/2612.11568)** `HuggingFace` *(🔺 93 oy · Yang Liu, Bo Wang vb.)*
-  AI assistants often produce on-topic responses packed with content outside a user's immediate attention, forcing users to sift for what matters. This attention misalignment creates substantial communication friction and collaborative cost.
+- 🤗 **[WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence](https://huggingface.co/papers/2612.29238)** `HuggingFace` *(🔺 51 oy · Juanxi Tian, Jiadong Hou vb.)*
+  World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control.
 
-- 🤖 **[Noisy Latent Semantics Matter: Pushing the Reconstruction-Diffusability Frontier of VAEs for Multimodal Synthesis](https://arxiv.org/abs/2612.27231v1)** `cs.CV` *(Yazarlar: Shilong Zhang, Shoufa Chen, Yatai Ji vb.)*
-  *📅 Yayın: 2026-12-16* — The variational autoencoder (VAE), a core component of latent diffusion models, is widely believed to suffer from a reconstruction-diffusability dilemma. Recent work has shown that aligning its clean latents with pretrained representations mitigates this tension.
+- 🤖 **[On Post-Hoc Dimensionality Reduction of Text Embeddings](https://arxiv.org/abs/2612.29450v1)** `cs.CL` *(Yazarlar: Konstantinos Kalyfommatos, Andrianos Michail, Marius Huber vb.)*
+  *📅 Yayın: 2026-12-17* — Text embeddings are a core representation in modern NLP, supporting tasks such as retrieval, clustering, classification, and semantic search. However, embeddings often have hundreds or thousands of dimensions, creating substantial storage and efficiency challenges at scale.
 
-- 🤖 **[Sampling a Language Model by Perturbing Its Weights](https://arxiv.org/abs/2612.27227v1)** `cs.AI` *(Yazarlar: Akshat Gupta, Alexander Lu, Janice May Lin vb.)*
-  *📅 Yayın: 2026-12-16* — Language models do not have to be sampled in token space alone. They can also be sampled in weight space. Sampling from a language model usually means drawing tokens from its output distribution while the weights stay fixed.
+- 🤖 **[Self-Sparsifying Representations in Joint-Embedding Predictive Architectures](https://arxiv.org/abs/2612.29447v1)** `cs.CV` *(Yazarlar: Shravan Venkatraman, Abdelrahman Shaker, Rao Muhammad Anwer vb.)*
+  *📅 Yayın: 2026-12-17* — Rectified LpJEPA enables direct control over representation sparsity in joint-embedding predictive architectures (JEPA), yet its performance degrades as representations approach extreme sparsity.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-18 Raporu](reports/2026-12-18.md)
 - [📅 2026-12-17 Raporu](reports/2026-12-17.md)
 - [📅 2026-12-16 Raporu](reports/2026-12-16.md)
 - [📅 2026-12-15 Raporu](reports/2026-12-15.md)
 - [📅 2026-12-13 Raporu](reports/2026-12-13.md)
 - [📅 2026-12-12 Raporu](reports/2026-12-12.md)
 - [📅 2026-12-11 Raporu](reports/2026-12-11.md)
-- [📅 2026-12-10 Raporu](reports/2026-12-10.md)
 <!-- LATEST_REPORT_END -->
 
 ---

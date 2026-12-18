@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-17",
-  "total_terms": 23,
+  "updated_at": "2026-12-18",
+  "total_terms": 24,
   "terms": [
+    {
+      "term": "Post-Quantum CA",
+      "slug": "post-quantum-ca",
+      "category": "Protokoller & Araçlar",
+      "definition": "Kuantum bilgisayarlarının gelecekteki olası kırma güçlerine karşı dayanıklı olan post-kuantum kriptografik algoritmaları kullanarak dijital sertifikalar üreten ve yöneten bir Sertifika Otoritesidir (Certificate Authority). RSA veya ECC gibi geleneksel açık anahtarlı şifreleme sistemlerinin kuantum tehditlerine karşı zayıf kalması nedeniyle modern ağ güvenliğinde kritik bir rol oynar.",
+      "example": "Magnolia gibi bir Post-Quantum CA, geleceğin kuantum saldırılarına karşı hazırlıklı olmak için ağ altyapılarında kuantuma dirençli kök sertifikaların dağıtımını sağlar.",
+      "date_str": "2026-12-18"
+    },
     {
       "term": "Pull-Push Vector Quantization",
       "slug": "pull-push-vector-quantization",

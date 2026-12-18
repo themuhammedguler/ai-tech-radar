@@ -1,16 +1,17 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `12` | **Mini Sözlük Terimi:** `23` | **Sıradaki Kuyruk:** `56` kavram  
+> **Toplam Derin Rehber:** `13` | **Mini Sözlük Terimi:** `24` | **Sıradaki Kuyruk:** `60` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
 
 ---
 
-## 📂 Model Mimarileri (3)
+## 📂 Model Mimarileri (4)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**Joint Discrete Diffusion**](joint-discrete-diffusion.md) | `İleri` | `2026-12-18` | Ayrık veri alanlarında gürültü ekleme ve kaldırma süreçlerini ortak bir olasılıksal uzayda modelleyerek yüksek kaliteli metin ve kategorik veri üretimi sağlayan yeni nesil bir difüzyon mimarisi. |
 | [**World Models**](world-models.md) | `İleri` | `2026-12-16` | Yapay zeka ajanlarının fiziksel veya mantıksal çevrelerinin dinamiklerini simüle ederek gelecekteki durumları tahmin etmesini ve planlama yapmasını sağlayan içsel modelleme mimarisi. |
 | [**Sparse Attention (MiniMax Sparse Attention 2)**](sparse-attention.md) | `İleri` | `2026-12-07` | Standart Transformer modellerinin kuadratik ($O(N^2)$) zaman ve bellek karmaşıklığını, her tokenin yalnızca en alakalı KV (Key-Value) bloklarıyla etkileşime girmesini sağlayarak doğrusal ($O(N)$) seviyeye indiren donanım verimli uzun bağlam modelleme tekniğidir. |
 | [**Energy-Based Models (EBM)**](energy-based-models.md) | `İleri` | `2026-12-06` | Energy-Based Models, olası her yapılandırmaya veya çıktısına olasılık dağılımı yerine bir 'enerji skoru' atayarak karmaşık veri dağılımlarını modelleyen esnek bir makine öğrenimi mimarisidir. |
@@ -50,6 +51,7 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Post-Quantum CA** | `Protokoller & Araçlar` | Kuantum bilgisayarlarının gelecekteki olası kırma güçlerine karşı dayanıklı olan post-kuantum kriptografik algoritmaları kullanarak dijital sertifikalar üreten ve yöneten bir Sertifika Otoritesidir (Certificate Authority). RSA veya ECC gibi geleneksel açık anahtarlı şifreleme sistemlerinin kuantum tehditlerine karşı zayıf kalması nedeniyle modern ağ güvenliğinde kritik bir rol oynar. | `2026-12-18` |
 | **Pull-Push Vector Quantization** | `Inference & Sistem` | Sinir ağlarında sürekli latent temsilleri ayrık kodlara dönüştürürken yardımcı kayıp fonksiyonlarına (auxiliary losses) ihtiyaç duymadan her kodun öğrenilmesini sağlayan bir nicemleme tekniğidir. Bu yaklaşım, kod defterinin verimli kullanılmasını sağlayarak eğitim kararsızlıklarını azaltır ve model sıkıştırma süreçlerini optimize eder. | `2026-12-17` |
 | **Causal Parallel Decoding Distillation** | `Eğitim & Hizalama` | Otoregresif video ve metin üretim modellerinde çıkarım hızını dramatik ölçüde artırmak için kullanılan gelişmiş bir model damıtma (distillation) tekniğidir. Nedensellik (causality) kısıtlarını koruyarak paralel token veya kare üretimini mümkün kılar, böylece birkaç adımda yüksek kaliteli sıralı içerik üretimi sağlar. | `2026-12-17` |
 | **Joint-Embedding Predictive Architecture (JEPA)** | `Model Mimarileri` | Verileri piksel düzeyinde yeniden üretmek yerine soyut temsil alanında (latent space) tahmin yapmaya odaklanan bir yapay zeka mimarisidir. Girdilerin ayrıntılı pikselleri yerine yüksek seviyeli anlamsal özelliklerini öğrenerek modellerin dünyayı daha verimli ve mantıklı bir şekilde modellemesini sağlar. | `2026-12-16` |

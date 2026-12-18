@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-17",
-  "total_concepts": 12,
+  "updated_at": "2026-12-18",
+  "total_concepts": 13,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "joint-discrete-diffusion",
+      "title": "Joint Discrete Diffusion",
+      "short_name": "JDD",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-18",
+      "source_type": "trend",
+      "one_liner": "Ayrık veri alanlarında gürültü ekleme ve kaldırma süreçlerini ortak bir olasılıksal uzayda modelleyerek yüksek kaliteli metin ve kategorik veri üretimi sağlayan yeni nesil bir difüzyon mimarisi.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Categorical Diffusion",
+        "Score-Based Generative Modeling",
+        "Masked Generative Models",
+        "Non-Autoregressive Generation"
+      ],
+      "aliases": [
+        "JDD",
+        "Discrete Diffusion",
+        "Joint Discrete Generative Models",
+        "Joint Discrete Diffusion"
+      ],
+      "quiz": [
+        {
+          "question": "Joint Discrete Diffusion mimarisi, geleneksel otoregresif modellere kıyasla çıkarım (inference) aşamasında temel olarak hangi avantaja sahiptir?",
+          "answer": "Tüm diziyi tek bir otoregresif döngüye bağlı kalmaksızın, ortak bağlam kullanarak paralel ve iteratif bir şekilde üretebilmesi."
+        },
+        {
+          "question": "Ayrık difüzyon modellerinde ileri süreçte (forward process) sürekli uzaydaki Gauss gürültüsünün karşılığı olarak genellikle ne kullanılır?",
+          "answer": "Kategorik geçiş matrisleri (Transition matrices) veya belirli oranlarda token maskeleme / değiştirme operatörleri."
+        },
+        {
+          "question": "Eğer üretim ortamında JDD modeli çok düşük NFE (Number of Function Evaluations) ile çalıştırılırsa hangi mühendislik sorunu ortaya çıkar?",
+          "answer": "Yeterli temizleme adımı gerçekleşmediği için çıktılarda gürültü kalıntıları, mantıksal tutarsızlıklar ve bozulmuş tokenler görülür."
+        },
+        {
+          "question": "JDD mimarisi tasarlarken KV-Cache optimizasyonuna neden geleneksel LLM'lerdeki kadar bağımlı olunmaz?",
+          "answer": "Çünkü modeller çift yönlü (bidirectional) dikkat mekanizmaları ve iteratif blok işleme mantığıyla çalıştığından, geleneksel otoregresif geçmiş önbelleklemesine ihtiyaç duymazlar."
+        }
+      ],
+      "detail_url": "data/concepts/joint-discrete-diffusion.json"
+    },
     {
       "slug": "late-bound-robotic-manipulation",
       "title": "Late-Bound Robotic Manipulation",

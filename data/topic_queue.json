@@ -335,6 +335,30 @@
       "category": "Ajanlar & Harness",
       "priority": "normal",
       "added_by": "related:late-bound-robotic-manipulation"
+    },
+    {
+      "topic": "Categorical Diffusion",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:joint-discrete-diffusion"
+    },
+    {
+      "topic": "Score-Based Generative Modeling",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:joint-discrete-diffusion"
+    },
+    {
+      "topic": "Masked Generative Models",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:joint-discrete-diffusion"
+    },
+    {
+      "topic": "Non-Autoregressive Generation",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:joint-discrete-diffusion"
     }
   ]
 }
