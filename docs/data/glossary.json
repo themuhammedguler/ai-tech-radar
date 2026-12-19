@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-18",
-  "total_terms": 24,
+  "updated_at": "2026-12-19",
+  "total_terms": 26,
   "terms": [
+    {
+      "term": "Full-Duplex Video",
+      "slug": "full-duplex-video",
+      "category": "Inference & Sistem",
+      "definition": "Yapay zeka modellerinin video ve ses akışlarını aynı anda, kesintisiz ve çift yönlü olarak işleyebilmesini sağlayan gelişmiş bir etkileşim mimarisidir. Bu teknoloji, sistemin karşı tarafla konuşurken veya video işlerken gecikme yaşamadan anlık geri bildirim vermesine olanak tanır.",
+      "example": "GPT-Live-1.2 modeli, full-duplex video desteği sayesinde kullanıcıyla gerçek zamanlı olarak hem konuşup hem de ekrandaki görüntüleri gecikmesiz olarak yorumlayabilmektedir.",
+      "date_str": "2026-12-19"
+    },
+    {
+      "term": "Joint Discrete Diffusion",
+      "slug": "joint-discrete-diffusion",
+      "category": "Model Mimarileri",
+      "definition": "Birden fazla kesikli (discrete) veri dağılımını veya modaliteyi aynı anda modellemek için kullanılan, gürültü giderme temelli bir üretken modelleme yaklaşımıdır. Bu yöntem, özellikle metin, token veya karmaşık yapısal verilerin ortak bir uzayda eş zamanlı olarak üretilmesinde yüksek kararlılık sağlar.",
+      "example": "Joint Discrete Diffusion, karmaşık metin ve görsel token bağımlılıklarını tek bir süreçte tutarlı bir şekilde işlemek için yapay zeka mimarilerinde tercih edilir.",
+      "date_str": "2026-12-19"
+    },
     {
       "term": "Post-Quantum CA",
       "slug": "post-quantum-ca",

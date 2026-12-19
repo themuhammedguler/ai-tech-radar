@@ -359,6 +359,18 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:joint-discrete-diffusion"
+    },
+    {
+      "topic": "Masked Autoencoders (MAE)",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:joint-embedding-predictive-architectures"
+    },
+    {
+      "topic": "Self-Supervised Learning (SSL)",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:joint-embedding-predictive-architectures"
     }
   ]
 }

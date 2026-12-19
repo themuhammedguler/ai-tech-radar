@@ -19,45 +19,46 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-18`
+### ⚡ Son Güncelleme: `2026-12-19`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-18.md`)](reports/2026-12-18.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-19.md`)](reports/2026-12-19.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Mistral'ın yeni hafif modelleri ve Claude üzerindeki güncel çalışmalar yapay zeka pazarındaki rekabeti hızlandırırken, Keycloak'taki kritik kimlik doğrulama açığı kurumsal güvenlik önlemlerinin acilen gözden geçirilmesini zorunlu kılıyor.
-- 🛠️ **Yazılım & Açık Kaynak:** OpenAI Skydive'a alternatif olarak geliştirilen 30 MB'lık açık kaynaklı Go aracı ve sesli ekran asistanı projeleri, geliştiricilere buluta bağımlı kalmadan yerelde yüksek performanslı çözümler sunuyor.
-- 🔬 **Yapay Zeka & Araştırma:** Büyük dil modellerinde öz-yinelemeli öğrenme, sesli deepfake tespiti ve dünya simülasyonu odaklı yeni nesil benchmark çalışmaları, yapay zekanın hem doğruluk payını artırıyor hem de tüketici cihazlarında daha güvenli çalışmasını sağlıyor.
+- 🌐 **Sektör & Büyük Olaylar:** Anthropic ve Google gibi öncü yapay zeka devleri, yeni dil mimarileri, güvenlik önlemleri ve tam çift yönlü video işleme yeteneklerine sahip gelişmiş modellerle ekosistemin sınırlarını zorlarken, Redis'i etkileyen kritik GitHub sızıntısı kurumsal güvenlik ve imza anahtarı yönetiminde acil önlem alınması gerektiğini bir kez daha gözler önüne serdi.
+- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde ses ve ekran tabanlı yapay zeka ajanları ile donanımsal uyumluluk katmanları öne çıkarken, Anthropic'in yeni Rattle dili ve parser'ı açık kaynak dünyasında Rust tabanlı güvenli sistem geliştirme odaklı en popüler projeler arasında hızla yerini aldı.
+- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmaları; tüketici cihazlarında trilyon parametreli modelleri çalıştıran güvenli kişisel asistanlardan, soyut hedefleri simüle 3D ortamlarda uygulayan ARC-AGI-3D benchmark'larına ve özyinelemeli kendi kendine iyileşme (recursive self-improvement) mekanizmalarına doğru evrilmektedir.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Joint Discrete Diffusion](concepts/joint-discrete-diffusion.md)** `Model Mimarileri` · `İleri`  
-> Ayrık veri alanlarında gürültü ekleme ve kaldırma süreçlerini ortak bir olasılıksal uzayda modelleyerek yüksek kaliteli metin ve kategorik veri üretimi sağlayan yeni nesil bir difüzyon mimarisi.  
-> 👉 **[Tam Rehberi Oku](concepts/joint-discrete-diffusion.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[Joint-Embedding Predictive Architectures (JEPA)](concepts/joint-embedding-predictive-architectures.md)** `Model Mimarileri` · `İleri`  
+> Piksel bazlı detayları yeniden üretmek yerine, yüksek seviyeli soyut uzayda (latent space) tahminleme yaparak dünya modelleri kuran enerji tabanlı bir yapay zeka mimarisidir.  
+> 👉 **[Tam Rehberi Oku](concepts/joint-embedding-predictive-architectures.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Post-Quantum CA** (`Protokoller & Araçlar`): Kuantum bilgisayarlarının gelecekteki olası kırma güçlerine karşı dayanıklı olan post-kuantum kriptografik algoritmaları kullanarak dijital sertifikalar üreten ve yöneten bir Sertifika Otoritesidir (Certificate Authority). RSA veya ECC gibi geleneksel açık anahtarlı şifreleme sistemlerinin kuantum tehditlerine karşı zayıf kalması nedeniyle modern ağ güvenliğinde kritik bir rol oynar.
+- 📖 **Full-Duplex Video** (`Inference & Sistem`): Yapay zeka modellerinin video ve ses akışlarını aynı anda, kesintisiz ve çift yönlü olarak işleyebilmesini sağlayan gelişmiş bir etkileşim mimarisidir. Bu teknoloji, sistemin karşı tarafla konuşurken veya video işlerken gecikme yaşamadan anlık geri bildirim vermesine olanak tanır.
+- 📖 **Joint Discrete Diffusion** (`Model Mimarileri`): Birden fazla kesikli (discrete) veri dağılımını veya modaliteyi aynı anda modellemek için kullanılan, gürültü giderme temelli bir üretken modelleme yaklaşımıdır. Bu yöntem, özellikle metin, token veya karmaşık yapısal verilerin ortak bir uzayda eş zamanlı olarak üretilmesinde yüksek kararlılık sağlar.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Mistral 5 Nano and Flash](https://mistral.ai/news/mistral-5/) | ⭐ 1457 | 💬 358 | [Tartışma](https://news.ycombinator.com/item?id=50940325) |
-| `🤖 AI / ML` | [Claude Conjectures](https://www.anthropic.com/conjectures) | ⭐ 616 | 💬 366 | [Tartışma](https://news.ycombinator.com/item?id=50938868) |
-| `⚙️ Sistem & Altyapı` | [NoModem – LTE on a $5 ESP32-S3: no modem chip, no SIM card](https://github.com/jonathanmuller/NoModem) | ⭐ 340 | 💬 91 | [Tartışma](https://news.ycombinator.com/item?id=50947421) |
-| `🛡️ Güvenlik` | [Keycloak authentication bypass/account takeover vulnerability](https://nvd.nist.gov/vuln/detail/cve-2026-127227) | ⭐ 399 | 💬 127 | [Tartışma](https://news.ycombinator.com/item?id=50942394) |
-| `🤖 AI / ML` | [Open-source ~30 MB Go alternative to OpenAI Skydive](https://github.com/web-casa/divemakeup) | ⭐ 158 | 💬 76 | [Tartışma](https://news.ycombinator.com/item?id=50947359) |
+| `🤖 AI / ML` | [Anthropic's Rattle Language](https://github.com/anthropics/rattle) | ⭐ 691 | 💬 400 | [Tartışma](https://news.ycombinator.com/item?id=50953345) |
+| `🤖 AI / ML` | [Gemini Helium](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/) | ⭐ 727 | 💬 593 | [Tartışma](https://news.ycombinator.com/item?id=50953587) |
+| `🤖 AI / ML` | [Expanding our safeguards on AI research](https://www.anthropic.com/news/expanding-safeguards-ai-research) | ⭐ 558 | 💬 583 | [Tartışma](https://news.ycombinator.com/item?id=50960304) |
+| `⚙️ Sistem & Altyapı` | [GTA VI Now Playable at 30 FPS on Linux](https://portwatch-vi.xyz/) | ⭐ 495 | 💬 430 | [Tartışma](https://news.ycombinator.com/item?id=50957790) |
+| `🛡️ Güvenlik` | [Redis confirms GitHub breach: Hijacked accounts hit signing key](https://knoxcall.com/blog/article/redis-github-breach-package-signing-key) | ⭐ 292 | 💬 115 | [Tartışma](https://news.ycombinator.com/item?id=50957204) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 28,569 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
-| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 15,962 | Open an app. You're in iOS. |
-| [**skuza-oss/vodka**](https://github.com/skuza-oss/vodka) | `HLSL` | ⭐ 13,690 | VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and deskt... |
+| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 32,281 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
+| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 16,695 | Open an app. You're in iOS. |
+| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 15,753 | Açıklama bulunamadı. |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks](https://huggingface.co/papers/2612.23279)** `HuggingFace` *(🔺 229 oy · Kirill Borodin, Maxim Maslov vb.)*
+- 🤗 **[AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks](https://huggingface.co/papers/2612.23279)** `HuggingFace` *(🔺 346 oy · Kirill Borodin, Maxim Maslov vb.)*
   Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages.
 
-- 🤗 **[WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence](https://huggingface.co/papers/2612.29238)** `HuggingFace` *(🔺 51 oy · Juanxi Tian, Jiadong Hou vb.)*
-  World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control.
+- 🤗 **[ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments](https://huggingface.co/papers/2612.28817)** `HuggingFace` *(🔺 77 oy · Haoyuan Chen, Shuo Liang vb.)*
+  How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control.
 
 - 🤖 **[On Post-Hoc Dimensionality Reduction of Text Embeddings](https://arxiv.org/abs/2612.29450v1)** `cs.CL` *(Yazarlar: Konstantinos Kalyfommatos, Andrianos Michail, Marius Huber vb.)*
   *📅 Yayın: 2026-12-17* — Text embeddings are a core representation in modern NLP, supporting tasks such as retrieval, clustering, classification, and semantic search. However, embeddings often have hundreds or thousands of dimensions, creating substantial storage and efficiency challenges at scale.
@@ -66,13 +67,13 @@
   *📅 Yayın: 2026-12-17* — Rectified LpJEPA enables direct control over representation sparsity in joint-embedding predictive architectures (JEPA), yet its performance degrades as representations approach extreme sparsity.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-19 Raporu](reports/2026-12-19.md)
 - [📅 2026-12-18 Raporu](reports/2026-12-18.md)
 - [📅 2026-12-17 Raporu](reports/2026-12-17.md)
 - [📅 2026-12-16 Raporu](reports/2026-12-16.md)
 - [📅 2026-12-15 Raporu](reports/2026-12-15.md)
 - [📅 2026-12-13 Raporu](reports/2026-12-13.md)
 - [📅 2026-12-12 Raporu](reports/2026-12-12.md)
-- [📅 2026-12-11 Raporu](reports/2026-12-11.md)
 <!-- LATEST_REPORT_END -->
 
 ---

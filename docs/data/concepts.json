@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-18",
-  "total_concepts": 13,
+  "updated_at": "2026-12-19",
+  "total_concepts": 14,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "joint-embedding-predictive-architectures",
+      "title": "Joint-Embedding Predictive Architectures (JEPA)",
+      "short_name": "JEPA",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-19",
+      "source_type": "trend",
+      "one_liner": "Piksel bazlı detayları yeniden üretmek yerine, yüksek seviyeli soyut uzayda (latent space) tahminleme yaparak dünya modelleri kuran enerji tabanlı bir yapay zeka mimarisidir.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Energy-Based Models (EBM)",
+        "Masked Autoencoders (MAE)",
+        "World Models",
+        "Self-Supervised Learning (SSL)"
+      ],
+      "aliases": [
+        "I-JEPA",
+        "V-JEPA",
+        "Joint-Embedding Predictive Architecture",
+        "Joint-Embedding Predictive Architectures"
+      ],
+      "quiz": [
+        {
+          "question": "JEPA mimarisinde Target Encoder neden geri yayılım (backpropagation) ile güncellenmez, bunun yerine EMA kullanılır?",
+          "answer": "Target Encoder backpropagation ile güncellenirse, Context Encoder ile aynı oranda değişir ve sistem 'representation collapse' yaşayarak tüm girdileri aynı sabit vektöre eşlemeye başlar. EMA, referans uzayın kararlı ve sabit kalmasını sağlayarak modelin anlamlı özellikler öğrenmesine imkan tanır."
+        },
+        {
+          "question": "Bir mühendis JEPA modelinde Predictor ağını Context Encoder kadar büyük ve karmaşık tasarlarsa ne tür bir sorunla karşılaşır?",
+          "answer": "Predictor aşırı güçlü hale gelirse, latent uzaydaki zorlu anlamsal tahmin görevini öğrenmek yerine verideki shortcut'ları ezberleyebilir. Bu durum, modelin genelleme yeteneğini düşürür ve JEPA'nın temel amacı olan soyut dünya modellemesi başarısız olur."
+        },
+        {
+          "question": "JEPA ile Masked Autoencoders (MAE) arasındaki en temel mimari ayrım çıkarım ve kayıp (loss) hesaplama aşamasında nereden kaynaklanır?",
+          "answer": "MAE kayıp fonksiyonunu doğrudan piksel/token uzayında (reconstruction loss) hesaplar ve eksik pikselleri tek tek üretmek zorundadır. JEPA ise kayıp fonksiyonunu yüksek seviyeli latent uzayda (energy-based distance) hesaplar ve piksel üretimi yapmaz."
+        },
+        {
+          "question": "Self-Sparsifying Representations yaklaşımı JEPA mimarilerine entegre edildiğinde üretim ortamında hangi somut avantajı sağlar?",
+          "answer": "Latent uzaydaki aktivasyonların seyrek (sparse) olmasını sağlayarak gereksiz nöron ateşlemelerini engeller; bu durum hem bellek tüketimini optimize eder hem de downstream görevlerde (örneğin robotik kontrol veya sınıflandırma) veri verimliliğini artırır."
+        }
+      ],
+      "detail_url": "data/concepts/joint-embedding-predictive-architectures.json"
+    },
     {
       "slug": "joint-discrete-diffusion",
       "title": "Joint Discrete Diffusion",
