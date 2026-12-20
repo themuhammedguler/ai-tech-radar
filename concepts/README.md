@@ -1,16 +1,17 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `14` | **Mini Sözlük Terimi:** `26` | **Sıradaki Kuyruk:** `62` kavram  
+> **Toplam Derin Rehber:** `15` | **Mini Sözlük Terimi:** `27` | **Sıradaki Kuyruk:** `66` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
 
 ---
 
-## 📂 Model Mimarileri (5)
+## 📂 Model Mimarileri (6)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**Post-Hoc Dimensionality Reduction**](post-hoc-dimensionality-reduction.md) | `İleri` | `2026-12-20` | Eğitilmiş bir metin gömme (text embedding) modelinin çıktı vektörlerini, modeli yeniden eğitmeden veya fine-tune etmeden düşük boyutlu uzaylara sıkıştıran sonradan işleme mimarisidir. |
 | [**Joint-Embedding Predictive Architectures (JEPA)**](joint-embedding-predictive-architectures.md) | `İleri` | `2026-12-19` | Piksel bazlı detayları yeniden üretmek yerine, yüksek seviyeli soyut uzayda (latent space) tahminleme yaparak dünya modelleri kuran enerji tabanlı bir yapay zeka mimarisidir. |
 | [**Joint Discrete Diffusion**](joint-discrete-diffusion.md) | `İleri` | `2026-12-18` | Ayrık veri alanlarında gürültü ekleme ve kaldırma süreçlerini ortak bir olasılıksal uzayda modelleyerek yüksek kaliteli metin ve kategorik veri üretimi sağlayan yeni nesil bir difüzyon mimarisi. |
 | [**World Models**](world-models.md) | `İleri` | `2026-12-16` | Yapay zeka ajanlarının fiziksel veya mantıksal çevrelerinin dinamiklerini simüle ederek gelecekteki durumları tahmin etmesini ve planlama yapmasını sağlayan içsel modelleme mimarisi. |
@@ -52,6 +53,7 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Content Mapper API** | `Protokoller & Araçlar` | TypeScript ekosistemine yeni eklenen ve geliştiricilerin derleme zamanında tip güvenliğini koruyarak karmaşık içerik dönüşümleri yapmasını sağlayan gelişmiş bir API'dir. Bu araç, özellikle büyük ölçekli kod tabanlarında dosya ve veri yapısı eşlemelerini optimize etmek için tasarlanmıştır. | `2026-12-20` |
 | **Full-Duplex Video** | `Inference & Sistem` | Yapay zeka modellerinin video ve ses akışlarını aynı anda, kesintisiz ve çift yönlü olarak işleyebilmesini sağlayan gelişmiş bir etkileşim mimarisidir. Bu teknoloji, sistemin karşı tarafla konuşurken veya video işlerken gecikme yaşamadan anlık geri bildirim vermesine olanak tanır. | `2026-12-19` |
 | **Joint Discrete Diffusion** | `Model Mimarileri` | Birden fazla kesikli (discrete) veri dağılımını veya modaliteyi aynı anda modellemek için kullanılan, gürültü giderme temelli bir üretken modelleme yaklaşımıdır. Bu yöntem, özellikle metin, token veya karmaşık yapısal verilerin ortak bir uzayda eş zamanlı olarak üretilmesinde yüksek kararlılık sağlar. | `2026-12-19` |
 | **Post-Quantum CA** | `Protokoller & Araçlar` | Kuantum bilgisayarlarının gelecekteki olası kırma güçlerine karşı dayanıklı olan post-kuantum kriptografik algoritmaları kullanarak dijital sertifikalar üreten ve yöneten bir Sertifika Otoritesidir (Certificate Authority). RSA veya ECC gibi geleneksel açık anahtarlı şifreleme sistemlerinin kuantum tehditlerine karşı zayıf kalması nedeniyle modern ağ güvenliğinde kritik bir rol oynar. | `2026-12-18` |

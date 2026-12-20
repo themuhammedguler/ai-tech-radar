@@ -1,117 +1,109 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Anthropic ve Google gibi öncü yapay zeka devleri, yeni dil mimarileri, güvenlik önlemleri ve tam çift yönlü video işleme yeteneklerine sahip gelişmiş modellerle ekosistemin sınırlarını zorlarken, Redis'i etkileyen kritik GitHub sızıntısı kurumsal güvenlik ve imza anahtarı yönetiminde acil önlem alınması gerektiğini bir kez daha gözler önüne serdi.",
-    "software_opensource": "Geliştirici ekosisteminde ses ve ekran tabanlı yapay zeka ajanları ile donanımsal uyumluluk katmanları öne çıkarken, Anthropic'in yeni Rattle dili ve parser'ı açık kaynak dünyasında Rust tabanlı güvenli sistem geliştirme odaklı en popüler projeler arasında hızla yerini aldı.",
-    "ai_research": "Yapay zeka araştırmaları; tüketici cihazlarında trilyon parametreli modelleri çalıştıran güvenli kişisel asistanlardan, soyut hedefleri simüle 3D ortamlarda uygulayan ARC-AGI-3D benchmark'larına ve özyinelemeli kendi kendine iyileşme (recursive self-improvement) mekanizmalarına doğru evrilmektedir.",
+    "sector_events": "Anthropic'in lisans politikaları ve biyoloji kodlarındaki katı kısıtlamaları teknoloji dünyasında bilimsel özgürlük tartışmalarını tetiklerken, sahte mülakat saldırısına uğrayan 1Password güvenlik önlemi olarak Linux cihaz kullanımını askıya aldı.",
+    "software_opensource": "Geliştirici ekosisteminde OpenAI Skydive’a açık kaynaklı sesli/ekranlı ajan alternatifi *freefall*, Anthropic hariç tutulmalı lisanslama sunan *MITNC-1.0* ve cihaz uyumlu sansürsüz yapay zeka araçları öne çıkıyor.",
+    "ai_research": "Güncel akademik çalışmalar; 3D sanal ortamlarda görev icrası, devasa modellerin tüketici cihazlarında verimli çalıştırılması ve yapay zeka ajanlarının laboratuvar becerilerini ölçen yeni nesil kıyaslama testlerine odaklanıyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
   "spotlight_concept": {
-    "slug": "joint-embedding-predictive-architectures",
-    "title": "Joint-Embedding Predictive Architectures (JEPA)",
+    "slug": "post-hoc-dimensionality-reduction",
+    "title": "Post-Hoc Dimensionality Reduction",
     "category": "Model Mimarileri",
     "difficulty": "İleri",
-    "one_liner": "Piksel bazlı detayları yeniden üretmek yerine, yüksek seviyeli soyut uzayda (latent space) tahminleme yaparak dünya modelleri kuran enerji tabanlı bir yapay zeka mimarisidir."
+    "one_liner": "Eğitilmiş bir metin gömme (text embedding) modelinin çıktı vektörlerini, modeli yeniden eğitmeden veya fine-tune etmeden düşük boyutlu uzaylara sıkıştıran sonradan işleme mimarisidir."
   },
   "daily_glossary": [
     {
-      "term": "Full-Duplex Video",
-      "slug": "full-duplex-video",
-      "category": "Inference & Sistem",
-      "definition": "Yapay zeka modellerinin video ve ses akışlarını aynı anda, kesintisiz ve çift yönlü olarak işleyebilmesini sağlayan gelişmiş bir etkileşim mimarisidir. Bu teknoloji, sistemin karşı tarafla konuşurken veya video işlerken gecikme yaşamadan anlık geri bildirim vermesine olanak tanır.",
-      "example": "GPT-Live-1.2 modeli, full-duplex video desteği sayesinde kullanıcıyla gerçek zamanlı olarak hem konuşup hem de ekrandaki görüntüleri gecikmesiz olarak yorumlayabilmektedir.",
-      "date_str": "2026-12-19"
-    },
-    {
-      "term": "Joint Discrete Diffusion",
-      "slug": "joint-discrete-diffusion",
-      "category": "Model Mimarileri",
-      "definition": "Birden fazla kesikli (discrete) veri dağılımını veya modaliteyi aynı anda modellemek için kullanılan, gürültü giderme temelli bir üretken modelleme yaklaşımıdır. Bu yöntem, özellikle metin, token veya karmaşık yapısal verilerin ortak bir uzayda eş zamanlı olarak üretilmesinde yüksek kararlılık sağlar.",
-      "example": "Joint Discrete Diffusion, karmaşık metin ve görsel token bağımlılıklarını tek bir süreçte tutarlı bir şekilde işlemek için yapay zeka mimarilerinde tercih edilir.",
-      "date_str": "2026-12-19"
+      "term": "Content Mapper API",
+      "slug": "content-mapper-api",
+      "category": "Protokoller & Araçlar",
+      "definition": "TypeScript ekosistemine yeni eklenen ve geliştiricilerin derleme zamanında tip güvenliğini koruyarak karmaşık içerik dönüşümleri yapmasını sağlayan gelişmiş bir API'dir. Bu araç, özellikle büyük ölçekli kod tabanlarında dosya ve veri yapısı eşlemelerini optimize etmek için tasarlanmıştır.",
+      "example": "Yeni Content Mapper API kullanılarak, tip tanımları bozulmadan projedeki tüm markdown içerikleri otomatik olarak JSON formatına dönüştürülebilir.",
+      "date_str": "2026-12-20"
     }
   ],
   "hackernews": [
     {
-      "title": "Anthropic's Rattle Language",
-      "url": "https://github.com/anthropics/rattle",
-      "hn_url": "https://news.ycombinator.com/item?id=50953345",
-      "points": 691,
-      "comments": 400,
+      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
+      "url": "https://twitter.com/mark_k/status/2134189805395120497",
+      "hn_url": "https://news.ycombinator.com/item?id=50965083",
+      "points": 2532,
+      "comments": 855,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Gemini Helium",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
-      "hn_url": "https://news.ycombinator.com/item?id=50953587",
-      "points": 727,
-      "comments": 593,
+      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+      "url": "https://github.com/the-shop/mitnc",
+      "hn_url": "https://news.ycombinator.com/item?id=50966598",
+      "points": 1959,
+      "comments": 457,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Expanding our safeguards on AI research",
-      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "hn_url": "https://news.ycombinator.com/item?id=50960304",
-      "points": 558,
-      "comments": 583,
+      "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "hn_url": "https://news.ycombinator.com/item?id=50968353",
+      "points": 1541,
+      "comments": 476,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "GTA VI Now Playable at 30 FPS on Linux",
-      "url": "https://portwatch-vi.xyz/",
-      "hn_url": "https://news.ycombinator.com/item?id=50957790",
-      "points": 495,
-      "comments": 430,
-      "category": "⚙️ Sistem & Altyapı"
+      "title": "Don't pay Claude API rates",
+      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50971112",
+      "points": 816,
+      "comments": 379,
+      "category": "🤖 AI / ML"
     },
     {
-      "title": "Redis confirms GitHub breach: Hijacked accounts hit signing key",
-      "url": "https://knoxcall.com/blog/article/redis-github-breach-package-signing-key",
-      "hn_url": "https://news.ycombinator.com/item?id=50957204",
-      "points": 292,
-      "comments": 115,
+      "title": "1Password to stop using Linux devices after fake job interview led to breach",
+      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
+      "hn_url": "https://news.ycombinator.com/item?id=50965782",
+      "points": 388,
+      "comments": 357,
       "category": "🛡️ Güvenlik"
     },
     {
-      "title": "Three bugs in Anthropic's verified Rattle parser",
-      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
-      "hn_url": "https://news.ycombinator.com/item?id=50958822",
-      "points": 487,
-      "comments": 123,
+      "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
+      "url": "https://compute.cheap/models/deepseek-v4-1-flash",
+      "hn_url": "https://news.ycombinator.com/item?id=50972876",
+      "points": 455,
+      "comments": 210,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "GPT‑Live‑1.2 with full-duplex video",
-      "url": "https://openai.com/index/introducing-gpt-live-1-2/",
-      "hn_url": "https://news.ycombinator.com/item?id=50953208",
-      "points": 445,
-      "comments": 201,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Show HN: 107.9 tok/s on one RTX 3090 with Mistral 5 Nano (95B)",
-      "url": "https://github.com/V3sr/chonk.cpp",
-      "hn_url": "https://news.ycombinator.com/item?id=50956530",
-      "points": 324,
-      "comments": 100,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "The Future of Libjpeg-Turbo",
-      "url": "https://github.com/libjpeg-turbo/libjpeg-turbo/discussions/959",
-      "hn_url": "https://news.ycombinator.com/item?id=50951802",
-      "points": 304,
-      "comments": 132,
+      "title": "TypeScript's new Content Mapper API is a big deal",
+      "url": "https://colinhacks.com/essays/typescript-content-mappers",
+      "hn_url": "https://news.ycombinator.com/item?id=50974454",
+      "points": 227,
+      "comments": 57,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "Cyberpunk 2077 playable at 70fps on Linux on M5 Max MacBook",
-      "url": "https://weirdware.io/aurora/cyberpunk-performance.html",
-      "hn_url": "https://news.ycombinator.com/item?id=50960211",
-      "points": 284,
-      "comments": 152,
+      "title": "Show HN: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip",
+      "url": "https://github.com/gianklug/esp-dect",
+      "hn_url": "https://news.ycombinator.com/item?id=50972864",
+      "points": 110,
+      "comments": 32,
+      "category": "⚙️ Sistem & Altyapı"
+    },
+    {
+      "title": "FLAME: Modified LAME MP3 encoder",
+      "url": "https://github.com/marcoarment/flame",
+      "hn_url": "https://news.ycombinator.com/item?id=50945868",
+      "points": 200,
+      "comments": 89,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Brilliant computer chip Diné weaving",
+      "url": "http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50967977",
+      "points": 173,
+      "comments": 19,
       "category": "⚙️ Sistem & Altyapı"
     }
   ],
@@ -121,82 +113,82 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 32281,
-      "forks": 5559
-    },
-    {
-      "name": "tiann/iDroid",
-      "url": "https://github.com/tiann/iDroid",
-      "description": "Open an app. You're in iOS.",
-      "language": "C++",
-      "stars": 16695,
-      "forks": 1900
+      "stars": 35073,
+      "forks": 5971
     },
     {
       "name": "anthropics/rattle",
       "url": "https://github.com/anthropics/rattle",
       "description": "Açıklama bulunamadı.",
       "language": "Rust",
-      "stars": 15753,
-      "forks": 958
+      "stars": 23391,
+      "forks": 1712
     },
     {
-      "name": "skuza-oss/vodka",
-      "url": "https://github.com/skuza-oss/vodka",
-      "description": "VODKA — high-performance Windows D3D12 Xbox Series compatibility layer and desktop launcher by skuza. Community: https://fluxer.gg/KWtkSeP9",
-      "language": "HLSL",
-      "stars": 14447,
-      "forks": 1715
+      "name": "tiann/iDroid",
+      "url": "https://github.com/tiann/iDroid",
+      "description": "Open an app. You're in iOS.",
+      "language": "C++",
+      "stars": 17413,
+      "forks": 1978
     },
     {
-      "name": "HKUDS/Game-Anything",
-      "url": "https://github.com/HKUDS/Game-Anything",
-      "description": "Game-Anything: Play Games. Learn Anything",
-      "language": "JavaScript",
-      "stars": 8470,
-      "forks": 814
+      "name": "51bodila/all-uncensored-ai",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "language": "Python",
+      "stars": 8212,
+      "forks": 889
+    },
+    {
+      "name": "the-shop/mitnc",
+      "url": "https://github.com/the-shop/mitnc",
+      "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "language": "General",
+      "stars": 7299,
+      "forks": 188
     }
   ],
   "huggingface": [
     {
-      "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
-      "url": "https://huggingface.co/papers/2612.23279",
-      "authors": "Kirill Borodin, Maxim Maslov vb.",
-      "upvotes": 346,
-      "num_comments": 4,
-      "summary": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages."
-    },
-    {
       "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
       "url": "https://huggingface.co/papers/2612.28817",
       "authors": "Haoyuan Chen, Shuo Liang vb.",
-      "upvotes": 77,
-      "num_comments": 2,
+      "upvotes": 84,
+      "num_comments": 3,
       "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control."
+    },
+    {
+      "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
+      "url": "https://huggingface.co/papers/2612.23279",
+      "authors": "Kirill Borodin, Maxim Maslov vb.",
+      "upvotes": 82,
+      "num_comments": 4,
+      "summary": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages."
     },
     {
       "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
       "url": "https://huggingface.co/papers/2612.29160",
       "authors": "Zhixuan Liu, Ziyue Xu vb.",
-      "upvotes": 63,
-      "num_comments": 2,
+      "upvotes": 67,
+      "num_comments": 3,
       "summary": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging."
     },
     {
       "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
       "url": "https://huggingface.co/papers/2612.29238",
       "authors": "Juanxi Tian, Jiadong Hou vb.",
-      "upvotes": 57,
-      "num_comments": 2,
+      "upvotes": 58,
+      "num_comments": 3,
       "summary": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control."
     },
     {
-      "title": "Recurva: Explicit Recursive Self-Improvement via Nested Loops",
-      "url": "https://huggingface.co/papers/2612.29132",
-      "authors": "Yilong Xu, Zilin Wang vb.",
-      "upvotes": 48,
-      "num_comments": 1,
-      "summary": "Recursive self-improvement (RSI) promises AI systems that strengthen not only their task performance, but also the mechanism that produces subsequent improvements."
+      "title": "FEAL: The First Exam for Agentic Laboratories",
+      "url": "https://huggingface.co/papers/2612.25628",
+      "authors": "Renxiong Wang, Jingxuan Fan vb.",
+      "upvotes": 52,
+      "num_comments": 2,
+      "summary": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed."
     }
   ],
   "arxiv": [

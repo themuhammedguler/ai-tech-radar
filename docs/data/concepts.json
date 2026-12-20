@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19",
-  "total_concepts": 14,
+  "updated_at": "2026-12-20",
+  "total_concepts": 15,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "post-hoc-dimensionality-reduction",
+      "title": "Post-Hoc Dimensionality Reduction",
+      "short_name": "PHDR",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-20",
+      "source_type": "trend",
+      "one_liner": "Eğitilmiş bir metin gömme (text embedding) modelinin çıktı vektörlerini, modeli yeniden eğitmeden veya fine-tune etmeden düşük boyutlu uzaylara sıkıştıran sonradan işleme mimarisidir.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Matryoshka Representation Learning",
+        "Product Quantization",
+        "Vector Database Indexing",
+        "Contrastive Learning"
+      ],
+      "aliases": [
+        "PHDR",
+        "Post-Hoc Embedding Compression",
+        "Post-Training Dimensionality Reduction",
+        "Post-Hoc Dimensionality Reduction"
+      ],
+      "quiz": [
+        {
+          "question": "1536 boyutlu bir embedding modelini PHDR ile 256 boyuta düşürdükten sonra vektör veritabanında arama kalitesinde (Recall@10) ani bir düşüş gözlemliyorsunuz. En muhtemel mimari kök neden nedir ve nasıl çözersiniz?",
+          "answer": "Kök neden, PHDR matrisini eğitirken kullanılan korpusun üretim trafiğindeki veri dağılımını temsil etmemesi veya whitening (beyazlatma) adımının uygulanmamış olmasıdır. Çözüm olarak, üretim verilerinden oluşan yeni bir sample kümesiyle matris yeniden fit edilmeli ve whitening aktif hale getirilmelidir."
+        },
+        {
+          "question": "Post-Hoc Dimensionality Reduction ile Matryoshka Representation Learning (MRL) arasındaki temel mühendislik farkı nedir?",
+          "answer": "MRL modelin eğitimi sırasında (Training-time) kayıp fonksiyonuna entegre edilerek geliştirilir; modelin farklı kesitleri (örn. 64, 128, 512) baştan tasarlanır. PHDR ise halihazırda eğitilmiş (Pre-trained) ve değiştirilemeyen kapalı/açık kaynaklı modellere sonradan (Post-hoc) dışarıdan bir matris dönüşümü uygulanarak entegre edilir."
+        },
+        {
+          "question": "Yüksek performanslı bir inference servis mimarisinde, PHDR hesaplamasını nerede konumlandırmak en mantıklıdır ve neden?",
+          "answer": "PHDR hesaplaması, modelin ham çıkış verdiği inference worker içerisinde, istemciye yanıt dönülmeden veya vektör veritabanına yazılmadan hemen önce (Inference Interceptor katmanında) konumlandırılmalıdır. Bu sayede ağ üzerinden taşınan payload boyutu ve veritabanı bellek tüketimi minimumda tutulur."
+        },
+        {
+          "question": "PHDR uygularken hedef boyut seçimini (target_dim) yaparken hangi performans metriklerini dikkate almalısınız?",
+          "answer": "Hedef boyut seçilirken bir trade-off yapılır: Bir yandan 'Explained Variance Ratio' (Açıklanan Varyans Oranı) %90-95 üzerinde tutulmalı, diğer yandan vektör veritabanındaki arama gecikmesi (Latency) ve bellek kazancı test edilerek optimal nokta (genellikle orijinal boyutun 1/4'ü ila 1/8'i) belirlenmelidir."
+        }
+      ],
+      "detail_url": "data/concepts/post-hoc-dimensionality-reduction.json"
+    },
     {
       "slug": "joint-embedding-predictive-architectures",
       "title": "Joint-Embedding Predictive Architectures (JEPA)",

@@ -1,6 +1,14 @@
 {
   "terms": [
     {
+      "term": "Content Mapper API",
+      "slug": "content-mapper-api",
+      "category": "Protokoller & Araçlar",
+      "definition": "TypeScript ekosistemine yeni eklenen ve geliştiricilerin derleme zamanında tip güvenliğini koruyarak karmaşık içerik dönüşümleri yapmasını sağlayan gelişmiş bir API'dir. Bu araç, özellikle büyük ölçekli kod tabanlarında dosya ve veri yapısı eşlemelerini optimize etmek için tasarlanmıştır.",
+      "example": "Yeni Content Mapper API kullanılarak, tip tanımları bozulmadan projedeki tüm markdown içerikleri otomatik olarak JSON formatına dönüştürülebilir.",
+      "date_str": "2026-12-20"
+    },
+    {
       "term": "Full-Duplex Video",
       "slug": "full-duplex-video",
       "category": "Inference & Sistem",

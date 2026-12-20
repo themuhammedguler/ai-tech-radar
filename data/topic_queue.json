@@ -371,6 +371,30 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:joint-embedding-predictive-architectures"
+    },
+    {
+      "topic": "Matryoshka Representation Learning",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:post-hoc-dimensionality-reduction"
+    },
+    {
+      "topic": "Product Quantization",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:post-hoc-dimensionality-reduction"
+    },
+    {
+      "topic": "Vector Database Indexing",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:post-hoc-dimensionality-reduction"
+    },
+    {
+      "topic": "Contrastive Learning",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:post-hoc-dimensionality-reduction"
     }
   ]
 }
