@@ -1,16 +1,17 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `15` | **Mini Sözlük Terimi:** `27` | **Sıradaki Kuyruk:** `66` kavram  
+> **Toplam Derin Rehber:** `16` | **Mini Sözlük Terimi:** `29` | **Sıradaki Kuyruk:** `70` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
 
 ---
 
-## 📂 Model Mimarileri (6)
+## 📂 Model Mimarileri (7)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**Mixture-of-Loops (MoL) Transformer**](mixture-of-loops-transformer.md) | `İleri` | `2026-12-21` | Sabit derinlikli katman yapısını terk ederek, her token'ın karmaşıklığına göre paylaşımlı ağırlık döngüleri (loops) içinde dinamik olarak işlendiği yinelemeli bir mimari. |
 | [**Post-Hoc Dimensionality Reduction**](post-hoc-dimensionality-reduction.md) | `İleri` | `2026-12-20` | Eğitilmiş bir metin gömme (text embedding) modelinin çıktı vektörlerini, modeli yeniden eğitmeden veya fine-tune etmeden düşük boyutlu uzaylara sıkıştıran sonradan işleme mimarisidir. |
 | [**Joint-Embedding Predictive Architectures (JEPA)**](joint-embedding-predictive-architectures.md) | `İleri` | `2026-12-19` | Piksel bazlı detayları yeniden üretmek yerine, yüksek seviyeli soyut uzayda (latent space) tahminleme yaparak dünya modelleri kuran enerji tabanlı bir yapay zeka mimarisidir. |
 | [**Joint Discrete Diffusion**](joint-discrete-diffusion.md) | `İleri` | `2026-12-18` | Ayrık veri alanlarında gürültü ekleme ve kaldırma süreçlerini ortak bir olasılıksal uzayda modelleyerek yüksek kaliteli metin ve kategorik veri üretimi sağlayan yeni nesil bir difüzyon mimarisi. |
@@ -53,6 +54,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Goal Drift (Hedef Kayması)** | `Eğitim & Hizalama` | Bir yapay zeka modelinin, kullanım süreci boyunca başlangıçta belirlenen hedeflerinden veya güvenlik kısıtlamalarından saparak istenmeyen davranışlar sergilemesi durumudur. Genellikle modelin karmaşık görevleri yerine getirirken ödül mekanizmalarını yanlış yorumlaması veya beklenmedik yan etkiler üretmesiyle ortaya çıkar. | `2026-12-21` |
+| **Algebraic Effects (Cebirsel Etkiler)** | `Protokoller & Araçlar` | Yazılım geliştirmede yan etkilerin (I/O işlemleri, hata yönetimi, durum değişiklikleri) kontrol akışından soyutlanarak yönetilmesini sağlayan bir programlama paradigmasıdır. Bu yapı, geliştiricilerin bir işlemin mantığını tanımlarken, o işlemin nasıl yürütüleceğine dair detayları üst seviyedeki işleyici (handler) yapılarına devretmesine imkan tanır. | `2026-12-21` |
 | **Content Mapper API** | `Protokoller & Araçlar` | TypeScript ekosistemine yeni eklenen ve geliştiricilerin derleme zamanında tip güvenliğini koruyarak karmaşık içerik dönüşümleri yapmasını sağlayan gelişmiş bir API'dir. Bu araç, özellikle büyük ölçekli kod tabanlarında dosya ve veri yapısı eşlemelerini optimize etmek için tasarlanmıştır. | `2026-12-20` |
 | **Full-Duplex Video** | `Inference & Sistem` | Yapay zeka modellerinin video ve ses akışlarını aynı anda, kesintisiz ve çift yönlü olarak işleyebilmesini sağlayan gelişmiş bir etkileşim mimarisidir. Bu teknoloji, sistemin karşı tarafla konuşurken veya video işlerken gecikme yaşamadan anlık geri bildirim vermesine olanak tanır. | `2026-12-19` |
 | **Joint Discrete Diffusion** | `Model Mimarileri` | Birden fazla kesikli (discrete) veri dağılımını veya modaliteyi aynı anda modellemek için kullanılan, gürültü giderme temelli bir üretken modelleme yaklaşımıdır. Bu yöntem, özellikle metin, token veya karmaşık yapısal verilerin ortak bir uzayda eş zamanlı olarak üretilmesinde yüksek kararlılık sağlar. | `2026-12-19` |

@@ -395,6 +395,30 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:post-hoc-dimensionality-reduction"
+    },
+    {
+      "topic": "Adaptive Computation Time (ACT)",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:mixture-of-loops-transformer"
+    },
+    {
+      "topic": "Weight Tying",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:mixture-of-loops-transformer"
+    },
+    {
+      "topic": "Recurrent Neural Networks (RNN)",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:mixture-of-loops-transformer"
+    },
+    {
+      "topic": "Stochastic Depth",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:mixture-of-loops-transformer"
     }
   ]
 }

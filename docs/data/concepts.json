@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-20",
-  "total_concepts": 15,
+  "updated_at": "2026-12-21",
+  "total_concepts": 16,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "mixture-of-loops-transformer",
+      "title": "Mixture-of-Loops (MoL) Transformer",
+      "short_name": "MoL",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-21",
+      "source_type": "trend",
+      "one_liner": "Sabit derinlikli katman yapısını terk ederek, her token'ın karmaşıklığına göre paylaşımlı ağırlık döngüleri (loops) içinde dinamik olarak işlendiği yinelemeli bir mimari.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Adaptive Computation Time (ACT)",
+        "Weight Tying",
+        "Recurrent Neural Networks (RNN)",
+        "Stochastic Depth"
+      ],
+      "aliases": [
+        "Iterative Transformer",
+        "Recurrent Transformer",
+        "Dynamic Depth Transformer",
+        "Mixture-of-Loops Transformer"
+      ],
+      "quiz": [
+        {
+          "question": "MoL mimarisinde bir token'ın 5 döngü yapması ile 10 döngü yapması arasındaki VRAM farkı nedir?",
+          "answer": "VRAM farkı yoktur çünkü ağırlıklar (weights) paylaşımlıdır. Sadece işlem süresi (compute/time) artar."
+        },
+        {
+          "question": "Router mekanizması neden her adımda tekrar çalıştırılır?",
+          "answer": "Çünkü token'ın hidden state'i her döngüde değişir. Bir önceki adımda 'A' bloğuna giden token, rafine edildikten sonra bir sonraki adımda 'B' bloğuna gitmeye daha uygun hale gelebilir."
+        },
+        {
+          "question": "Batch içindeki bir token 2. adımda dururken diğeri 10. adımda durursa GPU verimliliği nasıl etkilenir?",
+          "answer": "Bu durum 'SIMD Divergence' benzeri bir verimsizlik yaratır. GPU, batch'teki en uzun döngü bitene kadar çalışmaya devam eder. Bunu çözmek için 'Continuous Batching' benzeri tekniklerle biten token'ların yerine yenileri alınmalıdır."
+        },
+        {
+          "question": "MoL modelini eğitirken 'Halting' olasılıklarının toplamını neden 1'e zorlamayız?",
+          "answer": "Çünkü halting bir olasılık dağılımı değil, bir 'durma sinyali'dir. Her adımda bağımsız olarak 'yeterli mi?' sorusuna cevap aranır. Eğer toplamı 1'e zorlanırsa, model çok erken durmaya meyilli olur."
+        }
+      ],
+      "detail_url": "data/concepts/mixture-of-loops-transformer.json"
+    },
     {
       "slug": "post-hoc-dimensionality-reduction",
       "title": "Post-Hoc Dimensionality Reduction",

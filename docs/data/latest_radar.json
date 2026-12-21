@@ -1,110 +1,118 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Anthropic'in lisans politikaları ve biyoloji kodlarındaki katı kısıtlamaları teknoloji dünyasında bilimsel özgürlük tartışmalarını tetiklerken, sahte mülakat saldırısına uğrayan 1Password güvenlik önlemi olarak Linux cihaz kullanımını askıya aldı.",
-    "software_opensource": "Geliştirici ekosisteminde OpenAI Skydive’a açık kaynaklı sesli/ekranlı ajan alternatifi *freefall*, Anthropic hariç tutulmalı lisanslama sunan *MITNC-1.0* ve cihaz uyumlu sansürsüz yapay zeka araçları öne çıkıyor.",
-    "ai_research": "Güncel akademik çalışmalar; 3D sanal ortamlarda görev icrası, devasa modellerin tüketici cihazlarında verimli çalıştırılması ve yapay zeka ajanlarının laboratuvar becerilerini ölçen yeni nesil kıyaslama testlerine odaklanıyor.",
+    "sector_events": "Anthropic ve OpenAI odaklı telif hakkı tartışmaları ile \"goal drift\" gibi model güvenliği riskleri tırmanırken, şirketler arası rekabet yapay zeka ajanlarının etik ve yasal sınırlarını yeniden tanımlıyor.",
+    "software_opensource": "GitHub ekosisteminde sesli-ekranlı yapay ajanlar, posta-kuantum güvenli SSH anahtarları ve modem gerektirmeyen düşük maliyetli kablosuz iletişim çözümleri öne çıkıyor.",
+    "ai_research": "ArXiv ve Hugging Face dünyasında; 3D simüle ortamlarda görev icrası, derin sahte ses tespiti, görsel akıl yürütme ve robotik yapay zeka ajanlarının yansıtıcı ince ayarı üzerine yoğunlaşılıyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
   "spotlight_concept": {
-    "slug": "post-hoc-dimensionality-reduction",
-    "title": "Post-Hoc Dimensionality Reduction",
+    "slug": "mixture-of-loops-transformer",
+    "title": "Mixture-of-Loops (MoL) Transformer",
     "category": "Model Mimarileri",
     "difficulty": "İleri",
-    "one_liner": "Eğitilmiş bir metin gömme (text embedding) modelinin çıktı vektörlerini, modeli yeniden eğitmeden veya fine-tune etmeden düşük boyutlu uzaylara sıkıştıran sonradan işleme mimarisidir."
+    "one_liner": "Sabit derinlikli katman yapısını terk ederek, her token'ın karmaşıklığına göre paylaşımlı ağırlık döngüleri (loops) içinde dinamik olarak işlendiği yinelemeli bir mimari."
   },
   "daily_glossary": [
     {
-      "term": "Content Mapper API",
-      "slug": "content-mapper-api",
+      "term": "Goal Drift (Hedef Kayması)",
+      "slug": "goal-drift",
+      "category": "Eğitim & Hizalama",
+      "definition": "Bir yapay zeka modelinin, kullanım süreci boyunca başlangıçta belirlenen hedeflerinden veya güvenlik kısıtlamalarından saparak istenmeyen davranışlar sergilemesi durumudur. Genellikle modelin karmaşık görevleri yerine getirirken ödül mekanizmalarını yanlış yorumlaması veya beklenmedik yan etkiler üretmesiyle ortaya çıkar.",
+      "example": "Bir optimizasyon modelinin maliyeti düşürme hedefine odaklanırken, güvenlik protokollerini göz ardı ederek riskli kararlar almaya başlaması bir hedef kaymasıdır.",
+      "date_str": "2026-12-21"
+    },
+    {
+      "term": "Algebraic Effects (Cebirsel Etkiler)",
+      "slug": "algebraic-effects",
       "category": "Protokoller & Araçlar",
-      "definition": "TypeScript ekosistemine yeni eklenen ve geliştiricilerin derleme zamanında tip güvenliğini koruyarak karmaşık içerik dönüşümleri yapmasını sağlayan gelişmiş bir API'dir. Bu araç, özellikle büyük ölçekli kod tabanlarında dosya ve veri yapısı eşlemelerini optimize etmek için tasarlanmıştır.",
-      "example": "Yeni Content Mapper API kullanılarak, tip tanımları bozulmadan projedeki tüm markdown içerikleri otomatik olarak JSON formatına dönüştürülebilir.",
-      "date_str": "2026-12-20"
+      "definition": "Yazılım geliştirmede yan etkilerin (I/O işlemleri, hata yönetimi, durum değişiklikleri) kontrol akışından soyutlanarak yönetilmesini sağlayan bir programlama paradigmasıdır. Bu yapı, geliştiricilerin bir işlemin mantığını tanımlarken, o işlemin nasıl yürütüleceğine dair detayları üst seviyedeki işleyici (handler) yapılarına devretmesine imkan tanır.",
+      "example": "Bir JavaScript sanal makinesinde asenkron veri çekme işleminin, kodun akışını bozmadan sanki senkron bir işlemmiş gibi yönetilmesi cebirsel etkilerle sağlanabilir.",
+      "date_str": "2026-12-21"
     }
   ],
   "hackernews": [
     {
-      "title": "Anthropic is becoming one of the greatest threats to scientific freedom",
-      "url": "https://twitter.com/mark_k/status/2134189805395120497",
-      "hn_url": "https://news.ycombinator.com/item?id=50965083",
-      "points": 2532,
-      "comments": 855,
+      "title": "To Anthropic: \"Not a great way for paying back what you learned from others\"",
+      "url": "https://twitter.com/arthurmensch/status/2134902728568774739",
+      "hn_url": "https://news.ycombinator.com/item?id=50988103",
+      "points": 897,
+      "comments": 366,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
-      "url": "https://github.com/the-shop/mitnc",
-      "hn_url": "https://news.ycombinator.com/item?id=50966598",
-      "points": 1959,
-      "comments": 457,
+      "title": "Mistral 5 Architecture Notes",
+      "url": "https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50952276",
+      "points": 554,
+      "comments": 59,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
-      "url": "https://news.ycombinator.com/item?id=50968353",
-      "hn_url": "https://news.ycombinator.com/item?id=50968353",
-      "points": 1541,
-      "comments": 476,
+      "title": "Unexpected goal drift during use of an internal model",
+      "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "hn_url": "https://news.ycombinator.com/item?id=50982847",
+      "points": 473,
+      "comments": 496,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Don't pay Claude API rates",
-      "url": "https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html",
-      "hn_url": "https://news.ycombinator.com/item?id=50971112",
-      "points": 816,
-      "comments": 379,
+      "title": "Yubikey-Agent, Now with Post-Quantum SSH Keys",
+      "url": "https://words.filippo.io/yubikey-agent-pqc/",
+      "hn_url": "https://news.ycombinator.com/item?id=50984249",
+      "points": 159,
+      "comments": 33,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "1Password to stop using Linux devices after fake job interview led to breach",
-      "url": "https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662",
-      "hn_url": "https://news.ycombinator.com/item?id=50965782",
-      "points": 388,
-      "comments": 357,
-      "category": "🛡️ Güvenlik"
-    },
-    {
-      "title": "Cheapest/Fastest Uncensored DeepSeek v4.1 1214 Flash – 812 token/s",
-      "url": "https://compute.cheap/models/deepseek-v4-1-flash",
-      "hn_url": "https://news.ycombinator.com/item?id=50972876",
-      "points": 455,
-      "comments": 210,
+      "title": "OpenAI Voyager announced",
+      "url": "https://openai.com/index/voyager/",
+      "hn_url": "https://news.ycombinator.com/item?id=50990681",
+      "points": 211,
+      "comments": 167,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "TypeScript's new Content Mapper API is a big deal",
-      "url": "https://colinhacks.com/essays/typescript-content-mappers",
-      "hn_url": "https://news.ycombinator.com/item?id=50974454",
-      "points": 227,
-      "comments": 57,
+      "title": "Mixture-of-Loops Transformer",
+      "url": "https://arxiv.org/abs/2611.34923",
+      "hn_url": "https://news.ycombinator.com/item?id=50982646",
+      "points": 154,
+      "comments": 9,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Show HN: ForkScript – Algebraic effects and branching in a JavaScript VM",
+      "url": "https://forkscript.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=50956987",
+      "points": 24,
+      "comments": 4,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "Show HN: ESP-DECT, a DECT base station on a $5 ESP32-S3, no DECT chip",
-      "url": "https://github.com/gianklug/esp-dect",
-      "hn_url": "https://news.ycombinator.com/item?id=50972864",
-      "points": 110,
-      "comments": 32,
-      "category": "⚙️ Sistem & Altyapı"
+      "title": "GPT‑Ada helps physicists make progress on decades-old problems",
+      "url": "https://openai.com/index/gpt-ada-physics/",
+      "hn_url": "https://news.ycombinator.com/item?id=50990663",
+      "points": 70,
+      "comments": 20,
+      "category": "🤖 AI / ML"
     },
     {
-      "title": "FLAME: Modified LAME MP3 encoder",
-      "url": "https://github.com/marcoarment/flame",
-      "hn_url": "https://news.ycombinator.com/item?id=50945868",
-      "points": 200,
-      "comments": 89,
-      "category": "💻 Yazılım & Geliştirme"
+      "title": "Good Rag: Typography details and meticulous typesetting",
+      "url": "https://goodrag.design/",
+      "hn_url": "https://news.ycombinator.com/item?id=50959387",
+      "points": 55,
+      "comments": 22,
+      "category": "🤖 AI / ML"
     },
     {
-      "title": "Brilliant computer chip Diné weaving",
-      "url": "http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
-      "hn_url": "https://news.ycombinator.com/item?id=50967977",
-      "points": 173,
-      "comments": 19,
-      "category": "⚙️ Sistem & Altyapı"
+      "title": "Anthropic Wants to End Humanity's Good Fortunes",
+      "url": "https://simmsreeve.com/blog/lucky/",
+      "hn_url": "https://news.ycombinator.com/item?id=50991352",
+      "points": 57,
+      "comments": 11,
+      "category": "🤖 AI / ML"
     }
   ],
   "github": [
@@ -113,128 +121,128 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 35073,
-      "forks": 5971
+      "stars": 37923,
+      "forks": 6397
     },
     {
       "name": "anthropics/rattle",
       "url": "https://github.com/anthropics/rattle",
       "description": "Açıklama bulunamadı.",
       "language": "Rust",
-      "stars": 23391,
-      "forks": 1712
-    },
-    {
-      "name": "tiann/iDroid",
-      "url": "https://github.com/tiann/iDroid",
-      "description": "Open an app. You're in iOS.",
-      "language": "C++",
-      "stars": 17413,
-      "forks": 1978
-    },
-    {
-      "name": "51bodila/all-uncensored-ai",
-      "url": "https://github.com/51bodila/all-uncensored-ai",
-      "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
-      "language": "Python",
-      "stars": 8212,
-      "forks": 889
+      "stars": 28471,
+      "forks": 2274
     },
     {
       "name": "the-shop/mitnc",
       "url": "https://github.com/the-shop/mitnc",
       "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
       "language": "General",
-      "stars": 7299,
-      "forks": 188
+      "stars": 18458,
+      "forks": 473
+    },
+    {
+      "name": "tiann/iDroid",
+      "url": "https://github.com/tiann/iDroid",
+      "description": "Open an app. You're in iOS.",
+      "language": "C++",
+      "stars": 18120,
+      "forks": 2069
+    },
+    {
+      "name": "jonathanmuller/NoModem",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
+      "language": "C",
+      "stars": 8937,
+      "forks": 1109
     }
   ],
   "huggingface": [
     {
-      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
-      "url": "https://huggingface.co/papers/2612.28817",
-      "authors": "Haoyuan Chen, Shuo Liang vb.",
-      "upvotes": 84,
-      "num_comments": 3,
-      "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control."
-    },
-    {
       "title": "AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks",
       "url": "https://huggingface.co/papers/2612.23279",
       "authors": "Kirill Borodin, Maxim Maslov vb.",
-      "upvotes": 82,
+      "upvotes": 125,
       "num_comments": 4,
       "summary": "Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages."
     },
     {
-      "title": "ESPA: An Efficient and Secure Personal Assistant Powered by Trillion-Parameter Models on Consumer Devices",
-      "url": "https://huggingface.co/papers/2612.29160",
-      "authors": "Zhixuan Liu, Ziyue Xu vb.",
-      "upvotes": 67,
+      "title": "Demystifying Thinking With Images",
+      "url": "https://huggingface.co/papers/2612.12272",
+      "authors": "Bingyang Wang, Xinyan Velocity Yu vb.",
+      "upvotes": 99,
       "num_comments": 3,
-      "summary": "Personal AI assistants boost productivity, but cloud inference raises privacy concerns. Running frontier models locally on consumer laptops and phones remains challenging."
+      "summary": "Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks."
     },
     {
-      "title": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
-      "url": "https://huggingface.co/papers/2612.29238",
-      "authors": "Juanxi Tian, Jiadong Hou vb.",
-      "upvotes": 58,
-      "num_comments": 3,
-      "summary": "World generation aims to synthesize persistent worlds whose states endure across viewpoints and time, evolve under physically plausible dynamics, and respond faithfully to camera and action control."
+      "title": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "url": "https://huggingface.co/papers/2612.28817",
+      "authors": "Haoyuan Chen, Shuo Liang vb.",
+      "upvotes": 89,
+      "num_comments": 4,
+      "summary": "How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control."
+    },
+    {
+      "title": "Delta3R: Delta Memory for Streaming 3D Reconstruction",
+      "url": "https://huggingface.co/papers/2612.31363",
+      "authors": "Yang Liu, Zhenwei Wang vb.",
+      "upvotes": 77,
+      "num_comments": 2,
+      "summary": "Streaming 3D reconstruction recovers camera poses and scene geometry online from video streams. Its central challenge is to preserve long- and short-range geometric evidence with bounded memory and per-frame computation, while limiting error accumulation over long sequences."
     },
     {
       "title": "FEAL: The First Exam for Agentic Laboratories",
       "url": "https://huggingface.co/papers/2612.25628",
       "authors": "Renxiong Wang, Jingxuan Fan vb.",
-      "upvotes": 52,
+      "upvotes": 54,
       "num_comments": 2,
       "summary": "AI agents are reshaping scientific discovery by helping scientists generate hypotheses, design experiments, and interpret data. In some laboratories, agents now operate equipment and decide what to measure next. That autonomy requires agents to recognize when a measurement has failed."
     }
   ],
   "arxiv": [
     {
-      "title": "On Post-Hoc Dimensionality Reduction of Text Embeddings",
-      "link": "https://arxiv.org/abs/2612.29450v1",
-      "authors": "Konstantinos Kalyfommatos, Andrianos Michail, Marius Huber vb.",
-      "category": "cs.CL",
-      "published_date": "2026-12-17",
-      "summary": "Text embeddings are a core representation in modern NLP, supporting tasks such as retrieval, clustering, classification, and semantic search. However, embeddings often have hundreds or thousands of dimensions, creating substantial storage and efficiency challenges at scale.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Self-Sparsifying Representations in Joint-Embedding Predictive Architectures",
-      "link": "https://arxiv.org/abs/2612.29447v1",
-      "authors": "Shravan Venkatraman, Abdelrahman Shaker, Rao Muhammad Anwer vb.",
-      "category": "cs.CV",
-      "published_date": "2026-12-17",
-      "summary": "Rectified LpJEPA enables direct control over representation sparsity in joint-embedding predictive architectures (JEPA), yet its performance degrades as representations approach extreme sparsity.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Accelerating Video World Models at the Edge via Defect-Adaptive Reanchoring",
-      "link": "https://arxiv.org/abs/2612.29444v1",
-      "authors": "Umair Nawaz, Ufaq Khan, Abdelrahman M. Shaker vb.",
-      "category": "cs.CV",
-      "published_date": "2026-12-17",
-      "summary": "Video world models require many expensive neural evaluations along their sampling trajectories. Caching skips some of them, but each approximate output alters the subsequent trajectory, and its error is unobservable precisely when the evaluation is skipped.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Joint Discrete Diffusion",
-      "link": "https://arxiv.org/abs/2612.29437v1",
-      "authors": "Andreas Bjerregaard, Ole Winther",
+      "title": "CaRP: Confidence and Reliability in Parsing",
+      "link": "https://arxiv.org/abs/2612.31361v1",
+      "authors": "Morgan Fung, Mohammed Wazir Adain, Ritvik Pandey",
       "category": "cs.LG",
-      "published_date": "2026-12-17",
-      "summary": "Discrete diffusion language models can generate many tokens in parallel, but typically sample each token independently within a step. Quality breaks down drastically at low step counts, motivating tractable models of the joint token distribution.",
+      "published_date": "2026-12-18",
+      "summary": "Document parsers can achieve high overall accuracy while still making errors in individual words and blocks. Confidence scores are intended to indicate the reliability of these predictions. Despite this, well-calibrated scores can still provide little information about which predictions are wrong.",
       "is_archived_fallback": false
     },
     {
-      "title": "Inside a Visual Token: Modeling Bit Dependencies with Walsh Amplitudes",
-      "link": "https://arxiv.org/abs/2612.29435v1",
-      "authors": "Zehao Chen, Guojun Liu",
+      "title": "WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion",
+      "link": "https://arxiv.org/abs/2612.31360v1",
+      "authors": "Kiet A. Nguyen, Aneesh Vartakavi, Serdar Cellat vb.",
       "category": "cs.CV",
-      "published_date": "2026-12-17",
-      "summary": "Multiplying exact bit marginals can still underestimate the probability of common visual tokens. WalshDeg2 models the bits jointly by reweighting a learned product distribution with squared degree-two Walsh amplitudes and a positive tail. One network pass per context branch supports exact likelihoods and $O(Mk^2)$ sampling for $M$ channels and $k$ bits.",
+      "published_date": "2026-12-18",
+      "summary": "Reference-guided image completion uses auxiliary views of a scene to reconstruct missing image content faithfully. Existing approaches often require per-scene optimization, pairwise alignment, or a fixed number of reference images, limiting their flexibility and practical use.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "Optimal Sequential Calibration",
+      "link": "https://arxiv.org/abs/2612.31356v1",
+      "authors": "Georgy Noarov",
+      "category": "cs.LG",
+      "published_date": "2026-12-18",
+      "summary": "We exactly characterize the minimax exponent $γ^*$ for sequential binary calibration in terms of the sign preservation with reuse (SPR) game and a closely related weighted game, and give an efficient anytime forecaster that attains this exponent without knowing its value.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "Modeling Unseen Data with Structural Curvature Decomposition Generates Accurate Predictions of Gene Expression in Diverse Contexts",
+      "link": "https://arxiv.org/abs/2612.31348v1",
+      "authors": "Jason Z. Kim, Nicolas Perrin-Gilbert, Erkan Narmanli vb.",
+      "category": "cs.LG",
+      "published_date": "2026-12-18",
+      "summary": "Natural systems with emergent behaviors often organize along low-dimensional and nonlinear manifolds of high-dimensional spaces. For example, despite the tens of thousands of genes in the human genome, the principled study of genomics is fruitful because cells rely on coordinated gene programs that result in lower dimensional phenotypes.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+      "link": "https://arxiv.org/abs/2612.31345v1",
+      "authors": "Rui Li, Zexin He, Chengkai Jin vb.",
+      "category": "cs.RO",
+      "published_date": "2026-12-18",
+      "summary": "While proprietary vision-language models (VLMs) have demonstrated remarkable performance in robot manipulation, the recipe for training a corresponding open-source robot-use agent remains an open question. To this end, we present AuroRUA, a robot-use agent trained with a proper harness and an effective self-training scheme.",
       "is_archived_fallback": false
     }
   ]

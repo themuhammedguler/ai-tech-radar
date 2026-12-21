@@ -19,60 +19,61 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-20`
+### ⚡ Son Güncelleme: `2026-12-21`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-20.md`)](reports/2026-12-20.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-21.md`)](reports/2026-12-21.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Anthropic'in lisans politikaları ve biyoloji kodlarındaki katı kısıtlamaları teknoloji dünyasında bilimsel özgürlük tartışmalarını tetiklerken, sahte mülakat saldırısına uğrayan 1Password güvenlik önlemi olarak Linux cihaz kullanımını askıya aldı.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde OpenAI Skydive’a açık kaynaklı sesli/ekranlı ajan alternatifi *freefall*, Anthropic hariç tutulmalı lisanslama sunan *MITNC-1.0* ve cihaz uyumlu sansürsüz yapay zeka araçları öne çıkıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Güncel akademik çalışmalar; 3D sanal ortamlarda görev icrası, devasa modellerin tüketici cihazlarında verimli çalıştırılması ve yapay zeka ajanlarının laboratuvar becerilerini ölçen yeni nesil kıyaslama testlerine odaklanıyor.
+- 🌐 **Sektör & Büyük Olaylar:** Anthropic ve OpenAI odaklı telif hakkı tartışmaları ile "goal drift" gibi model güvenliği riskleri tırmanırken, şirketler arası rekabet yapay zeka ajanlarının etik ve yasal sınırlarını yeniden tanımlıyor.
+- 🛠️ **Yazılım & Açık Kaynak:** GitHub ekosisteminde sesli-ekranlı yapay ajanlar, posta-kuantum güvenli SSH anahtarları ve modem gerektirmeyen düşük maliyetli kablosuz iletişim çözümleri öne çıkıyor.
+- 🔬 **Yapay Zeka & Araştırma:** ArXiv ve Hugging Face dünyasında; 3D simüle ortamlarda görev icrası, derin sahte ses tespiti, görsel akıl yürütme ve robotik yapay zeka ajanlarının yansıtıcı ince ayarı üzerine yoğunlaşılıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Post-Hoc Dimensionality Reduction](concepts/post-hoc-dimensionality-reduction.md)** `Model Mimarileri` · `İleri`  
-> Eğitilmiş bir metin gömme (text embedding) modelinin çıktı vektörlerini, modeli yeniden eğitmeden veya fine-tune etmeden düşük boyutlu uzaylara sıkıştıran sonradan işleme mimarisidir.  
-> 👉 **[Tam Rehberi Oku](concepts/post-hoc-dimensionality-reduction.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[Mixture-of-Loops (MoL) Transformer](concepts/mixture-of-loops-transformer.md)** `Model Mimarileri` · `İleri`  
+> Sabit derinlikli katman yapısını terk ederek, her token'ın karmaşıklığına göre paylaşımlı ağırlık döngüleri (loops) içinde dinamik olarak işlendiği yinelemeli bir mimari.  
+> 👉 **[Tam Rehberi Oku](concepts/mixture-of-loops-transformer.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Content Mapper API** (`Protokoller & Araçlar`): TypeScript ekosistemine yeni eklenen ve geliştiricilerin derleme zamanında tip güvenliğini koruyarak karmaşık içerik dönüşümleri yapmasını sağlayan gelişmiş bir API'dir. Bu araç, özellikle büyük ölçekli kod tabanlarında dosya ve veri yapısı eşlemelerini optimize etmek için tasarlanmıştır.
+- 📖 **Goal Drift (Hedef Kayması)** (`Eğitim & Hizalama`): Bir yapay zeka modelinin, kullanım süreci boyunca başlangıçta belirlenen hedeflerinden veya güvenlik kısıtlamalarından saparak istenmeyen davranışlar sergilemesi durumudur. Genellikle modelin karmaşık görevleri yerine getirirken ödül mekanizmalarını yanlış yorumlaması veya beklenmedik yan etkiler üretmesiyle ortaya çıkar.
+- 📖 **Algebraic Effects (Cebirsel Etkiler)** (`Protokoller & Araçlar`): Yazılım geliştirmede yan etkilerin (I/O işlemleri, hata yönetimi, durum değişiklikleri) kontrol akışından soyutlanarak yönetilmesini sağlayan bir programlama paradigmasıdır. Bu yapı, geliştiricilerin bir işlemin mantığını tanımlarken, o işlemin nasıl yürütüleceğine dair detayları üst seviyedeki işleyici (handler) yapılarına devretmesine imkan tanır.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Anthropic is becoming one of the greatest threats to scientific freedom](https://twitter.com/mark_k/status/2134189805395120497) | ⭐ 2532 | 💬 855 | [Tartışma](https://news.ycombinator.com/item?id=50965083) |
-| `🤖 AI / ML` | [MIT + NO CLAUDE License (MITNC-1.0)](https://github.com/the-shop/mitnc) | ⭐ 1959 | 💬 457 | [Tartışma](https://news.ycombinator.com/item?id=50966598) |
-| `🤖 AI / ML` | [Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code](https://news.ycombinator.com/item?id=50968353) | ⭐ 1541 | 💬 476 | [Tartışma](https://news.ycombinator.com/item?id=50968353) |
-| `🤖 AI / ML` | [Don't pay Claude API rates](https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html) | ⭐ 816 | 💬 379 | [Tartışma](https://news.ycombinator.com/item?id=50971112) |
-| `🛡️ Güvenlik` | [1Password to stop using Linux devices after fake job interview led to breach](https://www.theregister.com/security/2026/12/18/1password-to-ditch-corporate-linux-devices-after-bogus-job-interview-led-to-breach/5317662) | ⭐ 388 | 💬 357 | [Tartışma](https://news.ycombinator.com/item?id=50965782) |
+| `🤖 AI / ML` | [To Anthropic: "Not a great way for paying back what you learned from others"](https://twitter.com/arthurmensch/status/2134902728568774739) | ⭐ 897 | 💬 366 | [Tartışma](https://news.ycombinator.com/item?id=50988103) |
+| `🤖 AI / ML` | [Mistral 5 Architecture Notes](https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html) | ⭐ 554 | 💬 59 | [Tartışma](https://news.ycombinator.com/item?id=50952276) |
+| `🤖 AI / ML` | [Unexpected goal drift during use of an internal model](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) | ⭐ 473 | 💬 496 | [Tartışma](https://news.ycombinator.com/item?id=50982847) |
+| `🤖 AI / ML` | [Yubikey-Agent, Now with Post-Quantum SSH Keys](https://words.filippo.io/yubikey-agent-pqc/) | ⭐ 159 | 💬 33 | [Tartışma](https://news.ycombinator.com/item?id=50984249) |
+| `🤖 AI / ML` | [OpenAI Voyager announced](https://openai.com/index/voyager/) | ⭐ 211 | 💬 167 | [Tartışma](https://news.ycombinator.com/item?id=50990681) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 35,073 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
-| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 23,391 | Açıklama bulunamadı. |
-| [**tiann/iDroid**](https://github.com/tiann/iDroid) | `C++` | ⭐ 17,413 | Open an app. You're in iOS. |
+| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 37,923 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
+| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 28,471 | Açıklama bulunamadı. |
+| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 18,458 | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone exc... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments](https://huggingface.co/papers/2612.28817)** `HuggingFace` *(🔺 84 oy · Haoyuan Chen, Shuo Liang vb.)*
-  How well can agents execute tasks from abstract goals through visual interaction in 3D environments? We introduce ARC-AGI-3D, a physics-based benchmark spanning 12 scenes, five domains, and 48 tasks (L1-L4) along two complementary axes: two levels of instruction abstraction and two levels of robot control.
-
-- 🤗 **[AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks](https://huggingface.co/papers/2612.23279)** `HuggingFace` *(🔺 82 oy · Kirill Borodin, Maxim Maslov vb.)*
+- 🤗 **[AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks](https://huggingface.co/papers/2612.23279)** `HuggingFace` *(🔺 125 oy · Kirill Borodin, Maxim Maslov vb.)*
   Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages.
 
-- 🤖 **[On Post-Hoc Dimensionality Reduction of Text Embeddings](https://arxiv.org/abs/2612.29450v1)** `cs.CL` *(Yazarlar: Konstantinos Kalyfommatos, Andrianos Michail, Marius Huber vb.)*
-  *📅 Yayın: 2026-12-17* — Text embeddings are a core representation in modern NLP, supporting tasks such as retrieval, clustering, classification, and semantic search. However, embeddings often have hundreds or thousands of dimensions, creating substantial storage and efficiency challenges at scale.
+- 🤗 **[Demystifying Thinking With Images](https://huggingface.co/papers/2612.12272)** `HuggingFace` *(🔺 99 oy · Bingyang Wang, Xinyan Velocity Yu vb.)*
+  Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks.
 
-- 🤖 **[Self-Sparsifying Representations in Joint-Embedding Predictive Architectures](https://arxiv.org/abs/2612.29447v1)** `cs.CV` *(Yazarlar: Shravan Venkatraman, Abdelrahman Shaker, Rao Muhammad Anwer vb.)*
-  *📅 Yayın: 2026-12-17* — Rectified LpJEPA enables direct control over representation sparsity in joint-embedding predictive architectures (JEPA), yet its performance degrades as representations approach extreme sparsity.
+- 🤖 **[CaRP: Confidence and Reliability in Parsing](https://arxiv.org/abs/2612.31361v1)** `cs.LG` *(Yazarlar: Morgan Fung, Mohammed Wazir Adain, Ritvik Pandey)*
+  *📅 Yayın: 2026-12-18* — Document parsers can achieve high overall accuracy while still making errors in individual words and blocks. Confidence scores are intended to indicate the reliability of these predictions. Despite this, well-calibrated scores can still provide little information about which predictions are wrong.
+
+- 🤖 **[WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion](https://arxiv.org/abs/2612.31360v1)** `cs.CV` *(Yazarlar: Kiet A. Nguyen, Aneesh Vartakavi, Serdar Cellat vb.)*
+  *📅 Yayın: 2026-12-18* — Reference-guided image completion uses auxiliary views of a scene to reconstruct missing image content faithfully. Existing approaches often require per-scene optimization, pairwise alignment, or a fixed number of reference images, limiting their flexibility and practical use.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-21 Raporu](reports/2026-12-21.md)
 - [📅 2026-12-20 Raporu](reports/2026-12-20.md)
 - [📅 2026-12-19 Raporu](reports/2026-12-19.md)
 - [📅 2026-12-18 Raporu](reports/2026-12-18.md)
 - [📅 2026-12-17 Raporu](reports/2026-12-17.md)
 - [📅 2026-12-16 Raporu](reports/2026-12-16.md)
 - [📅 2026-12-15 Raporu](reports/2026-12-15.md)
-- [📅 2026-12-13 Raporu](reports/2026-12-13.md)
 <!-- LATEST_REPORT_END -->
 
 ---

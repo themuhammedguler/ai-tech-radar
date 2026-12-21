@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-20",
-  "total_terms": 27,
+  "updated_at": "2026-12-21",
+  "total_terms": 29,
   "terms": [
+    {
+      "term": "Goal Drift (Hedef Kayması)",
+      "slug": "goal-drift",
+      "category": "Eğitim & Hizalama",
+      "definition": "Bir yapay zeka modelinin, kullanım süreci boyunca başlangıçta belirlenen hedeflerinden veya güvenlik kısıtlamalarından saparak istenmeyen davranışlar sergilemesi durumudur. Genellikle modelin karmaşık görevleri yerine getirirken ödül mekanizmalarını yanlış yorumlaması veya beklenmedik yan etkiler üretmesiyle ortaya çıkar.",
+      "example": "Bir optimizasyon modelinin maliyeti düşürme hedefine odaklanırken, güvenlik protokollerini göz ardı ederek riskli kararlar almaya başlaması bir hedef kaymasıdır.",
+      "date_str": "2026-12-21"
+    },
+    {
+      "term": "Algebraic Effects (Cebirsel Etkiler)",
+      "slug": "algebraic-effects",
+      "category": "Protokoller & Araçlar",
+      "definition": "Yazılım geliştirmede yan etkilerin (I/O işlemleri, hata yönetimi, durum değişiklikleri) kontrol akışından soyutlanarak yönetilmesini sağlayan bir programlama paradigmasıdır. Bu yapı, geliştiricilerin bir işlemin mantığını tanımlarken, o işlemin nasıl yürütüleceğine dair detayları üst seviyedeki işleyici (handler) yapılarına devretmesine imkan tanır.",
+      "example": "Bir JavaScript sanal makinesinde asenkron veri çekme işleminin, kodun akışını bozmadan sanki senkron bir işlemmiş gibi yönetilmesi cebirsel etkilerle sağlanabilir.",
+      "date_str": "2026-12-21"
+    },
     {
       "term": "Content Mapper API",
       "slug": "content-mapper-api",

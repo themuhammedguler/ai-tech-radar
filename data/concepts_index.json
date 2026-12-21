@@ -1,6 +1,144 @@
 {
   "concepts": [
     {
+      "slug": "mixture-of-loops-transformer",
+      "title": "Mixture-of-Loops (MoL) Transformer",
+      "short_name": "MoL",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-21",
+      "source_type": "trend",
+      "source_context": "Bugün Hacker News gündeminde yer alan Mixture-of-Loops Transformer mimarisi ile ilişkilidir.",
+      "one_liner": "Sabit derinlikli katman yapısını terk ederek, her token'ın karmaşıklığına göre paylaşımlı ağırlık döngüleri (loops) içinde dinamik olarak işlendiği yinelemeli bir mimari.",
+      "analogy": "Standart bir Transformer, her ürünün (token) 24 farklı istasyondan sırayla geçtiği bir montaj hattına benzer; ürün basit bir vida da olsa karmaşık bir motor da olsa 24 istasyona uğrar. Mixture-of-Loops ise merkezi bir 'Uzman Atölyesi' gibidir. Basit bir vida atölyeye girer, tek bir turda işlenir ve çıkar. Karmaşık bir motor ise aynı uzmanların elinden defalarca geçer, her döngüde (loop) biraz daha rafine edilir. Eğer motor hala hazır değilse, 'Kalite Kontrol' (Router) onu bir tur daha dönmesi için içeri geri gönderir. Bu, işlem gücünü (compute) sadece ihtiyaç duyulan yere harcamamızı sağlar.",
+      "technical_explanation": "Mixture-of-Loops (MoL), geleneksel 'stack of layers' (katman yığını) yaklaşımını, ağırlıkların paylaşıldığı ve token bazlı iterasyonun yapıldığı bir yapıya dönüştürür. Standart Transformer modellerinde derinlik sabittir (L katman). MoL'de ise bir veya birden fazla 'Loop Block' bulunur. Her bir blok, kendi içinde Attention ve MLP katmanlarını barındırır ancak bu bloklar her adımda yeni bir katman gibi değil, aynı parametrelerin (weight sharing) tekrar uygulanmasıyla çalışır. Bu durum, modelin parametre sayısını artırmadan 'efektif derinliğini' (effective depth) artırmasına olanak tanır.\n\nMimarinin 'Mixture' kısmı, birden fazla döngü bloğunun (experts) bulunabilmesinden gelir. Bir Router mekanizması, her adımda hangi token'ın hangi döngü bloğuna gireceğine veya işlemin sonlandırılıp sonlandırılmayacağına (Early Exit) karar verir. Bu, Mixture-of-Experts (MoE) mantığının genişlikten ziyade derinlik eksenine uygulanmış halidir. Eğitim sırasında, gradyanların çok uzun döngülerde kaybolmaması için 'Stochastic Depth' veya 'Fixed-Iteration' teknikleri kullanılırken, çıkarım (inference) sırasında 'Adaptive Computation Time' (ACT) prensipleriyle dinamik durdurma uygulanır.\n\nBellek ve gecikme (latency) açısından MoL, parametre verimliliği sağlar. 7B parametrelik bir modelin ağırlıklarını kullanarak, token'ları 32 kez döngüye sokarak 100B+ parametrelik bir modelin 'akıl yürütme' kapasitesine yaklaşmak mümkündür. Ancak, her döngü ardışıl (sequential) olduğu için, standart modellerdeki katman paralelliği avantajı burada bir darboğaza dönüşebilir. Bu durum, KV-Cache yönetimini daha karmaşık hale getirir çünkü aynı token için her döngüde güncellenen bir state yönetilmelidir.\n\nÇalışma zamanında (runtime), MoL modelleri 'compute-bound' olmaktan ziyade 'logic-bound' hale gelir. Model, her token için ne kadar 'düşüneceğine' kendisi karar verir. Örneğin, bir 'evet/hayır' cevabı için 2 döngü yeterliyken, karmaşık bir matematik problemi için 20 döngü dönebilir. Bu, Throughput (iş çıkarma kapasitesi) ve Latency (gecikme) dengesini dinamik olarak yönetmeyi gerektiren yeni bir optimizasyon katmanı ekler.",
+      "why_it_matters": "MoL, LLM'lerin en büyük sorunu olan 'sabit işlem maliyeti' problemini çözer. Mevcut modellerde 'The' kelimesi ile 'Quantum Physics' kavramı aynı miktarda compute harcar. MoL, compute bütçesini token'ın zorluğuna göre dağıtarak, kısıtlı donanım kaynaklarıyla çok daha derin mantıksal çıkarımlar yapabilen modellerin önünü açar.",
+      "core_components": [
+        {
+          "name": "Recurrent Loop Block",
+          "role": "Parametrelerin paylaşıldığı ana işlem birimi.",
+          "detail": "İçinde Attention ve Feed-Forward ağlarını barındıran, her iterasyonda aynı ağırlıkları kullanarak hidden state'i güncelleyen modül."
+        },
+        {
+          "name": "Router / Gating Network",
+          "role": "Token akışını ve döngü seçimini yöneten beyin.",
+          "detail": "Her adımda token'ın hangi loop bloğuna gideceğine veya çıkış yapıp yapmayacağına (halting) karar veren düşük parametreli bir katman."
+        },
+        {
+          "name": "Halting Logit (Exit Signal)",
+          "role": "Döngünün ne zaman duracağını belirleyen sinyal.",
+          "detail": "Token'ın temsilinin (representation) yeterince olgunlaşıp olgunlaşmadığını ölçen ve belirli bir eşik değerini (threshold) geçtiğinde işlemi sonlandıran mekanizma."
+        },
+        {
+          "name": "State Refiner",
+          "role": "Hidden state'in iteratif güncellenmesi.",
+          "detail": "Her döngü sonunda elde edilen çıktıyı, bir önceki state ile (genellikle residual connection ve LayerNorm eşliğinde) birleştiren yapı."
+        }
+      ],
+      "step_by_step_flow": [
+        "Girdi token'ları embedding katmanından geçerek ilk hidden state vektörlerini oluşturur.",
+        "Router, her token için başlangıç karmaşıklık skorunu hesaplar ve uygun Loop Block'a yönlendirir.",
+        "Token, seçilen Loop Block içindeki Attention ve MLP katmanlarından geçerek rafine edilir.",
+        "Her döngü sonunda 'Halting Logit' hesaplanır; eğer değer eşik değerin üzerindeyse veya Max_Loops'a ulaşıldıysa token döngüden çıkar.",
+        "Döngüden çıkmayan token'lar, güncellenmiş state'leri ile bir sonraki iterasyon için tekrar Router'a gider.",
+        "Tüm token'lar döngülerini tamamladığında, final state'ler LM Head katmanına gönderilerek bir sonraki token tahmini yapılır."
+      ],
+      "math_or_mechanics_intuition": "Matematiksel olarak MoL, bir Ordinary Differential Equation (ODE) çözümleyicisine benzer. $h_{t+1} = h_t + f(h_t, \theta)$ formülünde $f$ fonksiyonu (Loop Block) aynı parametrelerle ($\theta$) tekrar tekrar uygulanır. Bu, modelin bir manifold üzerinde hedef noktaya (doğru temsil) adım adım yaklaşmasını sağlar. Standart Transformer'larda her adımda farklı bir $f_i$ ve $\theta_i$ kullanılırken, MoL'de aynı operatörün iteratif uygulanması 'kararlı bir yakınsama' (convergence) sağlar.",
+      "comparisons": [
+        {
+          "alternative": "Standard Transformer",
+          "difference": "Sabit derinlik (L katman) vs. Dinamik derinlik (N döngü).",
+          "when_to_choose": "Gecikmenin (latency) çok kritik olduğu ve compute bütçesinin sınırsız olduğu durumlarda standart yapı daha öngörülebilirdir."
+        },
+        {
+          "alternative": "Mixture-of-Experts (MoE)",
+          "difference": "MoE genişliği (parametre sayısı) artırırken, MoL derinliği (işlem süresi) artırır.",
+          "when_to_choose": "Bellek (VRAM) kısıtlıysa ancak yüksek zeka isteniyorsa MoL; VRAM bolsa ve throughput isteniyorsa MoE seçilmeli."
+        },
+        {
+          "alternative": "Universal Transformer",
+          "difference": "Universal Transformer tüm token'ları aynı sayıda döndürürken, MoL 'Mixture' yapısıyla farklı token'lara farklı yollar sunar.",
+          "when_to_choose": "Görevler arası zorluk farkı çok yüksekse (örn. kodlama + sohbet) MoL daha verimlidir."
+        }
+      ],
+      "mermaid_diagram": "flowchart TD\n  In[\"Input Token\"] --> Embed[\"Embedding Layer\"]\n  Embed --> Router{\"Router / Gate\"}\n  Router -->|\"Loop A\"| BlockA[\"Loop Block A (Shared Weights)\"]\n  Router -->|\"Loop B\"| BlockB[\"Loop Block B (Shared Weights)\"]\n  BlockA --> Check{\"Halt? (Threshold)\"}\n  BlockB --> Check\n  Check -->|\"No (Iter < Max)\"| Router\n  Check -->|\"Yes\"| LMHead[\"LM Head / Output\"]\n  LMHead --> Out[\"Next Token Prediction\"]",
+      "how_to_code_lang": "python",
+      "how_to_code": "import torch\nimport torch.nn as nn\n\nclass LoopBlock(nn.Module):\n    \"\"\"Paylaşımlı ağırlıklara sahip tek bir döngü bloğu\"\"\"\n    def __init__(self, d_model, nhead):\n        super().__init__()\n        self.attn = nn.MultiheadAttention(d_model, nhead, batch_first=True)\n        self.mlp = nn.Sequential(\n            nn.Linear(d_model, 4 * d_model),\n            nn.GELU(),\n            nn.Linear(4 * d_model, d_model)\n        )\n        self.norm1 = nn.LayerNorm(d_model)\n        self.norm2 = nn.LayerNorm(d_model)\n\n    def forward(self, x):\n        # Residual connection yapısı\n        attn_out, _ = self.attn(x, x, x)\n        x = self.norm1(x + attn_out)\n        mlp_out = self.mlp(x)\n        x = self.norm2(x + mlp_out)\n        return x\n\nclass MixtureOfLoops(nn.Module):\n    def __init__(self, d_model, nhead, num_loops=2, max_iter=8, halt_threshold=0.9):\n        super().__init__()\n        self.loops = nn.ModuleList([LoopBlock(d_model, nhead) for _ in range(num_loops)])\n        self.router = nn.Linear(d_model, num_loops) # Hangi loop'a gidecek?\n        self.halt_layer = nn.Linear(d_model, 1)     # Durmalı mı?\n        self.max_iter = max_iter\n        self.halt_threshold = halt_threshold\n\n    def forward(self, x):\n        batch_size, seq_len, d_model = x.shape\n        active_mask = torch.ones(batch_size, seq_len, device=x.device)\n        final_output = torch.zeros_like(x)\n        \n        for i in range(self.max_iter):\n            if not active_mask.any(): break\n            \n            # Router kararı: Hangi loop bloğu kullanılacak?\n            router_logits = self.router(x)\n            loop_idx = torch.argmax(router_logits, dim=-1)\n            \n            # Basitleştirilmiş loop seçimi (Gerçekte her token farklı loop'a gidebilir)\n            # Burada eğitim kolaylığı için en baskın loop seçiliyor\n            selected_loop = self.loops[0] # Örnek amaçlı sabit\n            x = selected_loop(x)\n            \n            # Halting mekanizması\n            halt_prob = torch.sigmoid(self.halt_layer(x)).squeeze(-1)\n            \n            # Durma kararı alan token'ları maskele ve final_output'a yaz\n            halt_now = (halt_prob > self.halt_threshold) & (active_mask > 0)\n            if halt_now.any():\n                final_output[halt_now] = x[halt_now]\n                active_mask[halt_now] = 0\n                \n        # Hiç durmayanlar için son halini yaz\n        final_output[active_mask > 0] = x[active_mask > 0]\n        return final_output",
+      "how_to_explanation": "Kod örneğinde `LoopBlock` sınıfı, standart bir Transformer katmanını temsil eder ancak bu katman `MixtureOfLoops` içinde defalarca çağrılır. `forward` metodundaki `for` döngüsü, modelin 'derinliğini' dinamik hale getirir. Her iterasyonda `halt_layer` aracılığıyla bir olasılık hesaplanır; bu olasılık `halt_threshold` değerini aşarsa, ilgili token'ın işlemi tamamlanmış sayılır ve `active_mask` üzerinden devre dışı bırakılır.\n\nGerçek bir implementasyonda, `router` her token'ı farklı bir `LoopBlock` uzmanına yönlendirebilir (MoE tarzı). Ancak bu durumda tensör operasyonlarını verimli yönetmek için 'scatter/gather' veya 'grouped gemm' operasyonları kullanılması gerekir. Kodda gösterilen `active_mask` mantığı, gereksiz hesaplamayı önlemek ve sadece 'henüz bitmemiş' token'lar üzerinde yoğunlaşmak için kritik bir kontrol mekanizmasıdır.",
+      "real_world_uses": [
+        "Düşük kaynaklı cihazlarda (Edge AI) yüksek kapasiteli akıl yürütme.",
+        "Matematiksel kanıtlama ve kod üretimi gibi 'çok adımlı düşünme' gerektiren görevler.",
+        "Dinamik zorluk seviyesine sahip müşteri hizmetleri chatbotları (basit sorulara hızlı, zor sorulara derin cevaplar).",
+        "Uzun formlu içerik analizi (özetleme için az, derin analiz için çok döngü)."
+      ],
+      "when_not_to_use": [
+        "Gerçek zamanlı ses/video işleme gibi sabit gecikme (jitter-free) gerektiren sistemler.",
+        "Donanım hızlandırıcıların (TPU/ASIC) dinamik döngüleri optimize edemediği çok düşük seviyeli ortamlar.",
+        "Tokenlar arası karmaşıklık farkının çok az olduğu homojen veri setleri."
+      ],
+      "production_pitfalls": [
+        {
+          "pitfall": "Infinite Loops (Sonsuz Döngü): Halting mekanizmasının hiçbir zaman eşiği geçememesi.",
+          "solution": "Mutlak bir 'Max_Iterations' (Hard Cap) sınırı koyun ve eğitimde halting logit'lerini normalize eden bir penalty term kullanın."
+        },
+        {
+          "pitfall": "KV-Cache Explosion: Her döngüde KV değerlerinin yeniden hesaplanması veya saklanması.",
+          "solution": "Cross-loop KV-sharing tekniklerini uygulayın; yani token döngü içindeyken sadece kendi query'sini güncellesin, key/value çiftlerini sabit tutmaya çalışın."
+        },
+        {
+          "pitfall": "Gradient Vanishing/Exploding: Paylaşımlı ağırlıklar üzerinden 20-30 kez geçmek gradyanları bozar.",
+          "solution": "Weight-tying için özel initialization (örn. ReZero veya Skip-Init) ve gradient clipping kullanın."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "MoL mimarisinde bir token'ın 5 döngü yapması ile 10 döngü yapması arasındaki VRAM farkı nedir?",
+          "answer": "VRAM farkı yoktur çünkü ağırlıklar (weights) paylaşımlıdır. Sadece işlem süresi (compute/time) artar."
+        },
+        {
+          "question": "Router mekanizması neden her adımda tekrar çalıştırılır?",
+          "answer": "Çünkü token'ın hidden state'i her döngüde değişir. Bir önceki adımda 'A' bloğuna giden token, rafine edildikten sonra bir sonraki adımda 'B' bloğuna gitmeye daha uygun hale gelebilir."
+        },
+        {
+          "question": "Batch içindeki bir token 2. adımda dururken diğeri 10. adımda durursa GPU verimliliği nasıl etkilenir?",
+          "answer": "Bu durum 'SIMD Divergence' benzeri bir verimsizlik yaratır. GPU, batch'teki en uzun döngü bitene kadar çalışmaya devam eder. Bunu çözmek için 'Continuous Batching' benzeri tekniklerle biten token'ların yerine yenileri alınmalıdır."
+        },
+        {
+          "question": "MoL modelini eğitirken 'Halting' olasılıklarının toplamını neden 1'e zorlamayız?",
+          "answer": "Çünkü halting bir olasılık dağılımı değil, bir 'durma sinyali'dir. Her adımda bağımsız olarak 'yeterli mi?' sorusuna cevap aranır. Eğer toplamı 1'e zorlanırsa, model çok erken durmaya meyilli olur."
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "Universal Transformers",
+          "resource_type": "Makale",
+          "why_read": "MoL'un atası sayılan bu makale, ağırlık paylaşımı ve ACT (Adaptive Computation Time) kavramlarını ilk kez derinlemesine açıklar."
+        },
+        {
+          "title": "Deep Equilibrium Models (DEQ)",
+          "resource_type": "Makale",
+          "why_read": "Sonsuz derinlikteki modellerin matematiksel sınırlarını ve sabit nokta (fixed-point) iterasyonlarını anlamak için temel kaynaktır."
+        },
+        {
+          "title": "HuggingFace - Mixture of Experts Blog",
+          "resource_type": "Dokümantasyon",
+          "why_read": "MoL'un 'Mixture' kısmındaki yönlendirme (routing) mantığının temelini kavramak için en iyi pratik rehberdir."
+        }
+      ],
+      "related_concepts": [
+        "Adaptive Computation Time (ACT)",
+        "Weight Tying",
+        "Recurrent Neural Networks (RNN)",
+        "Stochastic Depth"
+      ],
+      "aliases": [
+        "Iterative Transformer",
+        "Recurrent Transformer",
+        "Dynamic Depth Transformer",
+        "Mixture-of-Loops Transformer"
+      ]
+    },
+    {
       "slug": "post-hoc-dimensionality-reduction",
       "title": "Post-Hoc Dimensionality Reduction",
       "short_name": "PHDR",
@@ -2148,6 +2286,12 @@
     "post-training-dimensionality-reduction": "post-hoc-dimensionality-reduction",
     "post-hoc-embedding-compression": "post-hoc-dimensionality-reduction",
     "phdr": "post-hoc-dimensionality-reduction",
-    "post-hoc-dimensionality-reduction": "post-hoc-dimensionality-reduction"
+    "post-hoc-dimensionality-reduction": "post-hoc-dimensionality-reduction",
+    "mol": "mixture-of-loops-transformer",
+    "dynamic-depth-transformer": "mixture-of-loops-transformer",
+    "iterative-transformer": "mixture-of-loops-transformer",
+    "mixture-of-loops-transformer": "mixture-of-loops-transformer",
+    "recurrent-transformer": "mixture-of-loops-transformer",
+    "mixture-of-loops-mol-transformer": "mixture-of-loops-transformer"
   }
 }
