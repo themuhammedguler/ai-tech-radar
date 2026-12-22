@@ -1,6 +1,139 @@
 {
   "concepts": [
     {
+      "slug": "kv-cache-periodic-reuse",
+      "title": "KV-Cache Periodic Reuse (StrideKV)",
+      "short_name": "StrideKV",
+      "category": "Inference & Sistem",
+      "difficulty": "İleri",
+      "created_date": "2026-12-22",
+      "source_type": "trend",
+      "source_context": "StrideKV makalesi üzerinden uzun bağlamlı çıkarımlarda batçılı işlem hızlandırmak için KV önbelleğinin periyodik olarak yeniden kullanımı.",
+      "one_liner": "Uzun bağlamlı LLM çıkarımlarında bellek ayak izini drastik ölçüde azaltmak ve batçılı throughput değerini maksimize etmek amacıyla KV önbelleğinin periyodik aralıklarla akıllıca yeniden kullanımı.",
+      "analogy": "Binlerce sayfalık devasa bir ansiklopediyi (uzun bağlamı) okuduğunuzu hayal edin. Her yeni soru sorduğunuzda ansiklopedinin her sayfasını baştan okumak yerine, belirli bölümlerin özetlerini ve ortak referans noktalarını önceden çıkarıp masanın üzerine sabit bir şablon olarak yerleştirirsiniz. Yeni gelen sorular bu şablonun üzerine inşa edilir, böylece her defasında sıfırdan not almak zorunda kalmaz ve çok daha hızlı çalışırsınız. StrideKV tam olarak bunu yapar: uzun metinlerde her token için ayrı ayrı hesaplanan KV-Cache matrislerini baştan yaratmak yerine, belirli bir periyot kuralına göre önceki hesaplanmış blokları stratejik olarak yeniden kullanır.",
+      "technical_explanation": "Modern Large Language Models (LLM) mimarilerinde Attention mekanizması, özellikle uzun bağlamlarda (Long-Context Inference) devasa miktarda GPU VRAM tüketir. Her yeni üretilen token için geçmiş token'ların Key ve Value (KV) vektörleri hafızada tutulmak zorundadır. Standart çıkarımda bu maliyet $O(N)$ bellek karmaşıklığı ile doğrusal olarak artar ve batçılı (batched) sistemlerde KV-Cache taşmaları (OOM - Out of Memory) kaçınılmaz hale gelir. StrideKV makalesi, bu darboğazı aşmak için dikkat (attention) skorlarındaki lokalite ve tekrar eden örüntülerden yararlanır.\n\nKurulum aşamasında ek bir model eğitimi gerekmez; bu tamamen bir Inference & Sistem optimizasyonudur. Çalışma zamanında (runtime), model uzun bir prompt'u işlerken, KV-Cache matrisleri katman bazlı olarak analiz edilir. Sabit bir stride (adım) aralığıyla, benzer semantik bağlama sahip önceki blokların KV temsilleri, sonraki token hesaplamaları için referans alınır veya doğrudan kopyalanarak/eşleştirilerek yeniden kullanılır. Bu yaklaşım, GPU bellek bant genişliği darboğazını (memory bandwidth bottleneck) hafifletir ve aynı donanım üzerinde çok daha büyük batch size değerleriyle çalışılmasına olanak tanır.\n\nSistemin temel mühendislik başarısı, perplexity (anlam kaybı) miktarını kabul edilebilir minimum seviyede tutarken, çıkarım gecikmesini (latency) ve VRAM maliyetini radikal biçimde düşürmesidir. KV-Cache'in periyodik olarak yeniden kullanımı, özdeş veya çok benzer bağlam pencerelerine sahip kurumsal RAG sorgularında, uzun doküman analizlerinde ve kod tabanı taramalarında batçılı throughput değerini katbekat artırır.",
+      "why_it_matters": "Üretim ortamlarında büyük bağlam pencerelerine sahip LLM'leri (örneğin 128k+ token) ölçeklemek, GPU maliyetleri ve VRAM kapasitesi nedeniyle ekonomik olarak sürdürülemez hale gelmektedir. StrideKV gibi periyodik yeniden kullanım mekanizmaları, şirketlerin donanım yatırımlarını 3 ila 4 kat daha verimli kullanmasını sağlar ve uzun metinli sorgularda Time-to-First-Token (TTFT) ile Throughput metriklerini endüstri standardının üzerine taşır.",
+      "core_components": [
+        {
+          "name": "Stride Window Selector",
+          "role": "KV-Cache bloklarının hangi periyotlarla yeniden kullanılacağını belirleyen dinamik seçici modül.",
+          "detail": "Attention matrisindeki ağırlık dağılımlarını inceleyerek hangi token bloklarının düşük bilgi kaybıyla birleştirilebileceğini veya kopyalanabileceğini hesaplar."
+        },
+        {
+          "name": "Periodic KV Pool",
+          "role": "Yeniden kullanılabilir KV matrislerini GPU belleğinde optimize edilmiş bir formatta tutan önbellek havuzu.",
+          "detail": "Bellek fragmantasyonunu önlemek için tensor'ları bitişik bellek bloklarında saklar ve hızlı lookup operasyonları sağlar."
+        },
+        {
+          "name": "Attention Mask Adjuster",
+          "role": "Yeniden kullanılan KV blokları ile yeni gelen token'ların dikkat mekanizmasında çakışmasını önleyen maskeleme katmanı.",
+          "detail": "Attention bias matrisini dinamik olarak güncelleyerek modelin global bağlamı kaybetmeden optimize edilmiş önbelleği okumasını sağlar."
+        },
+        {
+          "name": "Memory De-duplication Engine",
+          "role": "Aynı bağlam parçasını paylaşan farklı istekler (requests) arasında VRAM tasarrufu sağlayan deduplikasyon motoru.",
+          "detail": "Batch işleme sırasında ortak önbellek alanlarını işaret ederek (pointer sharing benzeri bir mekanizma ile) fiziksel bellek kullanımını minimize eder."
+        }
+      ],
+      "step_by_step_flow": [
+        "Adım 1: Uzun bağlamlı girdi (Prompt) modele iletilir ve ilk katmanlar için standart KV-Cache hesaplaması başlatılır.",
+        "Adım 2: Stride Window Selector, girilen metindeki yapısal örüntüleri ve stride parametresini dikkate alarak periyodik blok sınırlarını belirler.",
+        "Adım 3: Belirlenen stride aralıklarındaki KV tensor'ları, Periodic KV Pool içerisine optimize edilmiş olarak kopyalanır veya indekslenir.",
+        "Adım 4: Attention Mask Adjuster, yeni üretilecek token'ların bu periyodik KV bloklarına doğru şekilde odaklanabilmesi için maske matrisini yeniden düzenler.",
+        "Adım 5: Çıkarım (Inference) aşamasında, model her adımda sıfırdan hesap yapmak yerine önbelleğe alınan periyodik KV verilerini yeniden kullanır.",
+        "Adım 6: Üretim tamamlandığında, bellek havuzu temizlenir veya bir sonraki batch isteği için de-duplication kurallarına göre korunur."
+      ],
+      "math_or_mechanics_intuition": "Standart Attention mekanizmasında hesaplama karmaşıklığı $O(N^2)$ iken, KV-Cache bunu adım başına $O(N)$ seviyesine indirir; ancak bellek tüketimi hala $O(N)$ olarak kalır. StrideKV yaklaşımının matematiksel sezgisi, uzun metinlerdeki ardışık token'ların attention ağırlıklarının yüksek oranda lokal korelasyon göstermesidir. Başka bir deyişle, her token geçmişteki her token'a eşit derecede benzemez; aksine, belirli periyodik aralıklar (stride) global bağlamı temsil etmek için yeterlidir.\n\nSistem, Attention matrisini seyreltmek (sparsification) yerine, belirli stride $S$ değerlerine göre KV matrislerini birleştirir. Eğer $S=4$ seçilirse, her 4 token'dan 1'inin KV vektörü anahtar temsil olarak saklanır ve ara token'lar bu periyodik bloklar üzerinden interpolate edilir veya yeniden kullanılır. Bu mekanizma, modelin matematiksel uzaydaki doğruluğunu (accuracy) çok az etkilerken VRAM tüketimini dramatik ölçüde aşağı çeker.",
+      "comparisons": [
+        {
+          "alternative": "Standard KV-Cache",
+          "difference": "Her token için ayrı KV vektörü saklar; bellek tüketimi bağlam uzunluğuyla doğrusal artar.",
+          "when_to_choose": "Bağlam uzunluğu kısa (< 4k token) ve bellek kısıtı olmayan durumlarda."
+        },
+        {
+          "alternative": "FlashAttention / PagedAttention",
+          "difference": "Bellek erişim hızını ve fragmantasyonu optimize eder, ancak KV-Cache'in toplam hacmini azaltmaz.",
+          "when_to_choose": "Genel VRAM optimizasyonu ve yüksek batch throughput için her zaman temel altyapı olarak."
+        },
+        {
+          "alternative": "StreamingLLM (Attention Sinks)",
+          "difference": "Sadece ilk birkaç token'ı ve en son pencereyi tutar, aradaki devasa bağlamı atar.",
+          "when_to_choose": "Sonsuz akış (streaming) sohbet botlarında, geçmiş bağlamın önemli olmadığı durumlarda."
+        }
+      ],
+      "mermaid_diagram": "flowchart TD\n  A[\"Girdi İstemi (Prompt)\"] --> B[\"Standart KV Hesaplama\"]\n  B --> C{\"Stride Kriteri Uygun mu?\"}\n  C -- \"Evet\" --> D[\"Periodic KV Pool Kaydı\"]\n  C -- \"Hayır\" --> E[\"Standart VRAM Saklama\"]\n  D --> F[\"Attention Mask Adjuster\"]\n  E --> F\n  F --> G[\"Inference & Token Üretimi\"]\n  G --> H[\"Throughput ve Gecikme Optimizasyonu\"]",
+      "how_to_code_lang": "python",
+      "how_to_code": "import torch\nimport torch.nn.functional as F\n\nclass StrideKVManager:\n    def __init__(self, stride_step: int = 4, max_cache_len: int = 2048):\n        self.stride_step = stride_step\n        self.max_cache_len = max_cache_len\n        self.kv_pool = {}\n\n    def compress_and_store(self, layer_id: int, key_states: torch.Tensor, value_states: torch.Tensor):\n        # key_states / value_states shape: [batch_size, num_heads, seq_len, head_dim]\n        seq_len = key_states.shape[2]\n        \n        if seq_len > self.max_cache_len:\n            # Stride kuralına göre periyodik indeksleri seç\n            indices = torch.arange(0, seq_len, self.stride_step, device=key_states.device)\n            \n            compressed_k = torch.index_select(key_states, dim=2, index=indices)\n            compressed_v = torch.index_select(value_states, dim=2, index=indices)\n            \n            self.kv_pool[layer_id] = (compressed_k, compressed_v)\n        else:\n            self.kv_pool[layer_id] = (key_states, value_states)\n            \n    def retrieve_cache(self, layer_id: int):\n        if layer_id in self.kv_pool:\n            return self.kv_pool[layer_id]\n        return None\n\n# Örnek Kullanım Simülasyonu\nmanager = StrideKVManager(stride_step=4, max_cache_len=8)\n# Batch size: 2, Heads: 4, Seq Len: 12, Head Dim: 64\ndummy_k = torch.randn(2, 4, 12, 64)\ndummy_v = torch.randn(2, 4, 12, 64)\n\nmanager.compress_and_store(layer_id=0, key_states=dummy_k, value_states=dummy_v)\nk_retrieved, v_retrieved = manager.retrieve_cache(layer_id=0)\nprint(f\"Orijinal Seq Len: {dummy_k.shape[2]} -> Sıkıştırılmış Seq Len: {k_retrieved.shape[2]}\")",
+      "how_to_explanation": "Yukarıdaki kod, StrideKV mekanizmasının temel mantığını somutlaştıran bir `StrideKVManager` sınıfı sunmaktadır. Sınıf, belirlenen `stride_step` parametresi doğrultusunda, bağlam uzunluğu eşik değerini aştığında Key ve Value tensor'larını `torch.index_select` kullanarak periyodik olarak filtreler ve hafızada tutar.\n\nİkinci aşamada, `retrieve_cache` metodu ile çıkarım motoru her katmanda tam boyutlu tensor yerine sıkıştırılmış ve periyodik olarak optimize edilmiş KV önbelleğine erişir. Bu yaklaşım, üretim ortamında VRAM tüketimini ciddi oranda düşürürken modelin uzun bağlam işleme kapasitesini korumasını sağlar.",
+      "real_world_uses": [
+        "Kurumsal RAG sistemlerinde binlerce sayfalık teknik dokümanların aynı anda batçılı olarak sorgulanması.",
+        "Devasa kod tabanlarının (codebases) LLM ajanları tarafından taranması ve refactor edilmesi süreçleri.",
+        "Hukuki sözleşme analizi ve çok sayıda uzun metnin karşılaştırmalı olarak özetlenmesi.",
+        "Yüksek eşzamanlı kullanıcı talebi alan uzun bağlamlı yapay zeka sohbet platformları (High-throughput API endpoints)."
+      ],
+      "when_not_to_use": [
+        "Çok kısa bağlamlı (< 512 token) basit görevler ve sohbet senaryoları.",
+        "Hassasiyetin mutlak olduğu ve en küçük periyodik bilgi kaybının bile kabul edilemediği kritik tıp veya formal doğrulama uygulamaları.",
+        "Modelin zaten KV-Cache optimizasyonuna sahip özel bir mimariyle (örn. State Space Models - Mamba) çalıştığı durumlar."
+      ],
+      "production_pitfalls": [
+        {
+          "pitfall": "Stride değerinin (stride_step) aşırı yüksek seçilmesi nedeniyle modelin kritik bağlam detaylarını kaçırması ve halüsinasyon üretmesi.",
+          "solution": "Domain validasyon testleri çalıştırılarak perplexity artışının kabul edilebilir sınırlarda kaldığı optimal stride aralığı (genellikle 2 ile 8 arası) belirlenmelidir."
+        },
+        {
+          "pitfall": "Dinamik batch yönetimi sırasında farklı uzunluktaki isteklerin periyodik önbellek indeksleri ile çakışması ve bellek bozulması (tensor shape mismatch).",
+          "solution": "PagedAttention benzeri blok tabanlı bellek yöneticileriyle entegre edilerek her istek için izole stride havuzları oluşturulmalıdır."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "StrideKV yaklaşımı standart KV-Cache'e kıyasla ana avantajı hangi alanda sağlar?",
+          "answer": "Bellek (VRAM) tüketimini azaltarak batçılı çıkarım throughput değerini artırır ve uzun bağlamlarda OOM hatalarını önler."
+        },
+        {
+          "question": "Model eğitiminden sonra (post-training) StrideKV entegrasyonu yapmak için modelin ağırlıklarını yeniden eğitmek (fine-tune) gerekir mi?",
+          "answer": "Hayır, StrideKV saf bir inference ve sistem optimizasyonudur; ek eğitim gerektirmeden çalışma zamanında uygulanabilir."
+        },
+        {
+          "question": "Aşırı büyük bir stride_step seçildiğinde sistemde ne tür bir doğruluk (accuracy) sorunu ortaya çıkabilir?",
+          "answer": "Periyodik örnekleme aralığı çok açıldığı için model bazı ince detayları ve lokal bağlam ipuçlarını kaçırabilir, bu da perplexity değerini artırarak doğruluk kaybına yol açabilir."
+        },
+        {
+          "question": "Hangi tür üretim senaryolarında StrideKV kullanımı en yüksek maliyet avantajını sağlar?",
+          "answer": "Binlerce token'lık devasa dokümanların ve kod tabanlarının aynı anda yüksek concurrency ile işlendiği kurumsal RAG ve doküman analiz servislerinde."
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "StrideKV: Efficient Long-Context LLM Inference with Periodic KV-Cache Reuse",
+          "resource_type": "Makale",
+          "why_read": "Yöntemin matematiksel altyapısını, performans benchmark'larını ve mimari detaylarını ilk elden incelemek için temel kaynaktır."
+        },
+        {
+          "title": "vLLM: Easy, Fast, and Cheap LLM Serving with PagedAttention",
+          "resource_type": "Açık Kaynak Repo",
+          "why_read": "KV-Cache bellek yönetiminin üretim ortamındaki endüstri standardı implementasyonunu görmek için."
+        },
+        {
+          "title": "Efficient Inference for Long-Context Large Language Models",
+          "resource_type": "Makale",
+          "why_read": "Uzun bağlam optimizasyonlarında kullanılan diğer alternatif yaklaşımlarla (sparse attention, streaming vb.) karşılaştırma yapmak için."
+        }
+      ],
+      "related_concepts": [
+        "PagedAttention",
+        "FlashAttention-3",
+        "Attention Sinks",
+        "KV-Cache Quantization"
+      ],
+      "aliases": [
+        "Periodic KV Reuse",
+        "StrideKV Optimization",
+        "KV-Cache Periodic Reuse"
+      ]
+    },
+    {
       "slug": "mixture-of-loops-transformer",
       "title": "Mixture-of-Loops (MoL) Transformer",
       "short_name": "MoL",
@@ -2292,6 +2425,11 @@
     "iterative-transformer": "mixture-of-loops-transformer",
     "mixture-of-loops-transformer": "mixture-of-loops-transformer",
     "recurrent-transformer": "mixture-of-loops-transformer",
-    "mixture-of-loops-mol-transformer": "mixture-of-loops-transformer"
+    "mixture-of-loops-mol-transformer": "mixture-of-loops-transformer",
+    "periodic-kv-reuse": "kv-cache-periodic-reuse",
+    "kv-cache-periodic-reuse-stridekv": "kv-cache-periodic-reuse",
+    "stridekv-optimization": "kv-cache-periodic-reuse",
+    "stridekv": "kv-cache-periodic-reuse",
+    "kv-cache-periodic-reuse": "kv-cache-periodic-reuse"
   }
 }

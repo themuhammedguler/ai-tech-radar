@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-21",
-  "total_concepts": 16,
+  "updated_at": "2026-12-22",
+  "total_concepts": 17,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,47 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "kv-cache-periodic-reuse",
+      "title": "KV-Cache Periodic Reuse (StrideKV)",
+      "short_name": "StrideKV",
+      "category": "Inference & Sistem",
+      "difficulty": "İleri",
+      "created_date": "2026-12-22",
+      "source_type": "trend",
+      "one_liner": "Uzun bağlamlı LLM çıkarımlarında bellek ayak izini drastik ölçüde azaltmak ve batçılı throughput değerini maksimize etmek amacıyla KV önbelleğinin periyodik aralıklarla akıllıca yeniden kullanımı.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "PagedAttention",
+        "FlashAttention-3",
+        "Attention Sinks",
+        "KV-Cache Quantization"
+      ],
+      "aliases": [
+        "Periodic KV Reuse",
+        "StrideKV Optimization",
+        "KV-Cache Periodic Reuse"
+      ],
+      "quiz": [
+        {
+          "question": "StrideKV yaklaşımı standart KV-Cache'e kıyasla ana avantajı hangi alanda sağlar?",
+          "answer": "Bellek (VRAM) tüketimini azaltarak batçılı çıkarım throughput değerini artırır ve uzun bağlamlarda OOM hatalarını önler."
+        },
+        {
+          "question": "Model eğitiminden sonra (post-training) StrideKV entegrasyonu yapmak için modelin ağırlıklarını yeniden eğitmek (fine-tune) gerekir mi?",
+          "answer": "Hayır, StrideKV saf bir inference ve sistem optimizasyonudur; ek eğitim gerektirmeden çalışma zamanında uygulanabilir."
+        },
+        {
+          "question": "Aşırı büyük bir stride_step seçildiğinde sistemde ne tür bir doğruluk (accuracy) sorunu ortaya çıkabilir?",
+          "answer": "Periyodik örnekleme aralığı çok açıldığı için model bazı ince detayları ve lokal bağlam ipuçlarını kaçırabilir, bu da perplexity değerini artırarak doğruluk kaybına yol açabilir."
+        },
+        {
+          "question": "Hangi tür üretim senaryolarında StrideKV kullanımı en yüksek maliyet avantajını sağlar?",
+          "answer": "Binlerce token'lık devasa dokümanların ve kod tabanlarının aynı anda yüksek concurrency ile işlendiği kurumsal RAG ve doküman analiz servislerinde."
+        }
+      ],
+      "detail_url": "data/concepts/kv-cache-periodic-reuse.json"
+    },
     {
       "slug": "mixture-of-loops-transformer",
       "title": "Mixture-of-Loops (MoL) Transformer",

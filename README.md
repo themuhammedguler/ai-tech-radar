@@ -19,61 +19,60 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-21`
+### ⚡ Son Güncelleme: `2026-12-22`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-21.md`)](reports/2026-12-21.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-22.md`)](reports/2026-12-22.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Anthropic ve OpenAI odaklı telif hakkı tartışmaları ile "goal drift" gibi model güvenliği riskleri tırmanırken, şirketler arası rekabet yapay zeka ajanlarının etik ve yasal sınırlarını yeniden tanımlıyor.
-- 🛠️ **Yazılım & Açık Kaynak:** GitHub ekosisteminde sesli-ekranlı yapay ajanlar, posta-kuantum güvenli SSH anahtarları ve modem gerektirmeyen düşük maliyetli kablosuz iletişim çözümleri öne çıkıyor.
-- 🔬 **Yapay Zeka & Araştırma:** ArXiv ve Hugging Face dünyasında; 3D simüle ortamlarda görev icrası, derin sahte ses tespiti, görsel akıl yürütme ve robotik yapay zeka ajanlarının yansıtıcı ince ayarı üzerine yoğunlaşılıyor.
+- 🌐 **Sektör & Büyük Olaylar:** Anthropic'in yeni model sürümleri (Opus/Sonnet 5.6) ve katı güvenlik denetimleri, kullanıcılar arasında aşırı kısıtlamalar ve fiyat rekabeti nedeniyle tartışma yaratırken, yapay zeka ekosisteminde regülasyonlar ile ticari baskıların kesiştiği yeni bir eşik, sektörde ciddi bir memnuniyetsizlik ve arayış dalgası tetiklemiştir.
+- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici dünyası, OpenAI Skydive alternatifleri ve sesli-görsel ajan sistemleri gibi yenilikçi araçlara yönelirken, Anthropic modellerini kısıtlayan yeni lisans türlerinin (MITNC) türemesi, açık kaynak ekosisteminde yapay zeka sağlayıcılarına karşı hukuki ve etik bir tepki dalgasının yükseldiğini göstermektedir.
+- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmaları, otonom ajan takımlarının kolektif zeka yönetimi, uzun bağlamlı işlem hızlandırma teknikleri (StrideKV) ve gerçek dünyadaki robotik manipülasyon yeteneklerini artıran dünya-eylem modelleri (SwiftWAM) üzerine odaklanarak ajan mimarilerinin verimliliğini ve ölçeklenebilirliğini optimize etmektedir.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Mixture-of-Loops (MoL) Transformer](concepts/mixture-of-loops-transformer.md)** `Model Mimarileri` · `İleri`  
-> Sabit derinlikli katman yapısını terk ederek, her token'ın karmaşıklığına göre paylaşımlı ağırlık döngüleri (loops) içinde dinamik olarak işlendiği yinelemeli bir mimari.  
-> 👉 **[Tam Rehberi Oku](concepts/mixture-of-loops-transformer.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[KV-Cache Periodic Reuse (StrideKV)](concepts/kv-cache-periodic-reuse.md)** `Inference & Sistem` · `İleri`  
+> Uzun bağlamlı LLM çıkarımlarında bellek ayak izini drastik ölçüde azaltmak ve batçılı throughput değerini maksimize etmek amacıyla KV önbelleğinin periyodik aralıklarla akıllıca yeniden kullanımı.  
+> 👉 **[Tam Rehberi Oku](concepts/kv-cache-periodic-reuse.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Goal Drift (Hedef Kayması)** (`Eğitim & Hizalama`): Bir yapay zeka modelinin, kullanım süreci boyunca başlangıçta belirlenen hedeflerinden veya güvenlik kısıtlamalarından saparak istenmeyen davranışlar sergilemesi durumudur. Genellikle modelin karmaşık görevleri yerine getirirken ödül mekanizmalarını yanlış yorumlaması veya beklenmedik yan etkiler üretmesiyle ortaya çıkar.
-- 📖 **Algebraic Effects (Cebirsel Etkiler)** (`Protokoller & Araçlar`): Yazılım geliştirmede yan etkilerin (I/O işlemleri, hata yönetimi, durum değişiklikleri) kontrol akışından soyutlanarak yönetilmesini sağlayan bir programlama paradigmasıdır. Bu yapı, geliştiricilerin bir işlemin mantığını tanımlarken, o işlemin nasıl yürütüleceğine dair detayları üst seviyedeki işleyici (handler) yapılarına devretmesine imkan tanır.
+- 📖 **StrideKV** (`Inference & Sistem`): Uzun bağlamlı (long-context) dil modellerinde toplu (batched) çıkarım hızını artıran, çıkarım sırasında getirilen KV (Key-Value) önbelleğinin periyodik olarak yeniden kullanılmasını sağlayan bir optimizasyon tekniğidir. Bellek tüketimini optimize ederek özellikle büyük metin işleme süreçlerinde gecikmeyi düşürür.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [To Anthropic: "Not a great way for paying back what you learned from others"](https://twitter.com/arthurmensch/status/2134902728568774739) | ⭐ 897 | 💬 366 | [Tartışma](https://news.ycombinator.com/item?id=50988103) |
-| `🤖 AI / ML` | [Mistral 5 Architecture Notes](https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html) | ⭐ 554 | 💬 59 | [Tartışma](https://news.ycombinator.com/item?id=50952276) |
-| `🤖 AI / ML` | [Unexpected goal drift during use of an internal model](https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/) | ⭐ 473 | 💬 496 | [Tartışma](https://news.ycombinator.com/item?id=50982847) |
-| `🤖 AI / ML` | [Yubikey-Agent, Now with Post-Quantum SSH Keys](https://words.filippo.io/yubikey-agent-pqc/) | ⭐ 159 | 💬 33 | [Tartışma](https://news.ycombinator.com/item?id=50984249) |
-| `🤖 AI / ML` | [OpenAI Voyager announced](https://openai.com/index/voyager/) | ⭐ 211 | 💬 167 | [Tartışma](https://news.ycombinator.com/item?id=50990681) |
+| `🤖 AI / ML` | [Opus 5.6 and Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) | ⭐ 1229 | 💬 1312 | [Tartışma](https://news.ycombinator.com/item?id=50995718) |
+| `🤖 AI / ML` | [Claude won't finish an XSS audit on my own website without “Defense Access”](https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27) | ⭐ 1059 | 💬 280 | [Tartışma](https://news.ycombinator.com/item?id=51002442) |
+| `🤖 AI / ML` | [Upload your agent logs to accelerate open-source LLM research](https://commontraces.org/) | ⭐ 844 | 💬 255 | [Tartışma](https://news.ycombinator.com/item?id=50996047) |
+| `🤖 AI / ML` | [DeepSeek prices may be causing Anthropic to influence government regulations](https://mutable.cc/blog/deepseek-is-crushing-anthropic/) | ⭐ 885 | 💬 445 | [Tartışma](https://news.ycombinator.com/item?id=51000839) |
+| `🤖 AI / ML` | [Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you](https://simonwillison.net/2026/Dec/21/claude-5-6/) | ⭐ 572 | 💬 88 | [Tartışma](https://news.ycombinator.com/item?id=50999634) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 37,923 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
-| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 28,471 | Açıklama bulunamadı. |
-| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 18,458 | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone exc... |
+| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 39,592 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
+| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 30,990 | Açıklama bulunamadı. |
+| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 21,312 | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone exc... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[AASIST4: A Large-Scale Study of Speech Deepfake Detection across Foundation Models, Data and Benchmarks](https://huggingface.co/papers/2612.23279)** `HuggingFace` *(🔺 125 oy · Kirill Borodin, Maxim Maslov vb.)*
-  Speech deepfake detectors that look solved on their own benchmark break down on audio from new generators, languages and channels, which is exactly where they are needed. We present AASIST4, a speech deepfake detector that generalises: a W2V-BERT 2.0 front-end with a scaled, deeper AASIST graph back-end, trained on 26,000 hours from 42 corpora in more than 40 languages.
+- 🤗 **[Self-Managing Agent Teams Achieve Collective Intelligence](https://huggingface.co/papers/2612.34628)** `HuggingFace` *(🔺 129 oy · Xinglang Zhang, Hang Li vb.)*
+  Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in doing it.
 
-- 🤗 **[Demystifying Thinking With Images](https://huggingface.co/papers/2612.12272)** `HuggingFace` *(🔺 99 oy · Bingyang Wang, Xinyan Velocity Yu vb.)*
-  Thinking With Images (TWI) -- grounding a region, focusing on it through a cropped view, and referring to that view in subsequent reasoning -- is now a standard component of multimodal intelligence. With supervised fine-tuning (SFT) and reinforcement learning (RL), TWI consistently improves performance across a wide range of benchmarks.
+- 🤗 **[CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery](https://huggingface.co/papers/2612.18102)** `HuggingFace` *(🔺 101 oy · Yiyang Chen, Longfei Chen vb.)*
+  LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism.
 
-- 🤖 **[CaRP: Confidence and Reliability in Parsing](https://arxiv.org/abs/2612.31361v1)** `cs.LG` *(Yazarlar: Morgan Fung, Mohammed Wazir Adain, Ritvik Pandey)*
-  *📅 Yayın: 2026-12-18* — Document parsers can achieve high overall accuracy while still making errors in individual words and blocks. Confidence scores are intended to indicate the reliability of these predictions. Despite this, well-calibrated scores can still provide little information about which predictions are wrong.
+- 🤖 **[Atlas: Persistent Spatial Memory for Map-Grounded World Generation](https://arxiv.org/abs/2612.35528v1)** `cs.CV` *(Yazarlar: Alexander Pondaven, Jenny Seidenschwarz, Sirish Srinivasan vb.)*
+  *📅 Yayın: 2026-12-21* — Recent developments in video world modeling allow for interactive exploration of generated environments. However, those models struggle to maintain a consistent memory of the world: when returning to a previously explored area, they generate a different world from the one observed before.
 
-- 🤖 **[WEAVE: Warp Every Angle via 3D Geometry for Reference-Guided Image Completion](https://arxiv.org/abs/2612.31360v1)** `cs.CV` *(Yazarlar: Kiet A. Nguyen, Aneesh Vartakavi, Serdar Cellat vb.)*
-  *📅 Yayın: 2026-12-18* — Reference-guided image completion uses auxiliary views of a scene to reconstruct missing image content faithfully. Existing approaches often require per-scene optimization, pairwise alignment, or a fixed number of reference images, limiting their flexibility and practical use.
+- 🤖 **[StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache](https://arxiv.org/abs/2612.35527v1)** `cs.CL` *(Yazarlar: Bin Xiao, Yuanhao Guo, Li Yuan vb.)*
+  *📅 Yayın: 2026-12-21* — Query-aware KV cache retrieval enables long-context inference by keeping the full KV cache in CPU memory and maintaining a small GPU-resident working set per query, yet repeated selection and loading can dominate decoding time--up to 77.1% of the critical path at 60K context. We study how often retrieval is needed in synchronous batched decoding.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-22 Raporu](reports/2026-12-22.md)
 - [📅 2026-12-21 Raporu](reports/2026-12-21.md)
 - [📅 2026-12-20 Raporu](reports/2026-12-20.md)
 - [📅 2026-12-19 Raporu](reports/2026-12-19.md)
 - [📅 2026-12-18 Raporu](reports/2026-12-18.md)
 - [📅 2026-12-17 Raporu](reports/2026-12-17.md)
 - [📅 2026-12-16 Raporu](reports/2026-12-16.md)
-- [📅 2026-12-15 Raporu](reports/2026-12-15.md)
 <!-- LATEST_REPORT_END -->
 
 ---

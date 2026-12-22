@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `16` | **Mini Sözlük Terimi:** `29` | **Sıradaki Kuyruk:** `70` kavram  
+> **Toplam Derin Rehber:** `17` | **Mini Sözlük Terimi:** `30` | **Sıradaki Kuyruk:** `73` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -34,10 +34,11 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 | [**Deterministic BitTorrent Infohashes for Open-Weights AI Models**](deterministic-bittorrent-infohashes-for-open-weights-ai-models.md) | `İleri` | `2026-12-13` | Açık ağırlıklı yapay zeka modellerinin dosya yapısını ve meta verilerini değiştirmeden, eşler arası (P2P) ağlarda kriptografik olarak benzersiz ve deterministik bir şekilde adreslenebilir kılan BitTorrent infohash mekanizması. |
 | [**Model Context Protocol (MCP)**](model-context-protocol.md) | `İleri` | `2026-12-06` | LLM'lerin dış veri kaynaklarına ve araçlara güvenli, standartlaştırılmış ve ölçeklenebilir bir şekilde bağlanmasını sağlayan açık bir protokoldür. |
 
-## 📂 Inference & Sistem (2)
+## 📂 Inference & Sistem (3)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**KV-Cache Periodic Reuse (StrideKV)**](kv-cache-periodic-reuse.md) | `İleri` | `2026-12-22` | Uzun bağlamlı LLM çıkarımlarında bellek ayak izini drastik ölçüde azaltmak ve batçılı throughput değerini maksimize etmek amacıyla KV önbelleğinin periyodik aralıklarla akıllıca yeniden kullanımı. |
 | [**Speculative Decoding and LoopMax Optimization**](speculative-decoding-and-loopmax-optimization.md) | `İleri` | `2026-12-08` | Büyük bir LLM'in çıkarım hızını, ucuz ve küçük bir 'Draft Model' veya 'Looped' mimari yardımıyla paralel token doğrulaması yaparak dramatik biçimde artıran sistem optimizasyon tekniğidir. |
 | [**KV-Cache ve PagedAttention**](kv-cache-ve-pagedattention.md) | `İleri` | `2026-12-06` | Transformer tabanlı LLM'lerde çıkarım hızını artıran Key-Value önbellekleme mekanizması ile bellek fragmentasyonunu sıfırlayan PagedAttention sisteminin uçtan uca mimarisi. |
 
@@ -54,6 +55,7 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **StrideKV** | `Inference & Sistem` | Uzun bağlamlı (long-context) dil modellerinde toplu (batched) çıkarım hızını artıran, çıkarım sırasında getirilen KV (Key-Value) önbelleğinin periyodik olarak yeniden kullanılmasını sağlayan bir optimizasyon tekniğidir. Bellek tüketimini optimize ederek özellikle büyük metin işleme süreçlerinde gecikmeyi düşürür. | `2026-12-22` |
 | **Goal Drift (Hedef Kayması)** | `Eğitim & Hizalama` | Bir yapay zeka modelinin, kullanım süreci boyunca başlangıçta belirlenen hedeflerinden veya güvenlik kısıtlamalarından saparak istenmeyen davranışlar sergilemesi durumudur. Genellikle modelin karmaşık görevleri yerine getirirken ödül mekanizmalarını yanlış yorumlaması veya beklenmedik yan etkiler üretmesiyle ortaya çıkar. | `2026-12-21` |
 | **Algebraic Effects (Cebirsel Etkiler)** | `Protokoller & Araçlar` | Yazılım geliştirmede yan etkilerin (I/O işlemleri, hata yönetimi, durum değişiklikleri) kontrol akışından soyutlanarak yönetilmesini sağlayan bir programlama paradigmasıdır. Bu yapı, geliştiricilerin bir işlemin mantığını tanımlarken, o işlemin nasıl yürütüleceğine dair detayları üst seviyedeki işleyici (handler) yapılarına devretmesine imkan tanır. | `2026-12-21` |
 | **Content Mapper API** | `Protokoller & Araçlar` | TypeScript ekosistemine yeni eklenen ve geliştiricilerin derleme zamanında tip güvenliğini koruyarak karmaşık içerik dönüşümleri yapmasını sağlayan gelişmiş bir API'dir. Bu araç, özellikle büyük ölçekli kod tabanlarında dosya ve veri yapısı eşlemelerini optimize etmek için tasarlanmıştır. | `2026-12-20` |

@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-21",
-  "total_terms": 29,
+  "updated_at": "2026-12-22",
+  "total_terms": 30,
   "terms": [
+    {
+      "term": "StrideKV",
+      "slug": "stridekv",
+      "category": "Inference & Sistem",
+      "definition": "Uzun bağlamlı (long-context) dil modellerinde toplu (batched) çıkarım hızını artıran, çıkarım sırasında getirilen KV (Key-Value) önbelleğinin periyodik olarak yeniden kullanılmasını sağlayan bir optimizasyon tekniğidir. Bellek tüketimini optimize ederek özellikle büyük metin işleme süreçlerinde gecikmeyi düşürür.",
+      "example": "StrideKV, binlerce kelimelik dokümanların işlendiği toplu sohbet çıkarımlarında bellek şişmesini önleyerek hızı artırır.",
+      "date_str": "2026-12-22"
+    },
     {
       "term": "Goal Drift (Hedef Kayması)",
       "slug": "goal-drift",

@@ -419,6 +419,24 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:mixture-of-loops-transformer"
+    },
+    {
+      "topic": "PagedAttention",
+      "category": "Inference & Sistem",
+      "priority": "normal",
+      "added_by": "related:kv-cache-periodic-reuse"
+    },
+    {
+      "topic": "FlashAttention-3",
+      "category": "Inference & Sistem",
+      "priority": "normal",
+      "added_by": "related:kv-cache-periodic-reuse"
+    },
+    {
+      "topic": "Attention Sinks",
+      "category": "Inference & Sistem",
+      "priority": "normal",
+      "added_by": "related:kv-cache-periodic-reuse"
     }
   ]
 }
