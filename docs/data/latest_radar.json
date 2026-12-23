@@ -1,110 +1,118 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Anthropic'in yeni model sürümleri (Opus/Sonnet 5.6) ve katı güvenlik denetimleri, kullanıcılar arasında aşırı kısıtlamalar ve fiyat rekabeti nedeniyle tartışma yaratırken, yapay zeka ekosisteminde regülasyonlar ile ticari baskıların kesiştiği yeni bir eşik, sektörde ciddi bir memnuniyetsizlik ve arayış dalgası tetiklemiştir.",
-    "software_opensource": "Geliştirici dünyası, OpenAI Skydive alternatifleri ve sesli-görsel ajan sistemleri gibi yenilikçi araçlara yönelirken, Anthropic modellerini kısıtlayan yeni lisans türlerinin (MITNC) türemesi, açık kaynak ekosisteminde yapay zeka sağlayıcılarına karşı hukuki ve etik bir tepki dalgasının yükseldiğini göstermektedir.",
-    "ai_research": "Yapay zeka araştırmaları, otonom ajan takımlarının kolektif zeka yönetimi, uzun bağlamlı işlem hızlandırma teknikleri (StrideKV) ve gerçek dünyadaki robotik manipülasyon yeteneklerini artıran dünya-eylem modelleri (SwiftWAM) üzerine odaklanarak ajan mimarilerinin verimliliğini ve ölçeklenebilirliğini optimize etmektedir.",
+    "sector_events": "Mistral'ın bilim insanları odaklı yeni frontier modelleri ve pahalı üst düzey paketleri yapay zeka pazarındaki rekabeti kızıştırırken, Cloudflare'in veri politikalarındaki değişiklikler şirketlerin kullanıcı verileriyle model eğitme konusundaki gizlilik tartışmalarını yeniden alevlendirdi.",
+    "software_opensource": "OpenAI Skydive’a açık kaynaklı güçlü alternatifler ve tek komutla çalışan sansürsüz yerel yapay zeka araçları öne çıkarken, WebAssembly bileşenleri diller arası veri alışverişi için standart bir ABI tanımlayarak geliştirme süreçlerini hızlandırıyor.",
+    "ai_research": "Tek bir ön eğitilmiş MoE modelinden farklı bellek bütçelerine uygun model aileleri türetmeyi sağlayan \"Nested-MoE\" yaklaşımı ve insansı robotlar için agent tabanlı hareket sentezi, yapay zeka verimliliği ile mimari esneklik alanındaki en taze odak noktaları arasında yer alıyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
   "spotlight_concept": {
-    "slug": "kv-cache-periodic-reuse",
-    "title": "KV-Cache Periodic Reuse (StrideKV)",
-    "category": "Inference & Sistem",
+    "slug": "nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe",
+    "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+    "category": "Model Mimarileri",
     "difficulty": "İleri",
-    "one_liner": "Uzun bağlamlı LLM çıkarımlarında bellek ayak izini drastik ölçüde azaltmak ve batçılı throughput değerini maksimize etmek amacıyla KV önbelleğinin periyodik aralıklarla akıllıca yeniden kullanımı."
+    "one_liner": "Tek bir önceden eğitilmiş Mixture-of-Experts (MoE) modelinden, farklı bellek ve hesaplama bütçelerine uyum sağlayan bir model ailesinin türetilmesini sağlayan verimli bir mimari yaklaşımdır."
   },
   "daily_glossary": [
     {
-      "term": "StrideKV",
-      "slug": "stridekv",
-      "category": "Inference & Sistem",
-      "definition": "Uzun bağlamlı (long-context) dil modellerinde toplu (batched) çıkarım hızını artıran, çıkarım sırasında getirilen KV (Key-Value) önbelleğinin periyodik olarak yeniden kullanılmasını sağlayan bir optimizasyon tekniğidir. Bellek tüketimini optimize ederek özellikle büyük metin işleme süreçlerinde gecikmeyi düşürür.",
-      "example": "StrideKV, binlerce kelimelik dokümanların işlendiği toplu sohbet çıkarımlarında bellek şişmesini önleyerek hızı artırır.",
-      "date_str": "2026-12-22"
+      "term": "Nested-MoE",
+      "slug": "nested-moe",
+      "category": "Model Mimarileri",
+      "definition": "Tek bir ön eğitilmiş Uzmanlar Karışımı (MoE) modelinden hareketle, farklı bellek bütçelerine uygun bir model ailesi öğrenmeyi sağlayan yenilikçi bir mimari yaklaşımdır. Bu yöntem, hesaplama ve bellek maliyetlerini optimize ederek büyük modellerin farklı donanım kısıtlarında verimli çalışmasına olanak tanır.",
+      "example": "Nested-MoE kullanılarak tek bir ana modelden hem yüksek kaynaklı sunucular hem de düşük bellekli cihazlar için ölçeklenebilir alt modeller türetilebilir.",
+      "date_str": "2026-12-23"
+    },
+    {
+      "term": "WebAssembly Components",
+      "slug": "webassembly-components",
+      "category": "Protokoller & Araçlar",
+      "definition": "Farklı programlama dillerinde yazılmış modüllerin standart bir kurallı İkili Arayüz (ABI) üzerinden sorunsuz bir şekilde birlikte çalışmasını sağlayan WebAssembly standardıdır. Bu bileşenler, dilden bağımsız olarak güvenli, hızlı ve yeniden kullanılabilir yazılım paketleri oluşturmayı kolaylaştırır.",
+      "example": "Rust ile yazılmış yüksek performanslı bir şifreleme modülü, WebAssembly components standardı sayesinde JavaScript veya Go projelerinde doğrudan ek yük olmaksızın kullanılabilir.",
+      "date_str": "2026-12-23"
     }
   ],
   "hackernews": [
     {
-      "title": "Opus 5.6 and Sonnet 5.6",
-      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "hn_url": "https://news.ycombinator.com/item?id=50995718",
-      "points": 1229,
-      "comments": 1312,
+      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "hn_url": "https://news.ycombinator.com/item?id=51008586",
+      "points": 1527,
+      "comments": 315,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Claude won't finish an XSS audit on my own website without “Defense Access”",
-      "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
-      "hn_url": "https://news.ycombinator.com/item?id=51002442",
-      "points": 1059,
-      "comments": 280,
+      "title": "Tell HN: Claude Is Stopping My Everything",
+      "url": "https://news.ycombinator.com/item?id=51019938",
+      "hn_url": "https://news.ycombinator.com/item?id=51019938",
+      "points": 770,
+      "comments": 282,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Upload your agent logs to accelerate open-source LLM research",
-      "url": "https://commontraces.org/",
-      "hn_url": "https://news.ycombinator.com/item?id=50996047",
-      "points": 844,
-      "comments": 255,
+      "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+      "url": "https://news.ycombinator.com/item?id=51016411",
+      "hn_url": "https://news.ycombinator.com/item?id=51016411",
+      "points": 638,
+      "comments": 70,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "DeepSeek prices may be causing Anthropic to influence government regulations",
-      "url": "https://mutable.cc/blog/deepseek-is-crushing-anthropic/",
-      "hn_url": "https://news.ycombinator.com/item?id=51000839",
-      "points": 885,
-      "comments": 445,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
-      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
-      "hn_url": "https://news.ycombinator.com/item?id=50999634",
-      "points": 572,
-      "comments": 88,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "I'm canceling my Anthropic Max subscription",
-      "url": "https://news.ycombinator.com/item?id=51002983",
-      "hn_url": "https://news.ycombinator.com/item?id=51002983",
-      "points": 740,
-      "comments": 185,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Ask HN: Where did you move to from Claude Code",
-      "url": "https://news.ycombinator.com/item?id=51002896",
-      "hn_url": "https://news.ycombinator.com/item?id=51002896",
-      "points": 671,
-      "comments": 305,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Ask HN: Any way we could have an additional, non-AI frontpage?",
-      "url": "https://news.ycombinator.com/item?id=51004044",
-      "hn_url": "https://news.ycombinator.com/item?id=51004044",
-      "points": 672,
-      "comments": 290,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Anthropic and Opus 5.6 safeguards block researching your own family tree",
-      "url": "https://news.ycombinator.com/item?id=51000903",
-      "hn_url": "https://news.ycombinator.com/item?id=51000903",
-      "points": 629,
-      "comments": 94,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Show HN: Free EU stock prices API thanks to EU reg. MiFID II",
-      "url": "https://sparcero.com/apis/eu-uk-exchanges/",
-      "hn_url": "https://news.ycombinator.com/item?id=50987780",
-      "points": 252,
-      "comments": 39,
+      "title": "The Blood programming language",
+      "url": "https://github.com/anomalyco/blood",
+      "hn_url": "https://news.ycombinator.com/item?id=51013015",
+      "points": 541,
+      "comments": 283,
       "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
+      "url": "https://mistral.ai/pricing/",
+      "hn_url": "https://news.ycombinator.com/item?id=51014479",
+      "points": 378,
+      "comments": 108,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "UTM 5 brings snapshots and disposable VMs to Apple Virtualization",
+      "url": "https://github.com/utmapp/UTM/releases/tag/v5.0.8",
+      "hn_url": "https://news.ycombinator.com/item?id=51018472",
+      "points": 265,
+      "comments": 24,
+      "category": "⚙️ Sistem & Altyapı"
+    },
+    {
+      "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+      "url": "https://news.ycombinator.com/item?id=51020354",
+      "hn_url": "https://news.ycombinator.com/item?id=51020354",
+      "points": 238,
+      "comments": 151,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "WebAssembly components define a canonical ABI for cross-language values",
+      "url": "https://github.com/WebAssembly/component-model/blob/main/design/mvp/CanonicalABI.md",
+      "hn_url": "https://news.ycombinator.com/item?id=51004801",
+      "points": 70,
+      "comments": 12,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "We found two security vulnerabilities in PewDiePie's Odysseus AI workspace",
+      "url": "https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace",
+      "hn_url": "https://news.ycombinator.com/item?id=51021662",
+      "points": 34,
+      "comments": 34,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Show HN: A benchmark for Libc string/memory functions",
+      "url": "https://github.com/ClickHouse/libcBench",
+      "hn_url": "https://news.ycombinator.com/item?id=51007158",
+      "points": 32,
+      "comments": 0,
+      "category": "⚙️ Sistem & Altyapı"
     }
   ],
   "github": [
@@ -113,128 +121,128 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 39592,
-      "forks": 6642
+      "stars": 41162,
+      "forks": 6871
     },
     {
       "name": "anthropics/rattle",
       "url": "https://github.com/anthropics/rattle",
       "description": "Açıklama bulunamadı.",
       "language": "Rust",
-      "stars": 30990,
-      "forks": 2540
+      "stars": 32063,
+      "forks": 2666
     },
     {
       "name": "the-shop/mitnc",
       "url": "https://github.com/the-shop/mitnc",
       "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
       "language": "General",
-      "stars": 21312,
-      "forks": 579
-    },
-    {
-      "name": "tiann/iDroid",
-      "url": "https://github.com/tiann/iDroid",
-      "description": "Run unmodified iOS natively on Android, in an ordinary app. Also iPadOS, macOS, watchOS and tvOS. No root, no emulation.",
-      "language": "C++",
-      "stars": 18559,
-      "forks": 2104
+      "stars": 23078,
+      "forks": 639
     },
     {
       "name": "jonathanmuller/NoModem",
       "url": "https://github.com/jonathanmuller/NoModem",
       "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
       "language": "C",
-      "stars": 10292,
-      "forks": 1315
+      "stars": 10857,
+      "forks": 1422
+    },
+    {
+      "name": "51bodila/all-uncensored-ai",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+      "language": "Python",
+      "stars": 8480,
+      "forks": 935
     }
   ],
   "huggingface": [
     {
-      "title": "Self-Managing Agent Teams Achieve Collective Intelligence",
-      "url": "https://huggingface.co/papers/2612.34628",
-      "authors": "Xinglang Zhang, Hang Li vb.",
-      "upvotes": 129,
-      "num_comments": 5,
-      "summary": "Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in doing it."
-    },
-    {
-      "title": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
-      "url": "https://huggingface.co/papers/2612.18102",
-      "authors": "Yiyang Chen, Longfei Chen vb.",
-      "upvotes": 101,
-      "num_comments": 2,
-      "summary": "LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism."
-    },
-    {
-      "title": "Ichnia: From General to Medical Deep Research",
-      "url": "https://huggingface.co/papers/2612.34550",
-      "authors": "The Ichnia Project Team",
-      "upvotes": 39,
+      "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
+      "url": "https://huggingface.co/papers/2612.36899",
+      "authors": "DreamX Team, Yong Wang vb.",
+      "upvotes": 90,
       "num_comments": 1,
-      "summary": "Deep research agents search iteratively to answer factual questions or synthesize evidence from multiple sources into reports. In medicine, these agents must assess the strength and applicability of evidence and determine when new findings warrant revising scientific understanding or clinical recommendations."
+      "summary": "As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-device models to handle a wide range of desktop tasks. However, complex, long-horizon tasks often require the complementary capabilities of local and cloud models."
     },
     {
-      "title": "CoSiT: Construct, Simulate, and Transfer for Real-to-Sim-to-Real Robot Manipulation",
-      "url": "https://huggingface.co/papers/2612.34071",
-      "authors": "Yongwei Chen, Zexin He vb.",
+      "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
+      "url": "https://huggingface.co/papers/2612.35593",
+      "authors": "Chang Nie, Xiaoyu Liu vb.",
+      "upvotes": 79,
+      "num_comments": 3,
+      "summary": "Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks."
+    },
+    {
+      "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
+      "url": "https://huggingface.co/papers/2612.35514",
+      "authors": "Runpei Dong, Xialin He vb.",
+      "upvotes": 74,
+      "num_comments": 1,
+      "summary": "We study agentic humanoid robot learning through self-improving motion synthesis, leveraging coding agents' reasoning, tool use, and continual learning."
+    },
+    {
+      "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
+      "url": "https://huggingface.co/papers/2612.30173",
+      "authors": "Wei Wang, Xinchen Yu vb.",
+      "upvotes": 52,
+      "num_comments": 1,
+      "summary": "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures without task-specific retraining. Existing systems typically target single-episode, object-centric manipulation with fixed goals and allow execution to pause during deliberation."
+    },
+    {
+      "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+      "url": "https://huggingface.co/papers/2612.37744",
+      "authors": "Chongjun Tu, Wei Cheng vb.",
       "upvotes": 34,
       "num_comments": 1,
-      "summary": "Real-world trial and error is costly, limiting opportunities for robots to acquire experience. We present CoSiT, a real-to-sim-to-real framework in which an agent policy evolves through varied simulated trials and uses the resulting trial record to act on the real robot. At the core of CoSiT is a simulation system that combines physical fidelity with photorealistic rendering."
-    },
-    {
-      "title": "SwiftWAM: Rolling Multi-Horizon Latent World-Action Models from Scratch for Real-Time Manipulation",
-      "url": "https://huggingface.co/papers/2612.29342",
-      "authors": "Hao Chen, Guodong Lv vb.",
-      "upvotes": 32,
-      "num_comments": 1,
-      "summary": "While robot-use agents (RUAs) generalize broadly across tasks but run slowly, world-action models (WAMs) are better suited for fast, domain-specific execution. Yet recent WAMs rely on multi-billion-parameter pretrained video or vision-language backbones, incurring heavy inference latency that hinders high-frequency closed-loop control on consumer GPUs."
+      "summary": "Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets."
     }
   ],
   "arxiv": [
     {
-      "title": "Atlas: Persistent Spatial Memory for Map-Grounded World Generation",
-      "link": "https://arxiv.org/abs/2612.35528v1",
-      "authors": "Alexander Pondaven, Jenny Seidenschwarz, Sirish Srinivasan vb.",
+      "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+      "link": "https://arxiv.org/abs/2612.37744v1",
+      "authors": "Chongjun Tu, Wei Cheng, Peng Ye vb.",
+      "category": "cs.LG",
+      "published_date": "2026-12-22",
+      "summary": "Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "Demographic Bias in Text-to-Image Generation: A Cross-Model Assessment of Occupational Stereotypes and Mitigation Strategies",
+      "link": "https://arxiv.org/abs/2612.37735v1",
+      "authors": "Adnan Faisal, Shiti Chowdhury, Ajwad Abrar",
       "category": "cs.CV",
-      "published_date": "2026-12-21",
-      "summary": "Recent developments in video world modeling allow for interactive exploration of generated environments. However, those models struggle to maintain a consistent memory of the world: when returning to a previously explored area, they generate a different world from the one observed before.",
+      "published_date": "2026-12-22",
+      "summary": "Text-to-image (T2I) generative models are increasingly used in education, advertising, and digital communication, raising concerns about demographic representation. These models can reproduce occupational stereotypes and reinforce traditional social roles through imbalanced representations of gender, age, and race.",
       "is_archived_fallback": false
     },
     {
-      "title": "StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache",
-      "link": "https://arxiv.org/abs/2612.35527v1",
-      "authors": "Bin Xiao, Yuanhao Guo, Li Yuan vb.",
-      "category": "cs.CL",
-      "published_date": "2026-12-21",
-      "summary": "Query-aware KV cache retrieval enables long-context inference by keeping the full KV cache in CPU memory and maintaining a small GPU-resident working set per query, yet repeated selection and loading can dominate decoding time--up to 77.1% of the critical path at 60K context. We study how often retrieval is needed in synchronous batched decoding.",
+      "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
+      "link": "https://arxiv.org/abs/2612.37731v1",
+      "authors": "Zhiyang Chen, Fan Long, Zhendong Su",
+      "category": "cs.PL",
+      "published_date": "2026-12-22",
+      "summary": "LLM coding agents excel at compiler wrong-code testing, where a deterministic C program free of undefined behavior prints different outputs at -O0 and -O3.",
       "is_archived_fallback": false
     },
     {
-      "title": "OmegaLoop: Towards Scalable Deep Looping in Language Models",
-      "link": "https://arxiv.org/abs/2612.35519v1",
-      "authors": "Jingbo Zhou, Huan Ma, Xinjiang Lu vb.",
-      "category": "cs.LG",
-      "published_date": "2026-12-21",
-      "summary": "Looped Transformers increase the effective depth of large language models (LLMs) without adding parameters. Although prior work has shown promising results, loop depth (i.e., the number of iterations) has not yet proven to be a reliable and efficient scaling axis for LLMs.",
+      "title": "Is Holm Correction the New \"Delve\"? Tracing AI Influence on Research Design in ICLR Submissions",
+      "link": "https://arxiv.org/abs/2612.37726v1",
+      "authors": "Mona Schirmer, Edward Eichhorn, Metod Jazbec vb.",
+      "category": "cs.AI",
+      "published_date": "2026-12-22",
+      "summary": "LLMs now assist with every stage of AI research, from ideation and implementation to literature search and writing, and fully automated AI scientists seem within reach. But to what extent do LLMs already shape the choices of human researchers?",
       "is_archived_fallback": false
     },
     {
-      "title": "Signals and Limits of Black-Box Text Watermark Detection",
-      "link": "https://arxiv.org/abs/2612.35509v1",
-      "authors": "Haonan Huang",
-      "category": "cs.CL",
-      "published_date": "2026-12-21",
-      "summary": "Providers of large language models increasingly use text watermarks to help verify the origin of generated content. Access to detectors for proprietary models remains limited, so independent auditors need reliable tests based on model responses alone.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Graph2Rule: Learning Behavioral Rules from Transformer Computation Graphs",
-      "link": "https://arxiv.org/abs/2612.35501v1",
-      "authors": "Homaira Huda Shomee, Dong Cao, Sourav Medya",
-      "category": "cs.LG",
-      "published_date": "2026-12-21",
-      "summary": "Large language models (LLMs) exhibit distinct internal computation patterns across different input types, yet these patterns remain difficult to characterize due to complex interactions among distributed attention heads and feed-forward neurons.",
+      "title": "DReg: Distributional Registration for Dynamic Risk Prediction with an Unknown Time Origin",
+      "link": "https://arxiv.org/abs/2612.37718v1",
+      "authors": "Mehrdad Mohammadi, Douglas G. Simpson",
+      "category": "stat.ML",
+      "published_date": "2026-12-22",
+      "summary": "Dynamic prediction in longitudinal studies often conditions on age or disease duration measured from an estimated rather than observed origin, leading to systematic timing errors. We propose distributional registration (DReg), a modular approach that constructs a calibrated age from pre-landmark biomarker histories before modeling residual event risk.",
       "is_archived_fallback": false
     }
   ]

@@ -437,6 +437,30 @@
       "category": "Inference & Sistem",
       "priority": "normal",
       "added_by": "related:kv-cache-periodic-reuse"
+    },
+    {
+      "topic": "Sparse Mixture-of-Experts (SMoE)",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe"
+    },
+    {
+      "topic": "Expert Parallelism",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe"
+    },
+    {
+      "topic": "Weight Pruning & Sharing",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe"
+    },
+    {
+      "topic": "Dynamic KV-Cache Management",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe"
     }
   ]
 }

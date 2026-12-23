@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-22",
-  "total_terms": 30,
+  "updated_at": "2026-12-23",
+  "total_terms": 32,
   "terms": [
+    {
+      "term": "Nested-MoE",
+      "slug": "nested-moe",
+      "category": "Model Mimarileri",
+      "definition": "Tek bir ön eğitilmiş Uzmanlar Karışımı (MoE) modelinden hareketle, farklı bellek bütçelerine uygun bir model ailesi öğrenmeyi sağlayan yenilikçi bir mimari yaklaşımdır. Bu yöntem, hesaplama ve bellek maliyetlerini optimize ederek büyük modellerin farklı donanım kısıtlarında verimli çalışmasına olanak tanır.",
+      "example": "Nested-MoE kullanılarak tek bir ana modelden hem yüksek kaynaklı sunucular hem de düşük bellekli cihazlar için ölçeklenebilir alt modeller türetilebilir.",
+      "date_str": "2026-12-23"
+    },
+    {
+      "term": "WebAssembly Components",
+      "slug": "webassembly-components",
+      "category": "Protokoller & Araçlar",
+      "definition": "Farklı programlama dillerinde yazılmış modüllerin standart bir kurallı İkili Arayüz (ABI) üzerinden sorunsuz bir şekilde birlikte çalışmasını sağlayan WebAssembly standardıdır. Bu bileşenler, dilden bağımsız olarak güvenli, hızlı ve yeniden kullanılabilir yazılım paketleri oluşturmayı kolaylaştırır.",
+      "example": "Rust ile yazılmış yüksek performanslı bir şifreleme modülü, WebAssembly components standardı sayesinde JavaScript veya Go projelerinde doğrudan ek yük olmaksızın kullanılabilir.",
+      "date_str": "2026-12-23"
+    },
     {
       "term": "StrideKV",
       "slug": "stridekv",

@@ -19,60 +19,61 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-22`
+### ⚡ Son Güncelleme: `2026-12-23`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-22.md`)](reports/2026-12-22.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-23.md`)](reports/2026-12-23.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Anthropic'in yeni model sürümleri (Opus/Sonnet 5.6) ve katı güvenlik denetimleri, kullanıcılar arasında aşırı kısıtlamalar ve fiyat rekabeti nedeniyle tartışma yaratırken, yapay zeka ekosisteminde regülasyonlar ile ticari baskıların kesiştiği yeni bir eşik, sektörde ciddi bir memnuniyetsizlik ve arayış dalgası tetiklemiştir.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici dünyası, OpenAI Skydive alternatifleri ve sesli-görsel ajan sistemleri gibi yenilikçi araçlara yönelirken, Anthropic modellerini kısıtlayan yeni lisans türlerinin (MITNC) türemesi, açık kaynak ekosisteminde yapay zeka sağlayıcılarına karşı hukuki ve etik bir tepki dalgasının yükseldiğini göstermektedir.
-- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmaları, otonom ajan takımlarının kolektif zeka yönetimi, uzun bağlamlı işlem hızlandırma teknikleri (StrideKV) ve gerçek dünyadaki robotik manipülasyon yeteneklerini artıran dünya-eylem modelleri (SwiftWAM) üzerine odaklanarak ajan mimarilerinin verimliliğini ve ölçeklenebilirliğini optimize etmektedir.
+- 🌐 **Sektör & Büyük Olaylar:** Mistral'ın bilim insanları odaklı yeni frontier modelleri ve pahalı üst düzey paketleri yapay zeka pazarındaki rekabeti kızıştırırken, Cloudflare'in veri politikalarındaki değişiklikler şirketlerin kullanıcı verileriyle model eğitme konusundaki gizlilik tartışmalarını yeniden alevlendirdi.
+- 🛠️ **Yazılım & Açık Kaynak:** OpenAI Skydive’a açık kaynaklı güçlü alternatifler ve tek komutla çalışan sansürsüz yerel yapay zeka araçları öne çıkarken, WebAssembly bileşenleri diller arası veri alışverişi için standart bir ABI tanımlayarak geliştirme süreçlerini hızlandırıyor.
+- 🔬 **Yapay Zeka & Araştırma:** Tek bir ön eğitilmiş MoE modelinden farklı bellek bütçelerine uygun model aileleri türetmeyi sağlayan "Nested-MoE" yaklaşımı ve insansı robotlar için agent tabanlı hareket sentezi, yapay zeka verimliliği ile mimari esneklik alanındaki en taze odak noktaları arasında yer alıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[KV-Cache Periodic Reuse (StrideKV)](concepts/kv-cache-periodic-reuse.md)** `Inference & Sistem` · `İleri`  
-> Uzun bağlamlı LLM çıkarımlarında bellek ayak izini drastik ölçüde azaltmak ve batçılı throughput değerini maksimize etmek amacıyla KV önbelleğinin periyodik aralıklarla akıllıca yeniden kullanımı.  
-> 👉 **[Tam Rehberi Oku](concepts/kv-cache-periodic-reuse.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE](concepts/nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe.md)** `Model Mimarileri` · `İleri`  
+> Tek bir önceden eğitilmiş Mixture-of-Experts (MoE) modelinden, farklı bellek ve hesaplama bütçelerine uyum sağlayan bir model ailesinin türetilmesini sağlayan verimli bir mimari yaklaşımdır.  
+> 👉 **[Tam Rehberi Oku](concepts/nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **StrideKV** (`Inference & Sistem`): Uzun bağlamlı (long-context) dil modellerinde toplu (batched) çıkarım hızını artıran, çıkarım sırasında getirilen KV (Key-Value) önbelleğinin periyodik olarak yeniden kullanılmasını sağlayan bir optimizasyon tekniğidir. Bellek tüketimini optimize ederek özellikle büyük metin işleme süreçlerinde gecikmeyi düşürür.
+- 📖 **Nested-MoE** (`Model Mimarileri`): Tek bir ön eğitilmiş Uzmanlar Karışımı (MoE) modelinden hareketle, farklı bellek bütçelerine uygun bir model ailesi öğrenmeyi sağlayan yenilikçi bir mimari yaklaşımdır. Bu yöntem, hesaplama ve bellek maliyetlerini optimize ederek büyük modellerin farklı donanım kısıtlarında verimli çalışmasına olanak tanır.
+- 📖 **WebAssembly Components** (`Protokoller & Araçlar`): Farklı programlama dillerinde yazılmış modüllerin standart bir kurallı İkili Arayüz (ABI) üzerinden sorunsuz bir şekilde birlikte çalışmasını sağlayan WebAssembly standardıdır. Bu bileşenler, dilden bağımsız olarak güvenli, hızlı ve yeniden kullanılabilir yazılım paketleri oluşturmayı kolaylaştırır.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Opus 5.6 and Sonnet 5.6](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6) | ⭐ 1229 | 💬 1312 | [Tartışma](https://news.ycombinator.com/item?id=50995718) |
-| `🤖 AI / ML` | [Claude won't finish an XSS audit on my own website without “Defense Access”](https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27) | ⭐ 1059 | 💬 280 | [Tartışma](https://news.ycombinator.com/item?id=51002442) |
-| `🤖 AI / ML` | [Upload your agent logs to accelerate open-source LLM research](https://commontraces.org/) | ⭐ 844 | 💬 255 | [Tartışma](https://news.ycombinator.com/item?id=50996047) |
-| `🤖 AI / ML` | [DeepSeek prices may be causing Anthropic to influence government regulations](https://mutable.cc/blog/deepseek-is-crushing-anthropic/) | ⭐ 885 | 💬 445 | [Tartışma](https://news.ycombinator.com/item?id=51000839) |
-| `🤖 AI / ML` | [Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you](https://simonwillison.net/2026/Dec/21/claude-5-6/) | ⭐ 572 | 💬 88 | [Tartışma](https://news.ycombinator.com/item?id=50999634) |
+| `🤖 AI / ML` | [Mistral Discovery: Frontier AI in the hands of scientists](https://mistral.ai/news/mistral-discovery/) | ⭐ 1527 | 💬 315 | [Tartışma](https://news.ycombinator.com/item?id=51008586) |
+| `🤖 AI / ML` | [Tell HN: Claude Is Stopping My Everything](https://news.ycombinator.com/item?id=51019938) | ⭐ 770 | 💬 282 | [Tartışma](https://news.ycombinator.com/item?id=51019938) |
+| `🤖 AI / ML` | [Cloudflare's Responsible AI page stops saying they don't train LLMs on your data](https://news.ycombinator.com/item?id=51016411) | ⭐ 638 | 💬 70 | [Tartışma](https://news.ycombinator.com/item?id=51016411) |
+| `💻 Yazılım & Geliştirme` | [The Blood programming language](https://github.com/anomalyco/blood) | ⭐ 541 | 💬 283 | [Tartışma](https://news.ycombinator.com/item?id=51013015) |
+| `🤖 AI / ML` | [Mistral launching new Max-Tier: $1.8k in Vibe usage](https://mistral.ai/pricing/) | ⭐ 378 | 💬 108 | [Tartışma](https://news.ycombinator.com/item?id=51014479) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 39,592 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
-| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 30,990 | Açıklama bulunamadı. |
-| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 21,312 | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone exc... |
+| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 41,162 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
+| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 32,063 | Açıklama bulunamadı. |
+| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 23,078 | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone exc... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[Self-Managing Agent Teams Achieve Collective Intelligence](https://huggingface.co/papers/2612.34628)** `HuggingFace` *(🔺 129 oy · Xinglang Zhang, Hang Li vb.)*
-  Teams of language model agents promise Collective Intelligence: achieving together what independent agents cannot at the same cost. For a team, intelligence lies as much in organizing the work as in doing it.
+- 🤗 **[WorkX: A Privacy-first and Cost-efficient AI Assistant](https://huggingface.co/papers/2612.36899)** `HuggingFace` *(🔺 90 oy · DreamX Team, Yong Wang vb.)*
+  As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-device models to handle a wide range of desktop tasks. However, complex, long-horizon tasks often require the complementary capabilities of local and cloud models.
 
-- 🤗 **[CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery](https://huggingface.co/papers/2612.18102)** `HuggingFace` *(🔺 101 oy · Yiyang Chen, Longfei Chen vb.)*
-  LLM agents are increasingly used to audit software repositories, yet benchmarking agentic vulnerability discovery is limited by its data sources: evaluations on known CVEs risk pre-training contamination, and existing synthetic corpora often lack realism.
+- 🤗 **[MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction](https://huggingface.co/papers/2612.35593)** `HuggingFace` *(🔺 79 oy · Chang Nie, Xiaoyu Liu vb.)*
+  Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks.
 
-- 🤖 **[Atlas: Persistent Spatial Memory for Map-Grounded World Generation](https://arxiv.org/abs/2612.35528v1)** `cs.CV` *(Yazarlar: Alexander Pondaven, Jenny Seidenschwarz, Sirish Srinivasan vb.)*
-  *📅 Yayın: 2026-12-21* — Recent developments in video world modeling allow for interactive exploration of generated environments. However, those models struggle to maintain a consistent memory of the world: when returning to a previously explored area, they generate a different world from the one observed before.
+- 🤖 **[Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE](https://arxiv.org/abs/2612.37744v1)** `cs.LG` *(Yazarlar: Chongjun Tu, Wei Cheng, Peng Ye vb.)*
+  *📅 Yayın: 2026-12-22* — Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets.
 
-- 🤖 **[StrideKV: Accelerating Batched Long-Context Decoding via Periodic Reuse of Retrieved KV Cache](https://arxiv.org/abs/2612.35527v1)** `cs.CL` *(Yazarlar: Bin Xiao, Yuanhao Guo, Li Yuan vb.)*
-  *📅 Yayın: 2026-12-21* — Query-aware KV cache retrieval enables long-context inference by keeping the full KV cache in CPU memory and maintaining a small GPU-resident working set per query, yet repeated selection and loading can dominate decoding time--up to 77.1% of the critical path at 60K context. We study how often retrieval is needed in synchronous batched decoding.
+- 🤖 **[Demographic Bias in Text-to-Image Generation: A Cross-Model Assessment of Occupational Stereotypes and Mitigation Strategies](https://arxiv.org/abs/2612.37735v1)** `cs.CV` *(Yazarlar: Adnan Faisal, Shiti Chowdhury, Ajwad Abrar)*
+  *📅 Yayın: 2026-12-22* — Text-to-image (T2I) generative models are increasingly used in education, advertising, and digital communication, raising concerns about demographic representation. These models can reproduce occupational stereotypes and reinforce traditional social roles through imbalanced representations of gender, age, and race.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-23 Raporu](reports/2026-12-23.md)
 - [📅 2026-12-22 Raporu](reports/2026-12-22.md)
 - [📅 2026-12-21 Raporu](reports/2026-12-21.md)
 - [📅 2026-12-20 Raporu](reports/2026-12-20.md)
 - [📅 2026-12-19 Raporu](reports/2026-12-19.md)
 - [📅 2026-12-18 Raporu](reports/2026-12-18.md)
 - [📅 2026-12-17 Raporu](reports/2026-12-17.md)
-- [📅 2026-12-16 Raporu](reports/2026-12-16.md)
 <!-- LATEST_REPORT_END -->
 
 ---

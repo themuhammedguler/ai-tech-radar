@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22",
-  "total_concepts": 17,
+  "updated_at": "2026-12-23",
+  "total_concepts": 18,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe",
+      "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+      "short_name": "Nested-MoE",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-23",
+      "source_type": "trend",
+      "one_liner": "Tek bir önceden eğitilmiş Mixture-of-Experts (MoE) modelinden, farklı bellek ve hesaplama bütçelerine uyum sağlayan bir model ailesinin türetilmesini sağlayan verimli bir mimari yaklaşımdır.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Sparse Mixture-of-Experts (SMoE)",
+        "Expert Parallelism",
+        "Weight Pruning & Sharing",
+        "Dynamic KV-Cache Management"
+      ],
+      "aliases": [
+        "Nested MoE",
+        "Hierarchical MoE Model Family",
+        "Budget-Aware Mixture-of-Experts",
+        "Nested-MoE"
+      ],
+      "quiz": [
+        {
+          "question": "Bir sistem yöneticisi, yoğun trafik anında VRAM doluluğunu %50'ye düşürmek için Nested-MoE modelinin bütçe oranını düşürüyor ancak çıktılarda ani bir kalite düşüşü (degradation) gözlemliyor. Bu sorunun kök nedeni ne olabilir?",
+          "answer": "Model eğitimi sırasında sadece maksimum bütçe (%100) optimize edilmiş olabilir; alt bütçe seviyeleri (sub-budgets) eğitim sürecinde co-training ile desteklenmediği için router yanlış uzman alt kümelerini seçiyordur."
+        },
+        {
+          "question": "Nested-MoE mimarisi, geleneksel Model Pruning yöntemine kıyasla VRAM ve deployment maliyeti açısından neden daha avantajlıdır?",
+          "answer": "Model pruning, her farklı boyut için ayrı ağırlık setleri üretir ve diske/VRAM'e ayrı ayrı yüklenmeleri gerekir. Nested-MoE ise tek bir ana model ağırlık matrisi içinde iç içe geçmiş alt kümeler kullandığı için ağırlık paylaşımı maksimumdur ve ek VRAM maliyeti yaratmaz."
+        },
+        {
+          "question": "Çalışma zamanında (Inference) Nested-MoE kullanırken GPU bellek bant genişliği (memory bandwidth) darboğazını önlemek için hangi bileşen optimize edilmelidir?",
+          "answer": "Budget-Aware Router ve KV-Cache allocation mekanizmaları birlikte optimize edilmeli; gereksiz expert katmanlarının VRAM'den okunması (memory fetch overhead) engellenmelidir."
+        },
+        {
+          "question": "Hangi senaryoda Nested-MoE yerine Standard MoE tercih etmek daha mantıklıdır?",
+          "answer": "Eğer hedef donanım her zaman sabit, yüksek kapasiteli GPU'lardan oluşuyorsa ve maliyet/bellek optimizasyonu bir kısıt değil de sadece maksimum accuracy hedefleniyorsa, Standard MoE mimari karmaşıklığı azaltacağı için tercih edilebilir."
+        }
+      ],
+      "detail_url": "data/concepts/nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe.json"
+    },
     {
       "slug": "kv-cache-periodic-reuse",
       "title": "KV-Cache Periodic Reuse (StrideKV)",

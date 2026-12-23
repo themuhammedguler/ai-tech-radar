@@ -1,0 +1,134 @@
+{
+  "slug": "nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe",
+  "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+  "short_name": "Nested-MoE",
+  "category": "Model Mimarileri",
+  "difficulty": "İleri",
+  "created_date": "2026-12-23",
+  "source_type": "trend",
+  "source_context": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE makalesi ile duyurulmuştur.",
+  "one_liner": "Tek bir önceden eğitilmiş Mixture-of-Experts (MoE) modelinden, farklı bellek ve hesaplama bütçelerine uyum sağlayan bir model ailesinin türetilmesini sağlayan verimli bir mimari yaklaşımdır.",
+  "analogy": "Büyük bir holdingin merkez ofisinde farklı departman uzmanlarının (Expert) çalıştığını hayal edin. Standart bir MoE modelinde, her karar için bu uzmanlardan oluşan devasa bir kurul toplanır ve bu durum yüksek maliyet yaratır. Nested-MoE ise bu organizasyonu matruşka bebekleri gibi tasarlar: En dışta tüm uzmanların yer aldığı devasa bir yönetim kurulu varken, daha dar bütçeli veya daha hızlı karar alınması gereken alt şirketler (şubeler) için bu büyük kurulun içinden seçilmiş alt uzman grupları otomatik olarak devreye girer. Şube yöneticileri sıfırdan eğitilmez; doğrudan ana holdingin yapısından akıllıca kopyalanır ve optimize edilir.\n\nYazılım mimarisi perspektifinden bakarsak, monolitik ve tek bir resource footprint'e sahip ağır bir mikroservis yerine, tek bir codebase içinden dinamik olarak memory footprint'ini ve thread havuzunu küçültebildiğiniz, üstelik bunu yaparken doğruluk oranından (accuracy) minimum ödün veren ölçeklenebilir bir katmanlı servis deseni (layered service pattern) gibidir.",
+  "technical_explanation": "Nested-MoE mimarisi, standart Sparse Mixture-of-Experts modellerinin en büyük kısıtı olan 'sabit ve yüksek bellek maliyeti' sorununu kökten çözmeyi hedefler. Geleneksel yaklaşımlarda, farklı boyutlarda (örneğin 8B, 14B, 32B) modeller eğitmek veya sunmak istediğinizde her biri için ayrı ağırlık setleri (weights) eğitmeniz ve bunların tamamını VRAM'de tutmanız gerekir. Nested-MoE ise tek bir devasa MoE (Parent Model) eğitir ve bu modelin içindeki Expert katmanlarını hiyerarşik (nested) bir matris formasyonunda organize eder.\n\nEğitim (training) aşamasında, modelin farklı alt kümeleri (sub-models) aynı anda optimize edilir; öyle ki büyük model küçük modelin üzerine inşa edilir veya küçük model büyük modelin bir alt kümesidir. Çıkarım (inference) ve çalışma zamanı (runtime) anında ise sistem mimarisi, eldeki VRAM veya latency bütçesine göre (memory budget) dinamik olarak hangi Expert katmanlarının aktif olacağını seçer. KV-Cache yönetimi ve tensor parallelization stratagemleri bu hiyerarşik yapıya göre şekillenir. Eğer sistem aşırı yük altında kalırsa veya edge cihazda çalıştırılması gerekirse, model kendini otomatik olarak daha küçük bir 'Nested Sub-MoE' formuna indirger ve weight pruning veya re-training maliyeti olmaksızın çalışmaya devam eder.\n\nBu yaklaşım, ağırlık paylaşımını (weight sharing) en üst düzeye çıkararak GPU kümesindeki memory bandwidth dar boğazlarını hafifletir. Throughput değerleri artarken, inference maliyeti sunucu tarafında esnek bir şekilde ölçeklenebilir hale gelir. Özellikle multi-tenant AI servislerinde, farklı SLA seviyelerindeki kullanıcılara aynı model ağırlık deposundan farklı boyutlarda ve gecikme sürelerinde yanıt dönebilmek devasa bir altyapı avantajı sağlar.",
+  "why_it_matters": "Üretim ortamında (production) LLM sunmanın en büyük maliyeti GPU bellek bütçesidir (VRAM). Farklı kullanıcı segmentleri için farklı model boyutları sunmak istediğinizde, onlarca farklı ağırlık setini VRAM'de tutmak cache thrashing'e ve maliyet patlamasına yol açar. Nested-MoE, tek bir model ağırlık setiyle birden fazla performans/bellek profilini destekleyerek altyapı maliyetlerini dramatik ölçüde düşürür.",
+  "core_components": [
+    {
+      "name": "Parent MoE Model",
+      "role": "Tüm alt modelleri kapsayan en büyük ve en yetenekli ana model.",
+      "detail": "Tüm Expert katmanlarının ve routing mekanizmalarının eksiksiz olarak bulunduğu temel ağırlık setidir. Eğitim süreci bu ana model üzerinden yürütülür ve alt modeller buradan türetilir."
+    },
+    {
+      "name": "Nested Sub-Experts",
+      "role": "Ana modelin içindeki uzmanların belirli alt kümeleri.",
+      "detail": "Büyük modeldeki expert matrislerinin alt dilimleri (sub-matrices) şeklinde tasarlanır. Düşük bellek bütçelerinde sadece bu alt kümedeki uzmanlar routing işlemine dahil olur."
+    },
+    {
+      "name": "Budget-Aware Router",
+      "role": "Anlık bellek veya gecikme bütçesine göre yönlendirme yapan akıllı mekanizma.",
+      "detail": "Çalışma zamanında gelen SLA isteklerine bakarak token'ları hangi nested katmana yönlendireceğini dinamik olarak hesaplayan optimize edilmiş routing fonksiyonudur."
+    },
+    {
+      "name": "Weight-Sharing Matrix",
+      "role": "Farklı model boyutları arasında ağırlıkların ortak kullanımını sağlayan yapı.",
+      "detail": "Ekstra eğitim maliyeti yaratmadan, küçük modelin ağırlıklarının büyük modelin ağırlıklarıyla birebir örtüşmesini ve shared memory'de saklanmasını sağlar."
+    }
+  ],
+  "step_by_step_flow": [
+    "Adım 1: Büyük ölçekli bir MoE modeli (Parent MoE), hiyerarşik sub-expert yapıları destekleyecek şekilde özel bir loss fonksiyonu ve regularizasyon ile baştan eğitilir.",
+    "Adım 2: Eğitim tamamlandığında, model ağırlıkları iç içe geçmiş (nested) matris formatında diskte ve VRAM'de konumlandırılır.",
+    "Adım 3: Çalışma zamanında (Inference Runtime) gelen API isteği, kullanıcının SLA gereksinimlerini, mevcut VRAM doluluğunu ve latency bütçesini iletir.",
+    "Adım 4: Budget-Aware Router, bu bütçe kısıtına dayanarak çalıştırılacak olan alt model seviyesini (örneğin %50 capacity veya %100 capacity) seçer.",
+    "Adım 5: Seçilen nested expert katmanları tetiklenir; KV-Cache mekanizması ilgili alt katmanın boyutuna göre optimize edilerek allocate edilir.",
+    "Adım 6: Üretilen token çıktıları istemciye dönerken, sistem kaynakları bir sonraki istek için dynamic scaling prensibiyle yeniden konumlandırılır."
+  ],
+  "math_or_mechanics_intuition": "Nested-MoE'nin temel matematiksel sezgisi, matris çarpanlarının alt matris optimizasyonuna (sub-matrix optimization) dayanır. Geleneksel MoE'lerde routing skoru $s = \text{Softmax}(xW_g)$ olarak hesaplanırken, Nested-MoE bu routing uzayını bütçe parametresi $k$ ile kısıtlar. Model, en büyük bütçe için optimize edilirken, alt bütçelerdeki ($k'<k$) performans düşüşünü minimize etmek için ortak ağırlık gradyanlarını ortak bir objective function altında birleştirir.\n\nBu sayede, küçük bütçeyle çalıştırılan alt model, devasa ana modelin öğrendiği genel temsil yeteneğinden (representation capacity) doğrudan faydalanır. Sıfırdan küçük model eğitmenin dezavantajı olan 'bilgi kaybı' ortadan kalkar çünkü küçük model, büyük modelin en kritik expert ağırlıklarının doğrudan bir projeksiyonudur.",
+  "comparisons": [
+    {
+      "alternative": "Standard Mixture-of-Experts (MoE)",
+      "difference": "Standard MoE tek bir sabit boyutta expert havuzu kullanır; Nested-MoE ise tek model içinde çoklu bütçe aileleri sunar.",
+      "when_to_choose": "Eğer sabit ve yüksek VRAM bütçeniz varsa ve tek bir boyutta maksimum performans istiyorsanız Standard MoE seçilmelidir."
+    },
+    {
+      "alternative": "Model Pruning / Distillation",
+      "difference": "Pruning/Distillation ana modelden ayrı küçük modeller üretir ve ayrı VRAM alanları gerektirir; Nested-MoE ağırlıkları dinamik paylaşır.",
+      "when_to_choose": "Farklı donanım kısıtlarına sahip çoklu cihazlara dağıtım yapacaksanız Nested-MoE VRAM tasarrufu sağlar."
+    },
+    {
+      "alternative": "Dynamic LoRA / Adapters",
+      "difference": "LoRA ek katmanlar ekler; Nested-MoE ise modelin ana omurgasını hiyerarşik olarak ölçekler.",
+      "when_to_choose": "Domain adaptasyonu için LoRA, genel model ailesi ölçeklemesi için Nested-MoE tercih edilmelidir."
+    }
+  ],
+  "mermaid_diagram": "flowchart TD\n  A[\"Incoming Request\"] --> B{\"Budget-Aware Router\"}\n  B -->|\"High Budget / SLA\"| C[\"Parent MoE Expert Pool (100%)\"]\n  B -->|\"Medium Budget\"| D[\"Nested Sub-Expert Pool (50%)\"]\n  B -->|\"Low Budget / Edge\"| E[\"Micro Nested Pool (25%)\"]\n  C --> F[\"Shared KV-Cache & Output\"]\n  D --> F\n  E --> F\n  F --> G[\"Response to Client\"]",
+  "how_to_code_lang": "python",
+  "how_to_code": "import torch\nimport torch.nn as nn\n\nclass NestedMoELayer(nn.Module):\n    def __init__(self, d_model, num_experts, max_budget_factor=1.0):\n        super().__init__()\n        self.d_model = d_model\n        self.num_experts = num_experts\n        \n        # Ana expert havuzu (Parent MoE weights)\n        self.experts = nn.ModuleList([\n            nn.Sequential(\n                nn.Linear(d_model, d_model * 2),\n                nn.GELU(),\n                nn.Linear(d_model * 2, d_model)\n            ) for _ in range(num_experts)\n        ])\n        \n        # Bütçe tabanlı router\n        self.router = nn.Linear(d_model, num_experts)\n        \n    def forward(self, x, memory_budget_ratio=1.0):\n        batch_size, seq_len, d_model = x.shape\n        \n        # Bütçeye göre aktif edilecek expert sayısını hesapla\n        active_experts_count = max(1, int(self.num_experts * memory_budget_ratio))\n        \n        # Router logits hesapla\n        router_logits = self.router(x)\n        routing_weights = torch.softmax(router_logits, dim=-1)\n        \n        # Sadece bütçe dahilindeki expertleri seç (Nested Mechanization)\n        # Üretim ortamında bu maskeleme VRAM optimizasyonu sağlar\n        expert_mask = torch.arange(self.num_experts, device=x.device) < active_experts_count\n        routing_weights = routing_weights * expert_mask.float()\n        routing_weights = routing_weights / (routing_weights.sum(dim=-1, keepdim=True) + 1e-9)\n        \n        # Top-k veya ağırlıklı toplama simülasyonu\n        final_output = torch.zeros_like(x)\n        for i, expert in enumerate(self.experts):\n            if i < active_experts_count:\n                expert_out = expert(x)\n                gate_score = routing_weights[..., i].unsqueeze(-1)\n                final_output += gate_score * expert_out\n                \n        return final_output\n\n# Test harness\nif __name__ == \" == \"__main__\":\n    layer = NestedMoELayer(d_model=512, num_experts=8)\n    dummy_input = torch.randn(2, 16, 512)\n    \n    # Yüksek bütçeli çalışma zamanı testi\n    out_high = layer(dummy_input, memory_budget_ratio=1.0)\n    print(\"High Budget Output Shape:\", out_high.shape)\n    \n    # Düşük bütçeli / kısıtlı VRAM çalışma zamanı testi\n    out_low = layer(dummy_input, memory_budget_ratio=0.25)\n    print(\"Low Budget Output Shape:\", out_low.shape)",
+  "how_to_explanation": "Yukarıdaki Python kod parçasında, Nested-MoE mimarisinin temel mantığı olan `memory_budget_ratio` parametresinin çalışma zamanında (runtime) expert havuzunu nasıl dinamik olarak daralttığı gösterilmektedir. `NestedMoELayer` sınıfı, sabit bir `num_experts` tanımlamak yerine, gelen bütçe oranına göre bu uzmanların sadece bir alt kümesini (`active_experts_count`) hesaplamaya dahil eder.\n\nBu yaklaşım, üretim ortamında tek bir model ağırlık setinin VRAM'de tutulmasını sağlarken, yük dengeleme (load balancing) ve kaynak kısıtlarına göre modelin footprint'inin anlık olarak küçültülmesine imkan tanır. Kod içerisindeki maskeleme mekanizması, büyük model ağırlıklarının alt küme mantığıyla nasıl ortak kullanıldığını ve gereksiz tensor işlemlerinin nasıl elimine edildiğini simüle eder.",
+  "real_world_uses": [
+    "Multi-tenant SaaS AI platformlarında farklı SLA ve fiyatlandırma katmanlarına sahip kullanıcılara dinamik model sunumu.",
+    "Edge ve cloud arasında senkronize çalışan, donanım kapasitesi değişken hibrit yapay zeka sistemleri.",
+    "Aşırı yük (traffic spike) anlarında sunucu çökmelerini önlemek için modellerin otomatik olarak daha düşük bellek profiline geçirilmesi.",
+    "Tek bir model deploy ederek hem yüksek doğruluk isteyen arama motoru sorgularına hem de düşük gecikme isteyen autocomplete işlemlerine yanıt verilmesi."
+  ],
+  "when_not_to_use": [
+    "Çok küçük ölçekli, tek bir sabit model boyutunun yeterli olduğu ve VRAM maliyetinin sorun yaratmadığı basit projeler.",
+    "Modelin tüm expert katmanlarının maksimum kapasitede eş zamanlı olarak çalışmasının zorunlu olduğu aşırı hassas bilimsel hesaplama görevleri.",
+    "Donanım altyapısının tamamen homojen ve kaynak kısıtlarının hiçe sayılabildiği bulut cluster ortamları."
+  ],
+  "production_pitfalls": [
+    {
+      "pitfall": "Bütçe değişimi sırasında KV-Cache boyut uyuşmazlığı nedeniyle bellek taşmaları (OOM) yaşanması.",
+      "solution": "Çalışma zamanında bütçe değiştiğinde KV-Cache havuzunun dinamik olarak yeniden boyutlandırılması (dynamic KV-cache allocation) ve tensor padding standartlarının güncellenmesi gerekir."
+    },
+    {
+      "pitfall": "Router mekanizmasının düşük bütçe oranlarında (örneğin %25) aniden yanlış uzmanları seçerek çıkt kalitesini düşürmesi.",
+      "solution": "Eğitim aşamasında (training) tüm bütçe seviyelerinin (multi-budget training loss) ortakça optimize edildiğinden ve router'ın sub-expert senaryolarına karşı robust eğitildiğinden emin olunmalıdır."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Bir sistem yöneticisi, yoğun trafik anında VRAM doluluğunu %50'ye düşürmek için Nested-MoE modelinin bütçe oranını düşürüyor ancak çıktılarda ani bir kalite düşüşü (degradation) gözlemliyor. Bu sorunun kök nedeni ne olabilir?",
+      "answer": "Model eğitimi sırasında sadece maksimum bütçe (%100) optimize edilmiş olabilir; alt bütçe seviyeleri (sub-budgets) eğitim sürecinde co-training ile desteklenmediği için router yanlış uzman alt kümelerini seçiyordur."
+    },
+    {
+      "question": "Nested-MoE mimarisi, geleneksel Model Pruning yöntemine kıyasla VRAM ve deployment maliyeti açısından neden daha avantajlıdır?",
+      "answer": "Model pruning, her farklı boyut için ayrı ağırlık setleri üretir ve diske/VRAM'e ayrı ayrı yüklenmeleri gerekir. Nested-MoE ise tek bir ana model ağırlık matrisi içinde iç içe geçmiş alt kümeler kullandığı için ağırlık paylaşımı maksimumdur ve ek VRAM maliyeti yaratmaz."
+    },
+    {
+      "question": "Çalışma zamanında (Inference) Nested-MoE kullanırken GPU bellek bant genişliği (memory bandwidth) darboğazını önlemek için hangi bileşen optimize edilmelidir?",
+      "answer": "Budget-Aware Router ve KV-Cache allocation mekanizmaları birlikte optimize edilmeli; gereksiz expert katmanlarının VRAM'den okunması (memory fetch overhead) engellenmelidir."
+    },
+    {
+      "question": "Hangi senaryoda Nested-MoE yerine Standard MoE tercih etmek daha mantıklıdır?",
+      "answer": "Eğer hedef donanım her zaman sabit, yüksek kapasiteli GPU'lardan oluşuyorsa ve maliyet/bellek optimizasyonu bir kısıt değil de sadece maksimum accuracy hedefleniyorsa, Standard MoE mimari karmaşıklığı azaltacağı için tercih edilebilir."
+    }
+  ],
+  "further_reading": [
+    {
+      "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
+      "resource_type": "Makale",
+      "why_read": "Kavramın akademik temelini, matematiksel formülasyonlarını ve deneysel sonuçlarını doğrudan kaynağından incelemek için."
+    },
+    {
+      "title": "Mixture-of-Experts Engineering Guide & DeepSpeed-MoE Documentation",
+      "resource_type": "Dokümantasyon",
+      "why_read": "MoE modellerinin büyük ölçekli sistemlerde nasıl dağıtıldığını ve bellek optimizasyon tekniklerini kavramak için."
+    },
+    {
+      "title": "vLLM & Dynamic Expert Parallelism Repositories",
+      "resource_type": "Açık Kaynak Repo",
+      "why_read": "Çalışma zamanı motorlarında expert routing ve bellek yönetiminin pratik implementasyonlarını görmek için."
+    }
+  ],
+  "related_concepts": [
+    "Sparse Mixture-of-Experts (SMoE)",
+    "Expert Parallelism",
+    "Weight Pruning & Sharing",
+    "Dynamic KV-Cache Management"
+  ],
+  "aliases": [
+    "Nested MoE",
+    "Hierarchical MoE Model Family",
+    "Budget-Aware Mixture-of-Experts",
+    "Nested-MoE"
+  ]
+}
