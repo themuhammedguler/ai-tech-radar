@@ -1,118 +1,118 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Mistral'ın bilim insanları odaklı yeni frontier modelleri ve pahalı üst düzey paketleri yapay zeka pazarındaki rekabeti kızıştırırken, Cloudflare'in veri politikalarındaki değişiklikler şirketlerin kullanıcı verileriyle model eğitme konusundaki gizlilik tartışmalarını yeniden alevlendirdi.",
-    "software_opensource": "OpenAI Skydive’a açık kaynaklı güçlü alternatifler ve tek komutla çalışan sansürsüz yerel yapay zeka araçları öne çıkarken, WebAssembly bileşenleri diller arası veri alışverişi için standart bir ABI tanımlayarak geliştirme süreçlerini hızlandırıyor.",
-    "ai_research": "Tek bir ön eğitilmiş MoE modelinden farklı bellek bütçelerine uygun model aileleri türetmeyi sağlayan \"Nested-MoE\" yaklaşımı ve insansı robotlar için agent tabanlı hareket sentezi, yapay zeka verimliliği ile mimari esneklik alanındaki en taze odak noktaları arasında yer alıyor.",
+    "sector_events": "Jensen Huang'ın NVIDIA'nın yeni dönemde öncü bir yapay zeka model şirketi olacağını açıklaması, donanım devlerinin yazılım ve model ekosistemindeki rekabeti domine etme stratejisini hızlandırdığını gösteriyor. Öte yandan, Samsung'un SmartThings API erişimini ücretli aboneliğe geçirmesi ve Vultr altyapısında yaşanan uzun süreli kesintiler, kurumsal bulut ve IoT pazarında ticarileşme ile güvenilirlik dengelerinin yeniden şekillendiğine işaret ediyor.",
+    "software_opensource": "Geliştirici ekosisteminde donanım kısıtlamalarını aşan yenilikçi çözümler öne çıkıyor; ESP32-S3 üzerinde harici modem veya SIM kart gerektirmeden Wi-Fi radyosu ile LTE haberleşmesi sağlayan NoModem ve OpenAI Skydive’a açık kaynaklı alternatif sunan ses/ekran ajanı freefall dikkat çekiyor. Ayrıca, Anthropic'in modellerini dışlayan yeni lisanslama modelleri (MITNC) ve Rust dilinin optimize edilmiş CUDA kodlarını geride bırakan performans başarıları, yazılım geliştirme pratiklerini dönüştürüyor.",
+    "ai_research": "Yapay zeka araştırmaları, ajanların uzun vadeli hafıza yönetimi, tarayıcı tabanlı web sitesi yeniden inşa kabiliyetleri (WebsiteBench) ve insan psikolojisini iş akışlarına entegre eden \"Busy Agents\" gibi otonom ve karmaşık görev yetkinliklerine odaklanıyor. Bununla birlikte, Neutrino-2 gibi düşük boyutlu cihazlarda çalışan yüksek performanslı akıl yürütme modelleri ve tıp alanında öz-iyileştirme yapabilen ajan altyapıları, edge AI ve uzmanlaşmış sistemlerde yeni bir eşiğin aşıldığını doğruluyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
   "spotlight_concept": {
-    "slug": "nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe",
-    "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
-    "category": "Model Mimarileri",
+    "slug": "parallelizing-flows-in-generative-ai",
+    "title": "Parallelizing Flows in Generative AI",
+    "category": "Inference & Sistem",
     "difficulty": "İleri",
-    "one_liner": "Tek bir önceden eğitilmiş Mixture-of-Experts (MoE) modelinden, farklı bellek ve hesaplama bütçelerine uyum sağlayan bir model ailesinin türetilmesini sağlayan verimli bir mimari yaklaşımdır."
+    "one_liner": "Akış tabanlı (Flow-based) ve difüzyon temelli üretken modellerde hesaplama grafını optimize ederek çıkarım (Inference) aşamasında eşzamanlılığı artıran ve gecikmeyi (Latency) düşüren bir sistem mimarisi tekniğidir."
   },
   "daily_glossary": [
     {
-      "term": "Nested-MoE",
-      "slug": "nested-moe",
+      "term": "Neutrino-2",
+      "slug": "neutrino-2",
       "category": "Model Mimarileri",
-      "definition": "Tek bir ön eğitilmiş Uzmanlar Karışımı (MoE) modelinden hareketle, farklı bellek bütçelerine uygun bir model ailesi öğrenmeyi sağlayan yenilikçi bir mimari yaklaşımdır. Bu yöntem, hesaplama ve bellek maliyetlerini optimize ederek büyük modellerin farklı donanım kısıtlarında verimli çalışmasına olanak tanır.",
-      "example": "Nested-MoE kullanılarak tek bir ana modelden hem yüksek kaynaklı sunucular hem de düşük bellekli cihazlar için ölçeklenebilir alt modeller türetilebilir.",
-      "date_str": "2026-12-23"
+      "definition": "Düşük bellek footprint'ine sahip, akıl yürütme yetenekleri yüksek optimize edilmiş kompakt dil modellerini ifade eder. Sınırlı donanım kaynaklarında yüksek performans sunmak için model boyutunu küçültürken muhakeme yeteneğini korur.",
+      "example": "Neutrino-2, 26 milyar parametresini sadece 4.8 GB'lık bir alana sığdırarak uç cihazlarda gelişmiş akıl yürütme imkanı tanır.",
+      "date_str": "2026-12-24"
     },
     {
-      "term": "WebAssembly Components",
-      "slug": "webassembly-components",
-      "category": "Protokoller & Araçlar",
-      "definition": "Farklı programlama dillerinde yazılmış modüllerin standart bir kurallı İkili Arayüz (ABI) üzerinden sorunsuz bir şekilde birlikte çalışmasını sağlayan WebAssembly standardıdır. Bu bileşenler, dilden bağımsız olarak güvenli, hızlı ve yeniden kullanılabilir yazılım paketleri oluşturmayı kolaylaştırır.",
-      "example": "Rust ile yazılmış yüksek performanslı bir şifreleme modülü, WebAssembly components standardı sayesinde JavaScript veya Go projelerinde doğrudan ek yük olmaksızın kullanılabilir.",
-      "date_str": "2026-12-23"
+      "term": "WebsiteBench",
+      "slug": "websitebench",
+      "category": "Değerlendirme & Güvenlik",
+      "definition": "Yapay zeka ajanlarının sıfırdan web sitelerini keşfetme, anlama ve yeniden inşa etme yeteneklerini test eden kapsamlı bir değerlendirme platformudur. Ajanların tarayıcı ortamındaki otonom problem çözme ve web geliştirme performansını ölçer.",
+      "example": "WebsiteBench kullanılarak yapılan testlerde, ajanların karmaşık web arayüzlerini tarayıcı gezintisiyle ne kadar başarılı yeniden üretebildiği kıyaslanır.",
+      "date_str": "2026-12-24"
     }
   ],
   "hackernews": [
     {
-      "title": "Mistral Discovery: Frontier AI in the hands of scientists",
-      "url": "https://mistral.ai/news/mistral-discovery/",
-      "hn_url": "https://news.ycombinator.com/item?id=51008586",
-      "points": 1527,
-      "comments": 315,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Tell HN: Claude Is Stopping My Everything",
-      "url": "https://news.ycombinator.com/item?id=51019938",
-      "hn_url": "https://news.ycombinator.com/item?id=51019938",
-      "points": 770,
-      "comments": 282,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
-      "url": "https://news.ycombinator.com/item?id=51016411",
-      "hn_url": "https://news.ycombinator.com/item?id=51016411",
-      "points": 638,
-      "comments": 70,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "The Blood programming language",
-      "url": "https://github.com/anomalyco/blood",
-      "hn_url": "https://news.ycombinator.com/item?id=51013015",
-      "points": 541,
-      "comments": 283,
+      "title": "We are entering the software singularity",
+      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "hn_url": "https://news.ycombinator.com/item?id=50999769",
+      "points": 783,
+      "comments": 1137,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "Mistral launching new Max-Tier: $1.8k in Vibe usage",
-      "url": "https://mistral.ai/pricing/",
-      "hn_url": "https://news.ycombinator.com/item?id=51014479",
-      "points": 378,
-      "comments": 108,
+      "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
+      "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
+      "hn_url": "https://news.ycombinator.com/item?id=51030873",
+      "points": 543,
+      "comments": 264,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "UTM 5 brings snapshots and disposable VMs to Apple Virtualization",
-      "url": "https://github.com/utmapp/UTM/releases/tag/v5.0.8",
-      "hn_url": "https://news.ycombinator.com/item?id=51018472",
-      "points": 265,
-      "comments": 24,
-      "category": "⚙️ Sistem & Altyapı"
-    },
-    {
-      "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
-      "url": "https://news.ycombinator.com/item?id=51020354",
-      "hn_url": "https://news.ycombinator.com/item?id=51020354",
-      "points": 238,
-      "comments": 151,
+      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
+      "hn_url": "https://news.ycombinator.com/item?id=51026332",
+      "points": 461,
+      "comments": 215,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "WebAssembly components define a canonical ABI for cross-language values",
-      "url": "https://github.com/WebAssembly/component-model/blob/main/design/mvp/CanonicalABI.md",
-      "hn_url": "https://news.ycombinator.com/item?id=51004801",
-      "points": 70,
-      "comments": 12,
+      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
+      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
+      "hn_url": "https://news.ycombinator.com/item?id=51036170",
+      "points": 317,
+      "comments": 198,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
+      "url": "https://www.fermionresearch.com/research/neutrino-2/",
+      "hn_url": "https://news.ycombinator.com/item?id=51033885",
+      "points": 485,
+      "comments": 227,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Beating optimized CUDA with ordinary Rust",
+      "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
+      "hn_url": "https://news.ycombinator.com/item?id=51025260",
+      "points": 384,
+      "comments": 145,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
+      "url": "https://devin.ai/blog/neon-vs-opus",
+      "hn_url": "https://news.ycombinator.com/item?id=51030851",
+      "points": 409,
+      "comments": 143,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "The PalmPilot was a software wonderland–no app store required",
+      "url": "https://www.fastcompany.com/91648185/palmpilot-apps",
+      "hn_url": "https://news.ycombinator.com/item?id=51010247",
+      "points": 209,
+      "comments": 149,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "We found two security vulnerabilities in PewDiePie's Odysseus AI workspace",
-      "url": "https://www.endorlabs.com/learn/bro-your-ai-is-leaking-we-found-two-security-vulnerabilities-in-pewdiepies-odysseus-ai-workspace",
-      "hn_url": "https://news.ycombinator.com/item?id=51021662",
-      "points": 34,
-      "comments": 34,
-      "category": "🤖 AI / ML"
+      "title": "Warn HN: Vultr server down for 3 days, support unreachable",
+      "url": "https://news.ycombinator.com/item?id=51031812",
+      "hn_url": "https://news.ycombinator.com/item?id=51031812",
+      "points": 192,
+      "comments": 96,
+      "category": "⚙️ Sistem & Altyapı"
     },
     {
-      "title": "Show HN: A benchmark for Libc string/memory functions",
-      "url": "https://github.com/ClickHouse/libcBench",
-      "hn_url": "https://news.ycombinator.com/item?id=51007158",
-      "points": 32,
-      "comments": 0,
-      "category": "⚙️ Sistem & Altyapı"
+      "title": "Samsung moves SmartThings API access behind paywall",
+      "url": "https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
+      "hn_url": "https://news.ycombinator.com/item?id=51034783",
+      "points": 129,
+      "comments": 45,
+      "category": "💻 Yazılım & Geliştirme"
     }
   ],
   "github": [
@@ -121,128 +121,128 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 41162,
-      "forks": 6871
+      "stars": 42344,
+      "forks": 7067
     },
     {
       "name": "anthropics/rattle",
       "url": "https://github.com/anthropics/rattle",
       "description": "Açıklama bulunamadı.",
       "language": "Rust",
-      "stars": 32063,
-      "forks": 2666
+      "stars": 32761,
+      "forks": 2740
     },
     {
       "name": "the-shop/mitnc",
       "url": "https://github.com/the-shop/mitnc",
       "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
       "language": "General",
-      "stars": 23078,
-      "forks": 639
+      "stars": 23914,
+      "forks": 670
     },
     {
       "name": "jonathanmuller/NoModem",
       "url": "https://github.com/jonathanmuller/NoModem",
       "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
       "language": "C",
-      "stars": 10857,
-      "forks": 1422
+      "stars": 11177,
+      "forks": 1485
     },
     {
-      "name": "51bodila/all-uncensored-ai",
-      "url": "https://github.com/51bodila/all-uncensored-ai",
-      "description": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
-      "language": "Python",
-      "stars": 8480,
-      "forks": 935
+      "name": "anomalyco/blood",
+      "url": "https://github.com/anomalyco/blood",
+      "description": "A stupidly fast language for building anything.",
+      "language": "C",
+      "stars": 8704,
+      "forks": 284
     }
   ],
   "huggingface": [
     {
-      "title": "WorkX: A Privacy-first and Cost-efficient AI Assistant",
-      "url": "https://huggingface.co/papers/2612.36899",
-      "authors": "DreamX Team, Yong Wang vb.",
-      "upvotes": 90,
-      "num_comments": 1,
-      "summary": "As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-device models to handle a wide range of desktop tasks. However, complex, long-horizon tasks often require the complementary capabilities of local and cloud models."
+      "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+      "url": "https://huggingface.co/papers/2612.37536",
+      "authors": "Heng You, Jinyi Liu vb.",
+      "upvotes": 133,
+      "num_comments": 3,
+      "summary": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost."
     },
     {
-      "title": "MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction",
-      "url": "https://huggingface.co/papers/2612.35593",
-      "authors": "Chang Nie, Xiaoyu Liu vb.",
+      "title": "Parallelizing Flows for One-Pass Action Generation",
+      "url": "https://huggingface.co/papers/2612.37079",
+      "authors": "Kangye Ji, Yanze Zou vb.",
+      "upvotes": 82,
+      "num_comments": 1,
+      "summary": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel."
+    },
+    {
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "url": "https://huggingface.co/papers/2612.39766",
+      "authors": "Yuxuan Zhang, Yiwen Xie vb.",
       "upvotes": 79,
       "num_comments": 3,
-      "summary": "Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks."
+      "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior."
     },
     {
-      "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
-      "url": "https://huggingface.co/papers/2612.35514",
-      "authors": "Runpei Dong, Xialin He vb.",
-      "upvotes": 74,
-      "num_comments": 1,
-      "summary": "We study agentic humanoid robot learning through self-improving motion synthesis, leveraging coding agents' reasoning, tool use, and continual learning."
+      "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
+      "url": "https://huggingface.co/papers/2612.32044",
+      "authors": "Chengxiang Huang, Haopeng Zhang vb.",
+      "upvotes": 61,
+      "num_comments": 3,
+      "summary": "Multimodal Large Language Models (MLLMs) trained on sequential tasks suffer from catastrophic forgetting. We study this problem in LoRA-based multimodal continual instruction tuning."
     },
     {
-      "title": "AstraBrain-Agent: Real-Time Agentic Robotics for Concurrent Human Interaction and Standing Roles",
-      "url": "https://huggingface.co/papers/2612.30173",
-      "authors": "Wei Wang, Xinchen Yu vb.",
-      "upvotes": 52,
+      "title": "med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement",
+      "url": "https://huggingface.co/papers/2612.35112",
+      "authors": "Huihui Xu, Lei Chen vb.",
+      "upvotes": 57,
       "num_comments": 1,
-      "summary": "Agentic robotics pairs foundation models with structured runtime harnesses to plan, invoke skills, and recover from failures without task-specific retraining. Existing systems typically target single-episode, object-centric manipulation with fixed goals and allow execution to pause during deliberation."
-    },
-    {
-      "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
-      "url": "https://huggingface.co/papers/2612.37744",
-      "authors": "Chongjun Tu, Wei Cheng vb.",
-      "upvotes": 34,
-      "num_comments": 1,
-      "summary": "Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets."
+      "summary": "Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and the clinical skills that guide their use form the agent's action infrastructure."
     }
   ],
   "arxiv": [
     {
-      "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",
-      "link": "https://arxiv.org/abs/2612.37744v1",
-      "authors": "Chongjun Tu, Wei Cheng, Peng Ye vb.",
-      "category": "cs.LG",
-      "published_date": "2026-12-22",
-      "summary": "Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Demographic Bias in Text-to-Image Generation: A Cross-Model Assessment of Occupational Stereotypes and Mitigation Strategies",
-      "link": "https://arxiv.org/abs/2612.37735v1",
-      "authors": "Adnan Faisal, Shiti Chowdhury, Ajwad Abrar",
-      "category": "cs.CV",
-      "published_date": "2026-12-22",
-      "summary": "Text-to-image (T2I) generative models are increasingly used in education, advertising, and digital communication, raising concerns about demographic representation. These models can reproduce occupational stereotypes and reinforce traditional social roles through imbalanced representations of gender, age, and race.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
-      "link": "https://arxiv.org/abs/2612.37731v1",
-      "authors": "Zhiyang Chen, Fan Long, Zhendong Su",
-      "category": "cs.PL",
-      "published_date": "2026-12-22",
-      "summary": "LLM coding agents excel at compiler wrong-code testing, where a deterministic C program free of undefined behavior prints different outputs at -O0 and -O3.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Is Holm Correction the New \"Delve\"? Tracing AI Influence on Research Design in ICLR Submissions",
-      "link": "https://arxiv.org/abs/2612.37726v1",
-      "authors": "Mona Schirmer, Edward Eichhorn, Metod Jazbec vb.",
+      "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
+      "link": "https://arxiv.org/abs/2612.39769v1",
+      "authors": "Weijie Lyu, Dingyi Dai, Ming-Hsuan Yang",
       "category": "cs.AI",
-      "published_date": "2026-12-22",
-      "summary": "LLMs now assist with every stage of AI research, from ideation and implementation to literature search and writing, and fully automated AI scientists seem within reach. But to what extent do LLMs already shape the choices of human researchers?",
+      "published_date": "2026-12-23",
+      "summary": "Classic psychology experiments are increasingly used to study language-model agents, but agents may already know them from their training data. The usual fix disguises the experiment as a new task, but the agent is still given this task alone, whereas in real use such a request arrives in the middle of other work.",
       "is_archived_fallback": false
     },
     {
-      "title": "DReg: Distributional Registration for Dynamic Risk Prediction with an Unknown Time Origin",
-      "link": "https://arxiv.org/abs/2612.37718v1",
-      "authors": "Mehrdad Mohammadi, Douglas G. Simpson",
-      "category": "stat.ML",
-      "published_date": "2026-12-22",
-      "summary": "Dynamic prediction in longitudinal studies often conditions on age or disease duration measured from an estimated rather than observed origin, leading to systematic timing errors. We propose distributional registration (DReg), a modular approach that constructs a calibrated age from pre-landmark biomarker histories before modeling residual event risk.",
+      "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
+      "link": "https://arxiv.org/abs/2612.39768v1",
+      "authors": "Yen-Jen Wang, Shuying Deng, Haozhe Jiang vb.",
+      "category": "cs.RO",
+      "published_date": "2026-12-23",
+      "summary": "We present MimicNow, a humanoid motion-tracking framework that trains in 15 minutes on one consumer GPU and tracks all 129,514 BONES-SEED clips in simulation with zero failures.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "link": "https://arxiv.org/abs/2612.39766v1",
+      "authors": "Yuxuan Zhang, Yiwen Xie, Haoxiang Cao vb.",
+      "category": "cs.CL",
+      "published_date": "2026-12-23",
+      "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
+      "link": "https://arxiv.org/abs/2612.39754v1",
+      "authors": "Jihyuk Byun, Jungmyung Wi, Geewook Kim",
+      "category": "cs.AI",
+      "published_date": "2026-12-23",
+      "summary": "Web agents now book, buy, and post for users on real websites, but doing everything a user asks can harm other people. Booking five restaurants for a user who will visit only one leaves four tables empty, while just refusing the request leaves the user with none. How much to do depends on the service, so an agent must follow the policy of its operator.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
+      "link": "https://arxiv.org/abs/2612.39749v1",
+      "authors": "Shang Li, Muheng Li, Mohan Jiang vb.",
+      "category": "physics.chem-ph",
+      "published_date": "2026-12-23",
+      "summary": "We asked two teams of AI agents to tighten the ground-state energy bound for the 76-orbital model of nitrogenase's iron-molybdenum cofactor (FeMoCo). Although the exact energy is unknown, each trial wavefunction gives a verifiable upper bound. One team discovered response compression, a method for choosing orbitals in density matrix renormalization group (DMRG) calculations.",
       "is_archived_fallback": false
     }
   ]

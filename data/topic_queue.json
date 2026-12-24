@@ -461,6 +461,24 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe"
+    },
+    {
+      "topic": "Flow Matching",
+      "category": "Inference & Sistem",
+      "priority": "normal",
+      "added_by": "related:parallelizing-flows-in-generative-ai"
+    },
+    {
+      "topic": "Tensor Parallelism",
+      "category": "Inference & Sistem",
+      "priority": "normal",
+      "added_by": "related:parallelizing-flows-in-generative-ai"
+    },
+    {
+      "topic": "Operator Fusion",
+      "category": "Inference & Sistem",
+      "priority": "normal",
+      "added_by": "related:parallelizing-flows-in-generative-ai"
     }
   ]
 }

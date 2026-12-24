@@ -19,61 +19,61 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-23`
+### ⚡ Son Güncelleme: `2026-12-24`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-23.md`)](reports/2026-12-23.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-24.md`)](reports/2026-12-24.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Mistral'ın bilim insanları odaklı yeni frontier modelleri ve pahalı üst düzey paketleri yapay zeka pazarındaki rekabeti kızıştırırken, Cloudflare'in veri politikalarındaki değişiklikler şirketlerin kullanıcı verileriyle model eğitme konusundaki gizlilik tartışmalarını yeniden alevlendirdi.
-- 🛠️ **Yazılım & Açık Kaynak:** OpenAI Skydive’a açık kaynaklı güçlü alternatifler ve tek komutla çalışan sansürsüz yerel yapay zeka araçları öne çıkarken, WebAssembly bileşenleri diller arası veri alışverişi için standart bir ABI tanımlayarak geliştirme süreçlerini hızlandırıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Tek bir ön eğitilmiş MoE modelinden farklı bellek bütçelerine uygun model aileleri türetmeyi sağlayan "Nested-MoE" yaklaşımı ve insansı robotlar için agent tabanlı hareket sentezi, yapay zeka verimliliği ile mimari esneklik alanındaki en taze odak noktaları arasında yer alıyor.
+- 🌐 **Sektör & Büyük Olaylar:** Jensen Huang'ın NVIDIA'nın yeni dönemde öncü bir yapay zeka model şirketi olacağını açıklaması, donanım devlerinin yazılım ve model ekosistemindeki rekabeti domine etme stratejisini hızlandırdığını gösteriyor. Öte yandan, Samsung'un SmartThings API erişimini ücretli aboneliğe geçirmesi ve Vultr altyapısında yaşanan uzun süreli kesintiler, kurumsal bulut ve IoT pazarında ticarileşme ile güvenilirlik dengelerinin yeniden şekillendiğine işaret ediyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde donanım kısıtlamalarını aşan yenilikçi çözümler öne çıkıyor; ESP32-S3 üzerinde harici modem veya SIM kart gerektirmeden Wi-Fi radyosu ile LTE haberleşmesi sağlayan NoModem ve OpenAI Skydive’a açık kaynaklı alternatif sunan ses/ekran ajanı freefall dikkat çekiyor. Ayrıca, Anthropic'in modellerini dışlayan yeni lisanslama modelleri (MITNC) ve Rust dilinin optimize edilmiş CUDA kodlarını geride bırakan performans başarıları, yazılım geliştirme pratiklerini dönüştürüyor.
+- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmaları, ajanların uzun vadeli hafıza yönetimi, tarayıcı tabanlı web sitesi yeniden inşa kabiliyetleri (WebsiteBench) ve insan psikolojisini iş akışlarına entegre eden "Busy Agents" gibi otonom ve karmaşık görev yetkinliklerine odaklanıyor. Bununla birlikte, Neutrino-2 gibi düşük boyutlu cihazlarda çalışan yüksek performanslı akıl yürütme modelleri ve tıp alanında öz-iyileştirme yapabilen ajan altyapıları, edge AI ve uzmanlaşmış sistemlerde yeni bir eşiğin aşıldığını doğruluyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE](concepts/nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe.md)** `Model Mimarileri` · `İleri`  
-> Tek bir önceden eğitilmiş Mixture-of-Experts (MoE) modelinden, farklı bellek ve hesaplama bütçelerine uyum sağlayan bir model ailesinin türetilmesini sağlayan verimli bir mimari yaklaşımdır.  
-> 👉 **[Tam Rehberi Oku](concepts/nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[Parallelizing Flows in Generative AI](concepts/parallelizing-flows-in-generative-ai.md)** `Inference & Sistem` · `İleri`  
+> Akış tabanlı (Flow-based) ve difüzyon temelli üretken modellerde hesaplama grafını optimize ederek çıkarım (Inference) aşamasında eşzamanlılığı artıran ve gecikmeyi (Latency) düşüren bir sistem mimarisi tekniğidir.  
+> 👉 **[Tam Rehberi Oku](concepts/parallelizing-flows-in-generative-ai.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Nested-MoE** (`Model Mimarileri`): Tek bir ön eğitilmiş Uzmanlar Karışımı (MoE) modelinden hareketle, farklı bellek bütçelerine uygun bir model ailesi öğrenmeyi sağlayan yenilikçi bir mimari yaklaşımdır. Bu yöntem, hesaplama ve bellek maliyetlerini optimize ederek büyük modellerin farklı donanım kısıtlarında verimli çalışmasına olanak tanır.
-- 📖 **WebAssembly Components** (`Protokoller & Araçlar`): Farklı programlama dillerinde yazılmış modüllerin standart bir kurallı İkili Arayüz (ABI) üzerinden sorunsuz bir şekilde birlikte çalışmasını sağlayan WebAssembly standardıdır. Bu bileşenler, dilden bağımsız olarak güvenli, hızlı ve yeniden kullanılabilir yazılım paketleri oluşturmayı kolaylaştırır.
+- 📖 **Neutrino-2** (`Model Mimarileri`): Düşük bellek footprint'ine sahip, akıl yürütme yetenekleri yüksek optimize edilmiş kompakt dil modellerini ifade eder. Sınırlı donanım kaynaklarında yüksek performans sunmak için model boyutunu küçültürken muhakeme yeteneğini korur.
+- 📖 **WebsiteBench** (`Değerlendirme & Güvenlik`): Yapay zeka ajanlarının sıfırdan web sitelerini keşfetme, anlama ve yeniden inşa etme yeteneklerini test eden kapsamlı bir değerlendirme platformudur. Ajanların tarayıcı ortamındaki otonom problem çözme ve web geliştirme performansını ölçer.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Mistral Discovery: Frontier AI in the hands of scientists](https://mistral.ai/news/mistral-discovery/) | ⭐ 1527 | 💬 315 | [Tartışma](https://news.ycombinator.com/item?id=51008586) |
-| `🤖 AI / ML` | [Tell HN: Claude Is Stopping My Everything](https://news.ycombinator.com/item?id=51019938) | ⭐ 770 | 💬 282 | [Tartışma](https://news.ycombinator.com/item?id=51019938) |
-| `🤖 AI / ML` | [Cloudflare's Responsible AI page stops saying they don't train LLMs on your data](https://news.ycombinator.com/item?id=51016411) | ⭐ 638 | 💬 70 | [Tartışma](https://news.ycombinator.com/item?id=51016411) |
-| `💻 Yazılım & Geliştirme` | [The Blood programming language](https://github.com/anomalyco/blood) | ⭐ 541 | 💬 283 | [Tartışma](https://news.ycombinator.com/item?id=51013015) |
-| `🤖 AI / ML` | [Mistral launching new Max-Tier: $1.8k in Vibe usage](https://mistral.ai/pricing/) | ⭐ 378 | 💬 108 | [Tartışma](https://news.ycombinator.com/item?id=51014479) |
+| `💻 Yazılım & Geliştirme` | [We are entering the software singularity](https://borischerny.com/ai/2026/12/21/software-singularity.html) | ⭐ 783 | 💬 1137 | [Tartışma](https://news.ycombinator.com/item?id=50999769) |
+| `🤖 AI / ML` | [Opus 5.6 passes Opus 5.5 as most condescending model](https://micjm.com/blog/opus-5.6-most-condescending/) | ⭐ 543 | 💬 264 | [Tartışma](https://news.ycombinator.com/item?id=51030873) |
+| `🤖 AI / ML` | [Show HN: Tracking HN sentiment on AI labs and their models](https://www.adriankrebs.ch/hn-lab-sentiment/) | ⭐ 461 | 💬 215 | [Tartışma](https://news.ycombinator.com/item?id=51026332) |
+| `🤖 AI / ML` | [Jensen Huang says Nvidia will now be a frontier AI model company](https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda) | ⭐ 317 | 💬 198 | [Tartışma](https://news.ycombinator.com/item?id=51036170) |
+| `🤖 AI / ML` | [Neutrino-2: Frontier 26B Reasoning in 4.8 GB](https://www.fermionresearch.com/research/neutrino-2/) | ⭐ 485 | 💬 227 | [Tartışma](https://news.ycombinator.com/item?id=51033885) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 41,162 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
-| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 32,063 | Açıklama bulunamadı. |
-| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 23,078 | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone exc... |
+| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 42,344 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
+| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 32,761 | Açıklama bulunamadı. |
+| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 23,914 | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone exc... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[WorkX: A Privacy-first and Cost-efficient AI Assistant](https://huggingface.co/papers/2612.36899)** `HuggingFace` *(🔺 90 oy · DreamX Team, Yong Wang vb.)*
-  As desktop agents become increasingly integrated into everyday workflows, their reliance on cloud inference raises concerns about data privacy and inference costs. Recent advances have enabled on-device models to handle a wide range of desktop tasks. However, complex, long-horizon tasks often require the complementary capabilities of local and cloud models.
+- 🤗 **[Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents](https://huggingface.co/papers/2612.37536)** `HuggingFace` *(🔺 133 oy · Heng You, Jinyi Liu vb.)*
+  Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost.
 
-- 🤗 **[MiniSkydive: Exploring Open-Source Full-Duplex Agents for Real-Time Computer Use and Interaction](https://huggingface.co/papers/2612.35593)** `HuggingFace` *(🔺 79 oy · Chang Nie, Xiaoyu Liu vb.)*
-  Computer-use agents (CUAs) are moving toward real-time human-AI desktop collaboration. However, existing open-source CUAs remain turn-based and rely on heavyweight reasoning, failing to meet real-time requirements, whereas emerging full-duplex multimodal models (e.g., MiniCPM-o 4.5) are designed primarily for spoken dialogue and fall short on desktop tasks.
+- 🤗 **[Parallelizing Flows for One-Pass Action Generation](https://huggingface.co/papers/2612.37079)** `HuggingFace` *(🔺 82 oy · Kangye Ji, Yanze Zou vb.)*
+  Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel.
 
-- 🤖 **[Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE](https://arxiv.org/abs/2612.37744v1)** `cs.LG` *(Yazarlar: Chongjun Tu, Wei Cheng, Peng Ye vb.)*
-  *📅 Yayın: 2026-12-22* — Mixture-of-experts (MoE) models activate few experts per token yet keep all routed experts in memory, so one fixed checkpoint cannot serve diverse memory budgets.
+- 🤖 **[Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work](https://arxiv.org/abs/2612.39769v1)** `cs.AI` *(Yazarlar: Weijie Lyu, Dingyi Dai, Ming-Hsuan Yang)*
+  *📅 Yayın: 2026-12-23* — Classic psychology experiments are increasingly used to study language-model agents, but agents may already know them from their training data. The usual fix disguises the experiment as a new task, but the agent is still given this task alone, whereas in real use such a request arrives in the middle of other work.
 
-- 🤖 **[Demographic Bias in Text-to-Image Generation: A Cross-Model Assessment of Occupational Stereotypes and Mitigation Strategies](https://arxiv.org/abs/2612.37735v1)** `cs.CV` *(Yazarlar: Adnan Faisal, Shiti Chowdhury, Ajwad Abrar)*
-  *📅 Yayın: 2026-12-22* — Text-to-image (T2I) generative models are increasingly used in education, advertising, and digital communication, raising concerns about demographic representation. These models can reproduce occupational stereotypes and reinforce traditional social roles through imbalanced representations of gender, age, and race.
+- 🤖 **[MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula](https://arxiv.org/abs/2612.39768v1)** `cs.RO` *(Yazarlar: Yen-Jen Wang, Shuying Deng, Haozhe Jiang vb.)*
+  *📅 Yayın: 2026-12-23* — We present MimicNow, a humanoid motion-tracking framework that trains in 15 minutes on one consumer GPU and tracks all 129,514 BONES-SEED clips in simulation with zero failures.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-24 Raporu](reports/2026-12-24.md)
 - [📅 2026-12-23 Raporu](reports/2026-12-23.md)
 - [📅 2026-12-22 Raporu](reports/2026-12-22.md)
 - [📅 2026-12-21 Raporu](reports/2026-12-21.md)
 - [📅 2026-12-20 Raporu](reports/2026-12-20.md)
 - [📅 2026-12-19 Raporu](reports/2026-12-19.md)
 - [📅 2026-12-18 Raporu](reports/2026-12-18.md)
-- [📅 2026-12-17 Raporu](reports/2026-12-17.md)
 <!-- LATEST_REPORT_END -->
 
 ---

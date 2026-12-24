@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23",
-  "total_concepts": 18,
+  "updated_at": "2026-12-24",
+  "total_concepts": 19,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,47 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "parallelizing-flows-in-generative-ai",
+      "title": "Parallelizing Flows in Generative AI",
+      "short_name": "Parallelizing Flows",
+      "category": "Inference & Sistem",
+      "difficulty": "İleri",
+      "created_date": "2026-12-24",
+      "source_type": "trend",
+      "one_liner": "Akış tabanlı (Flow-based) ve difüzyon temelli üretken modellerde hesaplama grafını optimize ederek çıkarım (Inference) aşamasında eşzamanlılığı artıran ve gecikmeyi (Latency) düşüren bir sistem mimarisi tekniğidir.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Flow Matching",
+        "Tensor Parallelism",
+        "Operator Fusion",
+        "Speculative Decoding"
+      ],
+      "aliases": [
+        "Parallel Flow Matching",
+        "Concurrent Flow Inference",
+        "Parallelizing Flows"
+      ],
+      "quiz": [
+        {
+          "question": "Parallelizing Flows tekniği çıkarım aşamasında en çok hangi donanım kaynağındaki darboğazı hedef alır?",
+          "answer": "Bellek bant genişliği (Memory Bandwidth) ve GPU işlemci doluluk oranı (Compute Occupancy) darboğazlarını hedefler."
+        },
+        {
+          "question": "Aşırı paralel kol (branch) sayısı seçildiğinde sistemde hangi performans sorunu ortaya çıkabilir?",
+          "answer": "Kollar arası senkronizasyon ve veri birleştirme (Concatenation) maliyeti, paralel hesaplamanın getirdiği hız kazancını nötrleyebilir veya gecikmeyi artırabilir."
+        },
+        {
+          "question": "Eğitim aşamasındaki akış eşleştirme (Flow Matching) ile çıkarım aşamasındaki paralelleştirme arasındaki temel fark nedir?",
+          "answer": "Eğitimde rastgele zaman adımlarında gradyan optimizasyonu yapılırken, çıkarımda ardışık ODE çözücü adımları veya latently üretim aşamaları donanım seviyesinde eşzamanlılaştırılır."
+        },
+        {
+          "question": "Operator Fusion bu mimaride neden kritiktir?",
+          "answer": "Küçük ardışık operasyonların ayrı ayrı bellekten okunup yazılmasını önleyerek GPU önbellek verimliliğini maksimuma çıkarır."
+        }
+      ],
+      "detail_url": "data/concepts/parallelizing-flows-in-generative-ai.json"
+    },
     {
       "slug": "nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe",
       "title": "Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE",

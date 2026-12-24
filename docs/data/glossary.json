@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-23",
-  "total_terms": 32,
+  "updated_at": "2026-12-24",
+  "total_terms": 34,
   "terms": [
+    {
+      "term": "Neutrino-2",
+      "slug": "neutrino-2",
+      "category": "Model Mimarileri",
+      "definition": "Düşük bellek footprint'ine sahip, akıl yürütme yetenekleri yüksek optimize edilmiş kompakt dil modellerini ifade eder. Sınırlı donanım kaynaklarında yüksek performans sunmak için model boyutunu küçültürken muhakeme yeteneğini korur.",
+      "example": "Neutrino-2, 26 milyar parametresini sadece 4.8 GB'lık bir alana sığdırarak uç cihazlarda gelişmiş akıl yürütme imkanı tanır.",
+      "date_str": "2026-12-24"
+    },
+    {
+      "term": "WebsiteBench",
+      "slug": "websitebench",
+      "category": "Değerlendirme & Güvenlik",
+      "definition": "Yapay zeka ajanlarının sıfırdan web sitelerini keşfetme, anlama ve yeniden inşa etme yeteneklerini test eden kapsamlı bir değerlendirme platformudur. Ajanların tarayıcı ortamındaki otonom problem çözme ve web geliştirme performansını ölçer.",
+      "example": "WebsiteBench kullanılarak yapılan testlerde, ajanların karmaşık web arayüzlerini tarayıcı gezintisiyle ne kadar başarılı yeniden üretebildiği kıyaslanır.",
+      "date_str": "2026-12-24"
+    },
     {
       "term": "Nested-MoE",
       "slug": "nested-moe",
