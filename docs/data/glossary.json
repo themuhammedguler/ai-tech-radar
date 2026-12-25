@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-24",
-  "total_terms": 34,
+  "updated_at": "2026-12-25",
+  "total_terms": 35,
   "terms": [
+    {
+      "term": "Recursive Self-Improvement",
+      "slug": "recursive-self-improvement",
+      "category": "Eğitim & Hizalama",
+      "definition": "Yapay zeka sistemlerinin kendi kodlarını, veri setlerini veya performanslarını yinelemeli bir döngü içinde sürekli olarak analiz edip iyileştirme yeteneğidir. Bu süreç, dış insan müdahalesine gerek kalmadan modellerin nesiller boyunca kendi kendilerini daha akıllı hale getirmesini hedefler.",
+      "example": "Multivac-RSI gibi yapılar, genel özyinelemeli kendi kendine iyileştirme döngülerini mümkün kılan sistemler arasında yer alır.",
+      "date_str": "2026-12-25"
+    },
     {
       "term": "Neutrino-2",
       "slug": "neutrino-2",

@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `19` | **Mini Sözlük Terimi:** `34` | **Sıradaki Kuyruk:** `80` kavram  
+> **Toplam Derin Rehber:** `19` | **Mini Sözlük Terimi:** `35` | **Sıradaki Kuyruk:** `80` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -57,6 +57,7 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Recursive Self-Improvement** | `Eğitim & Hizalama` | Yapay zeka sistemlerinin kendi kodlarını, veri setlerini veya performanslarını yinelemeli bir döngü içinde sürekli olarak analiz edip iyileştirme yeteneğidir. Bu süreç, dış insan müdahalesine gerek kalmadan modellerin nesiller boyunca kendi kendilerini daha akıllı hale getirmesini hedefler. | `2026-12-25` |
 | **Neutrino-2** | `Model Mimarileri` | Düşük bellek footprint'ine sahip, akıl yürütme yetenekleri yüksek optimize edilmiş kompakt dil modellerini ifade eder. Sınırlı donanım kaynaklarında yüksek performans sunmak için model boyutunu küçültürken muhakeme yeteneğini korur. | `2026-12-24` |
 | **WebsiteBench** | `Değerlendirme & Güvenlik` | Yapay zeka ajanlarının sıfırdan web sitelerini keşfetme, anlama ve yeniden inşa etme yeteneklerini test eden kapsamlı bir değerlendirme platformudur. Ajanların tarayıcı ortamındaki otonom problem çözme ve web geliştirme performansını ölçer. | `2026-12-24` |
 | **Nested-MoE** | `Model Mimarileri` | Tek bir ön eğitilmiş Uzmanlar Karışımı (MoE) modelinden hareketle, farklı bellek bütçelerine uygun bir model ailesi öğrenmeyi sağlayan yenilikçi bir mimari yaklaşımdır. Bu yöntem, hesaplama ve bellek maliyetlerini optimize ederek büyük modellerin farklı donanım kısıtlarında verimli çalışmasına olanak tanır. | `2026-12-23` |

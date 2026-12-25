@@ -1,118 +1,104 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Jensen Huang'ın NVIDIA'nın yeni dönemde öncü bir yapay zeka model şirketi olacağını açıklaması, donanım devlerinin yazılım ve model ekosistemindeki rekabeti domine etme stratejisini hızlandırdığını gösteriyor. Öte yandan, Samsung'un SmartThings API erişimini ücretli aboneliğe geçirmesi ve Vultr altyapısında yaşanan uzun süreli kesintiler, kurumsal bulut ve IoT pazarında ticarileşme ile güvenilirlik dengelerinin yeniden şekillendiğine işaret ediyor.",
-    "software_opensource": "Geliştirici ekosisteminde donanım kısıtlamalarını aşan yenilikçi çözümler öne çıkıyor; ESP32-S3 üzerinde harici modem veya SIM kart gerektirmeden Wi-Fi radyosu ile LTE haberleşmesi sağlayan NoModem ve OpenAI Skydive’a açık kaynaklı alternatif sunan ses/ekran ajanı freefall dikkat çekiyor. Ayrıca, Anthropic'in modellerini dışlayan yeni lisanslama modelleri (MITNC) ve Rust dilinin optimize edilmiş CUDA kodlarını geride bırakan performans başarıları, yazılım geliştirme pratiklerini dönüştürüyor.",
-    "ai_research": "Yapay zeka araştırmaları, ajanların uzun vadeli hafıza yönetimi, tarayıcı tabanlı web sitesi yeniden inşa kabiliyetleri (WebsiteBench) ve insan psikolojisini iş akışlarına entegre eden \"Busy Agents\" gibi otonom ve karmaşık görev yetkinliklerine odaklanıyor. Bununla birlikte, Neutrino-2 gibi düşük boyutlu cihazlarda çalışan yüksek performanslı akıl yürütme modelleri ve tıp alanında öz-iyileştirme yapabilen ajan altyapıları, edge AI ve uzmanlaşmış sistemlerde yeni bir eşiğin aşıldığını doğruluyor.",
+    "sector_events": "Açık kaynaklı yapay zeka savunucuları Washington'daki regülasyon savaşlarına hazırlanırken, kurumsal düzeyde KFC Japonya ve ZeroTier gibi büyük çaplı veri ihlalleri ile tedarik zinciri güvenlik açıkları sektörün ana gündemini oluşturuyor.",
+    "software_opensource": "Geliştirici ekosisteminde ses ve ekran tabanlı yapay zeka ajanları (freefall), SIM karta ihtiyaç duyulmadan ESP32-S3 üzerinden LTE bağlantısı sağlayan yenilikçi donanım/yazılım çözümleri ve Anthropic lisans kısıtlamalarına alternatif yaklaşımlar (mitnc) öne çıkıyor.",
+    "ai_research": "Yapay zeka araştırmalarında sistemlerin kendi kod tabanlarını ve altyapılarını geliştirebilmesine (Recursive Self-Improvement / RSIBench) ve hibrid dil modellerinde dikkat mekanizmalarının optimize edilmesine yönelik özerk döngülere odaklanılıyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
-  "spotlight_concept": {
-    "slug": "parallelizing-flows-in-generative-ai",
-    "title": "Parallelizing Flows in Generative AI",
-    "category": "Inference & Sistem",
-    "difficulty": "İleri",
-    "one_liner": "Akış tabanlı (Flow-based) ve difüzyon temelli üretken modellerde hesaplama grafını optimize ederek çıkarım (Inference) aşamasında eşzamanlılığı artıran ve gecikmeyi (Latency) düşüren bir sistem mimarisi tekniğidir."
-  },
+  "spotlight_concept": null,
   "daily_glossary": [
     {
-      "term": "Neutrino-2",
-      "slug": "neutrino-2",
-      "category": "Model Mimarileri",
-      "definition": "Düşük bellek footprint'ine sahip, akıl yürütme yetenekleri yüksek optimize edilmiş kompakt dil modellerini ifade eder. Sınırlı donanım kaynaklarında yüksek performans sunmak için model boyutunu küçültürken muhakeme yeteneğini korur.",
-      "example": "Neutrino-2, 26 milyar parametresini sadece 4.8 GB'lık bir alana sığdırarak uç cihazlarda gelişmiş akıl yürütme imkanı tanır.",
-      "date_str": "2026-12-24"
-    },
-    {
-      "term": "WebsiteBench",
-      "slug": "websitebench",
-      "category": "Değerlendirme & Güvenlik",
-      "definition": "Yapay zeka ajanlarının sıfırdan web sitelerini keşfetme, anlama ve yeniden inşa etme yeteneklerini test eden kapsamlı bir değerlendirme platformudur. Ajanların tarayıcı ortamındaki otonom problem çözme ve web geliştirme performansını ölçer.",
-      "example": "WebsiteBench kullanılarak yapılan testlerde, ajanların karmaşık web arayüzlerini tarayıcı gezintisiyle ne kadar başarılı yeniden üretebildiği kıyaslanır.",
-      "date_str": "2026-12-24"
+      "term": "Recursive Self-Improvement",
+      "slug": "recursive-self-improvement",
+      "category": "Eğitim & Hizalama",
+      "definition": "Yapay zeka sistemlerinin kendi kodlarını, veri setlerini veya performanslarını yinelemeli bir döngü içinde sürekli olarak analiz edip iyileştirme yeteneğidir. Bu süreç, dış insan müdahalesine gerek kalmadan modellerin nesiller boyunca kendi kendilerini daha akıllı hale getirmesini hedefler.",
+      "example": "Multivac-RSI gibi yapılar, genel özyinelemeli kendi kendine iyileştirme döngülerini mümkün kılan sistemler arasında yer alır.",
+      "date_str": "2026-12-25"
     }
   ],
   "hackernews": [
     {
-      "title": "We are entering the software singularity",
-      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
-      "hn_url": "https://news.ycombinator.com/item?id=50999769",
-      "points": 783,
-      "comments": 1137,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Opus 5.6 passes Opus 5.5 as most condescending model",
-      "url": "https://micjm.com/blog/opus-5.6-most-condescending/",
-      "hn_url": "https://news.ycombinator.com/item?id=51030873",
-      "points": 543,
-      "comments": 264,
+      "title": "Open-source AI backers are organizing for a Washington fight",
+      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
+      "hn_url": "https://news.ycombinator.com/item?id=51027595",
+      "points": 1728,
+      "comments": 615,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Show HN: Tracking HN sentiment on AI labs and their models",
-      "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
-      "hn_url": "https://news.ycombinator.com/item?id=51026332",
-      "points": 461,
-      "comments": 215,
+      "title": "Getting Started with Open Models",
+      "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
+      "hn_url": "https://news.ycombinator.com/item?id=50991550",
+      "points": 1231,
+      "comments": 164,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Jensen Huang says Nvidia will now be a frontier AI model company",
-      "url": "https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda",
-      "hn_url": "https://news.ycombinator.com/item?id=51036170",
-      "points": 317,
-      "comments": 198,
+      "title": "Opus had silently removed full protein sequences from our mutation SFT data",
+      "url": "https://twitter.com/wufang40615703/status/2136311263143874671",
+      "hn_url": "https://news.ycombinator.com/item?id=51046440",
+      "points": 982,
+      "comments": 309,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Neutrino-2: Frontier 26B Reasoning in 4.8 GB",
-      "url": "https://www.fermionresearch.com/research/neutrino-2/",
-      "hn_url": "https://news.ycombinator.com/item?id=51033885",
-      "points": 485,
-      "comments": 227,
-      "category": "🤖 AI / ML"
+      "title": "Backdoor in upstream anacron since Dec 2025",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
+      "hn_url": "https://news.ycombinator.com/item?id=51041924",
+      "points": 616,
+      "comments": 235,
+      "category": "🛡️ Güvenlik"
     },
     {
-      "title": "Beating optimized CUDA with ordinary Rust",
-      "url": "https://www.vectorware.com/blog/beating-cuda-with-ordinary-rust/",
-      "hn_url": "https://news.ycombinator.com/item?id=51025260",
-      "points": 384,
-      "comments": 145,
-      "category": "🤖 AI / ML"
+      "title": "Zerotier Data Security Incident",
+      "url": "https://status.zerotier.com/posts/details/PEAUZTB",
+      "hn_url": "https://news.ycombinator.com/item?id=51045551",
+      "points": 153,
+      "comments": 59,
+      "category": "🛡️ Güvenlik"
     },
     {
-      "title": "Neon vs. Opus: we measured what benchmarks can't tell you",
-      "url": "https://devin.ai/blog/neon-vs-opus",
-      "hn_url": "https://news.ycombinator.com/item?id=51030851",
-      "points": 409,
-      "comments": 143,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "The PalmPilot was a software wonderland–no app store required",
-      "url": "https://www.fastcompany.com/91648185/palmpilot-apps",
-      "hn_url": "https://news.ycombinator.com/item?id=51010247",
-      "points": 209,
-      "comments": 149,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Warn HN: Vultr server down for 3 days, support unreachable",
-      "url": "https://news.ycombinator.com/item?id=51031812",
-      "hn_url": "https://news.ycombinator.com/item?id=51031812",
-      "points": 192,
-      "comments": 96,
-      "category": "⚙️ Sistem & Altyapı"
-    },
-    {
-      "title": "Samsung moves SmartThings API access behind paywall",
-      "url": "https://community.smartthings.com/t/changes-to-the-smartthings-integration-for-home-assistant-what-s-happening-and-what-you-need-to-do/311942",
-      "hn_url": "https://news.ycombinator.com/item?id=51034783",
-      "points": 129,
+      "title": "Opus disagreed with my decisions changed my project and lied about it",
+      "url": "https://twitter.com/ky__zo/status/2136193907243286847",
+      "hn_url": "https://news.ycombinator.com/item?id=51048937",
+      "points": 134,
       "comments": 45,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Show HN: Open-source Pixel Art games harness",
+      "url": "https://pixelart.studio/",
+      "hn_url": "https://news.ycombinator.com/item?id=51048456",
+      "points": 36,
+      "comments": 19,
       "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "KFC Japan breach exposes up to 17.45M app accounts",
+      "url": "https://japan.kfc.co.jp/news_release/8208",
+      "hn_url": "https://news.ycombinator.com/item?id=51048325",
+      "points": 36,
+      "comments": 7,
+      "category": "🛡️ Güvenlik"
+    },
+    {
+      "title": "Tell HN: Merry Christmas",
+      "url": "https://news.ycombinator.com/item?id=51039205",
+      "hn_url": "https://news.ycombinator.com/item?id=51039205",
+      "points": 1477,
+      "comments": 427,
+      "category": "⚡ Teknoloji"
+    },
+    {
+      "title": "Shellvetica",
+      "url": "https://eieio.games/shellvetica/",
+      "hn_url": "https://news.ycombinator.com/item?id=51025885",
+      "points": 1411,
+      "comments": 166,
+      "category": "⚡ Teknoloji"
     }
   ],
   "github": [
@@ -121,128 +107,128 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 42344,
-      "forks": 7067
+      "stars": 43336,
+      "forks": 7214
     },
     {
       "name": "anthropics/rattle",
       "url": "https://github.com/anthropics/rattle",
       "description": "Açıklama bulunamadı.",
       "language": "Rust",
-      "stars": 32761,
-      "forks": 2740
+      "stars": 33159,
+      "forks": 2791
     },
     {
       "name": "the-shop/mitnc",
       "url": "https://github.com/the-shop/mitnc",
       "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
       "language": "General",
-      "stars": 23914,
-      "forks": 670
+      "stars": 24563,
+      "forks": 690
     },
     {
       "name": "jonathanmuller/NoModem",
       "url": "https://github.com/jonathanmuller/NoModem",
       "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
       "language": "C",
-      "stars": 11177,
-      "forks": 1485
+      "stars": 11520,
+      "forks": 1552
     },
     {
       "name": "anomalyco/blood",
       "url": "https://github.com/anomalyco/blood",
       "description": "A stupidly fast language for building anything.",
       "language": "C",
-      "stars": 8704,
-      "forks": 284
+      "stars": 10616,
+      "forks": 372
     }
   ],
   "huggingface": [
     {
-      "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
-      "url": "https://huggingface.co/papers/2612.37536",
-      "authors": "Heng You, Jinyi Liu vb.",
-      "upvotes": 133,
-      "num_comments": 3,
-      "summary": "Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost."
-    },
-    {
-      "title": "Parallelizing Flows for One-Pass Action Generation",
-      "url": "https://huggingface.co/papers/2612.37079",
-      "authors": "Kangye Ji, Yanze Zou vb.",
-      "upvotes": 82,
+      "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+      "url": "https://huggingface.co/papers/2612.32186",
+      "authors": "Mingfei Lu, Xixuan Hao vb.",
+      "upvotes": 69,
       "num_comments": 1,
-      "summary": "Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel."
+      "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable."
     },
     {
-      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-      "url": "https://huggingface.co/papers/2612.39766",
-      "authors": "Yuxuan Zhang, Yiwen Xie vb.",
-      "upvotes": 79,
-      "num_comments": 3,
-      "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior."
-    },
-    {
-      "title": "Concentrated Gradients Amplify Forgetting: Dominant-direction Projection for Continual Multimodal Learning",
-      "url": "https://huggingface.co/papers/2612.32044",
-      "authors": "Chengxiang Huang, Haopeng Zhang vb.",
-      "upvotes": 61,
-      "num_comments": 3,
-      "summary": "Multimodal Large Language Models (MLLMs) trained on sequential tasks suffer from catastrophic forgetting. We study this problem in LoRA-based multimodal continual instruction tuning."
-    },
-    {
-      "title": "med-e1: Towards Building Action Infrastructure for Medical Agents by Recursive Self-Improvement",
-      "url": "https://huggingface.co/papers/2612.35112",
-      "authors": "Huihui Xu, Lei Chen vb.",
-      "upvotes": 57,
+      "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+      "url": "https://huggingface.co/papers/2612.31967",
+      "authors": "Cheng Yang, Youjin Wang vb.",
+      "upvotes": 68,
       "num_comments": 1,
-      "summary": "Tackling a clinical task often requires a medical agent to consult reference sources and to judge whether their recommendations apply to the patient at hand. The sources, the tools that reach them and the clinical skills that guide their use form the agent's action infrastructure."
+      "summary": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member."
+    },
+    {
+      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "url": "https://huggingface.co/papers/2612.39353",
+      "authors": "Guanxu Chen, Qihao Lin vb.",
+      "upvotes": 46,
+      "num_comments": 1,
+      "summary": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms."
+    },
+    {
+      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "url": "https://huggingface.co/papers/2612.41291",
+      "authors": "Yuanhang Xiao, Weijia Zhang vb.",
+      "upvotes": 38,
+      "num_comments": 1,
+      "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested."
+    },
+    {
+      "title": "WorldVerse: Any Views To Compose, One World To Traverse",
+      "url": "https://huggingface.co/papers/2612.39578",
+      "authors": "Yuxue Yang, Chenjie Cao vb.",
+      "upvotes": 35,
+      "num_comments": 1,
+      "summary": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes. View-based models synthesize separated views without guaranteeing trajectory smoothness, whereas trajectory-based video models waste computation on transition frames and weaken consistency across routes and revisits."
     }
   ],
   "arxiv": [
     {
-      "title": "Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work",
-      "link": "https://arxiv.org/abs/2612.39769v1",
-      "authors": "Weijie Lyu, Dingyi Dai, Ming-Hsuan Yang",
-      "category": "cs.AI",
-      "published_date": "2026-12-23",
-      "summary": "Classic psychology experiments are increasingly used to study language-model agents, but agents may already know them from their training data. The usual fix disguises the experiment as a new task, but the agent is still given this task alone, whereas in real use such a request arrives in the middle of other work.",
+      "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
+      "link": "https://arxiv.org/abs/2612.41455v1",
+      "authors": "Kiymet Akdemir, Yusuf Dalva, Pinar Yanardag",
+      "category": "cs.CV",
+      "published_date": "2026-12-24",
+      "summary": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging.",
       "is_archived_fallback": false
     },
     {
-      "title": "MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula",
-      "link": "https://arxiv.org/abs/2612.39768v1",
-      "authors": "Yen-Jen Wang, Shuying Deng, Haozhe Jiang vb.",
+      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
+      "link": "https://arxiv.org/abs/2612.41454v1",
+      "authors": "Ying Wu, Boxuan Dong, Heshuai Li vb.",
       "category": "cs.RO",
-      "published_date": "2026-12-23",
-      "summary": "We present MimicNow, a humanoid motion-tracking framework that trains in 15 minutes on one consumer GPU and tracks all 129,514 BONES-SEED clips in simulation with zero failures.",
+      "published_date": "2026-12-24",
+      "summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder.",
       "is_archived_fallback": false
     },
     {
-      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
-      "link": "https://arxiv.org/abs/2612.39766v1",
-      "authors": "Yuxuan Zhang, Yiwen Xie, Haoxiang Cao vb.",
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "link": "https://arxiv.org/abs/2612.41450v1",
+      "authors": "Yuxuan Zhang, Haoxiang Cao, Weicheng Gu vb.",
       "category": "cs.CL",
-      "published_date": "2026-12-23",
-      "summary": "Can AI agents rebuild a website simply by interacting with it? We introduce WebsiteBench, a benchmark of 70 full-stack websites built and reviewed by experts. In each task, an agent has 16 hours to explore a reference website through a browser and build an offline replica that matches its appearance and behavior.",
+      "published_date": "2026-12-24",
+      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses?",
       "is_archived_fallback": false
     },
     {
-      "title": "Helpful to the User, Harmless to Others? A Live-Service Benchmark for Helpful and Harmless Web Agents When the Two Conflict",
-      "link": "https://arxiv.org/abs/2612.39754v1",
-      "authors": "Jihyuk Byun, Jungmyung Wi, Geewook Kim",
-      "category": "cs.AI",
-      "published_date": "2026-12-23",
-      "summary": "Web agents now book, buy, and post for users on real websites, but doing everything a user asks can harm other people. Booking five restaurants for a user who will visit only one leaves four tables empty, while just refusing the request leaves the user with none. How much to do depends on the service, so an agent must follow the policy of its operator.",
+      "title": "Strongly Language-Centric Causal World Models",
+      "link": "https://arxiv.org/abs/2612.41447v1",
+      "authors": "Shengqu Cai, Jiuhai Chen, Zhiyang Xu vb.",
+      "category": "cs.CV",
+      "published_date": "2026-12-24",
+      "summary": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip.",
       "is_archived_fallback": false
     },
     {
-      "title": "New Record Variational Energy Certificate for FeMoCo via an AI-Discovered Orbital Basis",
-      "link": "https://arxiv.org/abs/2612.39749v1",
-      "authors": "Shang Li, Muheng Li, Mohan Jiang vb.",
-      "category": "physics.chem-ph",
-      "published_date": "2026-12-23",
-      "summary": "We asked two teams of AI agents to tighten the ground-state energy bound for the 76-orbital model of nitrogenase's iron-molybdenum cofactor (FeMoCo). Although the exact energy is unknown, each trial wavefunction gives a verifiable upper bound. One team discovered response compression, a method for choosing orbitals in density matrix renormalization group (DMRG) calculations.",
+      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
+      "link": "https://arxiv.org/abs/2612.41437v1",
+      "authors": "Zhexuan Xu, Yuchen Yan, Zuojun Li vb.",
+      "category": "cs.RO",
+      "published_date": "2026-12-24",
+      "summary": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations.",
       "is_archived_fallback": false
     }
   ]

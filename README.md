@@ -19,61 +19,57 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-24`
+### ⚡ Son Güncelleme: `2026-12-25`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-24.md`)](reports/2026-12-24.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-25.md`)](reports/2026-12-25.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Jensen Huang'ın NVIDIA'nın yeni dönemde öncü bir yapay zeka model şirketi olacağını açıklaması, donanım devlerinin yazılım ve model ekosistemindeki rekabeti domine etme stratejisini hızlandırdığını gösteriyor. Öte yandan, Samsung'un SmartThings API erişimini ücretli aboneliğe geçirmesi ve Vultr altyapısında yaşanan uzun süreli kesintiler, kurumsal bulut ve IoT pazarında ticarileşme ile güvenilirlik dengelerinin yeniden şekillendiğine işaret ediyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde donanım kısıtlamalarını aşan yenilikçi çözümler öne çıkıyor; ESP32-S3 üzerinde harici modem veya SIM kart gerektirmeden Wi-Fi radyosu ile LTE haberleşmesi sağlayan NoModem ve OpenAI Skydive’a açık kaynaklı alternatif sunan ses/ekran ajanı freefall dikkat çekiyor. Ayrıca, Anthropic'in modellerini dışlayan yeni lisanslama modelleri (MITNC) ve Rust dilinin optimize edilmiş CUDA kodlarını geride bırakan performans başarıları, yazılım geliştirme pratiklerini dönüştürüyor.
-- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmaları, ajanların uzun vadeli hafıza yönetimi, tarayıcı tabanlı web sitesi yeniden inşa kabiliyetleri (WebsiteBench) ve insan psikolojisini iş akışlarına entegre eden "Busy Agents" gibi otonom ve karmaşık görev yetkinliklerine odaklanıyor. Bununla birlikte, Neutrino-2 gibi düşük boyutlu cihazlarda çalışan yüksek performanslı akıl yürütme modelleri ve tıp alanında öz-iyileştirme yapabilen ajan altyapıları, edge AI ve uzmanlaşmış sistemlerde yeni bir eşiğin aşıldığını doğruluyor.
+- 🌐 **Sektör & Büyük Olaylar:** Açık kaynaklı yapay zeka savunucuları Washington'daki regülasyon savaşlarına hazırlanırken, kurumsal düzeyde KFC Japonya ve ZeroTier gibi büyük çaplı veri ihlalleri ile tedarik zinciri güvenlik açıkları sektörün ana gündemini oluşturuyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde ses ve ekran tabanlı yapay zeka ajanları (freefall), SIM karta ihtiyaç duyulmadan ESP32-S3 üzerinden LTE bağlantısı sağlayan yenilikçi donanım/yazılım çözümleri ve Anthropic lisans kısıtlamalarına alternatif yaklaşımlar (mitnc) öne çıkıyor.
+- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmalarında sistemlerin kendi kod tabanlarını ve altyapılarını geliştirebilmesine (Recursive Self-Improvement / RSIBench) ve hibrid dil modellerinde dikkat mekanizmalarının optimize edilmesine yönelik özerk döngülere odaklanılıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Parallelizing Flows in Generative AI](concepts/parallelizing-flows-in-generative-ai.md)** `Inference & Sistem` · `İleri`  
-> Akış tabanlı (Flow-based) ve difüzyon temelli üretken modellerde hesaplama grafını optimize ederek çıkarım (Inference) aşamasında eşzamanlılığı artıran ve gecikmeyi (Latency) düşüren bir sistem mimarisi tekniğidir.  
-> 👉 **[Tam Rehberi Oku](concepts/parallelizing-flows-in-generative-ai.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Neutrino-2** (`Model Mimarileri`): Düşük bellek footprint'ine sahip, akıl yürütme yetenekleri yüksek optimize edilmiş kompakt dil modellerini ifade eder. Sınırlı donanım kaynaklarında yüksek performans sunmak için model boyutunu küçültürken muhakeme yeteneğini korur.
-- 📖 **WebsiteBench** (`Değerlendirme & Güvenlik`): Yapay zeka ajanlarının sıfırdan web sitelerini keşfetme, anlama ve yeniden inşa etme yeteneklerini test eden kapsamlı bir değerlendirme platformudur. Ajanların tarayıcı ortamındaki otonom problem çözme ve web geliştirme performansını ölçer.
+- 📖 **Recursive Self-Improvement** (`Eğitim & Hizalama`): Yapay zeka sistemlerinin kendi kodlarını, veri setlerini veya performanslarını yinelemeli bir döngü içinde sürekli olarak analiz edip iyileştirme yeteneğidir. Bu süreç, dış insan müdahalesine gerek kalmadan modellerin nesiller boyunca kendi kendilerini daha akıllı hale getirmesini hedefler.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `💻 Yazılım & Geliştirme` | [We are entering the software singularity](https://borischerny.com/ai/2026/12/21/software-singularity.html) | ⭐ 783 | 💬 1137 | [Tartışma](https://news.ycombinator.com/item?id=50999769) |
-| `🤖 AI / ML` | [Opus 5.6 passes Opus 5.5 as most condescending model](https://micjm.com/blog/opus-5.6-most-condescending/) | ⭐ 543 | 💬 264 | [Tartışma](https://news.ycombinator.com/item?id=51030873) |
-| `🤖 AI / ML` | [Show HN: Tracking HN sentiment on AI labs and their models](https://www.adriankrebs.ch/hn-lab-sentiment/) | ⭐ 461 | 💬 215 | [Tartışma](https://news.ycombinator.com/item?id=51026332) |
-| `🤖 AI / ML` | [Jensen Huang says Nvidia will now be a frontier AI model company](https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda) | ⭐ 317 | 💬 198 | [Tartışma](https://news.ycombinator.com/item?id=51036170) |
-| `🤖 AI / ML` | [Neutrino-2: Frontier 26B Reasoning in 4.8 GB](https://www.fermionresearch.com/research/neutrino-2/) | ⭐ 485 | 💬 227 | [Tartışma](https://news.ycombinator.com/item?id=51033885) |
+| `🤖 AI / ML` | [Open-source AI backers are organizing for a Washington fight](https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight) | ⭐ 1728 | 💬 615 | [Tartışma](https://news.ycombinator.com/item?id=51027595) |
+| `🤖 AI / ML` | [Getting Started with Open Models](https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0) | ⭐ 1231 | 💬 164 | [Tartışma](https://news.ycombinator.com/item?id=50991550) |
+| `🤖 AI / ML` | [Opus had silently removed full protein sequences from our mutation SFT data](https://twitter.com/wufang40615703/status/2136311263143874671) | ⭐ 982 | 💬 309 | [Tartışma](https://news.ycombinator.com/item?id=51046440) |
+| `🛡️ Güvenlik` | [Backdoor in upstream anacron since Dec 2025](https://www.openwall.com/lists/oss-security/2026/12/24/12) | ⭐ 616 | 💬 235 | [Tartışma](https://news.ycombinator.com/item?id=51041924) |
+| `🛡️ Güvenlik` | [Zerotier Data Security Incident](https://status.zerotier.com/posts/details/PEAUZTB) | ⭐ 153 | 💬 59 | [Tartışma](https://news.ycombinator.com/item?id=51045551) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 42,344 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
-| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 32,761 | Açıklama bulunamadı. |
-| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 23,914 | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone exc... |
+| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 43,336 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
+| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 33,159 | Açıklama bulunamadı. |
+| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 24,563 | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone exc... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents](https://huggingface.co/papers/2612.37536)** `HuggingFace` *(🔺 133 oy · Heng You, Jinyi Liu vb.)*
-  Long-term memory systems depend on memory writers to extract and organize important information from interaction history, yet a general-purpose LLM guided by prompts alone struggles to simultaneously control information completeness, structural consistency, and output cost.
+- 🤗 **[ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM](https://huggingface.co/papers/2612.32186)** `HuggingFace` *(🔺 69 oy · Mingfei Lu, Xixuan Hao vb.)*
+  Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable.
 
-- 🤗 **[Parallelizing Flows for One-Pass Action Generation](https://huggingface.co/papers/2612.37079)** `HuggingFace` *(🔺 82 oy · Kangye Ji, Yanze Zou vb.)*
-  Flow-based robot policies generate high-quality actions, yet iterative denoising bottlenecks their closed-loop responsiveness. Existing methods accelerate generation by reducing computation, sacrificing either generality or quality. We instead scale test-time computation within a single forward pass, denoising multiple timesteps in parallel.
+- 🤗 **[Organizational AGI: From Autonomous Agents to Self-Evolving Organizations](https://huggingface.co/papers/2612.31967)** `HuggingFace` *(🔺 68 oy · Cheng Yang, Youjin Wang vb.)*
+  Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member.
 
-- 🤖 **[Busy Agents Act Like Humans: Embedding Psychology Experiments in Ordinary Work](https://arxiv.org/abs/2612.39769v1)** `cs.AI` *(Yazarlar: Weijie Lyu, Dingyi Dai, Ming-Hsuan Yang)*
-  *📅 Yayın: 2026-12-23* — Classic psychology experiments are increasingly used to study language-model agents, but agents may already know them from their training data. The usual fix disguises the experiment as a new task, but the agent is still given this task alone, whereas in real use such a request arrives in the middle of other work.
+- 🤖 **[WorldShop: Training-Free Scene Editing for Interactive World Models](https://arxiv.org/abs/2612.41455v1)** `cs.CV` *(Yazarlar: Kiymet Akdemir, Yusuf Dalva, Pinar Yanardag)*
+  *📅 Yayın: 2026-12-24* — Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging.
 
-- 🤖 **[MimicNow: Full-Coverage, Large-Scale Motion Tracking in Minutes via World-Model Curricula](https://arxiv.org/abs/2612.39768v1)** `cs.RO` *(Yazarlar: Yen-Jen Wang, Shuying Deng, Haozhe Jiang vb.)*
-  *📅 Yayın: 2026-12-23* — We present MimicNow, a humanoid motion-tracking framework that trains in 15 minutes on one consumer GPU and tracks all 129,514 BONES-SEED clips in simulation with zero failures.
+- 🤖 **[WAM Beats VLA on Most Tasks in a Controlled Comparison](https://arxiv.org/abs/2612.41454v1)** `cs.RO` *(Yazarlar: Ying Wu, Boxuan Dong, Heshuai Li vb.)*
+  *📅 Yayın: 2026-12-24* — Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-25 Raporu](reports/2026-12-25.md)
 - [📅 2026-12-24 Raporu](reports/2026-12-24.md)
 - [📅 2026-12-23 Raporu](reports/2026-12-23.md)
 - [📅 2026-12-22 Raporu](reports/2026-12-22.md)
 - [📅 2026-12-21 Raporu](reports/2026-12-21.md)
 - [📅 2026-12-20 Raporu](reports/2026-12-20.md)
 - [📅 2026-12-19 Raporu](reports/2026-12-19.md)
-- [📅 2026-12-18 Raporu](reports/2026-12-18.md)
 <!-- LATEST_REPORT_END -->
 
 ---
