@@ -433,12 +433,6 @@
       "added_by": "related:kv-cache-periodic-reuse"
     },
     {
-      "topic": "Attention Sinks",
-      "category": "Inference & Sistem",
-      "priority": "normal",
-      "added_by": "related:kv-cache-periodic-reuse"
-    },
-    {
       "topic": "Sparse Mixture-of-Experts (SMoE)",
       "category": "Model Mimarileri",
       "priority": "normal",
@@ -479,6 +473,24 @@
       "category": "Inference & Sistem",
       "priority": "normal",
       "added_by": "related:parallelizing-flows-in-generative-ai"
+    },
+    {
+      "topic": "KV-Cache Eviction",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:attention-sinks-in-hybrid-llms-and-resink-dynamics"
+    },
+    {
+      "topic": "Softmax Normalization Dynamics",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:attention-sinks-in-hybrid-llms-and-resink-dynamics"
+    },
+    {
+      "topic": "Long-Context Attention Masking",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:attention-sinks-in-hybrid-llms-and-resink-dynamics"
     }
   ]
 }

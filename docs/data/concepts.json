@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25",
-  "total_concepts": 19,
+  "updated_at": "2026-12-26",
+  "total_concepts": 20,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "attention-sinks-in-hybrid-llms-and-resink-dynamics",
+      "title": "Attention Sinks in Hybrid LLMs and ReSink Dynamics",
+      "short_name": "Attention Sinks",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-26",
+      "source_type": "trend",
+      "one_liner": "LLM'lerin Attention mekanizmasında, girdi dizisinin başındaki token'ların anlamsal içerikten bağımsız olarak orantısız derecede yüksek attention skoru alması olgusu ve hibrit mimarilerdeki bozulma dinamikleri.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "KV-Cache Eviction",
+        "State-Space Models (SSM)",
+        "Softmax Normalization Dynamics",
+        "Long-Context Attention Masking"
+      ],
+      "aliases": [
+        "Attention Sink Olgusu",
+        "Sink Tokens",
+        "ReSink Mechanics",
+        "Attention Sinks"
+      ],
+      "quiz": [
+        {
+          "question": "Hibrit bir LLM mimarisinde, recurrent state sıkıştırması sonrasında modelin çıktı kalitesi ani bir şekilde düşüyor ve entropi patlıyor. Bu durumun kök nedeni nedir?",
+          "answer": "Sıkıştırma mekanizması, modelin softmax normalizasyonunu dengelemek için kullandığı ilk token'lardaki (Attention Sinks) yüksek ağırlıkları bozmuş veya silmiştir. Referans noktasını kaybeden model kararsızlaşmıştır."
+        },
+        {
+          "question": "StreamingLLM ve benzeri yaklaşımlarda niçin dizinin en son token'ları ile birlikte en *ilk* token'ları da özel olarak saklanır?",
+          "answer": "İlk token'lar (sink tokens) modelin dikkat dağılımını sabitleyen matematiksel çıpalar olarak görev yapar; son token'lar ise yerel bağlamı yakalar. İkisi birlikte uzun akışlarda kararlı çıkarım sağlar."
+        },
+        {
+          "question": "Saf SSM (State-Space Model) mimarilerinde Attention Sinks kavramı neden doğrudan geçerli değildir?",
+          "answer": "Çünkü SSM'ler geleneksel Attention mekanizması ($Q, K, V$ matrisleri ve softmax) yerine recurrent state'ler ve lineer filtreler kullanır. Attention Sinks, Softmax normalizasyonunun matematiksel bir yan ürünüdür."
+        },
+        {
+          "question": "Üretim ortamında hibrit LLM dağıtırken Attention Sink bozulmalarını erken tespit etmek için hangi metrik izlenmelidir?",
+          "answer": "Attention Weight Entropy (Dikkat Ağırlığı Entropisi) ve çıkış token'larındaki NaN / sonsuz değer oranları anlık olarak izlenmelidir."
+        }
+      ],
+      "detail_url": "data/concepts/attention-sinks-in-hybrid-llms-and-resink-dynamics.json"
+    },
     {
       "slug": "parallelizing-flows-in-generative-ai",
       "title": "Parallelizing Flows in Generative AI",

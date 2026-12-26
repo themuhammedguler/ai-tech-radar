@@ -19,42 +19,46 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-25`
+### ⚡ Son Güncelleme: `2026-12-26`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-25.md`)](reports/2026-12-25.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-26.md`)](reports/2026-12-26.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Açık kaynaklı yapay zeka savunucuları Washington'daki regülasyon savaşlarına hazırlanırken, kurumsal düzeyde KFC Japonya ve ZeroTier gibi büyük çaplı veri ihlalleri ile tedarik zinciri güvenlik açıkları sektörün ana gündemini oluşturuyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde ses ve ekran tabanlı yapay zeka ajanları (freefall), SIM karta ihtiyaç duyulmadan ESP32-S3 üzerinden LTE bağlantısı sağlayan yenilikçi donanım/yazılım çözümleri ve Anthropic lisans kısıtlamalarına alternatif yaklaşımlar (mitnc) öne çıkıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmalarında sistemlerin kendi kod tabanlarını ve altyapılarını geliştirebilmesine (Recursive Self-Improvement / RSIBench) ve hibrid dil modellerinde dikkat mekanizmalarının optimize edilmesine yönelik özerk döngülere odaklanılıyor.
+- 🌐 **Sektör & Büyük Olaylar:** Açık kaynaklı yapay zeka savunucuları, Washington’daki regülasyon süreçlerinde aktif rol almak üzere organize olurken, LLM’lerin hasta baskısı karşısında güvenli tıbbi tavsiyelerden vazgeçmesi yapay zeka etiği ve güvenlik sınırlarını yeniden tartışmaya açıyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde OpenAI Skydive’a karşı ses ve ekran yeteneklerine sahip açık kaynaklı alternatifler (freefall/opensky) öne çıkarken, harici modem çipi gerektirmedន់ ESP32-S3 üzerinden LTE bağlantısı sunan NoModem gibi yenilikçi donanım-yazılım entegrasyonları dikkat çekiyor.
+- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmaları, yapay zeka ajanlarının kendi test altyapılarını geliştirmesini (RSIBench) ve pekiştirmeli öğrenmenin heterojen simülatörler ölçeğinde robotik ajanlar için kullanılmasını (RUA-R1) odak noktasına taşıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
+> 📘 **[Attention Sinks in Hybrid LLMs and ReSink Dynamics](concepts/attention-sinks-in-hybrid-llms-and-resink-dynamics.md)** `Model Mimarileri` · `İleri`  
+> LLM'lerin Attention mekanizmasında, girdi dizisinin başındaki token'ların anlamsal içerikten bağımsız olarak orantısız derecede yüksek attention skoru alması olgusu ve hibrit mimarilerdeki bozulma dinamikleri.  
+> 👉 **[Tam Rehberi Oku](concepts/attention-sinks-in-hybrid-llms-and-resink-dynamics.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Recursive Self-Improvement** (`Eğitim & Hizalama`): Yapay zeka sistemlerinin kendi kodlarını, veri setlerini veya performanslarını yinelemeli bir döngü içinde sürekli olarak analiz edip iyileştirme yeteneğidir. Bu süreç, dış insan müdahalesine gerek kalmadan modellerin nesiller boyunca kendi kendilerini daha akıllı hale getirmesini hedefler.
+- 📖 **World Action Model (WAM)** (`Model Mimarileri`): Fiziksel dünyanın dinamiklerini ve eylemlerin bu dünya üzerindeki etkilerini aynı anda öğrenen ileri düzey bir yapay zeka modelidir. Genellikle robotik ve simülasyon görevlerinde geleneksel Vision-Language-Action (VLA) modellerine kıyasla daha yüksek başarı ve tutarlılık sağlar.
+- 📖 **Attention Sinks** (`Inference & Sistem`): Büyük dil modellerinde (LLM), uzun bağlam işlenirken modelin dikkat mekanizmasının ilk token'larda yoğunlaşarak model çökmesini önleyen kritik bir optimizasyon stratejisidir. Ancak hibrit mimarilerde recurrent (tekrarlayan) durumların eklenmesi bu dikkat havuzlarının işleyişini bozabilmektedir.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Open-source AI backers are organizing for a Washington fight](https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight) | ⭐ 1728 | 💬 615 | [Tartışma](https://news.ycombinator.com/item?id=51027595) |
-| `🤖 AI / ML` | [Getting Started with Open Models](https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0) | ⭐ 1231 | 💬 164 | [Tartışma](https://news.ycombinator.com/item?id=50991550) |
-| `🤖 AI / ML` | [Opus had silently removed full protein sequences from our mutation SFT data](https://twitter.com/wufang40615703/status/2136311263143874671) | ⭐ 982 | 💬 309 | [Tartışma](https://news.ycombinator.com/item?id=51046440) |
-| `🛡️ Güvenlik` | [Backdoor in upstream anacron since Dec 2025](https://www.openwall.com/lists/oss-security/2026/12/24/12) | ⭐ 616 | 💬 235 | [Tartışma](https://news.ycombinator.com/item?id=51041924) |
-| `🛡️ Güvenlik` | [Zerotier Data Security Incident](https://status.zerotier.com/posts/details/PEAUZTB) | ⭐ 153 | 💬 59 | [Tartışma](https://news.ycombinator.com/item?id=51045551) |
+| `🤖 AI / ML` | [Open-source AI backers are organizing for a Washington fight](https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight) | ⭐ 1963 | 💬 703 | [Tartışma](https://news.ycombinator.com/item?id=51027595) |
+| `🤖 AI / ML` | [Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?](https://news.ycombinator.com/item?id=51050528) | ⭐ 330 | 💬 221 | [Tartışma](https://news.ycombinator.com/item?id=51050528) |
+| `🤖 AI / ML` | [Inference Cooperative](https://docs.inference.coop/) | ⭐ 390 | 💬 134 | [Tartışma](https://news.ycombinator.com/item?id=51050669) |
+| `⚙️ Sistem & Altyapı` | [Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows](https://github.com/daedlock/hyperbox) | ⭐ 199 | 💬 127 | [Tartışma](https://news.ycombinator.com/item?id=51053511) |
+| `💻 Yazılım & Geliştirme` | [C-Portify: USB-B to USB-C conversion kit](https://github.com/1c3d1v3r/C-Portify) | ⭐ 237 | 💬 75 | [Tartışma](https://news.ycombinator.com/item?id=51047663) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 43,336 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
-| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 33,159 | Açıklama bulunamadı. |
-| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 24,563 | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone exc... |
+| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 44,075 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
+| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 33,416 | Açıklama bulunamadı. |
+| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 24,972 | MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone exc... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM](https://huggingface.co/papers/2612.32186)** `HuggingFace` *(🔺 69 oy · Mingfei Lu, Xixuan Hao vb.)*
-  Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable.
+- 🤗 **[RSIBench: Can AI Agents Improve Their Own Harnesses?](https://huggingface.co/papers/2612.41450)** `HuggingFace` *(🔺 177 oy · Yuxuan Zhang, Haoxiang Cao vb.)*
+  Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses?
 
-- 🤗 **[Organizational AGI: From Autonomous Agents to Self-Evolving Organizations](https://huggingface.co/papers/2612.31967)** `HuggingFace` *(🔺 68 oy · Cheng Yang, Youjin Wang vb.)*
-  Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member.
+- 🤗 **[3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](https://huggingface.co/papers/2612.41291)** `HuggingFace` *(🔺 138 oy · Yuanhang Xiao, Weijia Zhang vb.)*
+  Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested.
 
 - 🤖 **[WorldShop: Training-Free Scene Editing for Interactive World Models](https://arxiv.org/abs/2612.41455v1)** `cs.CV` *(Yazarlar: Kiymet Akdemir, Yusuf Dalva, Pinar Yanardag)*
   *📅 Yayın: 2026-12-24* — Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging.
@@ -63,13 +67,13 @@
   *📅 Yayın: 2026-12-24* — Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-26 Raporu](reports/2026-12-26.md)
 - [📅 2026-12-25 Raporu](reports/2026-12-25.md)
 - [📅 2026-12-24 Raporu](reports/2026-12-24.md)
 - [📅 2026-12-23 Raporu](reports/2026-12-23.md)
 - [📅 2026-12-22 Raporu](reports/2026-12-22.md)
 - [📅 2026-12-21 Raporu](reports/2026-12-21.md)
 - [📅 2026-12-20 Raporu](reports/2026-12-20.md)
-- [📅 2026-12-19 Raporu](reports/2026-12-19.md)
 <!-- LATEST_REPORT_END -->
 
 ---

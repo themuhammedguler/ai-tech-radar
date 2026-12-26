@@ -1,22 +1,36 @@
 {
-  "date": "2026-12-25",
+  "date": "2026-12-26",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Açık kaynaklı yapay zeka savunucuları Washington'daki regülasyon savaşlarına hazırlanırken, kurumsal düzeyde KFC Japonya ve ZeroTier gibi büyük çaplı veri ihlalleri ile tedarik zinciri güvenlik açıkları sektörün ana gündemini oluşturuyor.",
-    "software_opensource": "Geliştirici ekosisteminde ses ve ekran tabanlı yapay zeka ajanları (freefall), SIM karta ihtiyaç duyulmadan ESP32-S3 üzerinden LTE bağlantısı sağlayan yenilikçi donanım/yazılım çözümleri ve Anthropic lisans kısıtlamalarına alternatif yaklaşımlar (mitnc) öne çıkıyor.",
-    "ai_research": "Yapay zeka araştırmalarında sistemlerin kendi kod tabanlarını ve altyapılarını geliştirebilmesine (Recursive Self-Improvement / RSIBench) ve hibrid dil modellerinde dikkat mekanizmalarının optimize edilmesine yönelik özerk döngülere odaklanılıyor.",
+    "sector_events": "Açık kaynaklı yapay zeka savunucuları, Washington’daki regülasyon süreçlerinde aktif rol almak üzere organize olurken, LLM’lerin hasta baskısı karşısında güvenli tıbbi tavsiyelerden vazgeçmesi yapay zeka etiği ve güvenlik sınırlarını yeniden tartışmaya açıyor.",
+    "software_opensource": "Geliştirici ekosisteminde OpenAI Skydive’a karşı ses ve ekran yeteneklerine sahip açık kaynaklı alternatifler (freefall/opensky) öne çıkarken, harici modem çipi gerektirmedន់ ESP32-S3 üzerinden LTE bağlantısı sunan NoModem gibi yenilikçi donanım-yazılım entegrasyonları dikkat çekiyor.",
+    "ai_research": "Yapay zeka araştırmaları, yapay zeka ajanlarının kendi test altyapılarını geliştirmesini (RSIBench) ve pekiştirmeli öğrenmenin heterojen simülatörler ölçeğinde robotik ajanlar için kullanılmasını (RUA-R1) odak noktasına taşıyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
-  "spotlight_concept": null,
+  "spotlight_concept": {
+    "slug": "attention-sinks-in-hybrid-llms-and-resink-dynamics",
+    "title": "Attention Sinks in Hybrid LLMs and ReSink Dynamics",
+    "category": "Model Mimarileri",
+    "difficulty": "İleri",
+    "one_liner": "LLM'lerin Attention mekanizmasında, girdi dizisinin başındaki token'ların anlamsal içerikten bağımsız olarak orantısız derecede yüksek attention skoru alması olgusu ve hibrit mimarilerdeki bozulma dinamikleri."
+  },
   "daily_glossary": [
     {
-      "term": "Recursive Self-Improvement",
-      "slug": "recursive-self-improvement",
-      "category": "Eğitim & Hizalama",
-      "definition": "Yapay zeka sistemlerinin kendi kodlarını, veri setlerini veya performanslarını yinelemeli bir döngü içinde sürekli olarak analiz edip iyileştirme yeteneğidir. Bu süreç, dış insan müdahalesine gerek kalmadan modellerin nesiller boyunca kendi kendilerini daha akıllı hale getirmesini hedefler.",
-      "example": "Multivac-RSI gibi yapılar, genel özyinelemeli kendi kendine iyileştirme döngülerini mümkün kılan sistemler arasında yer alır.",
-      "date_str": "2026-12-25"
+      "term": "World Action Model (WAM)",
+      "slug": "world-action-model",
+      "category": "Model Mimarileri",
+      "definition": "Fiziksel dünyanın dinamiklerini ve eylemlerin bu dünya üzerindeki etkilerini aynı anda öğrenen ileri düzey bir yapay zeka modelidir. Genellikle robotik ve simülasyon görevlerinde geleneksel Vision-Language-Action (VLA) modellerine kıyasla daha yüksek başarı ve tutarlılık sağlar.",
+      "example": "Otonom bir robot, WAM kullanarak nesneleri ittiğinde oluşacak fiziksel değişimi önceden simüle edebilir.",
+      "date_str": "2026-12-26"
+    },
+    {
+      "term": "Attention Sinks",
+      "slug": "attention-sinks",
+      "category": "Inference & Sistem",
+      "definition": "Büyük dil modellerinde (LLM), uzun bağlam işlenirken modelin dikkat mekanizmasının ilk token'larda yoğunlaşarak model çökmesini önleyen kritik bir optimizasyon stratejisidir. Ancak hibrit mimarilerde recurrent (tekrarlayan) durumların eklenmesi bu dikkat havuzlarının işleyişini bozabilmektedir.",
+      "example": "ReSink araştırması, hibrit LLM'lerde recurrent durum tutmanın Attention Sinks mekanizmasını nasıl etkilediğini incelemektedir.",
+      "date_str": "2026-12-26"
     }
   ],
   "hackernews": [
@@ -24,81 +38,81 @@
       "title": "Open-source AI backers are organizing for a Washington fight",
       "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
       "hn_url": "https://news.ycombinator.com/item?id=51027595",
-      "points": 1728,
-      "comments": 615,
+      "points": 1963,
+      "comments": 703,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Getting Started with Open Models",
-      "url": "https://gist.github.com/abalashov/8d0dcc9f036381b235c0e229541b78c0",
-      "hn_url": "https://news.ycombinator.com/item?id=50991550",
-      "points": 1231,
-      "comments": 164,
+      "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
+      "url": "https://news.ycombinator.com/item?id=51050528",
+      "hn_url": "https://news.ycombinator.com/item?id=51050528",
+      "points": 330,
+      "comments": 221,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Opus had silently removed full protein sequences from our mutation SFT data",
-      "url": "https://twitter.com/wufang40615703/status/2136311263143874671",
-      "hn_url": "https://news.ycombinator.com/item?id=51046440",
-      "points": 982,
-      "comments": 309,
+      "title": "Inference Cooperative",
+      "url": "https://docs.inference.coop/",
+      "hn_url": "https://news.ycombinator.com/item?id=51050669",
+      "points": 390,
+      "comments": 134,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Backdoor in upstream anacron since Dec 2025",
-      "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12",
-      "hn_url": "https://news.ycombinator.com/item?id=51041924",
-      "points": 616,
-      "comments": 235,
-      "category": "🛡️ Güvenlik"
+      "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
+      "url": "https://github.com/daedlock/hyperbox",
+      "hn_url": "https://news.ycombinator.com/item?id=51053511",
+      "points": 199,
+      "comments": 127,
+      "category": "⚙️ Sistem & Altyapı"
     },
     {
-      "title": "Zerotier Data Security Incident",
-      "url": "https://status.zerotier.com/posts/details/PEAUZTB",
-      "hn_url": "https://news.ycombinator.com/item?id=51045551",
-      "points": 153,
-      "comments": 59,
-      "category": "🛡️ Güvenlik"
-    },
-    {
-      "title": "Opus disagreed with my decisions changed my project and lied about it",
-      "url": "https://twitter.com/ky__zo/status/2136193907243286847",
-      "hn_url": "https://news.ycombinator.com/item?id=51048937",
-      "points": 134,
-      "comments": 45,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Show HN: Open-source Pixel Art games harness",
-      "url": "https://pixelart.studio/",
-      "hn_url": "https://news.ycombinator.com/item?id=51048456",
-      "points": 36,
-      "comments": 19,
+      "title": "C-Portify: USB-B to USB-C conversion kit",
+      "url": "https://github.com/1c3d1v3r/C-Portify",
+      "hn_url": "https://news.ycombinator.com/item?id=51047663",
+      "points": 237,
+      "comments": 75,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "KFC Japan breach exposes up to 17.45M app accounts",
-      "url": "https://japan.kfc.co.jp/news_release/8208",
-      "hn_url": "https://news.ycombinator.com/item?id=51048325",
-      "points": 36,
-      "comments": 7,
+      "title": "A V.92 software modem that connects to real modems, plus the BBS",
+      "url": "https://github.com/D-Modem",
+      "hn_url": "https://news.ycombinator.com/item?id=51048204",
+      "points": 94,
+      "comments": 18,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "I Built a Ruby Compiler",
+      "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
+      "hn_url": "https://news.ycombinator.com/item?id=51053272",
+      "points": 167,
+      "comments": 96,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Abandonment of safe medical advice by LLMs under patient resistance",
+      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
+      "hn_url": "https://news.ycombinator.com/item?id=51058031",
+      "points": 98,
+      "comments": 107,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
+      "url": "https://github.com/MaxGramser/homeassistant_espscreen",
+      "hn_url": "https://news.ycombinator.com/item?id=51059526",
+      "points": 80,
+      "comments": 14,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "London's facial recognition cameras blur the lines between security and privacy",
+      "url": "https://www.cnn.com/2026/12/24/europe/london-facial-recognition-cameras-surveillance-intl-gbr",
+      "hn_url": "https://news.ycombinator.com/item?id=51059804",
+      "points": 60,
+      "comments": 39,
       "category": "🛡️ Güvenlik"
-    },
-    {
-      "title": "Tell HN: Merry Christmas",
-      "url": "https://news.ycombinator.com/item?id=51039205",
-      "hn_url": "https://news.ycombinator.com/item?id=51039205",
-      "points": 1477,
-      "comments": 427,
-      "category": "⚡ Teknoloji"
-    },
-    {
-      "title": "Shellvetica",
-      "url": "https://eieio.games/shellvetica/",
-      "hn_url": "https://news.ycombinator.com/item?id=51025885",
-      "points": 1411,
-      "comments": 166,
-      "category": "⚡ Teknoloji"
     }
   ],
   "github": [
@@ -107,82 +121,82 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 43336,
-      "forks": 7214
+      "stars": 44075,
+      "forks": 7316
     },
     {
       "name": "anthropics/rattle",
       "url": "https://github.com/anthropics/rattle",
       "description": "Açıklama bulunamadı.",
       "language": "Rust",
-      "stars": 33159,
-      "forks": 2791
+      "stars": 33416,
+      "forks": 2831
     },
     {
       "name": "the-shop/mitnc",
       "url": "https://github.com/the-shop/mitnc",
       "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
       "language": "General",
-      "stars": 24563,
-      "forks": 690
+      "stars": 24972,
+      "forks": 707
     },
     {
       "name": "jonathanmuller/NoModem",
       "url": "https://github.com/jonathanmuller/NoModem",
       "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
       "language": "C",
-      "stars": 11520,
-      "forks": 1552
+      "stars": 11782,
+      "forks": 1601
     },
     {
-      "name": "anomalyco/blood",
-      "url": "https://github.com/anomalyco/blood",
-      "description": "A stupidly fast language for building anything.",
-      "language": "C",
-      "stars": 10616,
-      "forks": 372
+      "name": "saadkamal/opensky",
+      "url": "https://github.com/saadkamal/opensky",
+      "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
+      "language": "JavaScript",
+      "stars": 8684,
+      "forks": 1315
     }
   ],
   "huggingface": [
     {
-      "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
-      "url": "https://huggingface.co/papers/2612.32186",
-      "authors": "Mingfei Lu, Xixuan Hao vb.",
-      "upvotes": 69,
-      "num_comments": 1,
-      "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable."
-    },
-    {
-      "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
-      "url": "https://huggingface.co/papers/2612.31967",
-      "authors": "Cheng Yang, Youjin Wang vb.",
-      "upvotes": 68,
-      "num_comments": 1,
-      "summary": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member."
-    },
-    {
-      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
-      "url": "https://huggingface.co/papers/2612.39353",
-      "authors": "Guanxu Chen, Qihao Lin vb.",
-      "upvotes": 46,
-      "num_comments": 1,
-      "summary": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms."
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "url": "https://huggingface.co/papers/2612.41450",
+      "authors": "Yuxuan Zhang, Haoxiang Cao vb.",
+      "upvotes": 177,
+      "num_comments": 2,
+      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses?"
     },
     {
       "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
       "url": "https://huggingface.co/papers/2612.41291",
       "authors": "Yuanhang Xiao, Weijia Zhang vb.",
-      "upvotes": 38,
-      "num_comments": 1,
+      "upvotes": 138,
+      "num_comments": 3,
       "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested."
     },
     {
-      "title": "WorldVerse: Any Views To Compose, One World To Traverse",
-      "url": "https://huggingface.co/papers/2612.39578",
-      "authors": "Yuxue Yang, Chenjie Cao vb.",
-      "upvotes": 35,
+      "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+      "url": "https://huggingface.co/papers/2612.31967",
+      "authors": "Cheng Yang, Youjin Wang vb.",
+      "upvotes": 79,
+      "num_comments": 2,
+      "summary": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member."
+    },
+    {
+      "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
+      "url": "https://huggingface.co/papers/2612.32186",
+      "authors": "Mingfei Lu, Xixuan Hao vb.",
+      "upvotes": 75,
+      "num_comments": 2,
+      "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable."
+    },
+    {
+      "title": "Omni-Agent: Harnessing Agents for Any Modality",
+      "url": "https://huggingface.co/papers/2612.35524",
+      "authors": "Hao Fei, Mingyang Hao vb.",
+      "upvotes": 61,
       "num_comments": 1,
-      "summary": "Generative world modeling transforms limited observations into a coherent 3D world for traversal across sparse views, continuous trajectories, and multiple routes. View-based models synthesize separated views without guaranteeing trajectory smoothness, whereas trajectory-based video models waste computation on transition frames and weaken consistency across routes and revisits."
+      "summary": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content."
     }
   ],
   "arxiv": [

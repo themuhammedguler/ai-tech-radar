@@ -1,16 +1,17 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `19` | **Mini Sözlük Terimi:** `35` | **Sıradaki Kuyruk:** `80` kavram  
+> **Toplam Derin Rehber:** `20` | **Mini Sözlük Terimi:** `37` | **Sıradaki Kuyruk:** `82` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
 
 ---
 
-## 📂 Model Mimarileri (8)
+## 📂 Model Mimarileri (9)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**Attention Sinks in Hybrid LLMs and ReSink Dynamics**](attention-sinks-in-hybrid-llms-and-resink-dynamics.md) | `İleri` | `2026-12-26` | LLM'lerin Attention mekanizmasında, girdi dizisinin başındaki token'ların anlamsal içerikten bağımsız olarak orantısız derecede yüksek attention skoru alması olgusu ve hibrit mimarilerdeki bozulma dinamikleri. |
 | [**Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE**](nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe.md) | `İleri` | `2026-12-23` | Tek bir önceden eğitilmiş Mixture-of-Experts (MoE) modelinden, farklı bellek ve hesaplama bütçelerine uyum sağlayan bir model ailesinin türetilmesini sağlayan verimli bir mimari yaklaşımdır. |
 | [**Mixture-of-Loops (MoL) Transformer**](mixture-of-loops-transformer.md) | `İleri` | `2026-12-21` | Sabit derinlikli katman yapısını terk ederek, her token'ın karmaşıklığına göre paylaşımlı ağırlık döngüleri (loops) içinde dinamik olarak işlendiği yinelemeli bir mimari. |
 | [**Post-Hoc Dimensionality Reduction**](post-hoc-dimensionality-reduction.md) | `İleri` | `2026-12-20` | Eğitilmiş bir metin gömme (text embedding) modelinin çıktı vektörlerini, modeli yeniden eğitmeden veya fine-tune etmeden düşük boyutlu uzaylara sıkıştıran sonradan işleme mimarisidir. |
@@ -57,6 +58,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **World Action Model (WAM)** | `Model Mimarileri` | Fiziksel dünyanın dinamiklerini ve eylemlerin bu dünya üzerindeki etkilerini aynı anda öğrenen ileri düzey bir yapay zeka modelidir. Genellikle robotik ve simülasyon görevlerinde geleneksel Vision-Language-Action (VLA) modellerine kıyasla daha yüksek başarı ve tutarlılık sağlar. | `2026-12-26` |
+| **Attention Sinks** | `Inference & Sistem` | Büyük dil modellerinde (LLM), uzun bağlam işlenirken modelin dikkat mekanizmasının ilk token'larda yoğunlaşarak model çökmesini önleyen kritik bir optimizasyon stratejisidir. Ancak hibrit mimarilerde recurrent (tekrarlayan) durumların eklenmesi bu dikkat havuzlarının işleyişini bozabilmektedir. | `2026-12-26` |
 | **Recursive Self-Improvement** | `Eğitim & Hizalama` | Yapay zeka sistemlerinin kendi kodlarını, veri setlerini veya performanslarını yinelemeli bir döngü içinde sürekli olarak analiz edip iyileştirme yeteneğidir. Bu süreç, dış insan müdahalesine gerek kalmadan modellerin nesiller boyunca kendi kendilerini daha akıllı hale getirmesini hedefler. | `2026-12-25` |
 | **Neutrino-2** | `Model Mimarileri` | Düşük bellek footprint'ine sahip, akıl yürütme yetenekleri yüksek optimize edilmiş kompakt dil modellerini ifade eder. Sınırlı donanım kaynaklarında yüksek performans sunmak için model boyutunu küçültürken muhakeme yeteneğini korur. | `2026-12-24` |
 | **WebsiteBench** | `Değerlendirme & Güvenlik` | Yapay zeka ajanlarının sıfırdan web sitelerini keşfetme, anlama ve yeniden inşa etme yeteneklerini test eden kapsamlı bir değerlendirme platformudur. Ajanların tarayıcı ortamındaki otonom problem çözme ve web geliştirme performansını ölçer. | `2026-12-24` |

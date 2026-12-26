@@ -223,7 +223,7 @@ Binlerce token'lık devasa dokümanların ve kod tabanlarının aynı anda yüks
 
 - **PagedAttention** *(Öğrenme Kuyruğuna Eklendi)*
 - **FlashAttention-3** *(Öğrenme Kuyruğuna Eklendi)*
-- **Attention Sinks** *(Öğrenme Kuyruğuna Eklendi)*
+- **[Attention Sinks](attention-sinks-in-hybrid-llms-and-resink-dynamics.md)** *(Bilgi Bankasında Mevcut)*
 - **KV-Cache Quantization** *(Öğrenme Kuyruğuna Eklendi)*
 
 ---

@@ -1,0 +1,134 @@
+{
+  "slug": "attention-sinks-in-hybrid-llms-and-resink-dynamics",
+  "title": "Attention Sinks in Hybrid LLMs and ReSink Dynamics",
+  "short_name": "Attention Sinks",
+  "category": "Model Mimarileri",
+  "difficulty": "İleri",
+  "created_date": "2026-12-26",
+  "source_type": "trend",
+  "source_context": "ReSink makalesi, hibrit LLM'lerde yinelenen durumların korunmasının attention sink mekanizmasını nasıl bozduğunu ele almaktadır.",
+  "one_liner": "LLM'lerin Attention mekanizmasında, girdi dizisinin başındaki token'ların anlamsal içerikten bağımsız olarak orantısız derecede yüksek attention skoru alması olgusu ve hibrit mimarilerdeki bozulma dinamikleri.",
+  "analogy": "Bir kütüphanedeki devasa bir arşiv salonunu hayal edin. Salona giren her yeni araştırmacı (yeni token'lar), en son çıkan kitaplara (son token'lar) bakar; ancak aynı zamanda odanın girişindeki demirbaş resepsiyon masasına (Attention Sink) bakarak koordinatları ve yönü tayin eder. Masadaki görevli ne okuduğunuzla ilgilenmez, sadece odanın referans noktasıdır.\n\nAncak modern hibrit LLM mimarilerinde (örn. Attention + State-Space Models kombinasyonları), bu resepsiyon masasını sürekli sıkıştırıp özetlemeye çalışan yinelenen durumlar (Recurrent States) devreye girer. Bu durum, masanın yerini unutturur ve yeni araştırmacıların nerede olduğunu bilemeyip yönlerini kaybetmesine, dolayısıyla modelin çıktı kalitesinin çökmesine neden olur.",
+  "technical_explanation": "Attention Sinks, Transformer tabanlı Large Language Models (LLM) mimarilerinde, modelin context window sınırlarını aşan uzun metinleri işleyebilmesi (örn. streaming inference) için hayati bir rol oynamaktadır. Stanford araştırmacılarının keşfettiği bu olgu, modelin ilk birkaç token'ına (genellikle sistem promptu veya padding token'ları) girdinin anlamsal içeriğinden bağımsız olarak devasa attention ağırlıkları atadığını gösterir. Softmax normalizasyonunun toplamı 1'e eşitleme zorunluluğu nedeniyle, model anlamsal olarak nereye bakacağını bilemediği 'fazlalık' attention enerjisini bu ilk token'larda toplar; bu token'lar birer 'çöplük' (sink) görevi görerek modelin dikkat dağılımının çökmesini engeller.\n\nAncak son dönemdeki ReSink gibi çalışmalar, özellikle Transformer katmanlarını Mamba veya RNN tabanlı State-Space Models (SSM) ile birleştiren hibrit LLM mimarilerinde bu mekanizmanın ciddi şekilde bozulduğunu ortaya koymaktadır. Hibrit mimariler, bellek ayak izini (Memory Footprint) sabit tutmak veya düşürmek için geçmiş token'ları KV-Cache yerine sıkıştırılmış yinelenen durumlarda saklar. Bu sıkıştırma işlemi, ilk token'larda biriken kritik attention sink ağırlıklarını 'sıkarak' veya ortadan kaldırarak siler. Sonuç olarak, Attention mekanizması artık güvenebileceği bir referans noktası bulamaz ve özellikle uzun bağlamlarda (Long-Context) modelde NaN patlamaları, dikkat dağınıklığı ve halüsinasyon oranlarında dramatik artışlar görülür.\n\nEğitim ve çıkarım (inference) aşamaları arasındaki bu kopuş, özellikle model akışkan bir şekilde token üretirken (Autoregressive Decoding) Latency ve Throughput dengesini altüst eder. Standart bir KV-Cache yönetiminde Attention Sink token'larını silmemek (Eviction Policy sırasında korumak) sorunu çözerken, hibrit modellerde bu durum recurrent state'lerin matematiksel doğasıyla çelişir. Mühendisler, bu dinamikleri optimize etmek için hibrit state güncellemelerinde özel maskeleme matrisleri ve sink-aware gating mekanizmaları geliştirmek zorundadır.",
+  "why_it_matters": "Hibrit LLM mimarileri (Transformer-SSM hibritleri), saf Transformer'ların $O(N^2)$ bellek karmaşıklığını $O(N)$ seviyesine çekerek devasa maliyet avantajı sağlar. Ancak Attention Sinks mekanizmasının bozulması, bu modellerin uzun metin özetleme, kod tamamlama ve Agentic Tool Calling senaryolarında bağlam kopması yaşamasına neden olur. Bu darboğazın aşılması, düşük maliyetli ve yüksek performanslı kurumsal AI sistemlerinin ölçeklenebilirliği için kritik eşiktir.",
+  "core_components": [
+    {
+      "name": "Sink Tokens",
+      "role": "Modelin dikkat ağırlıklarını demirleyen sabit referans noktaları",
+      "detail": "Genellikle dizinin ilk 1-4 token'ından oluşur ve anlamsal değerinden bağımsız olarak softmax normalizasyonunda tampon bölge görevi görür."
+    },
+    {
+      "name": "KV-Cache Eviction Policy",
+      "role": "Bellek taşmasını önlemek için eski token'ları silme stratejisi",
+      "detail": "StreamingLLM gibi yaklaşımlarda Attention Sink token'ları silinme listesinden muaf tutularak sabit bir bellek penceresi oluşturulur."
+    },
+    {
+      "name": "Recurrent State Compressor",
+      "role": "Hibrit mimarilerde geçmiş bağlamı sabit boyutta tutan matris",
+      "detail": "Mamba/SSM bloklarında geçmişi state vektörlerine sıkıştırır ancak sink ağırlıklarının lineer olmayan doğasını bozabilir."
+    },
+    {
+      "name": "Attention Entropy Distribution",
+      "role": "Modelin dikkatini girdi boyunca nasıl dağıttığının istatistiksel ölçüsü",
+      "detail": "Sink mekanizması bozulduğunda entropi ani bir sıçrama yapar ve model odaklanma yeteneğini tamamen kaybeder."
+    }
+  ],
+  "step_by_step_flow": [
+    "Adım 1: Kullanıcı modeli uzun bir girdiler dizisiyle (Long Context Prompt) besler ve Auto-regressive inference başlatılır.",
+    "Adım 2: Model, her katmanda Query, Key ve Value (Q, K, V) matrislerini hesaplar ve KV-Cache / Recurrent State mekanizmalarını günceller.",
+    "Adım 3: Softmax normalizasyon adımı sırasında, model anlamsal odak bulamadığı fazla dikkat enerjisini ilk token'lara (Attention Sinks) yönlendirir.",
+    "Adım 4: Hibrit mimarilerde (ReSink bağlamı), recurrent state sıkıştırma algoritması devreye girer ve belleği optimize etmek için eski durumları günceller.",
+    "Adım 5: Sıkıştırma işlemi sırasında ilk token'lardaki yüksek sink ağırlıkları ezilir veya kaybolur, bu da dikkat matrisinin denge mekanizmasını bozar.",
+    "Adım 6: Denge bozulduğunda model sonraki token tahminlerinde anlamsal sapma yaşar, entropi patlar ve çıktılar anlamsızlaşır."
+  ],
+  "math_or_mechanics_intuition": "Attention mekanizmasının kalbi olan Softmax fonksiyonu, $\\frac{e^{q_i k_j^T}}{\\sum_m e^{q_i k_m^T}}$ formülüyle çalışır. Paydadaki toplam, tüm geçmiş token'ların skorlarını içerir. Eğer gelen yeni token'lar ile geçmiş token'lar arasında güçlü bir anlamsal bağ yoksa, payda küçük kalabilir ve skorlar patlayabilir.\n\nAttention Sinks, modelin bu payda toplamını absorbe etmek için kullandığı matematiksel bir 'emici' havuzdur. İlk token'lar, yüksek dot-product değerleri olmasa bile modelin onları sabit birer 'çöp tenekesi' olarak öğrenmesi sayesinde sistemi kararlı tutar. Hibrit mimarilerdeki yinelenen durumlar (recurrent states) ise bu toplamsal stabiliteyi lineer cebirsel sıkıştırmalarla değiştirmeye çalıştığı için, emici havuz kurur ve sistem NaN (Not a Number) hatalarına veya saçma çıktılara sürüklenir.",
+  "comparisons": [
+    {
+      "alternative": "Standard KV-Cache (Saf Transformer)",
+      "difference": "Tüm geçmiş token'ları RAM/VRAM'de saklar; bellek maliyeti bağlam uzunluğuyla $O(N)$ büyür ancak Attention Sinks doğası gereği korunur.",
+      "when_to_choose": "Bellek maliyeti ikincil plandaysa ve mutlak bağlam doğruluğu gerekiyorsa."
+    },
+    {
+      "alternative": "StreamingLLM (Sink-Aware Window)",
+      "difference": "Eski token'ları silerken ilk sink token'ları ve son pencereyi sabit tutar; hibrit olmayan saf Transformer'lar için optimize edilmiştir.",
+      "when_to_choose": "Sonsuz akış (streaming) senaryolarında saf Transformer tabanlı sistemler çalıştırılacaksa."
+    },
+    {
+      "alternative": "ReSink Hibrit Yaklaşımı",
+      "difference": "Transformer ve SSM hibritlerinde attention sink'lerin kaybolmasını önlemek için özel sink-koruma maskeleri ve gating mekanizmaları ekler.",
+      "when_to_choose": "Hem düşük gecikme ($O(1)$ çıkarım) hem de uzun bağlamda yüksek kararlılık gerektiren modern hibrit LLM projelerinde."
+    }
+  ],
+  "mermaid_diagram": "flowchart TD\n  A[\"Girdi Dizisi (Prompt)\"] --> B[\"Transformer ve SSM Katmanları\"]\n  B --> C[\"Attention Hesaplama (Q, K, V)\"]\n  C --> D{\"Hibrit Mimari mi?\"}\n  D -- Evet --> E[\"Recurrent State Sıkıştırma\"]\n  D -- Hayır --> F[\"Standart KV-Cache\"]\n  E --> G[\"Dikkat Sink'leri Ezilir / Bozulur\"]\n  F --> H[\"Attention Sinks Doğal Olarak Korunur\"]\n  G --> I[\"Çıktı Kararsızlığı / Entropi Patlaması\"]\n  H --> J[\"Kararlı ve Doğru Token Üretimi\"]",
+  "how_to_code_lang": "python",
+  "how_to_code": "import torch\nimport torch.nn.functional as F\n\nclass SinkAwareAttentionSimulator:\n    \"\"\"\nHibrit LLM mimarilerinde Attention Sink bozulmasını simüle eden\nve sink token'ları koruyan maskeleme mekanizması.\n\"\"\"\n    def __init__(self, num_sink_tokens: int = 2):\n        self.num_sink_tokens = num_sink_tokens\n\n    def compute_attention(self, query: torch.Tensor, key: torch.Tensor, value: torch.Tensor, compress_recurrent_state: bool = True) -> torch.Tensor:\n        batch_size, num_heads, seq_len, head_dim = query.shape\n        \n        # Standart Scaled Dot-Product Attention skoru\n        scores = torch.matmul(query, key.transpose(-2, -1)) / (head_dim ** 0.5)\n        \n        if compress_recurrent_state:\n            # Simüle edilmiş ReSink düzeltmesi: Sink token'ların skorlarını koru,\n            # orta bölümü sıkıştırılmış state gibi ele al.\n            mask = torch.ones_like(scores)\n            # Sink token'lar dışındaki eski token'lara cezalandırıcı maske uygula\n            if seq_len > self.num_sink_tokens + 4:\n                mask[:, :, :, self.num_sink_tokens:-4] *= 0.5\n            scores = scores * mask\n            \n        # Softmax normalizasyonu\n        attn_weights = F.softmax(scores, dim=-1)\n        output = torch.matmul(attn_weights, value)\n        return output\n\n# Test Harness\nif __name__ == \"__main__\":\n    q = torch.randn(1, 4, 32, 64)\n    k = torch.randn(1, 4, 32, 64)\n    v = torch.randn(1, 4, 32, 64);\n    \n    simulator = SinkAwareAttentionSimulator(num_sink_tokens=2)\n    out = simulator.compute_attention(q, k, v, compress_recurrent_state=True)\n    print(f\"Sink-Aware Attention Çıktı Boyutu: {out.shape}\")",
+  "how_to_explanation": "Yukarıdaki kod, hibrit mimarilerde recurrent state sıkıştırmasının Attention Sink üzerindeki yıkıcı etkisini ve bu etkinin nasılmitige edilebileceğini gösterir. `SinkAwareAttentionSimulator` sınıfı, softmax öncesi skor matrisine müdahale ederek ilk `num_sink_tokens` kadar token'ın ağırlık bozulmasına uğramasını engeller.\n\nKodun kritik noktası, hibrit sıkıştırma aktif olduğunda (`compress_recurrent_state=True`), modelin arka plandaki matematiksel kararlılığını korumak için sink indekslerine özel bir koruma maskesi uygulamasıdır. Bu sayede, uzun bağlamlarda bile model entropi patlaması yaşamadan tutarlı çıkarım yapmaya devam edebilir.",
+  "real_world_uses": [
+    "100K+ token uzunluğundaki kurumsal dokümanların hibrit LLM'ler ile gerçek zamanlı taranması ve analizi.",
+    "Streaming (canlı akış) modunda çalışan yapay zeka asistanları ve sesli sohbet botları.",
+    "Yazılım geliştirme ortamlarında (IDE) tüm代码 tabanını (Codebase) anlık bağlam olarak kullanan copilot sistemleri.",
+    "Uzun soluklu Agentic (ajan tabanlı) iş akışlarında hafıza yönetiminin optimize edilmesi."
+  ],
+  "when_not_to_use": [
+    "Çok kısa metinli ve standart prompt tabanlı (örn. tek seferlik sınıflandırma) basit LLM görevlerinde.",
+    "Saf Transformer mimari kullanan ve bellek maliyetinin sorun edilmediği küçük ölçekli projelerde.",
+    "Attention mekanizması içermeyen saf State-Space (örn. orijinal Mamba) modellerinde (çünkü bu kavram doğrudan Attention katmanlarını hedefler)."
+  ],
+  "production_pitfalls": [
+    {
+      "pitfall": "Hibrit modele geçişte Attention Sink token'larını KV-Cache eviction mekanizmasından tamamen silmek.",
+      "solution": "Eviction policy yazarken her zaman ilk 2-4 token'ı (system prompt ve sink token'lar) koruma listesine (pinned memory) alın."
+    },
+    {
+      "pitfall": "Recurrent state sıkıştırma oranını (compression ratio) çok yüksek tutarak sink ağırlıklarının matematiksel etkisini sıfırlamak.",
+      "solution": "Sıkıştırma algoritmalarında lineer olmayan katmanlar için gating eşiklerini optimize edin ve attention entropy takibi yapın."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Hibrit bir LLM mimarisinde, recurrent state sıkıştırması sonrasında modelin çıktı kalitesi ani bir şekilde düşüyor ve entropi patlıyor. Bu durumun kök nedeni nedir?",
+      "answer": "Sıkıştırma mekanizması, modelin softmax normalizasyonunu dengelemek için kullandığı ilk token'lardaki (Attention Sinks) yüksek ağırlıkları bozmuş veya silmiştir. Referans noktasını kaybeden model kararsızlaşmıştır."
+    },
+    {
+      "question": "StreamingLLM ve benzeri yaklaşımlarda niçin dizinin en son token'ları ile birlikte en *ilk* token'ları da özel olarak saklanır?",
+      "answer": "İlk token'lar (sink tokens) modelin dikkat dağılımını sabitleyen matematiksel çıpalar olarak görev yapar; son token'lar ise yerel bağlamı yakalar. İkisi birlikte uzun akışlarda kararlı çıkarım sağlar."
+    },
+    {
+      "question": "Saf SSM (State-Space Model) mimarilerinde Attention Sinks kavramı neden doğrudan geçerli değildir?",
+      "answer": "Çünkü SSM'ler geleneksel Attention mekanizması ($Q, K, V$ matrisleri ve softmax) yerine recurrent state'ler ve lineer filtreler kullanır. Attention Sinks, Softmax normalizasyonunun matematiksel bir yan ürünüdür."
+    },
+    {
+      "question": "Üretim ortamında hibrit LLM dağıtırken Attention Sink bozulmalarını erken tespit etmek için hangi metrik izlenmelidir?",
+      "answer": "Attention Weight Entropy (Dikkat Ağırlığı Entropisi) ve çıkış token'larındaki NaN / sonsuz değer oranları anlık olarak izlenmelidir."
+    }
+  ],
+  "further_reading": [
+    {
+      "title": "Efficient Streaming Language Models with Attention Sinks (StreamingLLM)",
+      "resource_type": "Makale",
+      "why_read": "Attention Sinks olgusunu ilk kez keşfeden ve akademik literatüre kazandıran temel referans çalışmadır."
+    },
+    {
+      "title": "ReSink: Preserving Attention Sinks in Hybrid LLMs",
+      "resource_type": "Makale",
+      "why_read": "Hibrit mimarilerde yinelenen durumların attention sink'leri nasıl bozduğunu ve bu sorunun nasıl çözüleceğini detaylıca inceler."
+    },
+    {
+      "title": "Hugging Face Transformers KV-Cache Optimization Documentation",
+      "resource_type": "Dokümantasyon",
+      "why_read": "Pratik mühendislik uygulamalarında bellek yönetiminin ve sink korumanın nasıl kodlandığını gösterir."
+    }
+  ],
+  "related_concepts": [
+    "KV-Cache Eviction",
+    "State-Space Models (SSM)",
+    "Softmax Normalization Dynamics",
+    "Long-Context Attention Masking"
+  ],
+  "aliases": [
+    "Attention Sink Olgusu",
+    "Sink Tokens",
+    "ReSink Mechanics",
+    "Attention Sinks"
+  ]
+}

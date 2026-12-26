@@ -1,6 +1,22 @@
 {
   "terms": [
     {
+      "term": "World Action Model (WAM)",
+      "slug": "world-action-model",
+      "category": "Model Mimarileri",
+      "definition": "Fiziksel dünyanın dinamiklerini ve eylemlerin bu dünya üzerindeki etkilerini aynı anda öğrenen ileri düzey bir yapay zeka modelidir. Genellikle robotik ve simülasyon görevlerinde geleneksel Vision-Language-Action (VLA) modellerine kıyasla daha yüksek başarı ve tutarlılık sağlar.",
+      "example": "Otonom bir robot, WAM kullanarak nesneleri ittiğinde oluşacak fiziksel değişimi önceden simüle edebilir.",
+      "date_str": "2026-12-26"
+    },
+    {
+      "term": "Attention Sinks",
+      "slug": "attention-sinks",
+      "category": "Inference & Sistem",
+      "definition": "Büyük dil modellerinde (LLM), uzun bağlam işlenirken modelin dikkat mekanizmasının ilk token'larda yoğunlaşarak model çökmesini önleyen kritik bir optimizasyon stratejisidir. Ancak hibrit mimarilerde recurrent (tekrarlayan) durumların eklenmesi bu dikkat havuzlarının işleyişini bozabilmektedir.",
+      "example": "ReSink araştırması, hibrit LLM'lerde recurrent durum tutmanın Attention Sinks mekanizmasını nasıl etkilediğini incelemektedir.",
+      "date_str": "2026-12-26"
+    },
+    {
       "term": "Recursive Self-Improvement",
       "slug": "recursive-self-improvement",
       "category": "Eğitim & Hizalama",
