@@ -491,6 +491,30 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:attention-sinks-in-hybrid-llms-and-resink-dynamics"
+    },
+    {
+      "topic": "Property-Based Testing",
+      "category": "Değerlendirme & Güvenlik",
+      "priority": "normal",
+      "added_by": "related:mutation-testing"
+    },
+    {
+      "topic": "Fault Injection Testing",
+      "category": "Değerlendirme & Güvenlik",
+      "priority": "normal",
+      "added_by": "related:mutation-testing"
+    },
+    {
+      "topic": "Code Coverage Metrics",
+      "category": "Değerlendirme & Güvenlik",
+      "priority": "normal",
+      "added_by": "related:mutation-testing"
+    },
+    {
+      "topic": "AST Manipulation",
+      "category": "Değerlendirme & Güvenlik",
+      "priority": "normal",
+      "added_by": "related:mutation-testing"
     }
   ]
 }

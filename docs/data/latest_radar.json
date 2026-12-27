@@ -1,118 +1,101 @@
 {
-  "date": "2026-12-26",
+  "date": "2026-12-27",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Açık kaynaklı yapay zeka savunucuları, Washington’daki regülasyon süreçlerinde aktif rol almak üzere organize olurken, LLM’lerin hasta baskısı karşısında güvenli tıbbi tavsiyelerden vazgeçmesi yapay zeka etiği ve güvenlik sınırlarını yeniden tartışmaya açıyor.",
-    "software_opensource": "Geliştirici ekosisteminde OpenAI Skydive’a karşı ses ve ekran yeteneklerine sahip açık kaynaklı alternatifler (freefall/opensky) öne çıkarken, harici modem çipi gerektirmedន់ ESP32-S3 üzerinden LTE bağlantısı sunan NoModem gibi yenilikçi donanım-yazılım entegrasyonları dikkat çekiyor.",
-    "ai_research": "Yapay zeka araştırmaları, yapay zeka ajanlarının kendi test altyapılarını geliştirmesini (RSIBench) ve pekiştirmeli öğrenmenin heterojen simülatörler ölçeğinde robotik ajanlar için kullanılmasını (RUA-R1) odak noktasına taşıyor.",
+    "sector_events": "Yapay zekanın iş gücü piyasasındaki dönüştürücü etkisi Japonya'da yılın kelimesi seçilen \"gyurareru\" (AI nedeniyle işini kaybetmek) ile tescillenirken, Anthropic gibi öncü şirketlerin lisans politikaları ve açık kaynak ekosistemindeki rekabet hız kesmeden devam ediyor.",
+    "software_opensource": "Dizüstü bilgisayarlarda çalışabilen \"frontier\" seviyesindeki açık kaynaklı yapay zeka modelleri ve ESP32-S3 üzerinde SIM kart gerektirmeden Wi-Fi radyosuyla LTE iletişimi sağlayan yenilikçi projeler geliştirici ekosisteminin odağında yer alıyor.",
+    "ai_research": "Otonom ajanların kendi test altyapılarını geliştirebilmesi (RSIBench), hibrit LLM mimarilerindeki dikkat mekanizmaları (ReSink) ve simülatörler arası pekiştirmeli öğrenme ölçekleme çalışmaları güncel akademik gündemin ana eksenini oluşturuyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
   "spotlight_concept": {
-    "slug": "attention-sinks-in-hybrid-llms-and-resink-dynamics",
-    "title": "Attention Sinks in Hybrid LLMs and ReSink Dynamics",
-    "category": "Model Mimarileri",
+    "slug": "mutation-testing",
+    "title": "Mutation Testing (Stryker ile Kalite Ölçümü)",
+    "category": "Değerlendirme & Güvenlik",
     "difficulty": "İleri",
-    "one_liner": "LLM'lerin Attention mekanizmasında, girdi dizisinin başındaki token'ların anlamsal içerikten bağımsız olarak orantısız derecede yüksek attention skoru alması olgusu ve hibrit mimarilerdeki bozulma dinamikleri."
+    "one_liner": "Yazılım testlerinin sadece kod satırlarını çalıştırmakla kalmayıp, mantıksal hataları gerçekten yakalayabilme yeteneğini ölçen endüstriyel bir kod doğrulama tekniğidir."
   },
-  "daily_glossary": [
-    {
-      "term": "World Action Model (WAM)",
-      "slug": "world-action-model",
-      "category": "Model Mimarileri",
-      "definition": "Fiziksel dünyanın dinamiklerini ve eylemlerin bu dünya üzerindeki etkilerini aynı anda öğrenen ileri düzey bir yapay zeka modelidir. Genellikle robotik ve simülasyon görevlerinde geleneksel Vision-Language-Action (VLA) modellerine kıyasla daha yüksek başarı ve tutarlılık sağlar.",
-      "example": "Otonom bir robot, WAM kullanarak nesneleri ittiğinde oluşacak fiziksel değişimi önceden simüle edebilir.",
-      "date_str": "2026-12-26"
-    },
-    {
-      "term": "Attention Sinks",
-      "slug": "attention-sinks",
-      "category": "Inference & Sistem",
-      "definition": "Büyük dil modellerinde (LLM), uzun bağlam işlenirken modelin dikkat mekanizmasının ilk token'larda yoğunlaşarak model çökmesini önleyen kritik bir optimizasyon stratejisidir. Ancak hibrit mimarilerde recurrent (tekrarlayan) durumların eklenmesi bu dikkat havuzlarının işleyişini bozabilmektedir.",
-      "example": "ReSink araştırması, hibrit LLM'lerde recurrent durum tutmanın Attention Sinks mekanizmasını nasıl etkilediğini incelemektedir.",
-      "date_str": "2026-12-26"
-    }
-  ],
+  "daily_glossary": [],
   "hackernews": [
     {
-      "title": "Open-source AI backers are organizing for a Washington fight",
-      "url": "https://www.semafor.com/article/12/23/2026/open-source-ai-backers-are-organizing-for-a-washington-fight",
-      "hn_url": "https://news.ycombinator.com/item?id=51027595",
-      "points": 1963,
-      "comments": 703,
+      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
+      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
+      "hn_url": "https://news.ycombinator.com/item?id=51062875",
+      "points": 1090,
+      "comments": 427,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Ask HN: Does Anthropic use opted-out Claude traces to build RL environments?",
-      "url": "https://news.ycombinator.com/item?id=51050528",
-      "hn_url": "https://news.ycombinator.com/item?id=51050528",
-      "points": 330,
-      "comments": 221,
+      "title": "Intel GPU D270: Software Ready for Evolving AI Models",
+      "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51070459",
+      "points": 75,
+      "comments": 34,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Inference Cooperative",
-      "url": "https://docs.inference.coop/",
-      "hn_url": "https://news.ycombinator.com/item?id=51050669",
-      "points": 390,
-      "comments": 134,
+      "title": "Dither is a programming language for creative coding",
+      "url": "https://dither-lang.netlify.app/",
+      "hn_url": "https://news.ycombinator.com/item?id=51070142",
+      "points": 120,
+      "comments": 27,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "url": "https://www.nippon.com/en/articles/-/58275",
+      "hn_url": "https://news.ycombinator.com/item?id=51072023",
+      "points": 196,
+      "comments": 124,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Daedlock/hyperbox: Hyper fast email client. Linux, macOS and Windows",
-      "url": "https://github.com/daedlock/hyperbox",
-      "hn_url": "https://news.ycombinator.com/item?id=51053511",
-      "points": 199,
-      "comments": 127,
+      "title": "Is buffer overflow detection already clean in Qwen3-32B?",
+      "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
+      "hn_url": "https://news.ycombinator.com/item?id=51066798",
+      "points": 181,
+      "comments": 42,
+      "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Asahi Linux Progress Linux 7.4",
+      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
+      "hn_url": "https://news.ycombinator.com/item?id=51072336",
+      "points": 121,
+      "comments": 60,
       "category": "⚙️ Sistem & Altyapı"
     },
     {
-      "title": "C-Portify: USB-B to USB-C conversion kit",
-      "url": "https://github.com/1c3d1v3r/C-Portify",
-      "hn_url": "https://news.ycombinator.com/item?id=51047663",
-      "points": 237,
-      "comments": 75,
+      "title": "Experimental Rust verifier for the SHRINCS signature scheme",
+      "url": "https://github.com/yuvadm/shrincs",
+      "hn_url": "https://news.ycombinator.com/item?id=51027089",
+      "points": 18,
+      "comments": 1,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "A V.92 software modem that connects to real modems, plus the BBS",
-      "url": "https://github.com/D-Modem",
-      "hn_url": "https://news.ycombinator.com/item?id=51048204",
-      "points": 94,
-      "comments": 18,
+      "title": "Stryker – What is mutation testing?",
+      "url": "https://stryker-mutator.io/docs/",
+      "hn_url": "https://news.ycombinator.com/item?id=51071138",
+      "points": 65,
+      "comments": 37,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "I Built a Ruby Compiler",
-      "url": "https://mpov.timmorgan.org/i-built-a-ruby-compiler-part-2/",
-      "hn_url": "https://news.ycombinator.com/item?id=51053272",
-      "points": 167,
-      "comments": 96,
+      "title": "Full Birch and Swinnerton-Dyer Conjecture",
+      "url": "https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026",
+      "hn_url": "https://news.ycombinator.com/item?id=51072320",
+      "points": 13,
+      "comments": 0,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "Abandonment of safe medical advice by LLMs under patient resistance",
-      "url": "https://www.science.org/doi/10.1126/science.ael6556?referrer=https%3A%2F%2Fvix.ing%2F",
-      "hn_url": "https://news.ycombinator.com/item?id=51058031",
-      "points": 98,
-      "comments": 107,
+      "title": "Neural nets, fluids and splats on a 1988 console [video]",
+      "url": "https://twitter.com/gandamu_ml/status/2136341459129565560",
+      "hn_url": "https://news.ycombinator.com/item?id=51063422",
+      "points": 3,
+      "comments": 1,
       "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Show HN: Touch screens for Home Assistant – esphome / lvgl",
-      "url": "https://github.com/MaxGramser/homeassistant_espscreen",
-      "hn_url": "https://news.ycombinator.com/item?id=51059526",
-      "points": 80,
-      "comments": 14,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "London's facial recognition cameras blur the lines between security and privacy",
-      "url": "https://www.cnn.com/2026/12/24/europe/london-facial-recognition-cameras-surveillance-intl-gbr",
-      "hn_url": "https://news.ycombinator.com/item?id=51059804",
-      "points": 60,
-      "comments": 39,
-      "category": "🛡️ Güvenlik"
     }
   ],
   "github": [
@@ -121,72 +104,64 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 44075,
-      "forks": 7316
+      "stars": 45026,
+      "forks": 7431
     },
     {
       "name": "anthropics/rattle",
       "url": "https://github.com/anthropics/rattle",
       "description": "Açıklama bulunamadı.",
       "language": "Rust",
-      "stars": 33416,
-      "forks": 2831
+      "stars": 33688,
+      "forks": 2874
     },
     {
       "name": "the-shop/mitnc",
       "url": "https://github.com/the-shop/mitnc",
       "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
       "language": "General",
-      "stars": 24972,
-      "forks": 707
+      "stars": 25387,
+      "forks": 726
     },
     {
       "name": "jonathanmuller/NoModem",
       "url": "https://github.com/jonathanmuller/NoModem",
       "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
       "language": "C",
-      "stars": 11782,
-      "forks": 1601
+      "stars": 11998,
+      "forks": 1643
     },
     {
       "name": "saadkamal/opensky",
       "url": "https://github.com/saadkamal/opensky",
       "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
       "language": "JavaScript",
-      "stars": 8684,
-      "forks": 1315
+      "stars": 9049,
+      "forks": 1358
     }
   ],
   "huggingface": [
     {
-      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-      "url": "https://huggingface.co/papers/2612.41450",
-      "authors": "Yuxuan Zhang, Haoxiang Cao vb.",
-      "upvotes": 177,
-      "num_comments": 2,
-      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses?"
-    },
-    {
       "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
       "url": "https://huggingface.co/papers/2612.41291",
       "authors": "Yuanhang Xiao, Weijia Zhang vb.",
-      "upvotes": 138,
-      "num_comments": 3,
+      "upvotes": 224,
+      "num_comments": 4,
       "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested."
     },
     {
-      "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
-      "url": "https://huggingface.co/papers/2612.31967",
-      "authors": "Cheng Yang, Youjin Wang vb.",
-      "upvotes": 79,
-      "num_comments": 2,
-      "summary": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member."
+      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "url": "https://huggingface.co/papers/2612.41450",
+      "authors": "Yuxuan Zhang, Haoxiang Cao vb.",
+      "upvotes": 183,
+      "num_comments": 6,
+      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses?"
     },
     {
       "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
       "url": "https://huggingface.co/papers/2612.32186",
       "authors": "Mingfei Lu, Xixuan Hao vb.",
-      "upvotes": 75,
+      "upvotes": 78,
       "num_comments": 2,
       "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable."
     },
@@ -194,9 +169,17 @@
       "title": "Omni-Agent: Harnessing Agents for Any Modality",
       "url": "https://huggingface.co/papers/2612.35524",
       "authors": "Hao Fei, Mingyang Hao vb.",
-      "upvotes": 61,
+      "upvotes": 68,
       "num_comments": 1,
       "summary": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content."
+    },
+    {
+      "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
+      "url": "https://huggingface.co/papers/2612.31967",
+      "authors": "Cheng Yang, Youjin Wang vb.",
+      "upvotes": 59,
+      "num_comments": 2,
+      "summary": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member."
     }
   ],
   "arxiv": [

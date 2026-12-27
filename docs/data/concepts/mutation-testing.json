@@ -1,0 +1,139 @@
+{
+  "slug": "mutation-testing",
+  "title": "Mutation Testing (Stryker ile Kalite Ölçümü)",
+  "short_name": "Mutation Testing",
+  "category": "Değerlendirme & Güvenlik",
+  "difficulty": "İleri",
+  "created_date": "2026-12-27",
+  "source_type": "trend",
+  "source_context": "Stryker aracı üzerinden yazılım testlerinin kalitesini ölçmek için kullanılan mutasyon testi tekniği.",
+  "one_liner": "Yazılım testlerinin sadece kod satırlarını çalıştırmakla kalmayıp, mantıksal hataları gerçekten yakalayabilme yeteneğini ölçen endüstriyel bir kod doğrulama tekniğidir.",
+  "analogy": "Diyelim ki bir güvenlik sistemi tasarladınız ve test etmek için kalenin kapısına bir hareket sensörü yerleştirdiniz. Standart Code Coverage (Kod Kapsamı) metriği, sadece test süresince kapının önünden geçip geçmediğinize bakar; yani sensörün kod satırı çalıştırılmıştır, iş bitti sanırsınız. Ancak Mutation Testing (Mutasyon Testi), kaleye gece yarısı kılık değiştirmiş bir hırsız gönderip sensörün alarm verip vermediğini kontrol etmeye benzer. Kod üzerinde kasıtlı ve küçük bozulmalar (mutasyonlar) yapılır: 'if (x > 5)' yerine 'if (x >= 5)' yazılır veya 'a + b' yerine 'a - b' konulur. Eğer mevcut birim testleriniz bu değişimi fark edip başarısız olursa, mutasyonu öldürmüş (killed) olursunuz; aksi takdirde mutasyon hayatta kalır (survived) ve test suite'inizin aslında mantıksal hatalara karşı kör olduğunu anlarsınız.",
+  "technical_explanation": "Mutation Testing, yazılım mühendisliğinde test kalitesini (Test Suite Quality) nicel olarak değerlendirmek için kullanılan gelişmiş bir analiz yöntemidir. Geleneksel Code Coverage (Line, Branch, MC/DC) araçları, yazılan testlerin kaynak kodun hangi yüzdesini manipüle ettiğini söyler ancak testlerin Assertion kalitesi hakkında hiçbir fikir vermez. Stryker gibi modern Mutation Testing araçları, Abstract Syntax Tree (AST) manipülasyonu kullanarak kaynak kod üzerinde deterministik mutasyonlar (Mutators) üretir. Bu mutasyonlar arasında aritmetik operatör değişimi, koşul sınırlarının kaydırılması, dönüş değerlerinin değiştirilmesi veya Void metod çağrılarının silinmesi yer alır.\n\nKurulum ve çalışma zamanı (Runtime) dinamikleri açısından mutasyon testi oldukça maliyetlidir. Setup aşamasında, orijinal Test Suite çalıştırılarak tüm testlerin yeşil (passing) olduğu doğrulanır. Ardından, üretilen her bir mutant için ayrı bir derleme ve test çalıştırma döngüsü (Inference/Execution phase) tetiklenir. Yüzlerce hatta binlerce mutant üretilebileceği için, işlem süresi lineer olmaktan çıkıp üstel bir maliyete dönüşebilir. Bu darboğazı aşmak için Stryker gibi araçlar, Incrementality (Artımlı test), Concurrency (Paralel iş parçacıkları) ve Smart Test Selection (Sadece mutasyona uğrayan dosyayı etkileyen testleri çalıştırma) gibi optimizasyon mekanizmaları kullanır.\n\nBellek ve CPU tüketimi açısından, mutasyon testi CI/CD pipeline'larında doğrudan her commit'te koşmak yerine, genellikle gece (nightly builds) veya pull request bazında kritik modüllerde çalıştırılır. Enerji fonksiyonu veya maliyet metriği olarak Mutant Score (Öldürülen Mutant Sayısı / Toplam Geçerli Mutant Sayısı) kullanılır. %100 Mutant Score hedefi teorik olarak imkansıza yakın ve pratik değildir; çünkü bazı mutantlar eşdeğer (Equivalent Mutants) olabilir, yani kod değişmiştir ancak çıktının mantığı matematiksel olarak aynı kalmıştır.\n\nSistemin derinliklerindeki en kritik entegrasyon noktası AST manipülasyon motorudur. Araç, kodu parse eder, AST düğümlerini opcode seviyesinde manipüle eder, geçici bir dosya sistemi üzerinde mutantı derler ve test koşturucusunu (Jest, Stryker-JS, Stryker-NET) bu izole ortamda tetikler. Sonuçlar bir rapor sunucusunda toplanarak geliştiriciye hangi mantıksal zafiyetlerin test edilmediğini açıkça raporlar.",
+  "why_it_matters": "Geleneksel yazılım geliştirme süreçlerinde 'Yüksek Test Kapsamı (%95+ Code Coverage)' yanıltıcı bir güvenlilık hissi yaratır. Geliştirici, hiç assert (doğrulama) içermeyen ama sadece satırları koşturan yüzlerce satırlık testler yazarak yüksek skor elde edebilir. Mutation Testing, testlerin gerçek assertion kalitesini ölçerek 'Testleri kim test edecek?' (Quis custodiet ipsos custodes?) sorununu çözer ve üretim ortamına (Production) sızabilecek gizli mantıksal bug'ları erkenden yakalar.",
+  "core_components": [
+    {
+      "name": "Mutator Engine",
+      "role": "Kaynak kod üzerinde semantik ve sentaks bazlı bozulmalar üretir.",
+      "detail": "AST (Abstract Syntax Tree) üzerinde çalışarak operatörleri, koşulları ve dönüş değerlerini kurallı bir şekilde değiştirir ve mutant varyasyonları oluşturur."
+    },
+    {
+      "name": "Test Runner Integrator",
+      "role": "Üretilen her bir mutant için mevcut test suite'ini izole ortamda çalıştırır.",
+      "detail": "Jest, Mocha, Dotnet Test veya JUnit gibi yerel test altyapılarıyla haberleşerek her mutant için exit code toplar."
+    },
+    {
+      "name": "Mutation Score Calculator",
+      "role": "Test kalitesini matematiksel bir yüzde olarak ifade eder.",
+      "detail": "Öldürülen, hayatta kalan, zaman aşımına uğrayan ve derlenmeyen mutant sayılarını işleyerek nihai Mutation Score metriğini hesaplar."
+    },
+    {
+      "name": "Equivalent Mutant Detector",
+      "role": "Semantik olarak orijinal kodla tamamen aynı olan sahte mutantları filtreler.",
+      "detail": "Statik analiz ve heuristic yaklaşımlar kullanarak test edilemeyen veya mantıksal fark yaratmayan mutantları skorlamadan düşer."
+    }
+  ],
+  "step_by_step_flow": [
+    "Adım 1: Kaynak kod statik analizden geçirilir ve AST (Abstract Syntax Tree) yapısı çıkarılır.",
+    "Adım 2: Belirlenen mutasyon operatörleri kullanılarak kod üzerinde yüzlerce küçük varyasyon (mutant) üretilir.",
+    "Adım 3: Orijinal test suite çalıştırılarak tüm testlerin yeşil (passed) olduğu doğrulanır (Baseline kontrolü).",
+    "Adım 4: Her bir mutant teker teker kod tabanına uygulanır ve ilgili test suite bu mutant üzerinde çalıştırılır.",
+    "Adım 5: Eğer testlerden en az biri başarısız olursa, mutant 'Killed' (Öldürüldü) olarak işaretlenir ve testin o mantığı yakaladığı anlaşılır.",
+    "Adım 6: Eğer tüm testler yeşil kalmaya devam ederse, mutant 'Survived' (Hayatta Kaldı) ilan edilir; bu durum test zaafiyetine işaret eder.",
+    "Adım 7: Tüm süreç tamamlandığında Mutation Score hesaplanır ve detaylı HTML/JSON raporu üretilir."
+  ],
+  "math_or_mechanics_intuition": "Mutasyon testinin arkasındaki temel mantıksal sezgi, 'Hata Enjeksiyonu' (Fault Injection) prensibine dayanır. Bir sistemin sağlamlığını test etmenin en iyi yolu, ona kontrollü ve bilinen hatalar enjekte etmektir. Eğer test sisteminiz bu enjekte edilen hataları tespit edemiyorsa, gerçek dünyada kullanıcıların bulacağı prodüksiyon hatalarını da yakalayamayacaktır.\n\nMatematiksel olarak Mutation Score (MS), öldürülen mutantların ($M_k$), toplam geçerli mutant sayısına ($M_t - M_e$, burada $M_e$ eşdeğer mutantlardır) oranlanmasıdır. Sistem, testlerin sadece satırları tetikleyip tetiklemediğini değil, aynı zamanda veri akışındaki türevsel değişimlere (derivative changes) karşı duyarlılığını ölçer. Bu sayede yazılım kalitesi, boş kod satırı sayısıyla değil, mantıksal doğrulama yoğunluğuyla ölçülmüş olur.",
+  "comparisons": [
+    {
+      "alternative": "Line Code Coverage",
+      "difference": "Kodun hangi satırlarının çalıştırıldığını ölçer, testlerin assertion kalitesini ölçmez.",
+      "when_to_choose": "Hızlı bir ön metrik ve minimum CI/CD maliyeti istendiğinde."
+    },
+    {
+      "alternative": "Branch Coverage",
+      "difference": "Koşullu dalların (if/else) çalıştırılma oranını inceler ancak mantıksal doğruluğu garanti etmez.",
+      "when_to_choose": "Karmaşık akış kontrolü olan sistemlerde temel güvenlik kapısı olarak."
+    },
+    {
+      "alternative": "Property-Based Testing",
+      "difference": "Rastgele ve geniş veri uzayında kuralları (invariants) test eder, kod üzerinde sentaktik mutasyon yapmaz.",
+      "when_to_choose": "Matematiksel algoritmalar ve veri yapıları doğrulanırken."
+    }
+  ],
+  "mermaid_diagram": "flowchart TD\n  A[\"Kaynak Kod\"] --> B[\"AST Parse İşlemi\"]\n  B --> C[\"Mutant Üretimi\"]\n  C --> D[\"Test Suite Baseline Kontrolü\"]\n  D --> E[\"Mutant Enjeksiyonu\"]\n  E --> F{\"Testler Başarısız mı?\"}\n  F -- \"Evet\" --> G[\"Mutant Killed\"]\n  F -- \"Hayır\" --> H[\"Mutant Survived\"]\n  G --> I[\"Skor Güncelleme\"]\n  H --> I\n  I --> J[\"Raporlama\"]",
+  "how_to_code_lang": "typescript",
+  "how_to_code": "import { test, expect } from 'node:test';\n\n// Test edilecek hedef fonksiyon (Ticaret indirimi hesaplama)\nexport function calculateDiscount(price: number, isVip: boolean): number {\n  if (price <= 0) {\n    throw new Error('Invalid price');\n  }\n  \n  // Mutation Testi için kritik eşik\n  if (price > 1000 && isVip) {\n    return price * 0.80; // %20 indirim\n  } else if (price > 500) {\n    return price * 0.90; // %10 indirim\n  }\n  \n  return price;\n}\n\n// Zayıf Test Suite (Code coverage %100 sağlar ama mutasyona karşı zayıftır)\ntest('zayif test - sadece satirlari calistirir', () => {\n  const res = calculateDiscount(1200, true);\n  expect(res).toBe(960);\n  // Eksik: Eşik sınırları (1000 ve 500) test edilmedi!\n});\n\n// Güçlü Test Suite (Mutation Testing'i 'Killed' edecek düzeyde tasarlanmış)\ntest('guclu test - sinir deger analizi ve mutantlari oldurur', () => {\n  // Geçersiz fiyat mutasyonunu yakala\n  expect(() => calculateDiscount(-1, false)).toThrow('Invalid price');\n  \n  // VIP ve 1000 üzeri sınır testi (> 1000 yerine >= 1000 yapılırsa yakalar)\n  expect(calculateDiscount(1001, true)).toBe(1001 * 0.80);\n  expect(calculateDiscount(1000, true)).toBe(1000 * 0.90);\n  \n  // 500 üzeri sınır testi\n  expect(calculateDiscount(501, false)).toBe(501 * 0.90);\n  expect(calculateDiscount(500, false)).toBe(500);\n});",
+  "how_to_explanation": "Yukarıdaki TypeScript kod örneği, standart bir 'Code Coverage' ile 'Mutation Testing' arasındaki felsefi farkı ortaya koymaktadır. Zayıf test fonksiyonu, 1200 ve true parametreleriyle fonksiyonu çağırarak kodun ilgili satırlarını çalıştırır ve Code Coverage aracına göre %100 başarı sağlar. Ancak Stryker gibi bir araç çalıştırıldığında, 'price > 1000' koşulunu 'price >= 1000' veya 'price > 500' koşulunu 'price >= 500' olarak değiştiren mutantlar üretir. Zayıf test bu sınır değerleri kontrol etmediği için bu mutantlar 'Survived' (hayatta kalır) olarak raporlanır.\n\nGüçlü test suite ise sınır değer analizi (Boundary Value Analysis) prensiplerine göre yazılmıştır. -1, 1001, 1000, 501 ve 500 gibi kritik eşik değerlerini test ederek, aritmetik veya karşılaştırma operatörlerindeki en ufak bir mutasyonun test assertions tarafından hemen yakalanmasını (Killed olmasını) sağlar. Bu, mühendislikte gerçek test güvenilirliğinin temel taşıdır.",
+  "real_world_uses": [
+    "Finansal işlem ve ödeme geçidi (Payment Gateway) motorlarının hassas mantıksal doğrulaması.",
+    "Kritik sağlık ve tıbbi cihaz yazılımlarında FDA/ISO standartlarına uyum için test kalitesi kanıtı.",
+    "Akıllı sözleşme (Smart Contract) ve DeFi protokollerinde güvenlik açığı doğurabilecek mantık hatalarının önlenmesi.",
+    "Büyük ölçekli açık kaynak kütüphanelerinde katkı sunucuların (Contributors) yazdığı testlerin kalitesini otomatik denetleme."
+  ],
+  "when_not_to_use": [
+    "Çok büyük ve test süresi halihazırda saatler süren monolitik legacy projelerde (optimizasyon yapılmadan).",
+    "UI / End-to-End (E2E) otomasyon testlerinde (çalışma süresi ve maliyeti aşırı yüksek olduğu için).",
+    "Erken aşama prototip (MVP) geliştirme süreçlerinde (kod sürekli değişirken mutasyon testi yapmak maliyetli ve verimsizdir)."
+  ],
+  "production_pitfalls": [
+    {
+      "pitfall": "Tüm projede aynı anda ve optimizasyonsuz mutasyon testi çalıştırmak.",
+      "solution": "Stryker konfigürasyonunda sadece son commit'te değişen dosyaları hedefleyen 'Incremental' modunu aktif edin ve CI pipeline'da paralel iş parçacıkları kullanın."
+    },
+    {
+      "pitfall": "Equivalent Mutant (Eşdeğer Mutant) kirliliği nedeniyle düşük skor sanısına kapılmak.",
+      "solution": "Raporlanan hayatta kalan mutantları manuel olarak inceleyin; mantıksal sonuç değiştirmeyen eşdeğer mutantları 'mutation ignore' yorum satırlarıyla hariç tutun."
+    },
+    {
+      "pitfall": "Test süresinin CI/CD pipeline'ı kilitlesine izin vermek.",
+      "solution": "Mutation testlerini PR merge aşamasında zorunlu tutmak yerine, gece koşan (nightly) background job'lar olarak yapılandırın ve sadece uyarı mekanizması olarak kullanın."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Birim testleriniz %98 Line Coverage oranına sahip ancak Stryker ile yapılan mutasyon testinde Mutant Score %42 çıkıyor. Bu durumun mühendislik açısından temel anlamı nedir?",
+      "answer": "Kod satırlarınız büyük ölçüde çalıştırılıyor (yüksek coverage), ancak testlerinizde yeterli ve güçlü assertion (doğrulama) ifadeleri bulunmuyor. Testleriniz mantıksal hataları yakalayamayacak kadar zayıftır."
+    },
+    {
+      "question": "Stryker aracının bir mutantı 'Equivalent Mutant' (Eşdeğer Mutant) olarak sınıflandırması ne anlama gelir?",
+      "answer": "Mutant kod üzerinde sentaktik bir değişiklik yapmıştır (örn: 'x < 5' yerine 'x <= 5' ve test edilen değer asla 5 olmuyor), ancak bu değişiklik programın dışarıya verdiği çıktıyı veya mantığı hiçbir şekilde etkilememiştir. Bu nedenle testlerin bunu öldürememesi normaldir."
+    },
+    {
+      "question": "Çok büyük bir mikroservis mimarisinde mutation testing maliyetini (CPU ve zaman) kabul edilebilir seviyeye indirmek için hangi strateji izlenmelidir?",
+      "answer": "Tüm projeyi taramak yerine, sadece iş mantığı içeren kritik servislerin (Core Domain) ve o an değiştirilen dosyaların mutasyona uğratılması (Incremental Mutation Testing) sağlanmalı, ayrıca paralel çalıştırma (concurrency) optimize edilmelidir."
+    },
+    {
+      "question": "Neden %100 Mutation Score hedeflemek pratikte yanlıştır ve antipattern olarak kabul edilir?",
+      "answer": "Çünkü kod tabanındaki bazı ölü kodlar (dead code), dilin sentaktik özellikleri veya eşdeğer mutantlar asla öldürülemez. %100 hedefine ulaşmaya çalışmak, aşırı efor gerektirir ve genellikle gereksiz, kırılgan (brittle) testlerin yazılmasına yol açar."
+    }
+  ],
+  "further_reading": [
+    {
+      "title": "Stryker Mutator Official Documentation",
+      "resource_type": "Dokümantasyon",
+      "why_read": "JavaScript, .NET ve Scala için endüstri standardı olan Stryker aracının konfigürasyon ve optimizasyon detaylarını öğrenmek için."
+    },
+    {
+      "title": "An Analysis of Mutation Testing for Software Quality",
+      "resource_type": "Makale",
+      "why_read": "Mutasyon testinin teorik temellerini, tarihsel gelişimini ve yazılım mühendisliğindeki ROI (Yatırımın Geri Dönüşü) analizini incelemek için."
+    },
+    {
+      "title": "PIT Mutation Testing (Java Ecosystem)",
+      "resource_type": "Açık Kaynak Repo",
+      "why_read": "Java dünyasındaki en popüler mutasyon testi aracının mimari yapısını ve bytecode manipülasyon tekniklerini görmek için."
+    }
+  ],
+  "related_concepts": [
+    "Property-Based Testing",
+    "Fault Injection Testing",
+    "Code Coverage Metrics",
+    "AST Manipulation"
+  ],
+  "aliases": [
+    "Program Mutation",
+    "Mutation Analysis",
+    "Stryker Testing",
+    "Mutation Testing"
+  ]
+}

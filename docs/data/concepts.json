@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-26",
-  "total_concepts": 20,
+  "updated_at": "2026-12-27",
+  "total_concepts": 21,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "mutation-testing",
+      "title": "Mutation Testing (Stryker ile Kalite Ölçümü)",
+      "short_name": "Mutation Testing",
+      "category": "Değerlendirme & Güvenlik",
+      "difficulty": "İleri",
+      "created_date": "2026-12-27",
+      "source_type": "trend",
+      "one_liner": "Yazılım testlerinin sadece kod satırlarını çalıştırmakla kalmayıp, mantıksal hataları gerçekten yakalayabilme yeteneğini ölçen endüstriyel bir kod doğrulama tekniğidir.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Property-Based Testing",
+        "Fault Injection Testing",
+        "Code Coverage Metrics",
+        "AST Manipulation"
+      ],
+      "aliases": [
+        "Program Mutation",
+        "Mutation Analysis",
+        "Stryker Testing",
+        "Mutation Testing"
+      ],
+      "quiz": [
+        {
+          "question": "Birim testleriniz %98 Line Coverage oranına sahip ancak Stryker ile yapılan mutasyon testinde Mutant Score %42 çıkıyor. Bu durumun mühendislik açısından temel anlamı nedir?",
+          "answer": "Kod satırlarınız büyük ölçüde çalıştırılıyor (yüksek coverage), ancak testlerinizde yeterli ve güçlü assertion (doğrulama) ifadeleri bulunmuyor. Testleriniz mantıksal hataları yakalayamayacak kadar zayıftır."
+        },
+        {
+          "question": "Stryker aracının bir mutantı 'Equivalent Mutant' (Eşdeğer Mutant) olarak sınıflandırması ne anlama gelir?",
+          "answer": "Mutant kod üzerinde sentaktik bir değişiklik yapmıştır (örn: 'x < 5' yerine 'x <= 5' ve test edilen değer asla 5 olmuyor), ancak bu değişiklik programın dışarıya verdiği çıktıyı veya mantığı hiçbir şekilde etkilememiştir. Bu nedenle testlerin bunu öldürememesi normaldir."
+        },
+        {
+          "question": "Çok büyük bir mikroservis mimarisinde mutation testing maliyetini (CPU ve zaman) kabul edilebilir seviyeye indirmek için hangi strateji izlenmelidir?",
+          "answer": "Tüm projeyi taramak yerine, sadece iş mantığı içeren kritik servislerin (Core Domain) ve o an değiştirilen dosyaların mutasyona uğratılması (Incremental Mutation Testing) sağlanmalı, ayrıca paralel çalıştırma (concurrency) optimize edilmelidir."
+        },
+        {
+          "question": "Neden %100 Mutation Score hedeflemek pratikte yanlıştır ve antipattern olarak kabul edilir?",
+          "answer": "Çünkü kod tabanındaki bazı ölü kodlar (dead code), dilin sentaktik özellikleri veya eşdeğer mutantlar asla öldürülemez. %100 hedefine ulaşmaya çalışmak, aşırı efor gerektirir ve genellikle gereksiz, kırılgan (brittle) testlerin yazılmasına yol açar."
+        }
+      ],
+      "detail_url": "data/concepts/mutation-testing.json"
+    },
     {
       "slug": "attention-sinks-in-hybrid-llms-and-resink-dynamics",
       "title": "Attention Sinks in Hybrid LLMs and ReSink Dynamics",

@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `20` | **Mini Sözlük Terimi:** `37` | **Sıradaki Kuyruk:** `82` kavram  
+> **Toplam Derin Rehber:** `21` | **Mini Sözlük Terimi:** `37` | **Sıradaki Kuyruk:** `86` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -51,6 +51,12 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 |--------|:------:|:-----:|-------------------|
 | [**Evolution Strategies in Large Language Models**](evolution-strategies-in-large-language-models.md) | `İleri` | `2026-12-11` | Gradyan hesaplamaya ve Backpropagation maliyetine ihtiyaç duymadan, popülasyon tabanlı rastgele mutasyonlar ve fitness değerlendirmesiyle LLM ağırlıklarını optimize eden ölçeklenebilir bir optimizasyon metodolojisidir. |
 | [**Recursive Self-Improvement**](recursive-self-improvement.md) | `İleri` | `2026-12-09` | Yapay zeka sistemlerinin kendi ürettikleri veriler, kodlar ve değerlendirmeler üzerinden yinelemeli olarak kendi yeteneklerini ve performanslarını optimize etme döngüsüdür. |
+
+## 📂 Değerlendirme & Güvenlik (1)
+
+| Kavram | Seviye | Tarih | Tek Cümlelik Özet |
+|--------|:------:|:-----:|-------------------|
+| [**Mutation Testing (Stryker ile Kalite Ölçümü)**](mutation-testing.md) | `İleri` | `2026-12-27` | Yazılım testlerinin sadece kod satırlarını çalıştırmakla kalmayıp, mantıksal hataları gerçekten yakalayabilme yeteneğini ölçen endüstriyel bir kod doğrulama tekniğidir. |
 
 ---
 
