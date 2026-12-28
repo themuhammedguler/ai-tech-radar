@@ -1,6 +1,144 @@
 {
   "concepts": [
     {
+      "slug": "state-space-models",
+      "title": "State Space Models (SSM / Mamba)",
+      "short_name": "Mamba / SSM",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-28",
+      "source_type": "curriculum",
+      "source_context": "AI Bilgi Haritası Kuyruğu",
+      "one_liner": "Transformer mimarisinin O(N^2) Attention darboğazını aşarak doğrusal O(N) karmaşıklıkla uzun bağlamları işleyen, dinamik ve donanım dostu yeni nesil sekans modelleme mimarisi.",
+      "analogy": "Yazılım dünyasından düşünelim: Standart Transformer mimarisi, yazdığınız her kod satırında (token) geçmişteki tüm satırlara tek tek bakıp bir harita çıkarmak gibidir (KV-Cache ile devasa bir RAM tüketimi ve O(N^2) maliyet). Kodunuz uzadıkça bilgisayar kilitlenir. State Space Models (SSM) ve özellikle Mamba ise haritayı baştan okumak yerine, cebinde taşıdığı küçük ve akıllı bir durum özeti (State Vector) ile çalışır. Her yeni satır geldiğinde bu özeti anlık olarak günceller. Kod satırı milyonlarca satır olsa bile cebinizdeki özetin boyutu sabittir ve işlem süresi satır sayısıyla doğrusal (O(N)) olarak artar.",
+      "technical_explanation": "State Space Models (SSM), klasik kontrol teorisindeki lineer dinamik sistemlerden ilham alan ve girdi sekanslarını (1D) gizli bir sürekli durum (hidden state) üzerinden çıkış sekanslarına dönüştüren diferansiyel denklem tabanlı mimarilerdir. Klasik SSM'ler (örneğin S4), doğrusal zamanla değişmeyen (Linear Time-Invariant - LTI) yapıları nedeniyle veriye dinamik olarak adapte olamazken; Mamba mimarisi bu dezavantajı 'Selective' (Seçici) mekanizma ile ortadan kaldırır. Seçicilik sayesinde model, girdiye bağlı olarak hangi bilgilerin gizli durumda tutulacağını (saklanacağını) ve hangi bilgilerin unutulacağını dinamik olarak belirler.\n\nEğitim (Training) aşamasında SSM'ler, geleneksel autorepressif döngülerden sıyrılarak Evrişim (Convolution) matrisleri aracılığıyla tamamen paralelleştirilebilir ve GPU üzerindeki Tensor Core'lardan maksimum verim alınarak devasa veri kümelerinde çok hızlı eğitilir. Çıkarım (Inference) aşamasında ise model, gizli durumu yinelemeli (Recurrent) bir formda günceller. Bu sayede, geleneksel Transformer'larda gördüğümüz ve bağlam uzadıkça patlayan KV-Cache bellek maliyeti tamamen ortadan kalkar; bellek tüketimi girdi uzunluğundan bağımsız olarak sabit kalır ve Latency (gecikme) dramatik ölçüde düşer.\n\nMamba'nın donanım düzeyindeki başarısının ardında, GPU SRAM ve HBM (High Bandwidth Memory) arasındaki veri transferini minimize eden donanım duyarlı (hardware-aware) özel bir tarama (selective scan) algoritması yatar. Geleneksel attention mekanizmaları bellek bant genişliğine (memory bandwidth bound) takılırken, SSM'ler hesaplama yoğunluklu (compute bound) operasyonlara dönüştürülerek donanım sınırlarına dayanır. Bu durum, özellikle gerçek zamanlı ses, video ve uzun metin işleme senaryolarında Throughput değerlerini katbekat artırır.\n\nAncak bu mimari serbestlik, dikkat mekanizmasının doğrudan veri seçme esnekliğine kıyasla optimizasyon zorluklarını da beraberinde getirir. Gizli durumun (hidden state) boyutunun sabit olması, modelin çok uzak geçmişteki spesifik bir detayı saklama kapasitesini sınırlayabilir; bu nedenle mimari içi matrislerin (A, B, C) girdiye göre dinamik olarak parametrelendirilmesi kritik önem taşır. Mühendislik açısından, Mamba tabanlı modellerin eğitimi ve hata ayıklaması (debugging), standart Transformer altyapılarına kıyasla daha derinlemesine CUDA ve donanım bilgisi gerektirir.",
+      "why_it_matters": "Üretken yapay zeka dünyasında Transformer modelleri (LLM'ler), uzun bağlamlarda (Long Context) karşılaştıkları O(N^2) bellek ve hesaplama maliyeti duvarına çarpmaktadır. 100k+ token bağlamlarında KV-Cache tüketimi GPU VRAM'lerini tüketmekte ve inference maliyetlerini sürdürülemez kılmaktadır. Mamba ve SSM mimarileri, doğrusal karmaşıklıkları ve sabit bellek ayak izleri sayesinde, uç cihazlarda (edge devices) bile milyonlarca tokenlik bağlamların maliyetsiz ve gecikmesiz işlenmesini sağlayarak yapay zeka entegrasyonlarında yeni bir dönemi başlatmaktadır.",
+      "core_components": [
+        {
+          "name": "State Space Equations (A, B, C Matrisleri)",
+          "role": "Sistemin sürekli zaman dinamiklerini ve durum geçişlerini tanımlayan matematiksel çekirdek.",
+          "detail": "A matrisi sistemin hafıza eğrisini belirlerken, B girdileri gizli duruma projekte eder, C ise gizli durumu çıkışa dönüştürür. Mamba'da bu matrisler statik değil, girdiye bağlı olarak dinamik üretilir."
+        },
+        {
+          "name": "Selective Scan Mechanism",
+          "role": "Modelin girdideki hangi bilgileri saklayacağına, hangilerini unutacağına karar veren dinamik kapılama mekanizması.",
+          "detail": "Klasik SSM'lerin veriye kör kalma dezavantajını çözer. Delta parametresi üzerinden A ve B matrislerini girdiye göre anlık olarak modüle ederek bilgi akışını filtreler."
+        },
+        {
+          "name": "Hardware-Aware Parallel Scan",
+          "role": "GPU bellek hiyerarşisini optimize ederek yinelemeli döngüleri paralelleştiren özel çekirdek.",
+          "detail": "Standard recurrent işlemler GPU'da paralelleştirilemezken, bu özel tarama algoritması FlashAttention mantığına benzer şekilde SRAM üzerinde kernel fusion kullanarak I/O darboğazını ortadan kaldırır."
+        },
+        {
+          "name": "Mamba Block (SSM + MLP Mix)",
+          "role": "Transformer katmanındaki Self-Attention ve FFN bloklarının yerini alan hibrit mimari yapı taşı.",
+          "detail": "Girdiyi iki kola ayıran, bir kolunda derinlemesine 1D konvülasyon ve SSM çalıştıran, diğer kolunda ise kapılama (gating) uygulayarak sinyali birleştiren temel bloktur."
+        }
+      ],
+      "step_by_step_flow": [
+        "Adım 1: Girdi token sekansı modelinembedding katmanından geçirilerek vektör matrisine dönüştürülür.",
+        "Adım 2: Girdi, Mamba bloğunun içine alınır ve iki paralel projeksiyon koluna bölünür.",
+        "Adım 3: Birinci kolda kısa vadeli yerel özellikleri yakalamak için 1D Causal Convolution uygulanır.",
+        "Adım 4: Seçici mekanizma (Selective Mechanism) devreye girerek girdi token'larına dayanarak A, B ve C matris parametrelerini dinamik olarak hesaplar.",
+        "Adım 5: Sürekli zaman denklemleri ayrıklaştırılır (discretization) ve donanım uyumlu paralel tarama (Parallel Scan) ile gizli durum (hidden state) güncellenir.",
+        "Adım 6: Güncellenen gizli durum çıkış matrisi C ile çarpılarak sonraki katmana veya son token olasılıklarına aktarılır."
+      ],
+      "math_or_mechanics_intuition": "SSM'lerin temel sezgisi, bir sinyali sürekli bir fonksiyondan geçirerek sıkıştırmak ve bu sıkıştırılmış formu küçük bir vektör (hidden state) içinde tutmaktır. Karmaşık türevsel denklemleri doğrudan çözmek yerine, bilgisayarların anlayabileceği ayrık zamanlı (discrete-time) formüllere dönüştürülür. Delta parametresi burada bir 'zaman adımı' görevi görür; Delta büyükse model girdiyi önemser ve duruma kaydeder, Delta küçükse girdiyi filtreler ve unutur. Bu sayede model, dikkat mekanizmasının yaptığı gibi geçmişteki her kelimeye tek tek bakmak zorunda kalmaz; geçmişin özeti zaten mevcut gizli durumun içindedir ve yeni gelen kelime sadece bu özeti günceller.",
+      "comparisons": [
+        {
+          "alternative": "Transformer (Self-Attention)",
+          "difference": "Transformer O(N^2) bellek ve işlem maliyetine sahipken, Mamba O(N) doğrusal karmaşıklığa sahiptir.",
+          "when_to_choose": "Kısa bağlamlarda maksimum doğruluk ve yaygın ekosistem desteği için Transformer; aşırı uzun bağlamlar ve düşük gecikmeli edge çıkarımı için Mamba."
+        },
+        {
+          "alternative": "Linear Attention (RWKV, RetNet)",
+          "difference": "Her ikisi de doğrusal karmaşıklığı hedefler ancak Mamba, girdiye duyarlı seçici (selective) mekanizması sayesinde veriyi filtrelemede çok daha üstündür.",
+          "when_to_choose": "Saf doğrusal rekürens istendiğinde RWKV, maksimum bağlam duyarlılığı ve modern LLM performans eşdeğeri için Mamba."
+        },
+        {
+          "alternative": "RNN / LSTM",
+          "difference": "Klasik RNN'ler paralelleştirilemediği için yavaş eğitilir; Mamba ise eğitim sırasında evrişim formunda tamamen paralelleştirilebilir.",
+          "when_to_choose": "Eski donanımlar ve basit işler için LSTM, modern ve devasa ölçekte uzun sekans eğitimi için kesinlikle Mamba."
+        }
+      ],
+      "mermaid_diagram": "flowchart TD\n  A[\"Token Sekansı\"] --> B[\"Embedding ve Projeksiyon\"]\n  B --> C[\"Mamba Bloğu (İki Kol)\"]\n  C --> D[\"1D Causal Convolution\"]\n  C --> E[\"Gating ve Silu Aktivasyonu\"]\n  D --> F[\"Seçici Tarama (Selective Scan)\"]\n  E --> F\n  F --> G[\"Gizli Durum Güncellemesi (Hidden State)\"]\n  G --> H[\"Çıkış Projeksiyonu ve Sonraki Token\"]",
+      "how_to_code_lang": "python",
+      "how_to_code": "import torch\nimport torch.nn as nn\n\nclass SimpleSSMBlock(nn.Module):\n    def __init__(self, d_model: int, state_dim: int):\n        super().__init__()\n        self.d_model = d_model\n        self.state_dim = state_dim\n        \n        # Girdiyi projeksiyon katmanları\n        self.in_proj = nn.Linear(d_model, d_model * 2)\n        self.conv1d = nn.Conv1d(d_model, d_model, kernel_size=3, padding=1, groups=d_model)\n        \n        # Seçici parametreler için doğrusal katmanlar (A, B, C dinamik üretimi)\n        self.x_proj = nn.Linear(d_model, state_dim + state_dim + 1)\n        self.dt_proj = nn.Linear(1, state_dim)\n        \n        # Sabit sistem matrisi A (basitleştirilmiş negatif diagonal)\n        self.A_log = nn.Parameter(torch.log(torch.arange(1, state_dim + 1, dtype=torch.float32).repeat(d_model, 1)))\n        self.out_proj = nn.Linear(d_model, d_model)\n        \n    def forward(self, x: torch.Tensor):\n        # x shape: [Batch, Seq_Len, D_Model]\n        batch_size, seq_len, _ = x.shape\n        \n        # 1. Projeksiyon ve Konvülasyon Adımı\n        xz = self.in_proj(x)\n        x_in, z = xz.chunk(2, dim=-1)\n        \n        x_conv = x_in.transpose(1, 2)\n        x_conv = self.conv1d(x_conv).transpose(1, 2)\n        x_conv = torch.silu(x_conv)\n        \n        # 2. Seçici Parametre Üretimi (Selective Mechanism)\n        # Girdiye bağlı B, C ve Delta üretilir\n        x_proj_out = self.x_proj(x_conv)\n        delta, B, C = torch.split(x_proj_out, [1, self.state_dim, self.state_dim], dim=-1)\n        delta = torch.softplus(delta)\n        \n        A = -torch.exp(self.A_log) # [D_Model, State_Dim]\n        \n        # 3. Rekürsif / Tarama Simülasyonu (Basitleştirilmiş Çıkarım Döngüsü)\n        hidden_state = torch.zeros(batch_size, self.d_model, self.state_dim, device=x.device)\n        outputs = []\n        \n        for t in range(seq_len):\n            xt = x_conv[:, t, :].unsqueeze(-1) # [B, D, 1]\n            dt = delta[:, t, :].unsqueeze(-1) # [B, 1, 1] veya benzeri\n            Bt = B[:, t, :].unsqueeze(1) # [B, 1, State]\n            Ct = C[:, t, :].unsqueeze(1) # [B, 1, State]\n            \n            # Ayrıklaştırma ve Durum Güncelleme (Euler yaklaşımı)\n            dA = torch.exp(A * dt.squeeze(-1))\n            dB = dt * Bt * xt\n            \n            hidden_state = hidden_state * dA.unsqueeze(1) + dB\n            y_t = torch.sum(hidden_state * Ct.unsqueeze(1), dim=-1)\n            outputs.append(y_t)\n            \n        y = torch.stack(outputs, dim=1)\n        y = y * torch.silu(z)\n        return self.out_proj(y)",
+      "how_to_explanation": "Yukarıdaki kod, bir Mamba modelinin en kritik bileşenleri olan seçici mekanizma (selective mechanism), dinamik parametre üretimi (A, B, C matrisleri) ve durum güncelleme mantığının basitleştirilmiş bir Python/PyTorch implementasyonudur. Kodun ilk bölümünde, girdi verisi 1D Causal Convolution katmanından geçirilerek yerel öznitelikler yakalanır.\n\nİkinci bölümde ise Mamba'nın devrim niteliğindeki 'seçicilik' özelliği simüle edilir: `x_proj` katmanı sayesinde model, her bir token için dinamik olarak Delta, B ve C matrislerini üretir. Döngü içinde (gerçek üretimde bu kısım optimize edilmiş CUDA tarama çekirdekleriyle yapılır), gizli durum (hidden state) her yeni token geldiğinde sabit boyutlu bir bellek havuzunda güncellenir ve Transformer'lardaki O(N^2) KV-Cache maliyeti tamamen ortadan kaldırılır.",
+      "real_world_uses": [
+        "Milyonlarca token uzunluğundaki DNA ve genom dizilimi analizleri (Genomics).",
+        "Uç cihazlarda (IoT, Akıllı Telefonlar) çalışan gerçek zamanlı, düşük gecikmeli sesli asistanlar.",
+        "Devasa kod tabanlarının (Code Repositories) tamamını tek seferde bağlama alabilen yazılım geliştirme LLM araçları.",
+        "Yüksek çözünürlüklü video akışlarında uzun süreli temporal (zamansal) tutarlılık ve nesne takibi."
+      ],
+      "when_not_to_use": [
+        "Geniş ekosistem araçlarına (vLLM, quantizasyon kütüphaneleri, hazır agent harness'ları) acil ihtiyaç duyulan standart metin projeleri.",
+        "Çok küçük veri setleri üzerinde sıfırdan pre-training yapılacak durumlar (Transformer'lar bu senaryoda daha stabildir).",
+        "Karmaşık in-context learning ve few-shot prompt mühendisliğinin kritik olduğu, saf Transformer dikkat ağırlıklarına bağımlı entegrasyonlar."
+      ],
+      "production_pitfalls": [
+        {
+          "pitfall": "Özel CUDA çekirdekleri (Custom CUDA Kernels) eksikliği nedeniyle çıkarım sırasında CPU/GPU bellek transferlerinde darboğaz yaşanması.",
+          "solution": "Üretim ortamında resmi Mamba kütüphanelerinin sunduğu optimize edilmiş `causal_conv1d` ve `selective_scan` CUDA çekirdeklerini mutlaka build edin ve kullanın."
+        },
+        {
+          "pitfall": "Model ağırlıklarının quantizasyonunda (örneğin INT4/INT8) klasik Transformer quantizasyon algoritmalarının doğrudan uygulanması ve doğruluğun çökmesi.",
+          "solution": "SSM durum matrislerinin (A ve B) hassasiyet kaybetmesine karşı özel kalibrasyon gerektiren Mamba-spesifik AWQ veya GPTQ quantizasyon stratejilerini tercih edin."
+        },
+        {
+          "pitfall": "Eğitim sırasında öğrenme oranı (learning rate) patlamaları veya patolojik patikalar nedeniyle gizli durumun (hidden state) NaN değer üretmesi.",
+          "solution": "A matrisinin log-parameterizasyonunu (A_log) doğru sınırlandırın ve gradyan kırpma (gradient clipping) eşiklerini katı bir şekilde uygulayın."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Bir yapay zeka mühendisi, 500.000 tokenlik bir finansal raporu işlemek için model seçimi yapmaktadır. Transformer yerine Mamba (SSM) seçmesinin temel sistemik gerekçesi nedir?",
+          "answer": "Transformer modelleri bağlam uzadıkça O(N^2) bellek ve hesaplama maliyeti (KV-Cache şişmesi) üretirken, Mamba O(N) doğrusal karmaşıklığı ve sabit boyutlu gizli durumu sayesinde VRAM tüketimini minimumda tutar ve çıkarım gecikmesini (latency) radikal biçimde düşürür."
+        },
+        {
+          "question": "Klasik SSM modelleri (örneğin S4) ile Mamba arasındaki en kritik mimari fark nedir?",
+          "answer": "Klasik SSM'ler Lineer Zamanla Değişmeyen (LTI) yapılardır ve matrisleri sabittir; Mamba ise 'Selective' (Seçici) mekanizma kullanarak A, B ve C matrislerini girdiye bağlı olarak dinamik biçimde üretir ve gereksiz bilgileri filtreler."
+        },
+        {
+          "question": "Mamba modelleri eğitim aşamasında tamamen rekürsif (yinelemeli) mi çalışır? Bu durum GPU kullanımını nasıl etkiler?",
+          "answer": "Hayır, Mamba eğitim aşamasında rekürsif çalışmaz. Girdiler evrişim (Convolution) ve paralel tarama (Parallel Scan) formuna dönüştürülerek GPU Tensor Core'ları üzerinde tamamen paralelleştirilir, böylece hızlı eğitim sağlanır."
+        },
+        {
+          "question": "Üretim ortamında Mamba modeli çalıştırırken standart FlashAttention tabanlı bir altyapı kullanılabilir mi? Karşılaşılan ana mühendislik engeli nedir?",
+          "answer": "Doğrudan kullanılamaz. FlashAttention self-attention matrisleri için tasarlanmıştır; Mamba ise özel donanım duyarlı 'selective scan' CUDA çekirdeklerine ihtiyaç duyar. Bu çekirdekler yüklenmezse modeller çok yavaş çalışır."
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Gu & Dao, 2023)",
+          "resource_type": "Makale",
+          "why_read": "Mamba mimarisinin matematiksel temelini, seçici mekanizmayı ve donanım optimizasyonlarını anlatan orijinal ve çığır açan makale."
+        },
+        {
+          "title": "Official Mamba GitHub Repository (state-spaces/mamba)",
+          "resource_type": "Açık Kaynak Repo",
+          "why_read": "CUDA çekirdeklerini içeren, üretim düzeyinde implementasyonları ve model ağırlıklarını barındıran resmi kaynak kod deposu."
+        },
+        {
+          "title": "Transformers are SSMs: Generalized Models and Hardware Optimizations",
+          "resource_type": "Dokümantasyon",
+          "why_read": "Transformer ve SSM ailelerinin matematiksel ortak noktalarını ve sistem mühendisliği trade-off'larını derinlemesine inceler."
+        }
+      ],
+      "related_concepts": [
+        "Selective State Spaces",
+        "Hardware-Aware Algorithms",
+        "Linear Attention",
+        "KV-Cache Optimization"
+      ],
+      "aliases": [
+        "Mamba Architecture",
+        "Structured State Space Models",
+        "Selective SSM",
+        "State Space Models (SSM / Mamba)"
+      ]
+    },
+    {
       "slug": "mutation-testing",
       "title": "Mutation Testing (Stryker ile Kalite Ölçümü)",
       "short_name": "Mutation Testing",
@@ -2989,6 +3127,14 @@
     "mutation-testing": "mutation-testing",
     "mutation-testing-stryker-ile-kalite-olcumu": "mutation-testing",
     "stryker-testing": "mutation-testing",
-    "program-mutation": "mutation-testing"
+    "program-mutation": "mutation-testing",
+    "selective-ssm": "state-space-models",
+    "state-space-models-ssm-mamba": "state-space-models",
+    "mamba": "state-space-models",
+    "state-space-models": "state-space-models",
+    "mamba-architecture": "state-space-models",
+    "mamba-ssm": "state-space-models",
+    "structured-state-space-models": "state-space-models",
+    "ssm": "state-space-models"
   }
 }

@@ -236,7 +236,7 @@ Bağlam uzunluğu kısa veya orta ölçekliyse (örn. 8k - 32k token) ve en yük
 
 - **FlashAttention** *(Öğrenme Kuyruğuna Eklendi)*
 - **KV-Cache Quantization** *(Öğrenme Kuyruğuna Eklendi)*
-- **State Space Models (Mamba)** *(Öğrenme Kuyruğuna Eklendi)*
+- **[State Space Models (Mamba)](state-space-models.md)** *(Bilgi Bankasında Mevcut)*
 - **Mixture of Experts (MoE)** *(Öğrenme Kuyruğuna Eklendi)*
 
 ---

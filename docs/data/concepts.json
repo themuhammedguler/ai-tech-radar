@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27",
-  "total_concepts": 21,
+  "updated_at": "2026-12-28",
+  "total_concepts": 22,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "state-space-models",
+      "title": "State Space Models (SSM / Mamba)",
+      "short_name": "Mamba / SSM",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-28",
+      "source_type": "curriculum",
+      "one_liner": "Transformer mimarisinin O(N^2) Attention darboğazını aşarak doğrusal O(N) karmaşıklıkla uzun bağlamları işleyen, dinamik ve donanım dostu yeni nesil sekans modelleme mimarisi.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Selective State Spaces",
+        "Hardware-Aware Algorithms",
+        "Linear Attention",
+        "KV-Cache Optimization"
+      ],
+      "aliases": [
+        "Mamba Architecture",
+        "Structured State Space Models",
+        "Selective SSM",
+        "State Space Models (SSM / Mamba)"
+      ],
+      "quiz": [
+        {
+          "question": "Bir yapay zeka mühendisi, 500.000 tokenlik bir finansal raporu işlemek için model seçimi yapmaktadır. Transformer yerine Mamba (SSM) seçmesinin temel sistemik gerekçesi nedir?",
+          "answer": "Transformer modelleri bağlam uzadıkça O(N^2) bellek ve hesaplama maliyeti (KV-Cache şişmesi) üretirken, Mamba O(N) doğrusal karmaşıklığı ve sabit boyutlu gizli durumu sayesinde VRAM tüketimini minimumda tutar ve çıkarım gecikmesini (latency) radikal biçimde düşürür."
+        },
+        {
+          "question": "Klasik SSM modelleri (örneğin S4) ile Mamba arasındaki en kritik mimari fark nedir?",
+          "answer": "Klasik SSM'ler Lineer Zamanla Değişmeyen (LTI) yapılardır ve matrisleri sabittir; Mamba ise 'Selective' (Seçici) mekanizma kullanarak A, B ve C matrislerini girdiye bağlı olarak dinamik biçimde üretir ve gereksiz bilgileri filtreler."
+        },
+        {
+          "question": "Mamba modelleri eğitim aşamasında tamamen rekürsif (yinelemeli) mi çalışır? Bu durum GPU kullanımını nasıl etkiler?",
+          "answer": "Hayır, Mamba eğitim aşamasında rekürsif çalışmaz. Girdiler evrişim (Convolution) ve paralel tarama (Parallel Scan) formuna dönüştürülerek GPU Tensor Core'ları üzerinde tamamen paralelleştirilir, böylece hızlı eğitim sağlanır."
+        },
+        {
+          "question": "Üretim ortamında Mamba modeli çalıştırırken standart FlashAttention tabanlı bir altyapı kullanılabilir mi? Karşılaşılan ana mühendislik engeli nedir?",
+          "answer": "Doğrudan kullanılamaz. FlashAttention self-attention matrisleri için tasarlanmıştır; Mamba ise özel donanım duyarlı 'selective scan' CUDA çekirdeklerine ihtiyaç duyar. Bu çekirdekler yüklenmezse modeller çok yavaş çalışır."
+        }
+      ],
+      "detail_url": "data/concepts/state-space-models.json"
+    },
     {
       "slug": "mutation-testing",
       "title": "Mutation Testing (Stryker ile Kalite Ölçümü)",
@@ -886,11 +928,6 @@
   ],
   "queue_preview": [
     {
-      "topic": "State Space Models (SSM / Mamba)",
-      "category": "Model Mimarileri",
-      "priority": "normal"
-    },
-    {
       "topic": "Mixture of Experts (MoE)",
       "category": "Model Mimarileri",
       "priority": "normal"
@@ -1007,6 +1044,11 @@
     },
     {
       "topic": "Retrieval-Augmented Generation (RAG)",
+      "category": "Protokoller & Araçlar",
+      "priority": "normal"
+    },
+    {
+      "topic": "JSON-RPC Protocol",
       "category": "Protokoller & Araçlar",
       "priority": "normal"
     }

@@ -1,16 +1,17 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `21` | **Mini Sözlük Terimi:** `37` | **Sıradaki Kuyruk:** `86` kavram  
+> **Toplam Derin Rehber:** `22` | **Mini Sözlük Terimi:** `39` | **Sıradaki Kuyruk:** `88` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
 
 ---
 
-## 📂 Model Mimarileri (9)
+## 📂 Model Mimarileri (10)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**State Space Models (SSM / Mamba)**](state-space-models.md) | `İleri` | `2026-12-28` | Transformer mimarisinin O(N^2) Attention darboğazını aşarak doğrusal O(N) karmaşıklıkla uzun bağlamları işleyen, dinamik ve donanım dostu yeni nesil sekans modelleme mimarisi. |
 | [**Attention Sinks in Hybrid LLMs and ReSink Dynamics**](attention-sinks-in-hybrid-llms-and-resink-dynamics.md) | `İleri` | `2026-12-26` | LLM'lerin Attention mekanizmasında, girdi dizisinin başındaki token'ların anlamsal içerikten bağımsız olarak orantısız derecede yüksek attention skoru alması olgusu ve hibrit mimarilerdeki bozulma dinamikleri. |
 | [**Nested-MoE: Learning a Model Family Across Memory Budgets from One Pretrained MoE**](nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe.md) | `İleri` | `2026-12-23` | Tek bir önceden eğitilmiş Mixture-of-Experts (MoE) modelinden, farklı bellek ve hesaplama bütçelerine uyum sağlayan bir model ailesinin türetilmesini sağlayan verimli bir mimari yaklaşımdır. |
 | [**Mixture-of-Loops (MoL) Transformer**](mixture-of-loops-transformer.md) | `İleri` | `2026-12-21` | Sabit derinlikli katman yapısını terk ederek, her token'ın karmaşıklığına göre paylaşımlı ağırlık döngüleri (loops) içinde dinamik olarak işlendiği yinelemeli bir mimari. |
@@ -64,6 +65,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **JSON Huang** | `Inference & Sistem` | GPU'lar üzerinde yüksek performanslı ve paralel bir şekilde JSON verilerini ayrıştırmak (parse etmek) için geliştirilmiş modern bir algoritma yaklaşımıdır. Geleneksel CPU tabanlı sıralı ayrıştırma işlemlerinin darboğazlarını aşarak büyük veri setlerinin işlenmesini hızlandırır. | `2026-12-28` |
+| **Angle-Scheduled Muon** | `Eğitim & Hizalama` | Derin öğrenme modellerinin optimizasyon sürecinde, geleneksel örtük adım boyutu sönümlemesi (implicit step decay) yerine açık ve hassas bir açı takvimi (explicit schedule) kullanan yenilikçi bir optimizasyon stratejisidir. Modelin eğitim kararlılığını ve yakınsama hızını artırır. | `2026-12-28` |
 | **World Action Model (WAM)** | `Model Mimarileri` | Fiziksel dünyanın dinamiklerini ve eylemlerin bu dünya üzerindeki etkilerini aynı anda öğrenen ileri düzey bir yapay zeka modelidir. Genellikle robotik ve simülasyon görevlerinde geleneksel Vision-Language-Action (VLA) modellerine kıyasla daha yüksek başarı ve tutarlılık sağlar. | `2026-12-26` |
 | **Attention Sinks** | `Inference & Sistem` | Büyük dil modellerinde (LLM), uzun bağlam işlenirken modelin dikkat mekanizmasının ilk token'larda yoğunlaşarak model çökmesini önleyen kritik bir optimizasyon stratejisidir. Ancak hibrit mimarilerde recurrent (tekrarlayan) durumların eklenmesi bu dikkat havuzlarının işleyişini bozabilmektedir. | `2026-12-26` |
 | **Recursive Self-Improvement** | `Eğitim & Hizalama` | Yapay zeka sistemlerinin kendi kodlarını, veri setlerini veya performanslarını yinelemeli bir döngü içinde sürekli olarak analiz edip iyileştirme yeteneğidir. Bu süreç, dış insan müdahalesine gerek kalmadan modellerin nesiller boyunca kendi kendilerini daha akıllı hale getirmesini hedefler. | `2026-12-25` |
@@ -106,7 +109,6 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 ## 🧭 Sıradaki Öğrenme Kuyruğu (İlk 10)
 
-- **State Space Models (SSM / Mamba)** (`Model Mimarileri`) — *⏳ Kuyrukta*
 - **Mixture of Experts (MoE)** (`Model Mimarileri`) — *⏳ Kuyrukta*
 - **Reinforcement Learning with Verifiable Rewards (RLVR)** (`Eğitim & Hizalama`) — *⏳ Kuyrukta*
 - **Eval Harness & LLM-as-a-Judge** (`Değerlendirme & Güvenlik`) — *⏳ Kuyrukta*
@@ -116,3 +118,4 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 - **LoRA & QLoRA Fine-Tuning** (`Eğitim & Hizalama`) — *⏳ Kuyrukta*
 - **Test-Time Compute Scaling** (`Model Mimarileri`) — *⏳ Kuyrukta*
 - **Flow Matching vs Diffusion Models** (`Model Mimarileri`) — *⏳ Kuyrukta*
+- **FlashAttention & IO-Aware Attention** (`Inference & Sistem`) — *⏳ Kuyrukta*

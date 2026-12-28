@@ -1,6 +1,22 @@
 {
   "terms": [
     {
+      "term": "JSON Huang",
+      "slug": "json-huang",
+      "category": "Inference & Sistem",
+      "definition": "GPU'lar üzerinde yüksek performanslı ve paralel bir şekilde JSON verilerini ayrıştırmak (parse etmek) için geliştirilmiş modern bir algoritma yaklaşımıdır. Geleneksel CPU tabanlı sıralı ayrıştırma işlemlerinin darboğazlarını aşarak büyük veri setlerinin işlenmesini hızlandırır.",
+      "example": "Büyük dil modellerinin çıktılarındaki devasa JSON yanıtlarını GPU üzerinde gecikmesiz işlemek için JSON Huang algoritması kullanılır.",
+      "date_str": "2026-12-28"
+    },
+    {
+      "term": "Angle-Scheduled Muon",
+      "slug": "angle-scheduled-muon",
+      "category": "Eğitim & Hizalama",
+      "definition": "Derin öğrenme modellerinin optimizasyon sürecinde, geleneksel örtük adım boyutu sönümlemesi (implicit step decay) yerine açık ve hassas bir açı takvimi (explicit schedule) kullanan yenilikçi bir optimizasyon stratejisidir. Modelin eğitim kararlılığını ve yakınsama hızını artırır.",
+      "example": "Büyük ölçekli sinir ağlarının eğitiminde loss değerini daha istikrarlı düşürmek için Angle-Scheduled Muon optimizatörü tercih edilebilir.",
+      "date_str": "2026-12-28"
+    },
+    {
       "term": "World Action Model (WAM)",
       "slug": "world-action-model",
       "category": "Model Mimarileri",

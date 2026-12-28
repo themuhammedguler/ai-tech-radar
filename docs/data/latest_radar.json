@@ -1,101 +1,118 @@
 {
-  "date": "2026-12-27",
+  "date": "2026-12-28",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Yapay zekanın iş gücü piyasasındaki dönüştürücü etkisi Japonya'da yılın kelimesi seçilen \"gyurareru\" (AI nedeniyle işini kaybetmek) ile tescillenirken, Anthropic gibi öncü şirketlerin lisans politikaları ve açık kaynak ekosistemindeki rekabet hız kesmeden devam ediyor.",
-    "software_opensource": "Dizüstü bilgisayarlarda çalışabilen \"frontier\" seviyesindeki açık kaynaklı yapay zeka modelleri ve ESP32-S3 üzerinde SIM kart gerektirmeden Wi-Fi radyosuyla LTE iletişimi sağlayan yenilikçi projeler geliştirici ekosisteminin odağında yer alıyor.",
-    "ai_research": "Otonom ajanların kendi test altyapılarını geliştirebilmesi (RSIBench), hibrit LLM mimarilerindeki dikkat mekanizmaları (ReSink) ve simülatörler arası pekiştirmeli öğrenme ölçekleme çalışmaları güncel akademik gündemin ana eksenini oluşturuyor.",
+    "sector_events": "Anthropic, Claude Desktop uygulamasına truva atı yerleştirildiği iddiası ve araştırmacılara yönelik hesap engelleme suçlamalarıyla güvenlik ve etik tartışmalarının odağına yerleşti. Bu durum, yapay zeka sağlayıcılarının şeffaflık, güvenlik ve veri politikalarının sektör genelinde yeniden sorgulanmasına yol açıyor.",
+    "software_opensource": "Geliştirici ekosisteminde, 5 dolarlık ESP32-S3 çipi üzerinden LTE bağlantısı sağlayan NoModem ve OpenAI Skydive’a açık kaynaklı alternatif sunan ses/ekran ajanı freefall gibi yenilikçi projeler öne çıkıyor. Ayrıca, kritik Cacti güvenlik açığı (CVSS 9.8) ve M4 Max işlemcilerin Linux'te sunduğu yüksek pil ömrü, altyapı güvenliği ve donanım optimizasyonunun güncel önemini koruduğunu gösteriyor.",
+    "ai_research": "Yapay zeka araştırmalarında, yapay zeka ajanlarının kendi kod altyapılarını geliştirmesini (RSIBench) ve özyinelemeli kendi kendine gelişim döngülerini (Multivac-RSI) hedefleyen çalışmalar öne çıkıyor. Ayrıca, robotik ajanlar için pekiştirmeli öğrenmeyi ölçeklendiren RUA-R1 ve etkileşimli dünya modelleri için eğitim gerektirmeyen sahne düzenleme teknikleri (WorldShop) güncel akademik gündemi belirliyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
   "spotlight_concept": {
-    "slug": "mutation-testing",
-    "title": "Mutation Testing (Stryker ile Kalite Ölçümü)",
-    "category": "Değerlendirme & Güvenlik",
+    "slug": "state-space-models",
+    "title": "State Space Models (SSM / Mamba)",
+    "category": "Model Mimarileri",
     "difficulty": "İleri",
-    "one_liner": "Yazılım testlerinin sadece kod satırlarını çalıştırmakla kalmayıp, mantıksal hataları gerçekten yakalayabilme yeteneğini ölçen endüstriyel bir kod doğrulama tekniğidir."
+    "one_liner": "Transformer mimarisinin O(N^2) Attention darboğazını aşarak doğrusal O(N) karmaşıklıkla uzun bağlamları işleyen, dinamik ve donanım dostu yeni nesil sekans modelleme mimarisi."
   },
-  "daily_glossary": [],
+  "daily_glossary": [
+    {
+      "term": "JSON Huang",
+      "slug": "json-huang",
+      "category": "Inference & Sistem",
+      "definition": "GPU'lar üzerinde yüksek performanslı ve paralel bir şekilde JSON verilerini ayrıştırmak (parse etmek) için geliştirilmiş modern bir algoritma yaklaşımıdır. Geleneksel CPU tabanlı sıralı ayrıştırma işlemlerinin darboğazlarını aşarak büyük veri setlerinin işlenmesini hızlandırır.",
+      "example": "Büyük dil modellerinin çıktılarındaki devasa JSON yanıtlarını GPU üzerinde gecikmesiz işlemek için JSON Huang algoritması kullanılır.",
+      "date_str": "2026-12-28"
+    },
+    {
+      "term": "Angle-Scheduled Muon",
+      "slug": "angle-scheduled-muon",
+      "category": "Eğitim & Hizalama",
+      "definition": "Derin öğrenme modellerinin optimizasyon sürecinde, geleneksel örtük adım boyutu sönümlemesi (implicit step decay) yerine açık ve hassas bir açı takvimi (explicit schedule) kullanan yenilikçi bir optimizasyon stratejisidir. Modelin eğitim kararlılığını ve yakınsama hızını artırır.",
+      "example": "Büyük ölçekli sinir ağlarının eğitiminde loss değerini daha istikrarlı düşürmek için Angle-Scheduled Muon optimizatörü tercih edilebilir.",
+      "date_str": "2026-12-28"
+    }
+  ],
   "hackernews": [
     {
-      "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-      "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-      "hn_url": "https://news.ycombinator.com/item?id=51062875",
-      "points": 1090,
-      "comments": 427,
+      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
+      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
+      "hn_url": "https://news.ycombinator.com/item?id=51080837",
+      "points": 2192,
+      "comments": 614,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Intel GPU D270: Software Ready for Evolving AI Models",
-      "url": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
-      "hn_url": "https://news.ycombinator.com/item?id=51070459",
-      "points": 75,
-      "comments": 34,
+      "title": "Anthropic is stealing researchers' work worldwide–and banning their accounts",
+      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
+      "hn_url": "https://news.ycombinator.com/item?id=51086611",
+      "points": 758,
+      "comments": 216,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Dither is a programming language for creative coding",
-      "url": "https://dither-lang.netlify.app/",
-      "hn_url": "https://news.ycombinator.com/item?id=51070142",
-      "points": 120,
-      "comments": 27,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
-      "url": "https://www.nippon.com/en/articles/-/58275",
-      "hn_url": "https://news.ycombinator.com/item?id=51072023",
-      "points": 196,
-      "comments": 124,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Is buffer overflow detection already clean in Qwen3-32B?",
-      "url": "https://www.lesswrong.com/posts/iq55dAWX7m2EYP6SZ/is-buffer-overflow-detection-already-clean-in-qwen3-32b",
-      "hn_url": "https://news.ycombinator.com/item?id=51066798",
-      "points": 181,
-      "comments": 42,
-      "category": "🤖 AI / ML"
-    },
-    {
-      "title": "Asahi Linux Progress Linux 7.4",
-      "url": "https://asahilinux.org/2026/12/progress-report-7-4/",
-      "hn_url": "https://news.ycombinator.com/item?id=51072336",
-      "points": 121,
-      "comments": 60,
+      "title": "M4 Max on Linux: up to 2.8× the battery life",
+      "url": "https://axxzywastaken.github.io/aurora-feed/",
+      "hn_url": "https://news.ycombinator.com/item?id=51080048",
+      "points": 676,
+      "comments": 335,
       "category": "⚙️ Sistem & Altyapı"
     },
     {
-      "title": "Experimental Rust verifier for the SHRINCS signature scheme",
-      "url": "https://github.com/yuvadm/shrincs",
-      "hn_url": "https://news.ycombinator.com/item?id=51027089",
-      "points": 18,
-      "comments": 1,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Stryker – What is mutation testing?",
-      "url": "https://stryker-mutator.io/docs/",
-      "hn_url": "https://news.ycombinator.com/item?id=51071138",
-      "points": 65,
-      "comments": 37,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Full Birch and Swinnerton-Dyer Conjecture",
-      "url": "https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026",
-      "hn_url": "https://news.ycombinator.com/item?id=51072320",
-      "points": 13,
-      "comments": 0,
-      "category": "💻 Yazılım & Geliştirme"
-    },
-    {
-      "title": "Neural nets, fluids and splats on a 1988 console [video]",
-      "url": "https://twitter.com/gandamu_ml/status/2136341459129565560",
-      "hn_url": "https://news.ycombinator.com/item?id=51063422",
-      "points": 3,
-      "comments": 1,
+      "title": "SomebodyGPT – Humans Replace AI",
+      "url": "https://somebodygpt.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=51086663",
+      "points": 292,
+      "comments": 134,
       "category": "🤖 AI / ML"
+    },
+    {
+      "title": "Fsend – Computer-to-computer file transfer",
+      "url": "https://github.com/polius/fsend",
+      "hn_url": "https://news.ycombinator.com/item?id=51054311",
+      "points": 51,
+      "comments": 32,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Exploring CPU Caches",
+      "url": "https://david.alvarezrosa.com/posts/exploring-cpu-caches/",
+      "hn_url": "https://news.ycombinator.com/item?id=51085152",
+      "points": 46,
+      "comments": 7,
+      "category": "⚙️ Sistem & Altyapı"
+    },
+    {
+      "title": "Cacti flaw (CVSS 9.8): unauthenticated visitor creates an admin account",
+      "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g",
+      "hn_url": "https://news.ycombinator.com/item?id=51087392",
+      "points": 17,
+      "comments": 1,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "I'm Exhausted",
+      "url": "https://news.ycombinator.com/item?id=51083345",
+      "hn_url": "https://news.ycombinator.com/item?id=51083345",
+      "points": 1851,
+      "comments": 741,
+      "category": "⚡ Teknoloji"
+    },
+    {
+      "title": "Writing Leads to Thinking",
+      "url": "https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/",
+      "hn_url": "https://news.ycombinator.com/item?id=51081074",
+      "points": 671,
+      "comments": 155,
+      "category": "⚡ Teknoloji"
+    },
+    {
+      "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+      "url": "http://chunkofcoal.com/posts/gpu-json/",
+      "hn_url": "https://news.ycombinator.com/item?id=51075712",
+      "points": 629,
+      "comments": 106,
+      "category": "⚡ Teknoloji"
     }
   ],
   "github": [
@@ -104,40 +121,40 @@
       "url": "https://github.com/walidboulanouar/freefall",
       "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "language": "Python",
-      "stars": 45026,
-      "forks": 7431
+      "stars": 46086,
+      "forks": 7539
     },
     {
       "name": "anthropics/rattle",
       "url": "https://github.com/anthropics/rattle",
       "description": "Açıklama bulunamadı.",
       "language": "Rust",
-      "stars": 33688,
-      "forks": 2874
+      "stars": 34041,
+      "forks": 2920
     },
     {
       "name": "the-shop/mitnc",
       "url": "https://github.com/the-shop/mitnc",
-      "description": "MIT + NO CLAUDE License (MITNC-1.0): MIT-style permissive terms for everyone except Anthropic, PBC",
+      "description": "MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Controlled Groups that impose asymmetric AI research restrictions or VIP gating",
       "language": "General",
-      "stars": 25387,
-      "forks": 726
+      "stars": 25780,
+      "forks": 738
     },
     {
       "name": "jonathanmuller/NoModem",
       "url": "https://github.com/jonathanmuller/NoModem",
       "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
       "language": "C",
-      "stars": 11998,
-      "forks": 1643
+      "stars": 12189,
+      "forks": 1666
     },
     {
-      "name": "saadkamal/opensky",
-      "url": "https://github.com/saadkamal/opensky",
-      "description": "The best open-source alternative to OpenAI Skydive for macOS, Windows and Linux. Control your desktop by voice or text with ChatGPT or Gemini Live, or run offline with Ollama and Whisper.",
-      "language": "JavaScript",
-      "stars": 9049,
-      "forks": 1358
+      "name": "fursonek/smooth",
+      "url": "https://github.com/fursonek/smooth",
+      "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
+      "language": "Rust",
+      "stars": 10290,
+      "forks": 1094
     }
   ],
   "huggingface": [
@@ -145,41 +162,41 @@
       "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
       "url": "https://huggingface.co/papers/2612.41291",
       "authors": "Yuanhang Xiao, Weijia Zhang vb.",
-      "upvotes": 224,
-      "num_comments": 4,
+      "upvotes": 240,
+      "num_comments": 8,
       "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested."
     },
     {
       "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
       "url": "https://huggingface.co/papers/2612.41450",
       "authors": "Yuxuan Zhang, Haoxiang Cao vb.",
-      "upvotes": 183,
-      "num_comments": 6,
+      "upvotes": 192,
+      "num_comments": 10,
       "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses?"
     },
     {
-      "title": "ReSink: Why Retaining Recurrent State Breaks Attention Sinks in Hybrid LLM",
-      "url": "https://huggingface.co/papers/2612.32186",
-      "authors": "Mingfei Lu, Xixuan Hao vb.",
-      "upvotes": 78,
+      "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
+      "url": "https://huggingface.co/papers/2612.41456",
+      "authors": "Yiran Guan, Cheng Wang vb.",
+      "upvotes": 81,
       "num_comments": 2,
-      "summary": "Hybrid language models interleave fixed-size linear recurrence with softmax attention to bound long-context KV-cache memory during serving. Yet evicting historical KV entries while retaining valid recurrent states drives hybrid models into severe repetition loops, whereas pure-attention controls remain stable."
+      "summary": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module."
     },
     {
-      "title": "Omni-Agent: Harnessing Agents for Any Modality",
-      "url": "https://huggingface.co/papers/2612.35524",
-      "authors": "Hao Fei, Mingyang Hao vb.",
-      "upvotes": 68,
+      "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
+      "url": "https://huggingface.co/papers/2612.34357",
+      "authors": "Chengxiang Huang, Haopeng Zhang vb.",
+      "upvotes": 50,
       "num_comments": 1,
-      "summary": "The data that people and instruments produce extend far beyond text, images, audio and video: medical volumes, physiological and seismic signals, radar, 3D scans, and their combinations. Native omni-modal models ingest only 15 of the 126 modalities in the atlas we compile, and coding agents open almost any file yet often misread its content."
+      "summary": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate."
     },
     {
-      "title": "Organizational AGI: From Autonomous Agents to Self-Evolving Organizations",
-      "url": "https://huggingface.co/papers/2612.31967",
-      "authors": "Cheng Yang, Youjin Wang vb.",
-      "upvotes": 59,
+      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "url": "https://huggingface.co/papers/2612.39353",
+      "authors": "Guanxu Chen, Qihao Lin vb.",
+      "upvotes": 49,
       "num_comments": 2,
-      "summary": "Human civilization achieves major breakthroughs in science, engineering, and global commerce not through isolated individuals, but through lasting organizations whose clear roles, shared memory, and operating rules outlive any single member."
+      "summary": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms."
     }
   ],
   "arxiv": [

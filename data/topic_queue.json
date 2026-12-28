@@ -1,12 +1,6 @@
 {
   "queue": [
     {
-      "topic": "State Space Models (SSM / Mamba)",
-      "category": "Model Mimarileri",
-      "priority": "normal",
-      "added_by": "seed"
-    },
-    {
       "topic": "Mixture of Experts (MoE)",
       "category": "Model Mimarileri",
       "priority": "normal",
@@ -515,6 +509,24 @@
       "category": "Değerlendirme & Güvenlik",
       "priority": "normal",
       "added_by": "related:mutation-testing"
+    },
+    {
+      "topic": "Selective State Spaces",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:state-space-models"
+    },
+    {
+      "topic": "Hardware-Aware Algorithms",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:state-space-models"
+    },
+    {
+      "topic": "Linear Attention",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:state-space-models"
     }
   ]
 }

@@ -227,7 +227,7 @@ Attention Weight Entropy (Dikkat Ağırlığı Entropisi) ve çıkış token'lar
 ## 🔗 Sırada Ne Var? (Bağlantılı Kavramlar)
 
 - **KV-Cache Eviction** *(Öğrenme Kuyruğuna Eklendi)*
-- **State-Space Models (SSM)** *(Öğrenme Kuyruğuna Eklendi)*
+- **[State-Space Models (SSM)](state-space-models.md)** *(Bilgi Bankasında Mevcut)*
 - **Softmax Normalization Dynamics** *(Öğrenme Kuyruğuna Eklendi)*
 - **Long-Context Attention Masking** *(Öğrenme Kuyruğuna Eklendi)*
 
