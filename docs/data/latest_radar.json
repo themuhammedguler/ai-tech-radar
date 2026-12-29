@@ -1,248 +1,240 @@
 {
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Anthropic, Claude Desktop uygulamasına truva atı yerleştirildiği iddiası ve araştırmacılara yönelik hesap engelleme suçlamalarıyla güvenlik ve etik tartışmalarının odağına yerleşti. Bu durum, yapay zeka sağlayıcılarının şeffaflık, güvenlik ve veri politikalarının sektör genelinde yeniden sorgulanmasına yol açıyor.",
-    "software_opensource": "Geliştirici ekosisteminde, 5 dolarlık ESP32-S3 çipi üzerinden LTE bağlantısı sağlayan NoModem ve OpenAI Skydive’a açık kaynaklı alternatif sunan ses/ekran ajanı freefall gibi yenilikçi projeler öne çıkıyor. Ayrıca, kritik Cacti güvenlik açığı (CVSS 9.8) ve M4 Max işlemcilerin Linux'te sunduğu yüksek pil ömrü, altyapı güvenliği ve donanım optimizasyonunun güncel önemini koruduğunu gösteriyor.",
-    "ai_research": "Yapay zeka araştırmalarında, yapay zeka ajanlarının kendi kod altyapılarını geliştirmesini (RSIBench) ve özyinelemeli kendi kendine gelişim döngülerini (Multivac-RSI) hedefleyen çalışmalar öne çıkıyor. Ayrıca, robotik ajanlar için pekiştirmeli öğrenmeyi ölçeklendiren RUA-R1 ve etkileşimli dünya modelleri için eğitim gerektirmeyen sahne düzenleme teknikleri (WorldShop) güncel akademik gündemi belirliyor.",
+    "sector_events": "Anthropic, Claude masaüstü uygulamasının kullanıcı cihazlarını sessizce taradığı gizli güvenlik kontrolünü gelen tepkiler üzerine kaldırırken, Sony kullanıcıların devre dışı bırakamayacağı yeni yapay zeka odaklı gizlilik kurallarını devreye soktu.",
+    "software_opensource": "Geliştiriciler için düşük maliyetli ve optimize çözümler öne çıkıyor; ESP32-S3 ile harici modem olmadan Wi-Fi üzerinden LTE sinyali üreten NoModem ve yalnızca 254KB boyutundaki CPU tabanlı açık kaynaklı Kanti TTS dikkat çekiyor.",
+    "ai_research": "Yapay zeka araştırmalarında tam çift yönlü (full-duplex) gerçek zamanlı sesli iletişim sunan LLaDA3.0-Live ve kod-video üretimini yinelemeli olarak kendi kendine evrimleştiren Reelvolve gibi gelişmiş ajan mimarileri ön plana çıkıyor.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
   "spotlight_concept": {
-    "slug": "state-space-models",
-    "title": "State Space Models (SSM / Mamba)",
+    "slug": "neural-text-to-speech",
+    "title": "Neural Text-to-Speech (Neural TTS)",
     "category": "Model Mimarileri",
     "difficulty": "İleri",
-    "one_liner": "Transformer mimarisinin O(N^2) Attention darboğazını aşarak doğrusal O(N) karmaşıklıkla uzun bağlamları işleyen, dinamik ve donanım dostu yeni nesil sekans modelleme mimarisi."
+    "one_liner": "Metin girdisini derin öğrenme mimarileri ve akustik modeller kullanarak insan benzeri doğal ses dalgalarına dönüştüren uçtan uca sinirsel sentezleme sistemidir."
   },
   "daily_glossary": [
     {
-      "term": "JSON Huang",
-      "slug": "json-huang",
-      "category": "Inference & Sistem",
-      "definition": "GPU'lar üzerinde yüksek performanslı ve paralel bir şekilde JSON verilerini ayrıştırmak (parse etmek) için geliştirilmiş modern bir algoritma yaklaşımıdır. Geleneksel CPU tabanlı sıralı ayrıştırma işlemlerinin darboğazlarını aşarak büyük veri setlerinin işlenmesini hızlandırır.",
-      "example": "Büyük dil modellerinin çıktılarındaki devasa JSON yanıtlarını GPU üzerinde gecikmesiz işlemek için JSON Huang algoritması kullanılır.",
-      "date_str": "2026-12-28"
-    },
-    {
-      "term": "Angle-Scheduled Muon",
-      "slug": "angle-scheduled-muon",
-      "category": "Eğitim & Hizalama",
-      "definition": "Derin öğrenme modellerinin optimizasyon sürecinde, geleneksel örtük adım boyutu sönümlemesi (implicit step decay) yerine açık ve hassas bir açı takvimi (explicit schedule) kullanan yenilikçi bir optimizasyon stratejisidir. Modelin eğitim kararlılığını ve yakınsama hızını artırır.",
-      "example": "Büyük ölçekli sinir ağlarının eğitiminde loss değerini daha istikrarlı düşürmek için Angle-Scheduled Muon optimizatörü tercih edilebilir.",
-      "date_str": "2026-12-28"
+      "term": "OpenRouter for Uncensored Models",
+      "slug": "openrouter-for-uncensored-models",
+      "category": "Protokoller & Araçlar",
+      "definition": "Farklı sağlayıcıların yapay zeka modellerine tek bir birleşik API üzerinden erişim sağlayan platformun, herhangi bir içerik kısıtlaması veya sansür uygulamayan modelleri barındırma ve yönlendirme yeteneğidir. Geliştiricilerin katı güvenlik filtrelerine takılmadan özelleştirilmiş veya ham model çıkışlarıyla deneyler yapmasına olanak tanır.",
+      "example": "Bir geliştirici, açık kaynaklı filtrelenmemiş bir LLM'i test etmek için OpenRouter'ın yönlendirme katmanını kullanabilir.",
+      "date_str": "2026-12-29"
     }
   ],
   "hackernews": [
     {
-      "title": "Anthropic engineer confirms putting a trojan in Claude Desktop",
-      "url": "https://twitter.com/addyosmani/status/2137276318526148657",
-      "hn_url": "https://news.ycombinator.com/item?id=51080837",
-      "points": 2192,
-      "comments": 614,
+      "title": "Check if Claude Desktop's hidden device check ran on your computer",
+      "url": "https://github.com/LayoutXML/Umber-Finch-check",
+      "hn_url": "https://news.ycombinator.com/item?id=51093851",
+      "points": 1060,
+      "comments": 352,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Anthropic is stealing researchers' work worldwide–and banning their accounts",
-      "url": "https://twitter.com/centendwiz/status/2137249654743941211",
-      "hn_url": "https://news.ycombinator.com/item?id=51086611",
-      "points": 758,
-      "comments": 216,
+      "title": "Removing a fraud prevention test from Claude",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "hn_url": "https://news.ycombinator.com/item?id=51097445",
+      "points": 922,
+      "comments": 658,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "M4 Max on Linux: up to 2.8× the battery life",
-      "url": "https://axxzywastaken.github.io/aurora-feed/",
-      "hn_url": "https://news.ycombinator.com/item?id=51080048",
-      "points": 676,
-      "comments": 335,
+      "title": "Linux man-pages are no longer maintained due to lack of funding",
+      "url": "https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/",
+      "hn_url": "https://news.ycombinator.com/item?id=51093501",
+      "points": 930,
+      "comments": 411,
       "category": "⚙️ Sistem & Altyapı"
     },
     {
-      "title": "SomebodyGPT – Humans Replace AI",
-      "url": "https://somebodygpt.com/",
-      "hn_url": "https://news.ycombinator.com/item?id=51086663",
-      "points": 292,
-      "comments": 134,
+      "title": "Claymation with Three.js",
+      "url": "https://github.com/fournarin/claymation",
+      "hn_url": "https://news.ycombinator.com/item?id=51090336",
+      "points": 924,
+      "comments": 154,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "The Mind of a DeepSeek Engineer",
+      "url": "https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer",
+      "hn_url": "https://news.ycombinator.com/item?id=51093131",
+      "points": 778,
+      "comments": 366,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Fsend – Computer-to-computer file transfer",
-      "url": "https://github.com/polius/fsend",
-      "hn_url": "https://news.ycombinator.com/item?id=51054311",
-      "points": 51,
-      "comments": 32,
-      "category": "💻 Yazılım & Geliştirme"
+      "title": "OpenRouter for Uncensored Models",
+      "url": "https://openuncensored.com",
+      "hn_url": "https://news.ycombinator.com/item?id=51097527",
+      "points": 528,
+      "comments": 180,
+      "category": "🤖 AI / ML"
     },
     {
-      "title": "Exploring CPU Caches",
-      "url": "https://david.alvarezrosa.com/posts/exploring-cpu-caches/",
-      "hn_url": "https://news.ycombinator.com/item?id=51085152",
-      "points": 46,
-      "comments": 7,
-      "category": "⚙️ Sistem & Altyapı"
+      "title": "Anthropic removes Claude feature that silently scanned your devices",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
+      "hn_url": "https://news.ycombinator.com/item?id=51101985",
+      "points": 297,
+      "comments": 107,
+      "category": "🤖 AI / ML"
     },
     {
-      "title": "Cacti flaw (CVSS 9.8): unauthenticated visitor creates an admin account",
-      "url": "https://github.com/Cacti/cacti/security/advisories/GHSA-qpc4-4j9q-wc9g",
-      "hn_url": "https://news.ycombinator.com/item?id=51087392",
-      "points": 17,
-      "comments": 1,
-      "category": "💻 Yazılım & Geliştirme"
+      "title": "Sony updates PlayStation privacy policy with AI rules users can't opt out of",
+      "url": "https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51102198",
+      "points": 367,
+      "comments": 207,
+      "category": "🤖 AI / ML"
     },
     {
-      "title": "I'm Exhausted",
-      "url": "https://news.ycombinator.com/item?id=51083345",
-      "hn_url": "https://news.ycombinator.com/item?id=51083345",
-      "points": 1851,
-      "comments": 741,
-      "category": "⚡ Teknoloji"
+      "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+      "url": "https://kantiai.com/",
+      "hn_url": "https://news.ycombinator.com/item?id=51104266",
+      "points": 6,
+      "comments": 2,
+      "category": "🤖 AI / ML"
     },
     {
-      "title": "Writing Leads to Thinking",
-      "url": "https://www.historians.org/perspectives-article/how-writing-leads-to-thinking-february-2010/",
-      "hn_url": "https://news.ycombinator.com/item?id=51081074",
-      "points": 671,
-      "comments": 155,
-      "category": "⚡ Teknoloji"
-    },
-    {
-      "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
-      "url": "http://chunkofcoal.com/posts/gpu-json/",
-      "hn_url": "https://news.ycombinator.com/item?id=51075712",
-      "points": 629,
-      "comments": 106,
-      "category": "⚡ Teknoloji"
+      "title": "Lockfree Programming: A Mental Model",
+      "url": "https://xorvoid.com/lockfree_programming_a_mental_model.html",
+      "hn_url": "https://news.ycombinator.com/item?id=51069475",
+      "points": 191,
+      "comments": 57,
+      "category": "🤖 AI / ML"
     }
   ],
   "github": [
-    {
-      "name": "walidboulanouar/freefall",
-      "url": "https://github.com/walidboulanouar/freefall",
-      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
-      "language": "Python",
-      "stars": 46086,
-      "forks": 7539
-    },
     {
       "name": "anthropics/rattle",
       "url": "https://github.com/anthropics/rattle",
       "description": "Açıklama bulunamadı.",
       "language": "Rust",
-      "stars": 34041,
-      "forks": 2920
+      "stars": 34267,
+      "forks": 2950
     },
     {
       "name": "the-shop/mitnc",
       "url": "https://github.com/the-shop/mitnc",
       "description": "MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Controlled Groups that impose asymmetric AI research restrictions or VIP gating",
       "language": "General",
-      "stars": 25780,
-      "forks": 738
+      "stars": 26036,
+      "forks": 745
     },
     {
       "name": "jonathanmuller/NoModem",
       "url": "https://github.com/jonathanmuller/NoModem",
       "description": "LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a software-defined LTE phone with a SoftSIM, real IP, UDP and TCP sockets. Includes a receive-only cell scanner.",
       "language": "C",
-      "stars": 12189,
-      "forks": 1666
+      "stars": 12308,
+      "forks": 1680
     },
     {
       "name": "fursonek/smooth",
       "url": "https://github.com/fursonek/smooth",
       "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "language": "Rust",
-      "stars": 10290,
-      "forks": 1094
+      "stars": 11648,
+      "forks": 1276
+    },
+    {
+      "name": "yetone/alma",
+      "url": "https://github.com/yetone/alma",
+      "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "language": "Go",
+      "stars": 7991,
+      "forks": 1250
     }
   ],
   "huggingface": [
     {
-      "title": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
-      "url": "https://huggingface.co/papers/2612.41291",
-      "authors": "Yuanhang Xiao, Weijia Zhang vb.",
-      "upvotes": 240,
-      "num_comments": 8,
-      "summary": "Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested."
-    },
-    {
-      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-      "url": "https://huggingface.co/papers/2612.41450",
-      "authors": "Yuxuan Zhang, Haoxiang Cao vb.",
-      "upvotes": 192,
-      "num_comments": 10,
-      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses?"
-    },
-    {
       "title": "One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction",
       "url": "https://huggingface.co/papers/2612.41456",
       "authors": "Yiran Guan, Cheng Wang vb.",
-      "upvotes": 81,
-      "num_comments": 2,
+      "upvotes": 95,
+      "num_comments": 3,
       "summary": "Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module."
     },
     {
       "title": "Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule",
       "url": "https://huggingface.co/papers/2612.34357",
       "authors": "Chengxiang Huang, Haopeng Zhang vb.",
-      "upvotes": 50,
-      "num_comments": 1,
+      "upvotes": 59,
+      "num_comments": 2,
       "summary": "Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate."
     },
     {
-      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
-      "url": "https://huggingface.co/papers/2612.39353",
-      "authors": "Guanxu Chen, Qihao Lin vb.",
-      "upvotes": 49,
+      "title": "LLaDA3.0-Live: Listening, Speaking, and Delegating in Real-Time Full Duplex",
+      "url": "https://huggingface.co/papers/2612.44721",
+      "authors": "Haoxing Chen, Kun Chen vb.",
+      "upvotes": 52,
+      "num_comments": 1,
+      "summary": "We introduce LLaDA3.0-Live, an open-source full-duplex speech-to-speech model integrating a streaming audio encoder, a 7.9B mixture-of-experts language backbone Thinker (1.3B active), and an expressive streaming audio decoder (Talker)."
+    },
+    {
+      "title": "Speak, Plan, Switch: A Benchmark and Interactive Agent Harness for Acting on Evolving User Intent",
+      "url": "https://huggingface.co/papers/2612.37610",
+      "authors": "Geyi Fan, Yuji Wang vb.",
+      "upvotes": 31,
+      "num_comments": 3,
+      "summary": "When users speak to revise ongoing tasks, robots must plan from the state left by prior actions and switch tasks without resetting the environment. Existing vision-language-action (VLA) task-switching methods typically lack spoken interaction, while audio-conditioned robotic systems remain limited in accounting for interaction history and physical constraints."
+    },
+    {
+      "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "url": "https://huggingface.co/papers/2612.45387",
+      "authors": "Yu-Yang Sheng, Chang-Hsun Wu vb.",
+      "upvotes": 25,
       "num_comments": 2,
-      "summary": "We present Multivac-RSI, a platform for general recursive self-improvement aimed at evolving arbitrary objects toward diverse objectives. Acting as a mediated bridge between improvement algorithms and experimental environments, the platform pairs a Unified Loop with a Unified Gate. The Unified Loop supports flexible composition and dynamic rewriting of evolutionary algorithms."
+      "summary": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations."
     }
   ],
   "arxiv": [
     {
-      "title": "WorldShop: Training-Free Scene Editing for Interactive World Models",
-      "link": "https://arxiv.org/abs/2612.41455v1",
-      "authors": "Kiymet Akdemir, Yusuf Dalva, Pinar Yanardag",
-      "category": "cs.CV",
-      "published_date": "2026-12-24",
-      "summary": "Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging.",
+      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
+      "link": "https://arxiv.org/abs/2612.45391v1",
+      "authors": "Merrick Lei, Yujia Zhang, Longbin Ji vb.",
+      "category": "cs.AI",
+      "published_date": "2026-12-28",
+      "summary": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video's crude appearance.",
       "is_archived_fallback": false
     },
     {
-      "title": "WAM Beats VLA on Most Tasks in a Controlled Comparison",
-      "link": "https://arxiv.org/abs/2612.41454v1",
-      "authors": "Ying Wu, Boxuan Dong, Heshuai Li vb.",
+      "title": "Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation",
+      "link": "https://arxiv.org/abs/2612.45387v1",
+      "authors": "Yu-Yang Sheng, Chang-Hsun Wu, Kuei-Chun Wang vb.",
       "category": "cs.RO",
-      "published_date": "2026-12-24",
-      "summary": "Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder.",
+      "published_date": "2026-12-28",
+      "summary": "Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations.",
       "is_archived_fallback": false
     },
     {
-      "title": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
-      "link": "https://arxiv.org/abs/2612.41450v1",
-      "authors": "Yuxuan Zhang, Haoxiang Cao, Weicheng Gu vb.",
+      "title": "LexA: Scaling Language Model Adaptation Beyond GPU Memory",
+      "link": "https://arxiv.org/abs/2612.45385v1",
+      "authors": "Woomin Song, JB Kim, Daewon Choi vb.",
       "category": "cs.CL",
-      "published_date": "2026-12-24",
-      "summary": "Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses?",
+      "published_date": "2026-12-28",
+      "summary": "Parameter-efficient fine-tuning (PEFT) enables adaptation of pretrained language models, but scaling trainable capacity typically increases GPU memory costs. We introduce LexA, a CPU-backed lexical adapter that scales post-training capacity through a CPU-resident embedding bank coupled with a compact GPU-resident module.",
       "is_archived_fallback": false
     },
     {
-      "title": "Strongly Language-Centric Causal World Models",
-      "link": "https://arxiv.org/abs/2612.41447v1",
-      "authors": "Shengqu Cai, Jiuhai Chen, Zhiyang Xu vb.",
-      "category": "cs.CV",
-      "published_date": "2026-12-24",
-      "summary": "World models predict how a scene progresses given actions, instructions, or goals. Much of this progression can be effectively modeled in text, yet today's video world models mostly use language as a shallow prompt or a plan written once per clip.",
+      "title": "Beyond Benchmark Scores: A Paired Audit of Acceptance and Correctness After Fine-Tuning Small Language Models",
+      "link": "https://arxiv.org/abs/2612.45380v1",
+      "authors": "Kinga Tshering, Sumon Das, Shahriyar Zaman Ridoy vb.",
+      "category": "cs.CL",
+      "published_date": "2026-12-28",
+      "summary": "Fine-tuning can raise a benchmark score while lowering answer accuracy: on GSM8K, supervised fine-tuning (SFT) of Gemma 2 2B raises joint success, the share of responses that the evaluator both accepts and marks correct, by 9.11 percentage points, yet lowers extracted-answer accuracy by 10.89 points on the same questions.",
       "is_archived_fallback": false
     },
     {
-      "title": "RUA-R1: Scaling Reinforcement Learning across Heterogeneous Simulators for Robot-Use Agents",
-      "link": "https://arxiv.org/abs/2612.41437v1",
-      "authors": "Zhexuan Xu, Yuchen Yan, Zuojun Li vb.",
-      "category": "cs.RO",
-      "published_date": "2026-12-24",
-      "summary": "Recent advances in robot-use agents (RUAs) show that vision-language models can learn manipulation via online reinforcement learning (RL) without costly teacher demonstrations.",
+      "title": "RL Can Be Unscrambled: LLM Checkpoints Show What Was Really Rewarded",
+      "link": "https://arxiv.org/abs/2612.45376v1",
+      "authors": "Ely Sheikh",
+      "category": "cs.LG",
+      "published_date": "2026-12-28",
+      "summary": "Developers say what their language models were rewarded for, and outsiders have to take it on trust; even the log can be lost, incomplete or wrong. Copies saved during reinforcement learning hold a second record, and it can be unscrambled. Between two copies, training mixes thousands of responses into one weight change.",
       "is_archived_fallback": false
     }
   ]

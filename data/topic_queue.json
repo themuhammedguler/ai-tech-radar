@@ -527,6 +527,24 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:state-space-models"
+    },
+    {
+      "topic": "Mel-Spectrogram",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:neural-text-to-speech"
+    },
+    {
+      "topic": "Neural Vocoder",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:neural-text-to-speech"
+    },
+    {
+      "topic": "Attention Mechanism",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:neural-text-to-speech"
     }
   ]
 }

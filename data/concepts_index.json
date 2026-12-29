@@ -1,6 +1,144 @@
 {
   "concepts": [
     {
+      "slug": "neural-text-to-speech",
+      "title": "Neural Text-to-Speech (Neural TTS)",
+      "short_name": "Neural TTS",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-29",
+      "source_type": "trend",
+      "source_context": "Kanti TTS projesinin 254KB boyutunda CPU üzerinde çalışan açık kaynaklı sinirsel ses sentezleme modeli sunmasıyla ilişkilidir.",
+      "one_liner": "Metin girdisini derin öğrenme mimarileri ve akustik modeller kullanarak insan benzeri doğal ses dalgalarına dönüştüren uçtan uca sinirsel sentezleme sistemidir.",
+      "analogy": "Neural TTS sistemini, sıfırdan enstrüman çalmayı öğrenen yetenekli bir müzisyen orkestrası gibi düşünebilirsiniz. Geleneksel metin okuma araçları (Concatenative TTS), önceden kaydedilmiş yüzbinlerce ses parçasını bir araya getiren ve kelimeler arası dikiş izleri belli olan mekanik bir kasetçalar gibidir. Buna karşılık Neural TTS, notaları (metni) alır, arkadaki duygu, vurgu ve ritim bağlamını (Text Frontend & Acoustic Model) süzgeçten geçirir ve insan vokal organlarının fiziksel simülasyonunu (Vocoder) kullanarak havayı anlık olarak titreştirip yepyeni, akıcı bir melodi üretir.",
+      "technical_explanation": "Neural Text-to-Speech (Neural TTS), metin verisinin işlenmesinden ham ses dalgası (waveform) üretimine kadar olan zincirin tamamen derin sinir ağları ile modellendiği gelişmiş bir yapay zeka alt dalıdır. Geleneksel yaklaşımlarda sistem, metin analizi, fonetik çeviri, süre tahmini (duration prediction), akustik özellik üretimi (mel-spectrogram) ve sinyal işleme tabanlı vocoder adımlarından oluşan kırılgan ve hata biriktiren bir boru hattına sahipti. Neural TTS ise bu adımları entegre ederek, dikkat mekanizmaları (Attention Mechanisms) ve olasılıksal akış modelleri (Flow-based models) yardımıyla metin ile ses arasındaki karmaşık non-linear haritalamayı doğrudan öğrenir.\n\nEğitim (Training) aşamasında, sistem yüzlerce saatlik yüksek kaliteli konuşma verisiyle beslenir. Girdi metinleri fonemlere dönüştürülür ve model, hedef sesin mel-spektrogramlarını tahmin etmek için geri yayılım (backpropagation) ile ağırlıklarını optimize eder. Çıkarım (Inference) aşamasında ise optimizasyon stratejileri kritik hale gelir; özellikle Kanti TTS gibi uç cihaz odaklı projelerde, modelin 254KB gibi ultra düşük bir boyuta indirgenebilmesi için quantize edilir, pruning işlemlerinden geçirilir ve KV-Cache ile bellek optimizasyonları uygulanır. Bu sayede model, GPU bağımlılığından kurtularak düşük kaynaklı CPU çekirdeklerinde bile gerçek zamanlı (Real-Time Factor - RTF < 1.0) ses üretebilir.\n\nBellek, gecikme (latency) ve maliyet dinamikleri açısından Neural TTS, edge cihazlar için büyük bir devrimdir. Bulut tabanlı TTS servisleri ağ gecikmesi, API maliyeti ve gizlilik riskleri barındırırken, CPU üzerinde koşan optimize edilmiş hafif Neural TTS mimarileri internet bağlantısı gerektirmeden sıfıra yakın gecikmeyle çalışır. Ancak bu durum, modelin parametre kapasitesi ile ses kalitesi (fidelity) arasında hassas bir mühendislik dengesi kurmayı zorunlu kılar; eksik veya yanlış tasarlanmış bir akustik model, robotik tonlamalara veya ses bozulmalarına (artefact) yol açabilir.",
+      "why_it_matters": "Endüstriyel olarak Neural TTS, bulut maliyetlerini sıfırlamak, gizlilik gerektiren hassas verilerin (sağlık, finans) uç cihazlarda işlenmesini sağlamak ve ağ bağlantısının olmadığı ortamlarda (akıllı ev asistanları, gömülü sistemler) kusursuz insan sesi deneyimi sunmak için kritik bir mühendislik darboğazını çözer.",
+      "core_components": [
+        {
+          "name": "Text Frontend & Normalization",
+          "role": "Ham metni temizler, sayfa/kısaltmaları açar ve fonemlere dönüştürür.",
+          "detail": "Girdi metnindeki sayıları, tarihleri ve kısaltmaları okunuş formuna çevirir. Ardından metni uluslararası fonetik alfabeye (IPA) veya özel fonem dizilerine parse ederek modelin anlayacağı sayısal tensörlere dönüştürür."
+        },
+        {
+          "name": "Acoustic Model",
+          "role": "Fonem dizilerini zamana bağlı mel-spektrogram özelliklerine haritalar.",
+          "detail": "Transformer veya Conformer tabanlı mimariler kullanarak metindeki ritmi, vurguyu ve tonlamayı hesaplar. Attention mekanizmaları sayesinde kelimelerin ses süreleri dinamik olarak tahmin edilir."
+        },
+        {
+          "name": "Neural Vocoder",
+          "role": "Mel-spektrogram verisini ham ses dalgasına (waveform) çevirir.",
+          "detail": "Gan tabanlı (HiFi-GAN gibi) veya akış tabanlı yapılar kullanarak spektral bilgiyi saniyede 22.050 veya 24.000 örnek içeren yüksek frekanslı ses dalgası sinyallerine dönüştürür."
+        },
+        {
+          "name": "Quantization & ONNX Runtime Engine",
+          "role": "Model boyutunu küçültür ve CPU üzerinde düşük gecikmeyle çalıştırır.",
+          "detail": "Float32 ağırlıkları Int8/FP16 formatlarına sıkıştırarak bellek ayak izini 254KB seviyelerine çeker. ONNX veya C++ tabanlı inference motorları ile CPU talimat setlerini (AVX-512 vb.) maksimum verimle kullanır."
+        }
+      ],
+      "step_by_step_flow": [
+        "Adım 1: Kullanıcı veya LLM sistemi tarafından üretilen ham metin girdisi TTS servisinin Text Frontend modülüne iletilir.",
+        "Adım 2: Text Frontend metni normalleştirir, sayıları kelimelere döker ve fonem dizilerine (phoneme sequence) ayırır.",
+        "Adım 3: Akustik Model, fonem dizilerini girdi olarak alarak metnin duygusal bağlamını, vurgusunu ve sürelerini hesaplar ve bir mel-spektrogram matrisi üretir.",
+        "Adım 4: Üretilen mel-spektrogram, Neural Vocoder bileşenine aktarılarak zamansal ses örneklerine açılır.",
+        "Adım 5: İnce ayar ve filtreleme adımlarının ardından ham PCM ses akışı (waveform) oluşturulur.",
+        "Adım 6: Oluşan ses buffer'ı istemci uygulamasına aktarılarak oynatılır veya diske kaydedilir."
+      ],
+      "math_or_mechanics_intuition": "Neural TTS mimarisinin arkasındaki temel matematiksel sezgi, olasılıksal dağılımların ve dikkat (Attention) matrislerinin optimize edilmesine dayanır. Girdi metni ile çıktı sesi arasındaki süre uyumsuzluğunu çözmek için 'Duration Predictor' adı verilen alt ağlar kullanılır; bu ağlar her fonemin ne kadar sürmesi gerektiğini Poisson veya Gauss karışım modelleriyle tahmin eder. \n\nVocoder aşamasında ise amaç, insan kulağının hassas olduğu faz ve frekans detaylarını kaybetmeden mel-spektrogramı ses dalgasına çevirmektir. Üretken Karşılaştırmalı Ağlar (GANs), rastgele gürültüyü doğru akustik yapıya zorlayan ayrımcı (discriminator) geri bildirim döngüleriyle çalışarak, matematiksel olarak pürüzsüz ve doğal duyulan ses dalgaları üretilmesini sağlar.",
+      "comparisons": [
+        {
+          "alternative": "Concatenative TTS",
+          "difference": "Önceden kaydedilmiş ses parçalarını birleştirir; Neural TTS ise sıfırdan yapay sinir ağlarıyla ses üretir.",
+          "when_to_choose": "Bellek kısıtı aşırı yüksek ve dinamik tonlama gerekmeyen eski sistemlerde tercih edilebilir, modern projelerde eskimiştir."
+        },
+        {
+          "alternative": "Parametric / HMM-based TTS",
+          "difference": "İstatistiksel parametreler kullanır, sonuçlar genellikle robotik ve boğuktur. Neural TTS ise yüksek kaliteli mel-spektrogramlar üretir.",
+          "when_to_choose": "Yüksek kaliteli ve akıcı insan sesi hedeflendiğinde kesinlikle Neural TTS seçilmelidir."
+        },
+        {
+          "alternative": "Cloud-Based TTS APIs (OpenAI, ElevenLabs)",
+          "difference": "Bulutta ağır GPU'larda çalışır, yüksek maliyet ve ağ gecikmesi üretir. Light Neural TTS (Kanti tarzı) ise yerelde (CPU) çalışır.",
+          "when_to_choose": "Çevrimdışı (offline) çalışma, mutlak veri gizliliği ve sıfır API maliyeti istendiğinde yerel Neural TTS seçilmelidir."
+        }
+      ],
+      "mermaid_diagram": "flowchart TD\n  A[\"Ham Metin\"] --> B[\"Text Frontend & Fonem Çevirici\"]\n  B --> C[\"Akustik Model (Mel-Spectrogram)\"]\n  C --> D[\"Neural Vocoder\"]\n  D --> E[\"CPU Inference Engine (ONNX)\"]\n  E --> F[\"Ham Ses Akışı (Waveform)\"]",
+      "how_to_code_lang": "python",
+      "how_to_code": "import numpy as np\nimport onnxruntime as ort\n\nclass LightweightNeuralTTS:\n    def __init__(self, model_path: str):\n        \"\"\"Kanti TTS tarzı 254KB CPU dostu modeli ONNX Runtime ile yükler.\"\"\"\n        self.opts = ort.SessionOptions()\n        self.opts.intra_op_num_threads = 2\n        self.opts.inter_op_num_threads = 1\n        self.session = ort.InferenceSession(model_path, self.opts, providers=[\"CPUExecutionProvider\"])\n        \n        self.input_name = self.session.get_inputs()[0].name\n        self.output_name = self.session.get_outputs()[0].name\n\n    def text_to_phonemes(self, text: str) -> np.ndarray:\n        \"\"\"Metni modele uygun fonem ID dizilerine dönüştürür (Simüle edilmiş frontend).\"\"\"\n        cleaned = text.lower().strip()\n        # Örnek ASCII tabanlı basit tokenizasyon\n        token_ids = [ord(char) for char in cleaned if ord(char) < 128]\n        return np.array([token_ids], dtype=np.int64)\n\n    def synthesize(self, text: str) -> np.ndarray:\n        \"\"\"Metni alır ve CPU üzerinde optimize edilmiş ses dalgası (waveform) üretir.\"\"\"\n        input_tensor = self.text_to_phonemes(text)\n        \n        # Model çıkarımı (Inference)\n        raw_outputs = self.session.run([self.output_name], {self.input_name: input_tensor})\n        waveform = raw_outputs[0]\n        \n        return waveform\n\nif __name__ == \"__main__\":\n    # Üretim ortamı simülasyonu\n    tts_engine = LightweightNeuralTTS(\"kanti_tts_254kb.onnx\")\n    sample_text = \"Merhaba dunya, neural tts aktif.\"\n    audio_waveform = tts_engine.synthesize(sample_text)\n    print(f\"Ses üretimi tamamlandı. Waveform şekli: {audio_waveform.shape}\")",
+      "how_to_explanation": "Yukarıdaki kod, 254KB boyutundaki hafif bir Neural TTS modelinin CPU üzerinde ONNX Runtime kullanılarak nasıl koşturulabileceğini gösterir. `LightweightNeuralTTS` sınıfı, donanım kaynaklarını verimli kullanmak adına ONNX oturum seçeneklerinde iş parçacığı (thread) sınırlandırmaları yapar, böylece arka plandaki diğer sistem süreçlerini bloke etmez.\n\n`synthesize` metodu, ham metni alır, temel bir tokenizasyon ile sayısal tensöre çevirir ve modeli tetikler. Model çıktısı olarak doğrudan ham ses dalgası (waveform) matrisini döner. Bu yaklaşım, harici bir Python kütüphanesine veya ağır PyTorch bağımlılığına gerek kalmaksızın, gömülü sistemlerde veya sunuculess fonksiyonlarda sıfır dış bağımlılıkla ses sentezleme yeteneği kazandırır.",
+      "real_world_uses": [
+        "Akıllı otomobil içi sesli asistanlar (internet bağlantısı olmayan tünel ve dağ yollarında kesintisiz çalışma).",
+        "IoT ve akıllı ev cihazları (küçük mikrodenetleyiciler ve düşük güçlü CPU'lar üzerinde sesli geri bildirim).",
+        "Gizlilik odaklı sağlık ve finans uygulamaları (hasta verilerinin buluta gönderilmeden yerelde seslendirilmesi).",
+        "E-kitap ve eğitim yazılımları (çevrimdışı modda metinleri doğal insan sesiyle okuma imkanı)."
+      ],
+      "when_not_to_use": [
+        "Çoklu duygu durumu, yüksek tonlama dinamikleri ve profesyonel stüdyo kalitesinde seslendirme (dublaj) gerektiren projeler.",
+        "Yüzlerce farklı karakterin ve aktrisin sesini aynı anda barındıran devasa ses kütüphanesi uygulamaları.",
+        "Donanım gücünün tamamen sınırsız olduğu ve sunucu tarafında devasa GPU kümelerinin maliyetinin önemsenmediği bulut mimarileri."
+      ],
+      "production_pitfalls": [
+        {
+          "pitfall": "CPU üzerinde inference yaparken yanlış thread (iş parçacığı) sayısı seçilmesi nedeniyle CPU'nun kilitlenmesi veya yüksek gecikme (latency) oluşması.",
+          "solution": "ONNX Runtime veya Inference motorunda `intra_op_num_threads` değerini fiziksel CPU çekirdek sayısına sabitleyin."
+        },
+        {
+          "pitfall": "Metin normalizasyon aşamasında (sayılar, kısaltmalar) eksik regex kuralları nedeniyle modelin saçma fonemler üretmesi.",
+          "solution": "Giriş metnini modele vermeden önce katı bir Normalization Pipeline'dan geçirin ve sayı/tarih formatlarını standardize edin."
+        },
+        {
+          "pitfall": "Çok uzun metinlerin tek seferde modele verilmesi sonucu bellek taşması (OOM) veya dikkat mekanizmasının sapması.",
+          "solution": "Metinleri cümle veya paragraf bazlı küçük chunk'lara (parçalara) bölerek sırayla sentezleyin."
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Ultra hafif (254KB) bir Neural TTS modelini CPU üzerinde çalıştırırken çıkarım süresini (latency) optimize etmek için ilk olarak hangi ONNX Runtime parametresini yapılandırmalısınız?",
+          "answer": "intra_op_num_threads ve inter_op_num_threads parametreleri CPU çekirdek sayısına göre optimize edilmeli, ayrıca CPUExecutionProvider aktif edilmelidir."
+        },
+        {
+          "question": "Geleneksel Concatenative TTS ile Neural TTS arasındaki en temel mimari fark nedir?",
+          "answer": "Concatenative TTS önceden kaydedilmiş ses parçalarını fiziksel olarak birleştirirken, Neural TTS yapay sinir ağları ve akustik modeller aracılığıyla sıfırdan ham ses dalgası üretir."
+        },
+        {
+          "question": "Üretim ortamında kullanıcıdan gelen rastgele ve formatlanmamış uzun bir metin doğrudan Neural TTS modeline verilirse ne tür bir hata ile karşılaşılır?",
+          "answer": "Dikkat mekanizması (Attention) uzun metinlerde sapabilir, fonem dönüşüm hataları artabilir ve bellek tüketimi (OOM) tetiklenebilir."
+        },
+        {
+          "question": "Neural TTS sistemlerinde Vocoder bileşeninin temel görevi nedir?",
+          "answer": "Akustik model tarafından üretilen mel-spektrogram verisini, insan kulağının duyabileceği yüksek frekanslı ham ses dalgasına (waveform) dönüştürmektir."
+        }
+      ],
+      "further_reading": [
+        {
+          "title": "HiFi-GAN: Generative Adversarial Networks for Efficient and High Fidelity Speech Synthesis",
+          "resource_type": "Makale",
+          "why_read": "Modern sinirsel vocoder mimarilerinin temelini ve hızlı ses üretimi mekanizmalarını anlamak için."
+        },
+        {
+          "title": "ONNX Runtime Documentation for C++ and Python Inference",
+          "resource_type": "Dokümantasyon",
+          "why_read": "Hafif modelleri CPU üzerinde en düşük gecikmeyle koşturmak için gereken sistem optimizasyonlarını öğrenmek için."
+        },
+        {
+          "title": "Kanti TTS Open Source Repository",
+          "resource_type": "Açık Kaynak Repo",
+          "why_read": "254KB boyutundaki CPU odaklı sinirsel ses sentezleme modelinin gerçek dünya kod tabanını incelemek için."
+        }
+      ],
+      "related_concepts": [
+        "Mel-Spectrogram",
+        "Neural Vocoder",
+        "Attention Mechanism",
+        "Model Quantization"
+      ],
+      "aliases": [
+        "Sinirsel Ses Sentezi",
+        "Deep Learning TTS",
+        "End-to-End TTS",
+        "Neural Text-to-Speech (Neural TTS)"
+      ]
+    },
+    {
       "slug": "state-space-models",
       "title": "State Space Models (SSM / Mamba)",
       "short_name": "Mamba / SSM",
@@ -3135,6 +3273,12 @@
     "mamba-architecture": "state-space-models",
     "mamba-ssm": "state-space-models",
     "structured-state-space-models": "state-space-models",
-    "ssm": "state-space-models"
+    "ssm": "state-space-models",
+    "end-to-end-tts": "neural-text-to-speech",
+    "deep-learning-tts": "neural-text-to-speech",
+    "neural-tts": "neural-text-to-speech",
+    "neural-text-to-speech": "neural-text-to-speech",
+    "sinirsel-ses-sentezi": "neural-text-to-speech",
+    "neural-text-to-speech-neural-tts": "neural-text-to-speech"
   }
 }

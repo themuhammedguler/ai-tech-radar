@@ -1,8 +1,44 @@
 {
-  "updated_at": "2026-12-28T16:48:02Z",
+  "updated_at": "2026-12-29T15:06:50Z",
   "uptime_30d_pct": 100.0,
-  "total_runs_recorded": 26,
+  "total_runs_recorded": 27,
   "runs": [
+    {
+      "timestamp": "2026-12-29T15:06:50Z",
+      "date": "2026-12-29",
+      "mode": "full_daily",
+      "overall_status": "HEALTHY",
+      "duration_sec": 63.44,
+      "gemini_model": "gemini-3.5-flash-lite",
+      "sources": {
+        "hackernews": {
+          "status": "SUCCESS",
+          "count": 10
+        },
+        "github": {
+          "status": "SUCCESS",
+          "count": 5
+        },
+        "huggingface": {
+          "status": "SUCCESS",
+          "count": 5
+        },
+        "arxiv": {
+          "status": "SUCCESS",
+          "count": 5
+        },
+        "briefing": {
+          "status": "SUCCESS",
+          "count": 1
+        },
+        "concept_engine": {
+          "status": "SUCCESS",
+          "count": 2
+        }
+      },
+      "errors": [],
+      "note": "Neural Text-to-Speech (Neural TTS)"
+    },
     {
       "timestamp": "2026-12-28T16:48:02Z",
       "date": "2026-12-28",

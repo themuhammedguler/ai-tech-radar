@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28",
-  "total_concepts": 22,
+  "updated_at": "2026-12-29",
+  "total_concepts": 23,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "neural-text-to-speech",
+      "title": "Neural Text-to-Speech (Neural TTS)",
+      "short_name": "Neural TTS",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2026-12-29",
+      "source_type": "trend",
+      "one_liner": "Metin girdisini derin öğrenme mimarileri ve akustik modeller kullanarak insan benzeri doğal ses dalgalarına dönüştüren uçtan uca sinirsel sentezleme sistemidir.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Mel-Spectrogram",
+        "Neural Vocoder",
+        "Attention Mechanism",
+        "Model Quantization"
+      ],
+      "aliases": [
+        "Sinirsel Ses Sentezi",
+        "Deep Learning TTS",
+        "End-to-End TTS",
+        "Neural Text-to-Speech (Neural TTS)"
+      ],
+      "quiz": [
+        {
+          "question": "Ultra hafif (254KB) bir Neural TTS modelini CPU üzerinde çalıştırırken çıkarım süresini (latency) optimize etmek için ilk olarak hangi ONNX Runtime parametresini yapılandırmalısınız?",
+          "answer": "intra_op_num_threads ve inter_op_num_threads parametreleri CPU çekirdek sayısına göre optimize edilmeli, ayrıca CPUExecutionProvider aktif edilmelidir."
+        },
+        {
+          "question": "Geleneksel Concatenative TTS ile Neural TTS arasındaki en temel mimari fark nedir?",
+          "answer": "Concatenative TTS önceden kaydedilmiş ses parçalarını fiziksel olarak birleştirirken, Neural TTS yapay sinir ağları ve akustik modeller aracılığıyla sıfırdan ham ses dalgası üretir."
+        },
+        {
+          "question": "Üretim ortamında kullanıcıdan gelen rastgele ve formatlanmamış uzun bir metin doğrudan Neural TTS modeline verilirse ne tür bir hata ile karşılaşılır?",
+          "answer": "Dikkat mekanizması (Attention) uzun metinlerde sapabilir, fonem dönüşüm hataları artabilir ve bellek tüketimi (OOM) tetiklenebilir."
+        },
+        {
+          "question": "Neural TTS sistemlerinde Vocoder bileşeninin temel görevi nedir?",
+          "answer": "Akustik model tarafından üretilen mel-spektrogram verisini, insan kulağının duyabileceği yüksek frekanslı ham ses dalgasına (waveform) dönüştürmektir."
+        }
+      ],
+      "detail_url": "data/concepts/neural-text-to-speech.json"
+    },
     {
       "slug": "state-space-models",
       "title": "State Space Models (SSM / Mamba)",

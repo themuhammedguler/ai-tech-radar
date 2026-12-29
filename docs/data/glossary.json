@@ -1,7 +1,15 @@
 {
-  "updated_at": "2026-12-28",
-  "total_terms": 39,
+  "updated_at": "2026-12-29",
+  "total_terms": 40,
   "terms": [
+    {
+      "term": "OpenRouter for Uncensored Models",
+      "slug": "openrouter-for-uncensored-models",
+      "category": "Protokoller & Araçlar",
+      "definition": "Farklı sağlayıcıların yapay zeka modellerine tek bir birleşik API üzerinden erişim sağlayan platformun, herhangi bir içerik kısıtlaması veya sansür uygulamayan modelleri barındırma ve yönlendirme yeteneğidir. Geliştiricilerin katı güvenlik filtrelerine takılmadan özelleştirilmiş veya ham model çıkışlarıyla deneyler yapmasına olanak tanır.",
+      "example": "Bir geliştirici, açık kaynaklı filtrelenmemiş bir LLM'i test etmek için OpenRouter'ın yönlendirme katmanını kullanabilir.",
+      "date_str": "2026-12-29"
+    },
     {
       "term": "JSON Huang",
       "slug": "json-huang",

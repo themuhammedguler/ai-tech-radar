@@ -19,61 +19,60 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-28`
+### ⚡ Son Güncelleme: `2026-12-29`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-28.md`)](reports/2026-12-28.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-29.md`)](reports/2026-12-29.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Anthropic, Claude Desktop uygulamasına truva atı yerleştirildiği iddiası ve araştırmacılara yönelik hesap engelleme suçlamalarıyla güvenlik ve etik tartışmalarının odağına yerleşti. Bu durum, yapay zeka sağlayıcılarının şeffaflık, güvenlik ve veri politikalarının sektör genelinde yeniden sorgulanmasına yol açıyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde, 5 dolarlık ESP32-S3 çipi üzerinden LTE bağlantısı sağlayan NoModem ve OpenAI Skydive’a açık kaynaklı alternatif sunan ses/ekran ajanı freefall gibi yenilikçi projeler öne çıkıyor. Ayrıca, kritik Cacti güvenlik açığı (CVSS 9.8) ve M4 Max işlemcilerin Linux'te sunduğu yüksek pil ömrü, altyapı güvenliği ve donanım optimizasyonunun güncel önemini koruduğunu gösteriyor.
-- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmalarında, yapay zeka ajanlarının kendi kod altyapılarını geliştirmesini (RSIBench) ve özyinelemeli kendi kendine gelişim döngülerini (Multivac-RSI) hedefleyen çalışmalar öne çıkıyor. Ayrıca, robotik ajanlar için pekiştirmeli öğrenmeyi ölçeklendiren RUA-R1 ve etkileşimli dünya modelleri için eğitim gerektirmeyen sahne düzenleme teknikleri (WorldShop) güncel akademik gündemi belirliyor.
+- 🌐 **Sektör & Büyük Olaylar:** Anthropic, Claude masaüstü uygulamasının kullanıcı cihazlarını sessizce taradığı gizli güvenlik kontrolünü gelen tepkiler üzerine kaldırırken, Sony kullanıcıların devre dışı bırakamayacağı yeni yapay zeka odaklı gizlilik kurallarını devreye soktu.
+- 🛠️ **Yazılım & Açık Kaynak:** Geliştiriciler için düşük maliyetli ve optimize çözümler öne çıkıyor; ESP32-S3 ile harici modem olmadan Wi-Fi üzerinden LTE sinyali üreten NoModem ve yalnızca 254KB boyutundaki CPU tabanlı açık kaynaklı Kanti TTS dikkat çekiyor.
+- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmalarında tam çift yönlü (full-duplex) gerçek zamanlı sesli iletişim sunan LLaDA3.0-Live ve kod-video üretimini yinelemeli olarak kendi kendine evrimleştiren Reelvolve gibi gelişmiş ajan mimarileri ön plana çıkıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[State Space Models (SSM / Mamba)](concepts/state-space-models.md)** `Model Mimarileri` · `İleri`  
-> Transformer mimarisinin O(N^2) Attention darboğazını aşarak doğrusal O(N) karmaşıklıkla uzun bağlamları işleyen, dinamik ve donanım dostu yeni nesil sekans modelleme mimarisi.  
-> 👉 **[Tam Rehberi Oku](concepts/state-space-models.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[Neural Text-to-Speech (Neural TTS)](concepts/neural-text-to-speech.md)** `Model Mimarileri` · `İleri`  
+> Metin girdisini derin öğrenme mimarileri ve akustik modeller kullanarak insan benzeri doğal ses dalgalarına dönüştüren uçtan uca sinirsel sentezleme sistemidir.  
+> 👉 **[Tam Rehberi Oku](concepts/neural-text-to-speech.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **JSON Huang** (`Inference & Sistem`): GPU'lar üzerinde yüksek performanslı ve paralel bir şekilde JSON verilerini ayrıştırmak (parse etmek) için geliştirilmiş modern bir algoritma yaklaşımıdır. Geleneksel CPU tabanlı sıralı ayrıştırma işlemlerinin darboğazlarını aşarak büyük veri setlerinin işlenmesini hızlandırır.
-- 📖 **Angle-Scheduled Muon** (`Eğitim & Hizalama`): Derin öğrenme modellerinin optimizasyon sürecinde, geleneksel örtük adım boyutu sönümlemesi (implicit step decay) yerine açık ve hassas bir açı takvimi (explicit schedule) kullanan yenilikçi bir optimizasyon stratejisidir. Modelin eğitim kararlılığını ve yakınsama hızını artırır.
+- 📖 **OpenRouter for Uncensored Models** (`Protokoller & Araçlar`): Farklı sağlayıcıların yapay zeka modellerine tek bir birleşik API üzerinden erişim sağlayan platformun, herhangi bir içerik kısıtlaması veya sansür uygulamayan modelleri barındırma ve yönlendirme yeteneğidir. Geliştiricilerin katı güvenlik filtrelerine takılmadan özelleştirilmiş veya ham model çıkışlarıyla deneyler yapmasına olanak tanır.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Anthropic engineer confirms putting a trojan in Claude Desktop](https://twitter.com/addyosmani/status/2137276318526148657) | ⭐ 2192 | 💬 614 | [Tartışma](https://news.ycombinator.com/item?id=51080837) |
-| `🤖 AI / ML` | [Anthropic is stealing researchers' work worldwide–and banning their accounts](https://twitter.com/centendwiz/status/2137249654743941211) | ⭐ 758 | 💬 216 | [Tartışma](https://news.ycombinator.com/item?id=51086611) |
-| `⚙️ Sistem & Altyapı` | [M4 Max on Linux: up to 2.8× the battery life](https://axxzywastaken.github.io/aurora-feed/) | ⭐ 676 | 💬 335 | [Tartışma](https://news.ycombinator.com/item?id=51080048) |
-| `🤖 AI / ML` | [SomebodyGPT – Humans Replace AI](https://somebodygpt.com/) | ⭐ 292 | 💬 134 | [Tartışma](https://news.ycombinator.com/item?id=51086663) |
-| `💻 Yazılım & Geliştirme` | [Fsend – Computer-to-computer file transfer](https://github.com/polius/fsend) | ⭐ 51 | 💬 32 | [Tartışma](https://news.ycombinator.com/item?id=51054311) |
+| `🤖 AI / ML` | [Check if Claude Desktop's hidden device check ran on your computer](https://github.com/LayoutXML/Umber-Finch-check) | ⭐ 1060 | 💬 352 | [Tartışma](https://news.ycombinator.com/item?id=51093851) |
+| `🤖 AI / ML` | [Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) | ⭐ 922 | 💬 658 | [Tartışma](https://news.ycombinator.com/item?id=51097445) |
+| `⚙️ Sistem & Altyapı` | [Linux man-pages are no longer maintained due to lack of funding](https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/) | ⭐ 930 | 💬 411 | [Tartışma](https://news.ycombinator.com/item?id=51093501) |
+| `💻 Yazılım & Geliştirme` | [Claymation with Three.js](https://github.com/fournarin/claymation) | ⭐ 924 | 💬 154 | [Tartışma](https://news.ycombinator.com/item?id=51090336) |
+| `🤖 AI / ML` | [The Mind of a DeepSeek Engineer](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer) | ⭐ 778 | 💬 366 | [Tartışma](https://news.ycombinator.com/item?id=51093131) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**walidboulanouar/freefall**](https://github.com/walidboulanouar/freefall) | `Python` | ⭐ 46,086 | The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + scree... |
-| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 34,041 | Açıklama bulunamadı. |
-| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 25,780 | MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Con... |
+| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 34,267 | Açıklama bulunamadı. |
+| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 26,036 | MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Con... |
+| [**jonathanmuller/NoModem**](https://github.com/jonathanmuller/NoModem) | `C` | ⭐ 12,308 | LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a soft... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](https://huggingface.co/papers/2612.41291)** `HuggingFace` *(🔺 240 oy · Yuanhang Xiao, Weijia Zhang vb.)*
-  Coding agents can now turn natural language descriptions into playable 3D games. Over many turns of dialogue, users add new requirements and revise or withdraw earlier ones. Testing the latest request can miss a broken feature. Reusing every earlier test can penalize a change the user requested.
+- 🤗 **[One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction](https://huggingface.co/papers/2612.41456)** `HuggingFace` *(🔺 95 oy · Yiran Guan, Cheng Wang vb.)*
+  Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module.
 
-- 🤗 **[RSIBench: Can AI Agents Improve Their Own Harnesses?](https://huggingface.co/papers/2612.41450)** `HuggingFace` *(🔺 192 oy · Yuxuan Zhang, Haoxiang Cao vb.)*
-  Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process. As agent harnesses increasingly shape how language models use context, tools, and feedback, evolving those harnesses offers a plausible near-term way to realize this loop. But can today's agents improve their own harnesses?
+- 🤗 **[Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule](https://huggingface.co/papers/2612.34357)** `HuggingFace` *(🔺 59 oy · Chengxiang Huang, Haopeng Zhang vb.)*
+  Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate.
 
-- 🤖 **[WorldShop: Training-Free Scene Editing for Interactive World Models](https://arxiv.org/abs/2612.41455v1)** `cs.CV` *(Yazarlar: Kiymet Akdemir, Yusuf Dalva, Pinar Yanardag)*
-  *📅 Yayın: 2026-12-24* — Autoregressive world models turn a single reference image into an explorable environment, generating unseen content chunk by chunk as the user navigates. However, while these models allow users to control how a world is explored, revising content that has already been generated remains challenging.
+- 🤖 **[Reelvolve: Recursively Self-Evolving Code-Video Agents](https://arxiv.org/abs/2612.45391v1)** `cs.AI` *(Yazarlar: Merrick Lei, Yujia Zhang, Longbin Ji vb.)*
+  *📅 Yayın: 2026-12-28* — Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video's crude appearance.
 
-- 🤖 **[WAM Beats VLA on Most Tasks in a Controlled Comparison](https://arxiv.org/abs/2612.41454v1)** `cs.RO` *(Yazarlar: Ying Wu, Boxuan Dong, Heshuai Li vb.)*
-  *📅 Yayın: 2026-12-24* — Comparisons between vision-language-action models (VLAs) and world action models (WAMs) usually conflate differences in pretrained backbones, action experts, and training data. We present a controlled comparison built on two pretrained backbones of comparable scale: Qwen3-VL-8B, and Wan2.2-TI2V-5B with its frozen 5.7B UMT5-XXL text encoder.
+- 🤖 **[Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation](https://arxiv.org/abs/2612.45387v1)** `cs.RO` *(Yazarlar: Yu-Yang Sheng, Chang-Hsun Wu, Kuei-Chun Wang vb.)*
+  *📅 Yayın: 2026-12-28* — Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-29 Raporu](reports/2026-12-29.md)
 - [📅 2026-12-28 Raporu](reports/2026-12-28.md)
 - [📅 2026-12-27 Raporu](reports/2026-12-27.md)
 - [📅 2026-12-26 Raporu](reports/2026-12-26.md)
 - [📅 2026-12-25 Raporu](reports/2026-12-25.md)
 - [📅 2026-12-24 Raporu](reports/2026-12-24.md)
 - [📅 2026-12-23 Raporu](reports/2026-12-23.md)
-- [📅 2026-12-22 Raporu](reports/2026-12-22.md)
 <!-- LATEST_REPORT_END -->
 
 ---
