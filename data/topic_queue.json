@@ -451,12 +451,6 @@
       "added_by": "related:nested-moe-learning-a-model-family-across-memory-budgets-from-one-pretrained-moe"
     },
     {
-      "topic": "Flow Matching",
-      "category": "Inference & Sistem",
-      "priority": "normal",
-      "added_by": "related:parallelizing-flows-in-generative-ai"
-    },
-    {
       "topic": "Tensor Parallelism",
       "category": "Inference & Sistem",
       "priority": "normal",
@@ -545,6 +539,30 @@
       "category": "Model Mimarileri",
       "priority": "normal",
       "added_by": "related:neural-text-to-speech"
+    },
+    {
+      "topic": "Diffusion Transformers (DiT)",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal",
+      "added_by": "related:conditional-flow-matching"
+    },
+    {
+      "topic": "Ordinary Differential Equation (ODE) Solvers",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal",
+      "added_by": "related:conditional-flow-matching"
+    },
+    {
+      "topic": "Classifier-Free Guidance (CFG)",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal",
+      "added_by": "related:conditional-flow-matching"
+    },
+    {
+      "topic": "Optimal Transport",
+      "category": "Eğitim & Hizalama",
+      "priority": "normal",
+      "added_by": "related:conditional-flow-matching"
     }
   ]
 }

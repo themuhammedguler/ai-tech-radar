@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `23` | **Mini Sözlük Terimi:** `40` | **Sıradaki Kuyruk:** `91` kavram  
+> **Toplam Derin Rehber:** `24` | **Mini Sözlük Terimi:** `42` | **Sıradaki Kuyruk:** `94` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -47,10 +47,11 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 | [**Speculative Decoding and LoopMax Optimization**](speculative-decoding-and-loopmax-optimization.md) | `İleri` | `2026-12-08` | Büyük bir LLM'in çıkarım hızını, ucuz ve küçük bir 'Draft Model' veya 'Looped' mimari yardımıyla paralel token doğrulaması yaparak dramatik biçimde artıran sistem optimizasyon tekniğidir. |
 | [**KV-Cache ve PagedAttention**](kv-cache-ve-pagedattention.md) | `İleri` | `2026-12-06` | Transformer tabanlı LLM'lerde çıkarım hızını artıran Key-Value önbellekleme mekanizması ile bellek fragmentasyonunu sıfırlayan PagedAttention sisteminin uçtan uca mimarisi. |
 
-## 📂 Eğitim & Hizalama (2)
+## 📂 Eğitim & Hizalama (3)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**Conditional Flow Matching**](conditional-flow-matching.md) | `İleri` | `2026-12-30` | Karmaşık Olasılık Dağılımları Arasında Doğrusal Yollar Tanımlayarak Üretken Modellerin Eğitimi ve Çıkarımını Hızlandıran Gelişmiş Bir Simülasyon Paradigmasıdır. |
 | [**Evolution Strategies in Large Language Models**](evolution-strategies-in-large-language-models.md) | `İleri` | `2026-12-11` | Gradyan hesaplamaya ve Backpropagation maliyetine ihtiyaç duymadan, popülasyon tabanlı rastgele mutasyonlar ve fitness değerlendirmesiyle LLM ağırlıklarını optimize eden ölçeklenebilir bir optimizasyon metodolojisidir. |
 | [**Recursive Self-Improvement**](recursive-self-improvement.md) | `İleri` | `2026-12-09` | Yapay zeka sistemlerinin kendi ürettikleri veriler, kodlar ve değerlendirmeler üzerinden yinelemeli olarak kendi yeteneklerini ve performanslarını optimize etme döngüsüdür. |
 
@@ -66,6 +67,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Marlin-4B** | `Inference & Sistem` | Düşük parametre sayısına sahip olmasına rağmen çok daha büyük modelleri geride bırakabilen, yüksek hızlı çıkarım odaklı optimize edilmiş bir yapay zeka modelidir. Saniyede yüksek token (115T/s) üretebilme kapasitesiyle özellikle kaynak kısıtlı sistemlerde verimli çalışma imkanı sunar. | `2026-12-30` |
+| **Agent Self-Improvement** | `Ajanlar & Harness` | Yapay zeka ajanlarının kendi performanslarını değerlendirerek ve hatalarından ders çıkararak zamanla daha yetkin hale gelmesini sağlayan yinelemeli optimizasyon sürecidir. Bu yaklaşım, gürültü kalibre edilmiş adaptif doğrulama mekanizmalarıyla desteklenerek ajanların yanlış yönlendirilmesinin önüne geçer. | `2026-12-30` |
 | **OpenRouter for Uncensored Models** | `Protokoller & Araçlar` | Farklı sağlayıcıların yapay zeka modellerine tek bir birleşik API üzerinden erişim sağlayan platformun, herhangi bir içerik kısıtlaması veya sansür uygulamayan modelleri barındırma ve yönlendirme yeteneğidir. Geliştiricilerin katı güvenlik filtrelerine takılmadan özelleştirilmiş veya ham model çıkışlarıyla deneyler yapmasına olanak tanır. | `2026-12-29` |
 | **JSON Huang** | `Inference & Sistem` | GPU'lar üzerinde yüksek performanslı ve paralel bir şekilde JSON verilerini ayrıştırmak (parse etmek) için geliştirilmiş modern bir algoritma yaklaşımıdır. Geleneksel CPU tabanlı sıralı ayrıştırma işlemlerinin darboğazlarını aşarak büyük veri setlerinin işlenmesini hızlandırır. | `2026-12-28` |
 | **Angle-Scheduled Muon** | `Eğitim & Hizalama` | Derin öğrenme modellerinin optimizasyon sürecinde, geleneksel örtük adım boyutu sönümlemesi (implicit step decay) yerine açık ve hassas bir açı takvimi (explicit schedule) kullanan yenilikçi bir optimizasyon stratejisidir. Modelin eğitim kararlılığını ve yakınsama hızını artırır. | `2026-12-28` |

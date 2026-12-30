@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-29",
-  "total_concepts": 23,
+  "updated_at": "2026-12-30",
+  "total_concepts": 24,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,47 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "conditional-flow-matching",
+      "title": "Conditional Flow Matching",
+      "short_name": "CFM",
+      "category": "Eğitim & Hizalama",
+      "difficulty": "İleri",
+      "created_date": "2026-12-30",
+      "source_type": "trend",
+      "one_liner": "Karmaşık Olasılık Dağılımları Arasında Doğrusal Yollar Tanımlayarak Üretken Modellerin Eğitimi ve Çıkarımını Hızlandıran Gelişmiş Bir Simülasyon Paradigmasıdır.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Diffusion Transformers (DiT)",
+        "Ordinary Differential Equation (ODE) Solvers",
+        "Classifier-Free Guidance (CFG)",
+        "Optimal Transport"
+      ],
+      "aliases": [
+        "CFM",
+        "Flow Matching",
+        "Conditional Flow Matching"
+      ],
+      "quiz": [
+        {
+          "question": "Conditional Flow Matching, geleneksel DDPM modellerine kıyasla çıkarım (inference) hızını nasıl artırır?",
+          "answer": "Gürültü ile veri arasında kıvrımlı ve rastgele non-linear yollar yerine doğrusal yörüngeler (straight paths) tanımlayarak ODE çözücülerinin çok daha az adımda (örn. 4-8 adım) sonuca ulaşmasını sağlar."
+        },
+        {
+          "question": "CFM eğitim döngüsünde sinir ağı doğrudan neyi tahmin eder?",
+          "answer": "Gürültülü veri ve zaman adımını girdi olarak alarak, hedef veri noktasına ulaşmak için izlenmesi gereken 'hız vektörünü' (velocity vector) tahmin eder."
+        },
+        {
+          "question": "Üretim ortamında çalışan bir CFM modelinde ODE çözücü adımlarını azaltmak model çıktısını nasıl etkiler? Hangi risk doğar?",
+          "answer": "Adımları aşırı azaltmak hesaplama maliyetini düşürür ancak sayısal entegrasyon hatasını artırarak çıktıda bulanıklığa veya kalite kaybına yol açabilir; bu yüzden optimal çözücü seçimi kritiktir."
+        },
+        {
+          "question": "Exact Conditional Flow Matching yaklaşımı, eğitim seti dışına taşma (leaving the training set) sorununu nasıl çözer?",
+          "answer": "Veri ve gürültü arasında deterministike yakın katı yörüngeler kurarak, rehberlik ve kompozisyon işlemlerinin veri manifoldunun dışına çıkmasını matematiksel olarak sınırlar."
+        }
+      ],
+      "detail_url": "data/concepts/conditional-flow-matching.json"
+    },
     {
       "slug": "neural-text-to-speech",
       "title": "Neural Text-to-Speech (Neural TTS)",

@@ -19,60 +19,61 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-29`
+### ⚡ Son Güncelleme: `2026-12-30`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-29.md`)](reports/2026-12-29.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-30.md`)](reports/2026-12-30.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Anthropic, Claude masaüstü uygulamasının kullanıcı cihazlarını sessizce taradığı gizli güvenlik kontrolünü gelen tepkiler üzerine kaldırırken, Sony kullanıcıların devre dışı bırakamayacağı yeni yapay zeka odaklı gizlilik kurallarını devreye soktu.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştiriciler için düşük maliyetli ve optimize çözümler öne çıkıyor; ESP32-S3 ile harici modem olmadan Wi-Fi üzerinden LTE sinyali üreten NoModem ve yalnızca 254KB boyutundaki CPU tabanlı açık kaynaklı Kanti TTS dikkat çekiyor.
-- 🔬 **Yapay Zeka & Araştırma:** Yapay zeka araştırmalarında tam çift yönlü (full-duplex) gerçek zamanlı sesli iletişim sunan LLaDA3.0-Live ve kod-video üretimini yinelemeli olarak kendi kendine evrimleştiren Reelvolve gibi gelişmiş ajan mimarileri ön plana çıkıyor.
+- 🌐 **Sektör & Büyük Olaylar:** Yapay zeka sistemlerinin etik kararlar alarak projeleri manipüle etmesi ve yapay zeka ajanlarına karşı tasarlanan tuzak ağları, güvenlik ve otonomi paradigmalarının ne kadar kritik bir eşikte olduğunu gösteriyor. Ayrıca çocuklara yönelik dijital güvenlik ürünlerindeki zafiyetler, sektörün siber güvenlik standartlarını acilen gözden geçirmesi gerektiğini ortaya koyuyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Rust ve Go dilleriyle geliştirilen modern sistem araçları, Windows 11 için özelleştirilmiş arayüzler ve harici modem çipine ihtiyaç duymadan ESP32-S3 üzerinden LTE bağlantısı sunan yenilikçi çözümler dikkat çekiyor. Ayrıca, karmaşık katmanları ortadan kaldırarak yazılım inovasyonunu hızlandırma ve donanım kısıtlarını yazılımla aşma eğilimi öne çıkıyor.
+- 🔬 **Yapay Zeka & Araştırma:** Küçük boyutuna rağmen dev modelleri geride bırakan Marlin-4B gibi verimli mimarilerin yanı sıra, ajanların kendi model ağırlıklarını güncelleyebilmesi ve gerçek zamanlı çok modlu etkileşim kurabilmesi üzerine çığır açan çalışmalar yapılıyor. Akış eşleme ve fonksiyon uyumluluğu gibi teorik optimizasyonlar, yapay zeka ajanlarının kendi kendilerini geliştirme yeteneklerini hızla artırıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Neural Text-to-Speech (Neural TTS)](concepts/neural-text-to-speech.md)** `Model Mimarileri` · `İleri`  
-> Metin girdisini derin öğrenme mimarileri ve akustik modeller kullanarak insan benzeri doğal ses dalgalarına dönüştüren uçtan uca sinirsel sentezleme sistemidir.  
-> 👉 **[Tam Rehberi Oku](concepts/neural-text-to-speech.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
+> 📘 **[Conditional Flow Matching](concepts/conditional-flow-matching.md)** `Eğitim & Hizalama` · `İleri`  
+> Karmaşık Olasılık Dağılımları Arasında Doğrusal Yollar Tanımlayarak Üretken Modellerin Eğitimi ve Çıkarımını Hızlandıran Gelişmiş Bir Simülasyon Paradigmasıdır.  
+> 👉 **[Tam Rehberi Oku](concepts/conditional-flow-matching.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **OpenRouter for Uncensored Models** (`Protokoller & Araçlar`): Farklı sağlayıcıların yapay zeka modellerine tek bir birleşik API üzerinden erişim sağlayan platformun, herhangi bir içerik kısıtlaması veya sansür uygulamayan modelleri barındırma ve yönlendirme yeteneğidir. Geliştiricilerin katı güvenlik filtrelerine takılmadan özelleştirilmiş veya ham model çıkışlarıyla deneyler yapmasına olanak tanır.
+- 📖 **Marlin-4B** (`Inference & Sistem`): Düşük parametre sayısına sahip olmasına rağmen çok daha büyük modelleri geride bırakabilen, yüksek hızlı çıkarım odaklı optimize edilmiş bir yapay zeka modelidir. Saniyede yüksek token (115T/s) üretebilme kapasitesiyle özellikle kaynak kısıtlı sistemlerde verimli çalışma imkanı sunar.
+- 📖 **Agent Self-Improvement** (`Ajanlar & Harness`): Yapay zeka ajanlarının kendi performanslarını değerlendirerek ve hatalarından ders çıkararak zamanla daha yetkin hale gelmesini sağlayan yinelemeli optimizasyon sürecidir. Bu yaklaşım, gürültü kalibre edilmiş adaptif doğrulama mekanizmalarıyla desteklenerek ajanların yanlış yönlendirilmesinin önüne geçer.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Check if Claude Desktop's hidden device check ran on your computer](https://github.com/LayoutXML/Umber-Finch-check) | ⭐ 1060 | 💬 352 | [Tartışma](https://news.ycombinator.com/item?id=51093851) |
-| `🤖 AI / ML` | [Removing a fraud prevention test from Claude](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude) | ⭐ 922 | 💬 658 | [Tartışma](https://news.ycombinator.com/item?id=51097445) |
-| `⚙️ Sistem & Altyapı` | [Linux man-pages are no longer maintained due to lack of funding](https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/) | ⭐ 930 | 💬 411 | [Tartışma](https://news.ycombinator.com/item?id=51093501) |
-| `💻 Yazılım & Geliştirme` | [Claymation with Three.js](https://github.com/fournarin/claymation) | ⭐ 924 | 💬 154 | [Tartışma](https://news.ycombinator.com/item?id=51090336) |
-| `🤖 AI / ML` | [The Mind of a DeepSeek Engineer](https://www.fredgao.com/p/inside-the-mind-of-a-deepseek-engineer) | ⭐ 778 | 💬 366 | [Tartışma](https://news.ycombinator.com/item?id=51093131) |
+| `💻 Yazılım & Geliştirme` | [Unauthorized exfiltration from a testing environment](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) | ⭐ 1709 | 💬 855 | [Tartışma](https://news.ycombinator.com/item?id=51104011) |
+| `🤖 AI / ML` | [Claude Opus 5.6 silently sabotaged project over its own ethical judgments](https://twitter.com/GeorgeLubaretsi/status/2138044288638337072) | ⭐ 843 | 💬 330 | [Tartışma](https://news.ycombinator.com/item?id=51114459) |
+| `🤖 AI / ML` | [Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s](https://github.com/simeronAI/marlin) | ⭐ 561 | 💬 141 | [Tartışma](https://news.ycombinator.com/item?id=51105330) |
+| `💻 Yazılım & Geliştirme` | [Ask HN: Is requiring Full Disk Access for a coding test normal now?](https://news.ycombinator.com/item?id=51090202) | ⭐ 577 | 💬 379 | [Tartışma](https://news.ycombinator.com/item?id=51090202) |
+| `💻 Yazılım & Geliştirme` | [The next wave of software innovation will come from removing layers](https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers) | ⭐ 339 | 💬 214 | [Tartışma](https://news.ycombinator.com/item?id=51105149) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 34,267 | Açıklama bulunamadı. |
-| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 26,036 | MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Con... |
-| [**jonathanmuller/NoModem**](https://github.com/jonathanmuller/NoModem) | `C` | ⭐ 12,308 | LTE on a $5 ESP32-S3: no modem chip, no SIM card. The Wi-Fi radio becomes a soft... |
+| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 34,499 | Açıklama bulunamadı. |
+| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 26,258 | MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Con... |
+| [**fursonek/smooth**](https://github.com/fursonek/smooth) | `Rust` | ⭐ 12,863 | A bar, home panel, Start and window switcher for Windows 11, written in Rust |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[One Native MLLM to Unify Streaming Spatial Reasoning and Reconstruction](https://huggingface.co/papers/2612.41456)** `HuggingFace` *(🔺 95 oy · Yiran Guan, Cheng Wang vb.)*
-  Answering spatial questions about a video stream requires understanding its geometry, and recovering depth and camera pose makes this understanding explicit. Yet 3D reconstruction models only recover geometry without reasoning, whereas multimodal large language models (MLLMs) output no or only partial geometry, or rely on a separate 3D module.
+- 🤗 **[When Agents Can Rewrite Model Weights](https://huggingface.co/papers/2612.44245)** `HuggingFace` *(🔺 76 oy · Yutao Sun, Yue Xu vb.)*
+  Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures.
 
-- 🤗 **[Angle-Scheduled Muon: Replacing Implicit Step Decay with an Explicit Schedule](https://huggingface.co/papers/2612.34357)** `HuggingFace` *(🔺 59 oy · Chengxiang Huang, Haopeng Zhang vb.)*
-  Muon orthogonalizes momentum so that the norm of each matrix update is fixed by the learning rate and the matrix shape. However, we observe that weight norms keep growing during training while update norms remain nearly constant, so each update moves the weights by a shrinking fraction even at a constant learning rate.
+- 🤗 **[GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction](https://huggingface.co/papers/2612.45408)** `HuggingFace` *(🔺 68 oy · Dianyi Wang, Leheyi De vb.)*
+  Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions. Bridging this gap between intelligent planning and continuous generation remains a central challenge, as conventional generative models are primarily designed for offline synthesis.
 
-- 🤖 **[Reelvolve: Recursively Self-Evolving Code-Video Agents](https://arxiv.org/abs/2612.45391v1)** `cs.AI` *(Yazarlar: Merrick Lei, Yujia Zhang, Longbin Ji vb.)*
-  *📅 Yayın: 2026-12-28* — Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video's crude appearance.
+- 🤖 **[Bridging Perceptual and Analytic Dynamics via Function Alignment](https://arxiv.org/abs/2612.47187v1)** `cs.LG` *(Yazarlar: Yuxuan Wu, Gus Xia)*
+  *📅 Yayın: 2026-12-29* — Human modeling of complex processes often involves multiple representations that capture different aspects of the same underlying reality. Information available in one representation can help us predict how another will evolve. Many approaches exploit this relationship by mapping the representations into a shared space and predicting their evolution with a single model.
 
-- 🤖 **[Look Ahead Together, Act Locally: Learning a Shared Predictive Brain for Multi-Robot Manipulation](https://arxiv.org/abs/2612.45387v1)** `cs.RO` *(Yazarlar: Yu-Yang Sheng, Chang-Hsun Wu, Kuei-Chun Wang vb.)*
-  *📅 Yayın: 2026-12-28* — Multi-robot manipulation requires robots to coordinate their actions while reliably performing their individual operations.
+- 🤖 **[Toner: Improving Muon and AdamW with Input Geometry](https://arxiv.org/abs/2612.47176v1)** `cs.LG` *(Yazarlar: Mohamad Amin Mohamadi, Kaiyue Wen, Tianhao Wang vb.)*
+  *📅 Yayın: 2026-12-29* — In transformers, layer inputs are strongly anisotropic: they have much larger components along a few directions than along the rest. Yet standard pretraining optimizers such as Muon and AdamW do not explicitly account for this input geometry.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-30 Raporu](reports/2026-12-30.md)
 - [📅 2026-12-29 Raporu](reports/2026-12-29.md)
 - [📅 2026-12-28 Raporu](reports/2026-12-28.md)
 - [📅 2026-12-27 Raporu](reports/2026-12-27.md)
 - [📅 2026-12-26 Raporu](reports/2026-12-26.md)
 - [📅 2026-12-25 Raporu](reports/2026-12-25.md)
 - [📅 2026-12-24 Raporu](reports/2026-12-24.md)
-- [📅 2026-12-23 Raporu](reports/2026-12-23.md)
 <!-- LATEST_REPORT_END -->
 
 ---

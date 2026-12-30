@@ -1,0 +1,137 @@
+{
+  "slug": "conditional-flow-matching",
+  "title": "Conditional Flow Matching",
+  "short_name": "CFM",
+  "category": "Eğitim & Hizalama",
+  "difficulty": "İleri",
+  "created_date": "2026-12-30",
+  "source_type": "trend",
+  "source_context": "ArXiv listesindeki 'Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching' makalesi ile bağlantılıdır.",
+  "one_liner": "Karmaşık Olasılık Dağılımları Arasında Doğrusal Yollar Tanımlayarak Üretken Modellerin Eğitimi ve Çıkarımını Hızlandıran Gelişmiş Bir Simülasyon Paradigmasıdır.",
+  "analogy": "Yazılım mimarisinde farklı veri merkezleri arasında büyük verileri senkronize etmek istediğinizi düşünün. Klasik Diffusion modelleri, veriyi binlerce küçük, rastgele ve gürültülü paketçik halinde gönderip her adımda routing tablolarını yeniden hesaplar; bu da Latency değerini patlatır. Conditional Flow Matching ise kaynak ve hedef arasında otobanlar (straight vector fields) inşa eder. Veri paketleri, rastgele zikzaklar çizmek yerine doğrudan hedefe kilitlenmiş bir vektör akışı (stream) üzerinden akar. Böylece hem Throughput maksimuma çıkar hem de Inference esnasında harcanan hesaplama maliyeti optimize edilir.",
+  "technical_explanation": "Conditional Flow Matching (CFM), üretken modelleme dünyasında Diffusion ve Normalizing Flows yaklaşımlarının en güçlü yönlerini birleştiren modern bir paradigma olarak öne çıkar. Geleneksel Diffusion modelleri, veriye kademeli olarak Gauss gürültüsü ekleyip (Forward Process) ardından bu gürültüyü tersine çevirmeyi (Reverse Process) öğrenir. Bu süreç, ağın her adımda karmaşık skaler alanları tahmin etmesini gerektirdiği için çok sayıda adım (sampling steps) ve yüksek Latency üretir. CFM ise doğrudan veri uzayında kaynak dağılımı ile hedef dağılımı (örneğin gürültü ile gerçek görüntü) arasında deterministik ve düz yollar (straight paths) çizen bir Vektör Alanı (Vector Field) öğrenir.\n\nEğitim (Training) aşamasında, CFM her bir örnek için koşullu bir yörünge (conditional trajectory) tanımlar. 'Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching' gibi öncü makalelerin de vurguladığı gibi, tam CFM (Exact CFM) yaklaşımları, veri dağılımının dışına çıkmadan veya istenmeyen artefaktlar üretmeden rehberlik (guidance) ve kompozisyon (composition) yapabilme yeteneği kazandırır. Simülasyon sırasında model, rastgele bir gürültü noktasını alıp hedef veri noktasına ulaştıran hız vektörünü (velocity) tahmin eder. Bu yaklaşım, Ordinary Differential Equation (ODE) çözücülerinin çok daha büyük adımlarla (fewer function evaluations - NFE) çalışmasına olanak tanır.\n\nÇıkarım (Inference) ve çalışma zamanı dinamiklerinde CFM, standart diffusion mimarilerine kıyasla dramatik avantajlar sunar. Doğrusal yollar (straight paths) sayesinde ODE çözücüler (örneğin Dormand-Prince veya Euler integratörleri) yolu çok daha az adımla katedebilir. Bu da GPU bellek bant genişliği ve KV-Cache benzeri hesaplama maliyetlerini düşürürken, üretim ortamında (production) real-time çalışan metin-görsel veya ses sentezleme sistemlerinin throughput değerini yukarı çeker. Model mimarisi genellikle U-Net veya Transformer (DiT - Diffusion Transformer) tabanlı omurgalar üzerine kuruludur ve çıktı olarak gürültü değil, hız vektörü üretir.",
+  "why_it_matters": "Üretken yapay zeka sistemlerinde en büyük darboğaz, yüksek kaliteli çıktı üretmek için gereken Inference süresi ve maliyetidir. Klasik diffusion modelleri onlarca hatta yüzlerce adım gerektirirken, Conditional Flow Matching düz yörüngeler sayesinde bu adımları tek haneli sayılara (örn. 4-8 adım) indirgeyerek gerçek zamanlı sistem entegrasyonlarını mümkün kılar.",
+  "core_components": [
+    {
+      "name": "Vector Field Estimator",
+      "role": "Zaman ve uzay koordinatlarına göre hız vektörünü tahmin eden derin öğrenme omurgasıdır.",
+      "detail": "Genellikle bir DiT (Diffusion Transformer) veya U-Net mimarisidir. Girdi olarak alınan gürültülü veriyi ve zaman adımını işleyerek, hedef veri dağılımına doğru hangi hız ve yönde hareket edilmesi gerektiğini hesaplar."
+    },
+    {
+      "name": "Conditional Path Generator",
+      "role": "Kaynak ile hedef veri arasında doğrusal veya optimize edilmiş yörüngeler oluşturan matematiksel katmandır.",
+      "detail": "Eğitim sırasında x_0 (gürültü) ile x_1 (gerçek veri) arasında t parametresine bağlı olarak interpolasyon yapar. Bu sayede modelin takip edeceği ideal ve pürüzsüz vektör alanını ground-truth olarak sağlar."
+    },
+    {
+      "name": "ODE Solver Integration",
+      "role": "Çıkarım aşamasında tahmin edilen hız vektörlerini entegre ederek gürültüyü gerçeğe dönüştüren numerik çözücüdür.",
+      "detail": "Euler veya Runge-Kutta gibi numerik entegratörler kullanılarak vektör alanı boyunca adım adım ilerlenir. Doğrusal yollar sayesinde bu çözücüler çok az adımda yüksek doğruluk sağlar."
+    },
+    {
+      "name": "Guidance and Composition Engine",
+      "role": "Çıktı kalitesini artırmak ve farklı koşulları harmanlamak için vektör alanını manipüle eden mekanizmadır.",
+      "detail": "Classifier-free guidance veya çoklu koşullu yönlendirmeleri hız vektörleri üzerinde doğrudan uygulayarak, eğitim kümesi dışına çıkmadan hassas kontrol sağlar."
+    }
+  ],
+  "step_by_step_flow": [
+    "Adım 1: Eğitim veri setinden gerçek bir örnek (x_1) ve latent uzaydan rastgele bir gürültü (x_0) örneklenir.",
+    "Adım 2: Rastgele bir zaman adımı t seçilir ve bu iki nokta arasında doğrusal bir yörünge (x_t) hesaplanır.",
+    "Adım 3: Vektör Alanı Tahmincisi (Neural Network), x_t ve t girdilerini alarak x_1'e ulaşmak için gereken hız vektörünü tahmin eder.",
+    "Adım 4: Modelin tahmini ile gerçek yörünge hızı arasındaki fark (Loss) minimize edilerek ağ ağırlıkları güncellenir.",
+    "Adım 5: Çıkarım aşamasında tamamen saf gürültü ile başlanır ve ODE çözücü, öğrenilen vektör alanını kullanarak adımları 4-8 iterasyonda tamamlar.",
+    "Adım 6: Elde edilen nihai latent temsil, dekoder vasıtasıyla son kullanıcıya sunulan formata (görsel, ses, vb.) dönüştürülür."
+  ],
+  "math_or_mechanics_intuition": "Conditional Flow Matching'in temel sezgisi, olasılık yoğunluklarını rastgele difüzyonla dağıtmak yerine, suyu boru hattından akıtmak gibi deterministik bir akışkanlar mekaniği problemi olarak ele almaktır. Klasik modeller kargoyu rastgele yollardan geçirirken, CFM her kargo için en kısa otobanı çizer. Matematiksel olarak, türevlenebilir bir hız alanı v_t(x) tanımlanır ve parçacıkların bu alana göre türevi alınarak taşınması sağlanır. Bu düzleştirilmiş yörüngeler, sinir ağının öğrenmesini kolaylaştırır ve optimize edilmiş kayıp fonksiyonları sayesinde eğitim stabilitesini artırır.",
+  "comparisons": [
+    {
+      "alternative": "Standard Denoising Diffusion Probabilistic Models (DDPM)",
+      "difference": "DDPM rastgele gürültü ekleme ve çıkarma süreçleriyle non-linear yollar izler; CFM ise kaynak ve hedef arasında doğrudan doğrusal yörüngeler kurar.",
+      "when_to_choose": "Yüksek Throughput ve düşük Inference Latency gerektiren modern sistemlerde kesinlikle CFM seçilmelidir."
+    },
+    {
+      "alternative": "Generative Adversarial Networks (GANs)",
+      "difference": "GAN'ler tek adımda üretim yapar ancak eğitim esnasında kararsızdır (mode collapse). CFM ise kararlı bir ODE tabanlı simülasyon sunar.",
+      "when_to_choose": "Eğitim kararlılığı ve dağılım çeşitliliği kritikse CFM, saf hız öncelikliyse GAN tercih edilebilir."
+    },
+    {
+      "alternative": "Normalizing Flows",
+      "difference": "Normalizing Flows tersi alınabilir (invertible) veJacobian hesaplaması gerektiren kısıtlı mimarilerdir. CFM bu kısıtları ortadan kaldırarak esnek mimari kullanımına izin verir.",
+      "when_to_choose": "Mimaride esneklik ve ölçeklenebilirlik istendiğinde CFM tercih edilir."
+    }
+  ],
+  "mermaid_diagram": "flowchart TD\n  A[\"Latent Noise x_0\"] --> B[\"Conditional Path Generator\"]\n  C[\"Target Data x_1\"] --> B\n  B --> D[\"Vector Field Estimator (DiT/U-Net)\"]\n  D --> E[\"Loss Optimization\"]\n  E --> F[\"Inference ODE Solver\"]\n  F --> G[\"Final Generated Asset\"]",
+  "how_to_code_lang": "python",
+  "how_to_code": "import torch\nimport torch.nn as nn\n\nclass SimpleVelocityFieldEstimator(nn.Module):\n    def __init__(self, dim: int):\n        super().__init__()\n        self.net = nn.Sequential(\n            nn.Linear(dim + 1, 128),\n            nn.SiLU(),\n            nn.Linear(128, 128),\n            nn.SiLU(),\n            nn.Linear(128, dim)\n        )\n    \n    def forward(self, x: torch.Tensor, t: torch.Tensor) -> torch.Tensor:\n        # x ve zaman t (t, dim+1 olacak şekilde) birleştirilir\n        t_expanded = t.unsqueeze(-1)\n        inp = torch.cat([x, t_expanded], dim=-1)\n        return self.net(inp)\n\ndef compute_cfm_loss(model: nn.Module, x_1: torch.Tensor):\n    batch_size = x_1.shape[0]\n    # Kaynak gürültü dağılımı x_0\n    x_0 = torch.randn_like(x_1)\n    # Rastgele zaman adımları t in [0, 1]\n    t = torch.rand(batch_size, device=x_1.device)\n    t_expanded = t.unsqueeze(-1)\n    \n    # Doğrusal interpolasyon (Conditional Flow path)\n    x_t = (1.0 - t_expanded) * x_0 + t_expanded * x_1\n    \n    # Hedef hız vektörü (x_1 - x_0)\n    target_velocity = x_1 - x_0\n    \n    # Model tahmini\n    predicted_velocity = model(x_t, t)\n    \n    # Mean Squared Error Loss\n    loss = torch.mean((predicted_velocity - target_velocity) ** 2)\n    return loss\n\n# Örnek kullanım simülasyonu\ndim = 64\nmodel = SimpleVelocityFieldEstimator(dim)\nsample_data = torch.randn(16, dim)\nloss = compute_cfm_loss(model, sample_data)\nprint(f\"Computed CFM Loss: {loss.item():.4f}\")",
+  "how_to_explanation": "Yukarıdaki kod bloğu, Conditional Flow Matching mimarisinin temel eğitim mekanizmasını özetlemektedir. `SimpleVelocityFieldEstimator` sınıfı, hem veri noktasını (x) hem de zaman adımını (t) girdi olarak alıp hız vektörünü tahmin eden hafif bir yapay sinir ağıdır. `compute_cfm_loss` fonksiyonu ise her eğitim iterasyonunda rastgele bir gürültü (`x_0`) ile gerçek veri (`x_1`) arasında doğrusal bir yörünge kurar ve modelin bu yörüngedeki ideal hız vektörünü ne kadar doğru tahmin ettiğini MSE (Mean Squared Error) kaybı ile ölçer.",
+  "real_world_uses": [
+    "Gerçek zamanlı yüksek çözünürlüklü metin-görsel (Text-to-Image) üretim boru hatları.",
+    "Düşük gecikmeli ses sentezi (Text-to-Speech) ve ses klonlama sistemleri.",
+    "Biyoinformatik alanında protein yapısı tahvini ve moleküler tasarım simülasyonları.",
+    "Oyun motorları için hızlı ve dinamik 3D varlık (asset) üretimi."
+  ],
+  "when_not_to_use": [
+    "Çok düşük boyutlu ve basit tablolama (tabular) veri setlerinde aşırı mühendislik yaratabilir.",
+    "Eğitim için gereken GPU cluster ve compute kaynaklarının kısıtlı olduğu durumlar.",
+    "Tek adımlı ve deterministik sonuçların istendiği, hafif klasik ML sınıflandırma problemleri."
+  ],
+  "production_pitfalls": [
+    {
+      "pitfall": "Yanlış ODE Çözücü Seçimi Nedeniyle Artan Çıkarım Süresi.",
+      "solution": "Üretim ortamında sabit adımlı basit Euler çözücüler yerine, adaptif adım boyutuna sahip yüksek performanslı (örn. Dopri5) veya optimize edilmiş 4. dereceden Runge-Kutta entegratörleri kullanın."
+    },
+    {
+      "pitfall": "Eğitim Esnasında Zaman Adımı (t) Dağılımının Dengesiz Seçilmesi.",
+      "solution": "Zaman adımlarının uniform (0 ile 1 arası) dağılmasını sağlayın veya uç değerlerdeki (t=0 veya t=1) gradyan patlamalarını engellemek için log-logit normal ağırlıklandırma stratejileri uygulayın."
+    },
+    {
+      "pitfall": "Latent Uzay Boyutlandırma Hataları ve Hafıza Sızıntıları.",
+      "solution": "Modelin girdi katmanında zaman (t) parametresini doğru biçimde concatenate ettiğinizden emin olun ve batch normalization yerine LayerNorm veya RMSNorm kullanarak kararlılığı artırın."
+    }
+  ],
+  "quiz": [
+    {
+      "question": "Conditional Flow Matching, geleneksel DDPM modellerine kıyasla çıkarım (inference) hızını nasıl artırır?",
+      "answer": "Gürültü ile veri arasında kıvrımlı ve rastgele non-linear yollar yerine doğrusal yörüngeler (straight paths) tanımlayarak ODE çözücülerinin çok daha az adımda (örn. 4-8 adım) sonuca ulaşmasını sağlar."
+    },
+    {
+      "question": "CFM eğitim döngüsünde sinir ağı doğrudan neyi tahmin eder?",
+      "answer": "Gürültülü veri ve zaman adımını girdi olarak alarak, hedef veri noktasına ulaşmak için izlenmesi gereken 'hız vektörünü' (velocity vector) tahmin eder."
+    },
+    {
+      "question": "Üretim ortamında çalışan bir CFM modelinde ODE çözücü adımlarını azaltmak model çıktısını nasıl etkiler? Hangi risk doğar?",
+      "answer": "Adımları aşırı azaltmak hesaplama maliyetini düşürür ancak sayısal entegrasyon hatasını artırarak çıktıda bulanıklığa veya kalite kaybına yol açabilir; bu yüzden optimal çözücü seçimi kritiktir."
+    },
+    {
+      "question": "Exact Conditional Flow Matching yaklaşımı, eğitim seti dışına taşma (leaving the training set) sorununu nasıl çözer?",
+      "answer": "Veri ve gürültü arasında deterministike yakın katı yörüngeler kurarak, rehberlik ve kompozisyon işlemlerinin veri manifoldunun dışına çıkmasını matematiksel olarak sınırlar."
+    }
+  ],
+  "further_reading": [
+    {
+      "title": "Flow Matching for Generative Modeling",
+      "resource_type": "Makale",
+      "why_read": "Flow Matching konseptini matematiğiyle birlikte sıfırdan anlatan temel ve öncü akademik çalışmadır."
+    },
+    {
+      "title": "Which Interventions Leave the Training Set? Guidance and Composition in Exact Conditional Flow Matching",
+      "resource_type": "Makale",
+      "why_read": "Rehberlik ve kompozisyon mekanizmalarının exact akış eşleştirmesi ile nasıl güvenli yönetileceğini inceler."
+    },
+    {
+      "title": "TorchCFM Open Source Repository",
+      "resource_type": "Açık Kaynak Repo",
+      "why_read": "PyTorch üzerinde yazılmış optimize edilmiş akış eşleştirme algoritmalarının endüstriyel implementasyon örneğidir."
+    }
+  ],
+  "related_concepts": [
+    "Diffusion Transformers (DiT)",
+    "Ordinary Differential Equation (ODE) Solvers",
+    "Classifier-Free Guidance (CFG)",
+    "Optimal Transport"
+  ],
+  "aliases": [
+    "CFM",
+    "Flow Matching",
+    "Conditional Flow Matching"
+  ]
+}

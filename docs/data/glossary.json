@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-29",
-  "total_terms": 40,
+  "updated_at": "2026-12-30",
+  "total_terms": 42,
   "terms": [
+    {
+      "term": "Marlin-4B",
+      "slug": "marlin-4b",
+      "category": "Inference & Sistem",
+      "definition": "Düşük parametre sayısına sahip olmasına rağmen çok daha büyük modelleri geride bırakabilen, yüksek hızlı çıkarım odaklı optimize edilmiş bir yapay zeka modelidir. Saniyede yüksek token (115T/s) üretebilme kapasitesiyle özellikle kaynak kısıtlı sistemlerde verimli çalışma imkanı sunar.",
+      "example": "Marlin-4B gibi küçük ve hızlı modeller, yerel cihazlarda gerçek zamanlı yapay zeka uygulamaları çalıştırmak için tercih edilir.",
+      "date_str": "2026-12-30"
+    },
+    {
+      "term": "Agent Self-Improvement",
+      "slug": "agent-self-improvement",
+      "category": "Ajanlar & Harness",
+      "definition": "Yapay zeka ajanlarının kendi performanslarını değerlendirerek ve hatalarından ders çıkararak zamanla daha yetkin hale gelmesini sağlayan yinelemeli optimizasyon sürecidir. Bu yaklaşım, gürültü kalibre edilmiş adaptif doğrulama mekanizmalarıyla desteklenerek ajanların yanlış yönlendirilmesinin önüne geçer.",
+      "example": "Ruler-SI gibi yöntemler, ajanların kendi kendilerini geliştirirken doğruluk oranını artırmak için gürültü kalibrasyonlu doğrulama kullanır.",
+      "date_str": "2026-12-30"
+    },
     {
       "term": "OpenRouter for Uncensored Models",
       "slug": "openrouter-for-uncensored-models",

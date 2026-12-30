@@ -225,7 +225,7 @@ Küçük ardışık operasyonların ayrı ayrı bellekten okunup yazılmasını 
 
 ## 🔗 Sırada Ne Var? (Bağlantılı Kavramlar)
 
-- **Flow Matching** *(Öğrenme Kuyruğuna Eklendi)*
+- **[Flow Matching](conditional-flow-matching.md)** *(Bilgi Bankasında Mevcut)*
 - **Tensor Parallelism** *(Öğrenme Kuyruğuna Eklendi)*
 - **Operator Fusion** *(Öğrenme Kuyruğuna Eklendi)*
 - **[Speculative Decoding](speculative-decoding-and-loopmax-optimization.md)** *(Bilgi Bankasında Mevcut)*
