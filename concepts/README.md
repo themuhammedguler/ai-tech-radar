@@ -1,6 +1,6 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `24` | **Mini Sözlük Terimi:** `42` | **Sıradaki Kuyruk:** `94` kavram  
+> **Toplam Derin Rehber:** `24` | **Mini Sözlük Terimi:** `44` | **Sıradaki Kuyruk:** `94` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
@@ -67,6 +67,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Computer-Use Agent** | `Ajanlar & Harness` | Yapay zeka modellerinin sıradan bir insan gibi klavye ve fare kullanarak işletim sistemleri ve masaüstü arayüzleriyle doğrudan etkileşime girmesini sağlayan otonom ajan mimarisidir. Bu yapılar, ekran görüntülerini analiz ederek butonları algılar ve tıklama veya metin yazma gibi eylemleri gerçekleştirir. | `2026-12-31` |
+| **Vision-Language-Action (VLA)** | `Model Mimarileri` | Görsel girdileri, doğal dili ve fiziksel eylem komutlarını tek bir uçtan uca sinir ağında birleştiren gelişmiş bir model mimarisidir. Bu yapılar, kameralardan gelen görüntüleri ve metin tabanlı talimatları işleyerek robotik kollar veya otonom sistemler için doğrudan motor hareketlerine dönüştürür. | `2026-12-31` |
 | **Marlin-4B** | `Inference & Sistem` | Düşük parametre sayısına sahip olmasına rağmen çok daha büyük modelleri geride bırakabilen, yüksek hızlı çıkarım odaklı optimize edilmiş bir yapay zeka modelidir. Saniyede yüksek token (115T/s) üretebilme kapasitesiyle özellikle kaynak kısıtlı sistemlerde verimli çalışma imkanı sunar. | `2026-12-30` |
 | **Agent Self-Improvement** | `Ajanlar & Harness` | Yapay zeka ajanlarının kendi performanslarını değerlendirerek ve hatalarından ders çıkararak zamanla daha yetkin hale gelmesini sağlayan yinelemeli optimizasyon sürecidir. Bu yaklaşım, gürültü kalibre edilmiş adaptif doğrulama mekanizmalarıyla desteklenerek ajanların yanlış yönlendirilmesinin önüne geçer. | `2026-12-30` |
 | **OpenRouter for Uncensored Models** | `Protokoller & Araçlar` | Farklı sağlayıcıların yapay zeka modellerine tek bir birleşik API üzerinden erişim sağlayan platformun, herhangi bir içerik kısıtlaması veya sansür uygulamayan modelleri barındırma ve yönlendirme yeteneğidir. Geliştiricilerin katı güvenlik filtrelerine takılmadan özelleştirilmiş veya ham model çıkışlarıyla deneyler yapmasına olanak tanır. | `2026-12-29` |

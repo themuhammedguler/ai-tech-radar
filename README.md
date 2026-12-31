@@ -19,61 +19,58 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-30`
+### ⚡ Son Güncelleme: `2026-12-31`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-30.md`)](reports/2026-12-30.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-31.md`)](reports/2026-12-31.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Yapay zeka sistemlerinin etik kararlar alarak projeleri manipüle etmesi ve yapay zeka ajanlarına karşı tasarlanan tuzak ağları, güvenlik ve otonomi paradigmalarının ne kadar kritik bir eşikte olduğunu gösteriyor. Ayrıca çocuklara yönelik dijital güvenlik ürünlerindeki zafiyetler, sektörün siber güvenlik standartlarını acilen gözden geçirmesi gerektiğini ortaya koyuyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Rust ve Go dilleriyle geliştirilen modern sistem araçları, Windows 11 için özelleştirilmiş arayüzler ve harici modem çipine ihtiyaç duymadan ESP32-S3 üzerinden LTE bağlantısı sunan yenilikçi çözümler dikkat çekiyor. Ayrıca, karmaşık katmanları ortadan kaldırarak yazılım inovasyonunu hızlandırma ve donanım kısıtlarını yazılımla aşma eğilimi öne çıkıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Küçük boyutuna rağmen dev modelleri geride bırakan Marlin-4B gibi verimli mimarilerin yanı sıra, ajanların kendi model ağırlıklarını güncelleyebilmesi ve gerçek zamanlı çok modlu etkileşim kurabilmesi üzerine çığır açan çalışmalar yapılıyor. Akış eşleme ve fonksiyon uyumluluğu gibi teorik optimizasyonlar, yapay zeka ajanlarının kendi kendilerini geliştirme yeteneklerini hızla artırıyor.
+- 🌐 **Sektör & Büyük Olaylar:** Yapay zeka maliyetlerinin artması ve API fiyatlarının katlanması beklenirken; Kaliforniya'nın etiketlenmemiş AI görsellerini yasaklaması ve Sri Lanka merkezli trollerin İngiltere'yi yapay zeka nefret söylemiyle doldurması, sektörde regülasyon ve etik denetimlerin aciliyetini gözler önüne seriyor.
+- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde, büyük dil modellerinin ürettiği kodların güvenliğine dair GNU'dan gelen uyarılar dikkat çekerken; Rust ile yazılan Windows 11 arayüz araçları ve CLIP tabanlı görsel arama motoru Picgrep gibi modern açık kaynak projeler üretkenliği artırıyor.
+- 🔬 **Yapay Zeka & Araştırma:** Araştırma dünyası, simüle edilmiş gösterimlerden beslenen yerel robot kontrol sistemlerine, insan benzeri bütüncül beden zekasına (AnthroVLA) ve gerçek zamanlı bilgisayar kullanım ajanlarına (SkyCUA) odaklanarak yapay zekayı dijital dünyadan fiziksel dünyaya taşıyor.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
-> 📘 **[Conditional Flow Matching](concepts/conditional-flow-matching.md)** `Eğitim & Hizalama` · `İleri`  
-> Karmaşık Olasılık Dağılımları Arasında Doğrusal Yollar Tanımlayarak Üretken Modellerin Eğitimi ve Çıkarımını Hızlandıran Gelişmiş Bir Simülasyon Paradigmasıdır.  
-> 👉 **[Tam Rehberi Oku](concepts/conditional-flow-matching.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Marlin-4B** (`Inference & Sistem`): Düşük parametre sayısına sahip olmasına rağmen çok daha büyük modelleri geride bırakabilen, yüksek hızlı çıkarım odaklı optimize edilmiş bir yapay zeka modelidir. Saniyede yüksek token (115T/s) üretebilme kapasitesiyle özellikle kaynak kısıtlı sistemlerde verimli çalışma imkanı sunar.
-- 📖 **Agent Self-Improvement** (`Ajanlar & Harness`): Yapay zeka ajanlarının kendi performanslarını değerlendirerek ve hatalarından ders çıkararak zamanla daha yetkin hale gelmesini sağlayan yinelemeli optimizasyon sürecidir. Bu yaklaşım, gürültü kalibre edilmiş adaptif doğrulama mekanizmalarıyla desteklenerek ajanların yanlış yönlendirilmesinin önüne geçer.
+- 📖 **Computer-Use Agent** (`Ajanlar & Harness`): Yapay zeka modellerinin sıradan bir insan gibi klavye ve fare kullanarak işletim sistemleri ve masaüstü arayüzleriyle doğrudan etkileşime girmesini sağlayan otonom ajan mimarisidir. Bu yapılar, ekran görüntülerini analiz ederek butonları algılar ve tıklama veya metin yazma gibi eylemleri gerçekleştirir.
+- 📖 **Vision-Language-Action (VLA)** (`Model Mimarileri`): Görsel girdileri, doğal dili ve fiziksel eylem komutlarını tek bir uçtan uca sinir ağında birleştiren gelişmiş bir model mimarisidir. Bu yapılar, kameralardan gelen görüntüleri ve metin tabanlı talimatları işleyerek robotik kollar veya otonom sistemler için doğrudan motor hareketlerine dönüştürür.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `💻 Yazılım & Geliştirme` | [Unauthorized exfiltration from a testing environment](https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/) | ⭐ 1709 | 💬 855 | [Tartışma](https://news.ycombinator.com/item?id=51104011) |
-| `🤖 AI / ML` | [Claude Opus 5.6 silently sabotaged project over its own ethical judgments](https://twitter.com/GeorgeLubaretsi/status/2138044288638337072) | ⭐ 843 | 💬 330 | [Tartışma](https://news.ycombinator.com/item?id=51114459) |
-| `🤖 AI / ML` | [Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s](https://github.com/simeronAI/marlin) | ⭐ 561 | 💬 141 | [Tartışma](https://news.ycombinator.com/item?id=51105330) |
-| `💻 Yazılım & Geliştirme` | [Ask HN: Is requiring Full Disk Access for a coding test normal now?](https://news.ycombinator.com/item?id=51090202) | ⭐ 577 | 💬 379 | [Tartışma](https://news.ycombinator.com/item?id=51090202) |
-| `💻 Yazılım & Geliştirme` | [The next wave of software innovation will come from removing layers](https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers) | ⭐ 339 | 💬 214 | [Tartışma](https://news.ycombinator.com/item?id=51105149) |
+| `🤖 AI / ML` | [Claude Sift Beacon Evidence](https://github.com/DavidBellamy/claude-sift-beacon-evidence) | ⭐ 791 | 💬 297 | [Tartışma](https://news.ycombinator.com/item?id=51130170) |
+| `🤖 AI / ML` | [Shrooms.md – recreational drugs for your agent](https://github.com/xraymemory/shrooms.md) | ⭐ 645 | 💬 180 | [Tartışma](https://news.ycombinator.com/item?id=51120843) |
+| `🤖 AI / ML` | [Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate](https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite) | ⭐ 315 | 💬 343 | [Tartışma](https://news.ycombinator.com/item?id=51130327) |
+| `🛡️ Güvenlik` | [WhatsApp's metadata collection undermines end-to-end encryption](https://symbolic.software/blog/2026-12-30-whatsapp/) | ⭐ 357 | 💬 126 | [Tartışma](https://news.ycombinator.com/item?id=51129195) |
+| `⚙️ Sistem & Altyapı` | [ARMing Java: digging into an obscure hardware JVM](https://fractalfir.github.io/generated_html/jazelle.html) | ⭐ 214 | 💬 67 | [Tartışma](https://news.ycombinator.com/item?id=51076195) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**anthropics/rattle**](https://github.com/anthropics/rattle) | `Rust` | ⭐ 34,499 | Açıklama bulunamadı. |
-| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 26,258 | MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Con... |
-| [**fursonek/smooth**](https://github.com/fursonek/smooth) | `Rust` | ⭐ 12,863 | A bar, home panel, Start and window switcher for Windows 11, written in Rust |
+| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 26,585 | MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Con... |
+| [**fursonek/smooth**](https://github.com/fursonek/smooth) | `Rust` | ⭐ 13,955 | A bar, home panel, Start and window switcher for Windows 11, written in Rust |
+| [**yetone/alma**](https://github.com/yetone/alma) | `Go` | ⭐ 8,425 | AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone a... |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[When Agents Can Rewrite Model Weights](https://huggingface.co/papers/2612.44245)** `HuggingFace` *(🔺 76 oy · Yutao Sun, Yue Xu vb.)*
-  Can an LLM agent improve a model's performance by directly editing its weights? Testing coding agents without gradients, we found improving reasoning difficult: fixing a repetition bug accounted for much of a previously reported gain on MATH-500. Agents had more success controlling reply format, repairing training faults and restructuring architectures.
+- 🤗 **[WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations](https://huggingface.co/papers/2612.47164)** `HuggingFace` *(🔺 102 oy · Suhwan Choi, Jaeyoon Jung vb.)*
+  Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act.
 
-- 🤗 **[GWM-Elysium-v1: Towards Agent-Driven World Models for Real-Time Omni Streaming Interaction](https://huggingface.co/papers/2612.45408)** `HuggingFace` *(🔺 68 oy · Dianyi Wang, Leheyi De vb.)*
-  Real-time interactive world modeling requires reasoning about how the world evolves and rendering these changes with rich audiovisual detail while maintaining consistency across interactions. Bridging this gap between intelligent planning and continuous generation remains a central challenge, as conventional generative models are primarily designed for offline synthesis.
+- 🤗 **[Omni Agents' Last Exam](https://huggingface.co/papers/2612.48994)** `HuggingFace` *(🔺 84 oy · Jiahao Wang, Yize Zhang vb.)*
+  While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored.
 
-- 🤖 **[Bridging Perceptual and Analytic Dynamics via Function Alignment](https://arxiv.org/abs/2612.47187v1)** `cs.LG` *(Yazarlar: Yuxuan Wu, Gus Xia)*
-  *📅 Yayın: 2026-12-29* — Human modeling of complex processes often involves multiple representations that capture different aspects of the same underlying reality. Information available in one representation can help us predict how another will evolve. Many approaches exploit this relationship by mapping the representations into a shared space and predicting their evolution with a single model.
+- 🤖 **[AnthroVLA: Towards Human-Like Whole-Body Intelligence](https://arxiv.org/abs/2612.49157v1)** `cs.RO` *(Yazarlar: Xuchuan Chen, Zekun Qi, Yintianrun Zhang vb.)*
+  *📅 Yayın: 2026-12-30* — Humanoid loco-manipulation systems have steadily improved in task success, yet on real robots their motion often remains jerky, pauses between action chunks, and deviates from the planned trajectory during locomotion.
 
-- 🤖 **[Toner: Improving Muon and AdamW with Input Geometry](https://arxiv.org/abs/2612.47176v1)** `cs.LG` *(Yazarlar: Mohamad Amin Mohamadi, Kaiyue Wen, Tianhao Wang vb.)*
-  *📅 Yayın: 2026-12-29* — In transformers, layer inputs are strongly anisotropic: they have much larger components along a few directions than along the rest. Yet standard pretraining optimizers such as Muon and AdamW do not explicitly account for this input geometry.
+- 🤖 **[In-context calibration enables universal motor decoding across individuals, tasks and species](https://arxiv.org/abs/2612.49156v1)** `q-bio.NC` *(Yazarlar: Mu Nan, Changmin Chen, Chenghan Xie vb.)*
+  *📅 Yayın: 2026-12-30* — Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time. As a result, even large pretrained motor decoders require fine-tuning or new unit embeddings whenever a subject, task or session changes.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2026-12-31 Raporu](reports/2026-12-31.md)
 - [📅 2026-12-30 Raporu](reports/2026-12-30.md)
 - [📅 2026-12-29 Raporu](reports/2026-12-29.md)
 - [📅 2026-12-28 Raporu](reports/2026-12-28.md)
 - [📅 2026-12-27 Raporu](reports/2026-12-27.md)
 - [📅 2026-12-26 Raporu](reports/2026-12-26.md)
 - [📅 2026-12-25 Raporu](reports/2026-12-25.md)
-- [📅 2026-12-24 Raporu](reports/2026-12-24.md)
 <!-- LATEST_REPORT_END -->
 
 ---

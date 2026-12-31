@@ -1,6 +1,22 @@
 {
   "terms": [
     {
+      "term": "Computer-Use Agent",
+      "slug": "computer-use-agent",
+      "category": "Ajanlar & Harness",
+      "definition": "Yapay zeka modellerinin sıradan bir insan gibi klavye ve fare kullanarak işletim sistemleri ve masaüstü arayüzleriyle doğrudan etkileşime girmesini sağlayan otonom ajan mimarisidir. Bu yapılar, ekran görüntülerini analiz ederek butonları algılar ve tıklama veya metin yazma gibi eylemleri gerçekleştirir.",
+      "example": "SkyCUA gibi gerçek zamanlı computer-use ajanları, karmaşık yazılım görevlerini tarayıcı veya masaüstü uygulamalarında otomatik olarak yürütmek için kullanılır.",
+      "date_str": "2026-12-31"
+    },
+    {
+      "term": "Vision-Language-Action (VLA)",
+      "slug": "vision-language-action",
+      "category": "Model Mimarileri",
+      "definition": "Görsel girdileri, doğal dili ve fiziksel eylem komutlarını tek bir uçtan uca sinir ağında birleştiren gelişmiş bir model mimarisidir. Bu yapılar, kameralardan gelen görüntüleri ve metin tabanlı talimatları işleyerek robotik kollar veya otonom sistemler için doğrudan motor hareketlerine dönüştürür.",
+      "example": "AnthroVLA gibi insan benzeri bütünsel vücut zekası sunan modeller, robotların çevreyi görsel olarak algılayıp karmaşık fiziksel görevleri yerine getirmesini sağlar.",
+      "date_str": "2026-12-31"
+    },
+    {
       "term": "Marlin-4B",
       "slug": "marlin-4b",
       "category": "Inference & Sistem",
