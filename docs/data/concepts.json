@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-31",
-  "total_concepts": 24,
+  "updated_at": "2027-01-01",
+  "total_concepts": 25,
   "categories": [
     "Model Mimarileri",
     "Ajanlar & Harness",
@@ -11,6 +11,48 @@
     "Değerlendirme & Güvenlik"
   ],
   "concepts": [
+    {
+      "slug": "takum-arithmetic",
+      "title": "Takum Arithmetic",
+      "short_name": "Takum",
+      "category": "Model Mimarileri",
+      "difficulty": "İleri",
+      "created_date": "2027-01-01",
+      "source_type": "trend",
+      "one_liner": "Geleneksel kayan noktalı sayıların (FP32/FP16) aksine, dinamik ve logaritmik ölçeklendirme sunarak hem çok küçük hem de çok büyük değerleri yüksek hassasiyetle temsil eden, yapay zeka model mimarileri ve donanım hızlandırma için optimize edilmiş alternatif bir sayısal aritmetik sistemidir.",
+      "is_masterclass": true,
+      "related_concepts": [
+        "Posit Arithmetic",
+        "Quantization-Aware Training (QAT)",
+        "FlashAttention",
+        "Low-Precision Training"
+      ],
+      "aliases": [
+        "Takum Number System",
+        "Logarithmic AI Arithmetic",
+        "Takum Numeric Format",
+        "Takum Arithmetic"
+      ],
+      "quiz": [
+        {
+          "question": "Derin öğrenme model eğitiminde FP16 yerine Takum aritmetiği tercih edilmesinin en temel matematiksel sebebi nedir?",
+          "answer": "Takum, sayıları logaritmik ve dinamik bir uzayda temsil ettiği için FP16'nın muzdarip olduğu 'underflow' (sıfıra yuvarlanma) ve 'overflow' (taşma) sorunlarını ortadan kaldırarak gradyan kararlılığını artırır."
+        },
+        {
+          "question": "Takum aritmetiği matris çarpımı işlemlerinde performans avantajını (veya enerji verimliliğini) mimari olarak nasıl sağlar?",
+          "answer": "Değerler logaritmik uzayda temsil edildiği için, karmaşık çarpma ve bölme işlemleri, donanım seviyesinde çok daha az enerji tüketen toplama ve çıkarma işlemlerine indirgenir."
+        },
+        {
+          "question": "Üretim ortamında Takum tabanlı bir modeli GPU üzerinde koştururken karşılaşılan en büyük mühendislik engeli nedir?",
+          "answer": "Standart ticari GPU'ların (örn. NVIDIA mimarileri) donanımsal olarak Takum aritmetiğini doğrudan desteklememesi; bu nedenle yazılımsal emülasyon katmanlarının ek overhead yaratabilmesidir."
+        },
+        {
+          "question": "Quantization (niceleme) süreçlerinde standart INT8 ile Takum aritmetiği arasındaki en belirgin fark nedir?",
+          "answer": "INT8 doğrusal (linear) bir ölçekleme kullandığı için küçük değerlerde hassasiyet kaybı yüksektir; Takum ise logaritmik esnekliği sayesinde küçük değerlerde yüksek çözünürlük sunarak quantization loss'u minimize eder."
+        }
+      ],
+      "detail_url": "data/concepts/takum-arithmetic.json"
+    },
     {
       "slug": "conditional-flow-matching",
       "title": "Conditional Flow Matching",

@@ -1,112 +1,118 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "total_trends": 25,
   "briefing": {
-    "sector_events": "Yapay zeka maliyetlerinin artması ve API fiyatlarının katlanması beklenirken; Kaliforniya'nın etiketlenmemiş AI görsellerini yasaklaması ve Sri Lanka merkezli trollerin İngiltere'yi yapay zeka nefret söylemiyle doldurması, sektörde regülasyon ve etik denetimlerin aciliyetini gözler önüne seriyor.",
-    "software_opensource": "Geliştirici ekosisteminde, büyük dil modellerinin ürettiği kodların güvenliğine dair GNU'dan gelen uyarılar dikkat çekerken; Rust ile yazılan Windows 11 arayüz araçları ve CLIP tabanlı görsel arama motoru Picgrep gibi modern açık kaynak projeler üretkenliği artırıyor.",
-    "ai_research": "Araştırma dünyası, simüle edilmiş gösterimlerden beslenen yerel robot kontrol sistemlerine, insan benzeri bütüncül beden zekasına (AnthroVLA) ve gerçek zamanlı bilgisayar kullanım ajanlarına (SkyCUA) odaklanarak yapay zekayı dijital dünyadan fiziksel dünyaya taşıyor.",
+    "sector_events": "Büyük dil modelleri ve yapay zeka ekosisteminde; River-1-Base gibi devasa açık ağırlıklı modeller sektörü dönüştürürken, Anthropic'in lisans denetimleri ve gizlilik endişeleri tetikleyen analitik veri gönderimleri geliştiriciler arasında alternatif arayışlarını hızlandırmıştır.",
+    "software_opensource": "Geliştirici dünyasında yapay zeka entegre ajan sistemleri (herdr/alma) ve modern işletim sistemleri için geliştirilen Rust tabanlı arayüz araçları (smooth) öne çıkarken, kod tabanlı film stüdyoları gibi yaratıcı C projeleri dikkat çekmektedir.",
+    "ai_research": "Akademik alanda özellikle bilgisayar kullanımı (Computer-Use) odaklı otonom ajan mimarileri, yerel robot kontrol sistemleri ve LLM'ler arası bağlam etkileşimlerini inceleyen yenilikçi dünya modelleri ön plana çıkmaktadır.",
     "generated_by_ai": true,
     "disclaimer": ""
   },
-  "spotlight_concept": null,
+  "spotlight_concept": {
+    "slug": "takum-arithmetic",
+    "title": "Takum Arithmetic",
+    "category": "Model Mimarileri",
+    "difficulty": "İleri",
+    "one_liner": "Geleneksel kayan noktalı sayıların (FP32/FP16) aksine, dinamik ve logaritmik ölçeklendirme sunarak hem çok küçük hem de çok büyük değerleri yüksek hassasiyetle temsil eden, yapay zeka model mimarileri ve donanım hızlandırma için optimize edilmiş alternatif bir sayısal aritmetik sistemidir."
+  },
   "daily_glossary": [
     {
-      "term": "Computer-Use Agent",
-      "slug": "computer-use-agent",
-      "category": "Ajanlar & Harness",
-      "definition": "Yapay zeka modellerinin sıradan bir insan gibi klavye ve fare kullanarak işletim sistemleri ve masaüstü arayüzleriyle doğrudan etkileşime girmesini sağlayan otonom ajan mimarisidir. Bu yapılar, ekran görüntülerini analiz ederek butonları algılar ve tıklama veya metin yazma gibi eylemleri gerçekleştirir.",
-      "example": "SkyCUA gibi gerçek zamanlı computer-use ajanları, karmaşık yazılım görevlerini tarayıcı veya masaüstü uygulamalarında otomatik olarak yürütmek için kullanılır.",
-      "date_str": "2026-12-31"
+      "term": "Recursive Diffusion Transformers",
+      "slug": "recursive-diffusion-transformers",
+      "category": "Model Mimarileri",
+      "definition": "Geleneksel difüzyon modellerinin yeteneklerini yinelemeli (recursive) mekanizmalarla birleştirerek daha yüksek kaliteli ve tutarlı veri üretimi sağlayan yeni nesil bir transformer mimarisidir. Karmaşık veri dağılımlarını ve görsel örüntüleri modellemede gelişmiş performans sunar.",
+      "example": "Araştırmacılar, yüksek çözünürlüklü görsel ve video sentezleme süreçlerinde kaliteyi artırmak için R-DiT mimarisini kullanmaktadır.",
+      "date_str": "2027-01-01"
     },
     {
-      "term": "Vision-Language-Action (VLA)",
-      "slug": "vision-language-action",
+      "term": "Action-Conditioned JEPA",
+      "slug": "action-conditioned-jepa",
       "category": "Model Mimarileri",
-      "definition": "Görsel girdileri, doğal dili ve fiziksel eylem komutlarını tek bir uçtan uca sinir ağında birleştiren gelişmiş bir model mimarisidir. Bu yapılar, kameralardan gelen görüntüleri ve metin tabanlı talimatları işleyerek robotik kollar veya otonom sistemler için doğrudan motor hareketlerine dönüştürür.",
-      "example": "AnthroVLA gibi insan benzeri bütünsel vücut zekası sunan modeller, robotların çevreyi görsel olarak algılayıp karmaşık fiziksel görevleri yerine getirmesini sağlar.",
-      "date_str": "2026-12-31"
+      "definition": "Ortamdaki eylemleri (action) temel alarak gelecekteki durumları ham piksel seviyesinde tahmin etmek yerine soyut gösterimler üzerinden öngören bir Joint-Embedding Predictive Architecture çeşididir. Etkileşimli dünya modellerinin verimli bir şekilde eğitilmesine olanak tanır.",
+      "example": "Robotik ve otonom sistemlerde, ajanın yapacağı hamlelerin fiziksel dünyada ne tür sonuçlar doğuracağını simüle etmek için LaFree gibi etiket gerektirmeyen action-conditioned JEPA modelleri tercih edilir.",
+      "date_str": "2027-01-01"
     }
   ],
   "hackernews": [
     {
-      "title": "Claude Sift Beacon Evidence",
-      "url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
-      "hn_url": "https://news.ycombinator.com/item?id=51130170",
-      "points": 791,
-      "comments": 297,
+      "title": "River-1-Base: 2.66T-parameter open-weight model",
+      "url": "https://river.ai/river-1-base",
+      "hn_url": "https://news.ycombinator.com/item?id=51136885",
+      "points": 949,
+      "comments": 245,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Shrooms.md – recreational drugs for your agent",
-      "url": "https://github.com/xraymemory/shrooms.md",
-      "hn_url": "https://news.ycombinator.com/item?id=51120843",
-      "points": 645,
-      "comments": 180,
+      "title": "Tell HN: Opus 5.5 is aggressively checking licenses",
+      "url": "https://news.ycombinator.com/item?id=51139671",
+      "hn_url": "https://news.ycombinator.com/item?id=51139671",
+      "points": 785,
+      "comments": 564,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate",
-      "url": "https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite",
-      "hn_url": "https://news.ycombinator.com/item?id=51130327",
-      "points": 315,
-      "comments": 343,
+      "title": "Codex Desktop sends raw Git diffs to analytics with analytics disabled",
+      "url": "https://github.com/openai/codex/issues/71902",
+      "hn_url": "https://news.ycombinator.com/item?id=51143884",
+      "points": 744,
+      "comments": 169,
+      "category": "💻 Yazılım & Geliştirme"
+    },
+    {
+      "title": "Ask HN: Good alternatives to Claude?",
+      "url": "https://news.ycombinator.com/item?id=51139409",
+      "hn_url": "https://news.ycombinator.com/item?id=51139409",
+      "points": 458,
+      "comments": 282,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "WhatsApp's metadata collection undermines end-to-end encryption",
-      "url": "https://symbolic.software/blog/2026-12-30-whatsapp/",
-      "hn_url": "https://news.ycombinator.com/item?id=51129195",
-      "points": 357,
-      "comments": 126,
-      "category": "🛡️ Güvenlik"
-    },
-    {
-      "title": "ARMing Java: digging into an obscure hardware JVM",
-      "url": "https://fractalfir.github.io/generated_html/jazelle.html",
-      "hn_url": "https://news.ycombinator.com/item?id=51076195",
-      "points": 214,
-      "comments": 67,
+      "title": "Espix: A small Unix-like operating system for the ESP32",
+      "url": "https://github.com/RoanBrand/espix",
+      "hn_url": "https://news.ycombinator.com/item?id=51128948",
+      "points": 114,
+      "comments": 25,
       "category": "⚙️ Sistem & Altyapı"
     },
     {
-      "title": "California outlaws free AI tools that won't tag your pictures",
-      "url": "https://reclaimthenet.org/california-outlaws-ai-tools-without-image-tagging",
-      "hn_url": "https://news.ycombinator.com/item?id=51129875",
-      "points": 158,
-      "comments": 57,
+      "title": "Tell HN: You can't ever change your Anthropic email",
+      "url": "https://news.ycombinator.com/item?id=51145835",
+      "hn_url": "https://news.ycombinator.com/item?id=51145835",
+      "points": 168,
+      "comments": 102,
       "category": "🤖 AI / ML"
     },
     {
-      "title": "2027 inflation comes early: Gemini Flash API prices double Jan 1",
-      "url": "https://news.ycombinator.com/item?id=51130664",
-      "hn_url": "https://news.ycombinator.com/item?id=51130664",
-      "points": 53,
-      "comments": 17,
-      "category": "🤖 AI / ML"
+      "title": "Keeping SSH keys off my laptop",
+      "url": "https://gavin.carothers.name/2026/12/31/keeping-ssh-keys-off-my-laptop/",
+      "hn_url": "https://news.ycombinator.com/item?id=51141224",
+      "points": 175,
+      "comments": 82,
+      "category": "⚙️ Sistem & Altyapı"
     },
     {
-      "title": "Chromium, The open-source web browser Google Chrome is built from, is in F-Droid",
-      "url": "https://f-droid.org/packages/org.chromium.chrome.fdroid/",
-      "hn_url": "https://news.ycombinator.com/item?id=51129807",
-      "points": 141,
-      "comments": 44,
+      "title": "Show HN: Plan all 12 months on one screen like a wall calendar, no scrolling",
+      "url": "https://github.com/ianchitdas/Cadence",
+      "hn_url": "https://news.ycombinator.com/item?id=51145206",
+      "points": 35,
+      "comments": 13,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "Show HN: Picgrep – ripgrep for images: cat{2} on sofa -dog, OCR, CLIP",
-      "url": "https://github.com/sunmodza/picgrep",
-      "hn_url": "https://news.ycombinator.com/item?id=51129845",
-      "points": 110,
-      "comments": 23,
+      "title": "Beating Posits at Their Own Game: Takum Arithmetic",
+      "url": "https://arxiv.org/abs/2404.18603",
+      "hn_url": "https://news.ycombinator.com/item?id=51100753",
+      "points": 21,
+      "comments": 2,
       "category": "💻 Yazılım & Geliştirme"
     },
     {
-      "title": "Please Do Not Install Code Generated by LLMs into GNU Packages",
-      "url": "https://www.gnu.org/philosophy/tentative-no-llm-code.html",
-      "hn_url": "https://news.ycombinator.com/item?id=51131794",
-      "points": 64,
-      "comments": 40,
-      "category": "🤖 AI / ML"
+      "title": "Grok 5",
+      "url": "https://spacexsi.com/news/grok-5",
+      "hn_url": "https://news.ycombinator.com/item?id=51138528",
+      "points": 1112,
+      "comments": 769,
+      "category": "⚡ Teknoloji"
     }
   ],
   "github": [
@@ -115,40 +121,40 @@
       "url": "https://github.com/the-shop/mitnc",
       "description": "MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Controlled Groups that impose asymmetric AI research restrictions or VIP gating",
       "language": "General",
-      "stars": 26585,
-      "forks": 769
+      "stars": 26757,
+      "forks": 780
     },
     {
       "name": "fursonek/smooth",
       "url": "https://github.com/fursonek/smooth",
       "description": "A bar, home panel, Start and window switcher for Windows 11, written in Rust",
       "language": "Rust",
-      "stars": 13955,
-      "forks": 1508
-    },
-    {
-      "name": "yetone/alma",
-      "url": "https://github.com/yetone/alma",
-      "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
-      "language": "Go",
-      "stars": 8425,
-      "forks": 1366
+      "stars": 14846,
+      "forks": 1609
     },
     {
       "name": "anomalyco/bloodshot",
       "url": "https://github.com/anomalyco/bloodshot",
       "description": "A code-first film studio written in Blood",
       "language": "C",
-      "stars": 8163,
-      "forks": 498
+      "stars": 8818,
+      "forks": 562
+    },
+    {
+      "name": "yetone/alma",
+      "url": "https://github.com/yetone/alma",
+      "description": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android",
+      "language": "Go",
+      "stars": 8569,
+      "forks": 1394
     },
     {
       "name": "21ar/open-ui",
       "url": "https://github.com/21ar/open-ui",
       "description": "A curated collection of real-world UI interactions, motion patterns, and design guides for designers and developers.",
       "language": "Python",
-      "stars": 6839,
-      "forks": 759
+      "stars": 7029,
+      "forks": 773
     }
   ],
   "huggingface": [
@@ -156,87 +162,87 @@
       "title": "WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations",
       "url": "https://huggingface.co/papers/2612.47164",
       "authors": "Suhwan Choi, Jaeyoon Jung vb.",
-      "upvotes": 102,
-      "num_comments": 2,
+      "upvotes": 111,
+      "num_comments": 3,
       "summary": "Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act."
     },
     {
       "title": "Omni Agents' Last Exam",
       "url": "https://huggingface.co/papers/2612.48994",
       "authors": "Jiahao Wang, Yize Zhang vb.",
-      "upvotes": 84,
-      "num_comments": 1,
-      "summary": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored."
-    },
-    {
-      "title": "Reelvolve: Recursively Self-Evolving Code-Video Agents",
-      "url": "https://huggingface.co/papers/2612.45391",
-      "authors": "Merrick Lei, Yujia Zhang vb.",
-      "upvotes": 75,
+      "upvotes": 95,
       "num_comments": 2,
-      "summary": "Code-video agents use 3D programs to stage scenes and render proxy videos that guide video foundation models. However, collaboration between code and video models still faces the dual challenges of under-following and over-following. The generated video may deviate from the interaction timing specified in code while faithfully reproducing the proxy video's crude appearance."
-    },
-    {
-      "title": "Learning the dynamics of clinical trajectories during hospitalization",
-      "url": "https://huggingface.co/papers/2612.47620",
-      "authors": "The LYNIC Project Team",
-      "upvotes": 66,
-      "num_comments": 1,
-      "summary": "Modern healthcare generates vast amounts of heterogeneous clinical data, yet integrating these data into unified patient representations that generalize across clinical tasks remains a fundamental challenge. During hospitalization, this challenge is compounded by the high temporal density and irregular timing of diverse clinical observations and therapeutic interventions."
+      "summary": "While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored."
     },
     {
       "title": "SkyCUA: Towards Real-Time Computer-Use Agents",
       "url": "https://huggingface.co/papers/2612.48821",
       "authors": "Yuhan Guo, Pengfei Wang vb.",
-      "upvotes": 47,
-      "num_comments": 1,
+      "upvotes": 58,
+      "num_comments": 2,
       "summary": "Computer-use agents rely on vision-language models to map screenshots to actions. Generating a reasoning trace before every click delays execution. We introduce SkyCUA, a dual-speed framework that learns direct action prediction while preserving explicit reasoning on a shared frozen backbone."
+    },
+    {
+      "title": "Youtu-VL-GUI: A Compact GUI-Only Agent Toward High-Performance Computer Use",
+      "url": "https://huggingface.co/papers/2612.48633",
+      "authors": "Zhixiang Wei, Yongxiang Hua vb.",
+      "upvotes": 46,
+      "num_comments": 4,
+      "summary": "We present Youtu-VL-GUI, an open GUI-only computer-use agent that uses a compact model and controls macOS, Windows, and Ubuntu through screenshots, a mouse, and a keyboard alone."
+    },
+    {
+      "title": "R-DiT: Recursive Diffusion Transformers",
+      "url": "https://huggingface.co/papers/2612.48479",
+      "authors": "Hojung Jung, Youngrok Park vb.",
+      "upvotes": 26,
+      "num_comments": 2,
+      "summary": "Diffusion models have primarily scaled along two axes: increasing the number of model estimations and increasing the capacity of the denoiser. The former exhibits diminishing returns as sampling depth grows, while the latter improves generation at the cost of increasingly large parameter and memory footprints."
     }
   ],
   "arxiv": [
     {
-      "title": "AnthroVLA: Towards Human-Like Whole-Body Intelligence",
-      "link": "https://arxiv.org/abs/2612.49157v1",
-      "authors": "Xuchuan Chen, Zekun Qi, Yintianrun Zhang vb.",
-      "category": "cs.RO",
-      "published_date": "2026-12-30",
-      "summary": "Humanoid loco-manipulation systems have steadily improved in task success, yet on real robots their motion often remains jerky, pauses between action chunks, and deviates from the planned trajectory during locomotion.",
+      "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+      "link": "https://arxiv.org/abs/2612.51184v1",
+      "authors": "Samarth Raina, Vidhi Bhutani, Raj Milind Taware vb.",
+      "category": "cs.AI",
+      "published_date": "2026-12-31",
+      "summary": "Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior. We investigate whether a minimal amount of inter-agent context is sufficient to produce such effects.",
       "is_archived_fallback": false
     },
     {
-      "title": "In-context calibration enables universal motor decoding across individuals, tasks and species",
-      "link": "https://arxiv.org/abs/2612.49156v1",
-      "authors": "Mu Nan, Changmin Chen, Chenghan Xie vb.",
-      "category": "q-bio.NC",
-      "published_date": "2026-12-30",
-      "summary": "Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time. As a result, even large pretrained motor decoders require fine-tuning or new unit embeddings whenever a subject, task or session changes.",
+      "title": "High-dimensional Bayesian Inversion with Black-box Simulators",
+      "link": "https://arxiv.org/abs/2612.51164v1",
+      "authors": "Dhruv V. Patel, Jonghyun Lee, Matthew W. Farthing vb.",
+      "category": "stat.ML",
+      "published_date": "2026-12-31",
+      "summary": "Efficient black-box simulation models are fundamental in hydrology and subsurface characterization due to their accuracy in mimicking complex subsurface processes.",
       "is_archived_fallback": false
     },
     {
-      "title": "Threat Protection Configuration for AI-Assisted Programming",
-      "link": "https://arxiv.org/abs/2612.49152v1",
-      "authors": "Chao Zhang, Abe Davis",
-      "category": "cs.HC",
-      "published_date": "2026-12-30",
-      "summary": "AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves. A programmer prompting an AI may reasonably want to finish the task at hand with little effort, even when longer-term goals, such as learning and software quality, call for more.",
+      "title": "Supervised extrapolation of quantum many-body eigenstates with neural networks",
+      "link": "https://arxiv.org/abs/2612.51148v1",
+      "authors": "Shouvik Sur, Sayan Mitra, Chandan Setty",
+      "category": "cond-mat.str-el",
+      "published_date": "2026-12-31",
+      "summary": "Amongst quantum manybody methods exact diagonalization enjoys the unique advantage of producing the exact eigenstates of many-body Hamiltonians when not limited by the exponential growth of the many-body Hilbert space.",
       "is_archived_fallback": false
     },
     {
-      "title": "Weight-Space 3D Object Localization on Real-World NeRFs",
-      "link": "https://arxiv.org/abs/2612.49149v1",
-      "authors": "Azeez Abdikarim, Simon Matern, Olaf Hellwich",
-      "category": "cs.CV",
-      "published_date": "2026-12-30",
-      "summary": "We extend weight-space learning to 3D object localization in real-world scenes. We focus on a triplane-based NeRF (Tri-MipRF) because it trains quickly, reconstructs scenes with high quality, and stores axis-aligned feature planes (mipmaps) that preserve spatial locality.",
-      "is_archived_fallback": false
-    },
-    {
-      "title": "Steering and certified editing with nearest prototypes",
-      "link": "https://arxiv.org/abs/2612.49148v1",
-      "authors": "Akshay Balsubramani",
+      "title": "Sapience: A Hybrid Architecture for Long-Context Reasoning and Continual Learning",
+      "link": "https://arxiv.org/abs/2612.51130v1",
+      "authors": "Oliver Zahn",
       "category": "cs.LG",
-      "published_date": "2026-12-30",
-      "summary": "Editing a fact in a language model, or steering its hidden states, can disturb answers that should stay the same. We limit this with a few stored points in the model's representation space, called prototypes. To edit a fact, we store points for its subject and a vector that brings out the new answer.",
+      "published_date": "2026-12-31",
+      "summary": "Frontier models meet long inputs by widening the context window. Complementary learning systems theory predicts that a transformer alone is incomplete: like a neocortex without a hippocampus, one substrate cannot serve both fast episodic recall and slow generalization.",
+      "is_archived_fallback": false
+    },
+    {
+      "title": "LaFree World Model: Label-Free Pretraining for Action-Conditioned JEPA World Models",
+      "link": "https://arxiv.org/abs/2612.51122v1",
+      "authors": "Ciem Cornelissen, Sam Leroux, Pieter Simoens",
+      "category": "cs.CV",
+      "published_date": "2026-12-31",
+      "summary": "World models that plan from images usually need an action label for every step of every episode. LaFreeWM needs labels for only a few: it trains a compact encoder and latent dynamics model end to end on unlabeled video and learns real actions afterwards.",
       "is_archived_fallback": false
     }
   ]

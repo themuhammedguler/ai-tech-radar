@@ -563,6 +563,24 @@
       "category": "Eğitim & Hizalama",
       "priority": "normal",
       "added_by": "related:conditional-flow-matching"
+    },
+    {
+      "topic": "Posit Arithmetic",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:takum-arithmetic"
+    },
+    {
+      "topic": "Quantization-Aware Training (QAT)",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:takum-arithmetic"
+    },
+    {
+      "topic": "Low-Precision Training",
+      "category": "Model Mimarileri",
+      "priority": "normal",
+      "added_by": "related:takum-arithmetic"
     }
   ]
 }

@@ -1,16 +1,17 @@
 # 🧠 AI Kavramlar Bilgi Bankası (Ansiklopedi)
 
-> **Toplam Derin Rehber:** `24` | **Mini Sözlük Terimi:** `44` | **Sıradaki Kuyruk:** `94` kavram  
+> **Toplam Derin Rehber:** `25` | **Mini Sözlük Terimi:** `46` | **Sıradaki Kuyruk:** `97` kavram  
 > 🌐 **İnteraktif Web Portalı (Arama, Quiz, Kavram Haritası & İlerleme):** [https://themuhammedguler.github.io/ai-tech-radar/](https://themuhammedguler.github.io/ai-tech-radar/)
 
 Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru tarafından tekrar etmeden otomatik olarak büyütülür. İstediğin bir kavramı hemen eklemek için GitHub Actions üzerinden **`Run workflow → mode: concept_only`** seçeneğini kullanabilir veya repoda **`learn`** etiketli bir Issue açabilirsin.
 
 ---
 
-## 📂 Model Mimarileri (11)
+## 📂 Model Mimarileri (12)
 
 | Kavram | Seviye | Tarih | Tek Cümlelik Özet |
 |--------|:------:|:-----:|-------------------|
+| [**Takum Arithmetic**](takum-arithmetic.md) | `İleri` | `2027-01-01` | Geleneksel kayan noktalı sayıların (FP32/FP16) aksine, dinamik ve logaritmik ölçeklendirme sunarak hem çok küçük hem de çok büyük değerleri yüksek hassasiyetle temsil eden, yapay zeka model mimarileri ve donanım hızlandırma için optimize edilmiş alternatif bir sayısal aritmetik sistemidir. |
 | [**Neural Text-to-Speech (Neural TTS)**](neural-text-to-speech.md) | `İleri` | `2026-12-29` | Metin girdisini derin öğrenme mimarileri ve akustik modeller kullanarak insan benzeri doğal ses dalgalarına dönüştüren uçtan uca sinirsel sentezleme sistemidir. |
 | [**State Space Models (SSM / Mamba)**](state-space-models.md) | `İleri` | `2026-12-28` | Transformer mimarisinin O(N^2) Attention darboğazını aşarak doğrusal O(N) karmaşıklıkla uzun bağlamları işleyen, dinamik ve donanım dostu yeni nesil sekans modelleme mimarisi. |
 | [**Attention Sinks in Hybrid LLMs and ReSink Dynamics**](attention-sinks-in-hybrid-llms-and-resink-dynamics.md) | `İleri` | `2026-12-26` | LLM'lerin Attention mekanizmasında, girdi dizisinin başındaki token'ların anlamsal içerikten bağımsız olarak orantısız derecede yüksek attention skoru alması olgusu ve hibrit mimarilerdeki bozulma dinamikleri. |
@@ -67,6 +68,8 @@ Bu bilgi bankası, her gün **AI & Tech Daily Radar** hibrit öğrenme motoru ta
 
 | Terim | Kategori | Kısa Tanım | Tarih |
 |-------|:--------:|------------|:-----:|
+| **Recursive Diffusion Transformers** | `Model Mimarileri` | Geleneksel difüzyon modellerinin yeteneklerini yinelemeli (recursive) mekanizmalarla birleştirerek daha yüksek kaliteli ve tutarlı veri üretimi sağlayan yeni nesil bir transformer mimarisidir. Karmaşık veri dağılımlarını ve görsel örüntüleri modellemede gelişmiş performans sunar. | `2027-01-01` |
+| **Action-Conditioned JEPA** | `Model Mimarileri` | Ortamdaki eylemleri (action) temel alarak gelecekteki durumları ham piksel seviyesinde tahmin etmek yerine soyut gösterimler üzerinden öngören bir Joint-Embedding Predictive Architecture çeşididir. Etkileşimli dünya modellerinin verimli bir şekilde eğitilmesine olanak tanır. | `2027-01-01` |
 | **Computer-Use Agent** | `Ajanlar & Harness` | Yapay zeka modellerinin sıradan bir insan gibi klavye ve fare kullanarak işletim sistemleri ve masaüstü arayüzleriyle doğrudan etkileşime girmesini sağlayan otonom ajan mimarisidir. Bu yapılar, ekran görüntülerini analiz ederek butonları algılar ve tıklama veya metin yazma gibi eylemleri gerçekleştirir. | `2026-12-31` |
 | **Vision-Language-Action (VLA)** | `Model Mimarileri` | Görsel girdileri, doğal dili ve fiziksel eylem komutlarını tek bir uçtan uca sinir ağında birleştiren gelişmiş bir model mimarisidir. Bu yapılar, kameralardan gelen görüntüleri ve metin tabanlı talimatları işleyerek robotik kollar veya otonom sistemler için doğrudan motor hareketlerine dönüştürür. | `2026-12-31` |
 | **Marlin-4B** | `Inference & Sistem` | Düşük parametre sayısına sahip olmasına rağmen çok daha büyük modelleri geride bırakabilen, yüksek hızlı çıkarım odaklı optimize edilmiş bir yapay zeka modelidir. Saniyede yüksek token (115T/s) üretebilme kapasitesiyle özellikle kaynak kısıtlı sistemlerde verimli çalışma imkanı sunar. | `2026-12-30` |

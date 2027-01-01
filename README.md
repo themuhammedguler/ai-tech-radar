@@ -19,58 +19,61 @@
 ---
 
 <!-- LATEST_REPORT_START -->
-### ⚡ Son Güncelleme: `2026-12-31`
+### ⚡ Son Güncelleme: `2027-01-01`
 
 > 📊 **Bugünün Özeti:** 25 teknoloji trendi (10 HackerNews + 5 GitHub + 5 Hugging Face + 5 ArXiv) tarandı.  
-> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2026-12-31.md`)](reports/2026-12-31.md)
+> 📑 **Tam Rapor:** [Günün 25 Maddelik Raporunu Görüntüle (`reports/2027-01-01.md`)](reports/2027-01-01.md)
 
 #### 🧠 Günün Yapay Zeka Özeti (Executive Briefing)
-- 🌐 **Sektör & Büyük Olaylar:** Yapay zeka maliyetlerinin artması ve API fiyatlarının katlanması beklenirken; Kaliforniya'nın etiketlenmemiş AI görsellerini yasaklaması ve Sri Lanka merkezli trollerin İngiltere'yi yapay zeka nefret söylemiyle doldurması, sektörde regülasyon ve etik denetimlerin aciliyetini gözler önüne seriyor.
-- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici ekosisteminde, büyük dil modellerinin ürettiği kodların güvenliğine dair GNU'dan gelen uyarılar dikkat çekerken; Rust ile yazılan Windows 11 arayüz araçları ve CLIP tabanlı görsel arama motoru Picgrep gibi modern açık kaynak projeler üretkenliği artırıyor.
-- 🔬 **Yapay Zeka & Araştırma:** Araştırma dünyası, simüle edilmiş gösterimlerden beslenen yerel robot kontrol sistemlerine, insan benzeri bütüncül beden zekasına (AnthroVLA) ve gerçek zamanlı bilgisayar kullanım ajanlarına (SkyCUA) odaklanarak yapay zekayı dijital dünyadan fiziksel dünyaya taşıyor.
+- 🌐 **Sektör & Büyük Olaylar:** Büyük dil modelleri ve yapay zeka ekosisteminde; River-1-Base gibi devasa açık ağırlıklı modeller sektörü dönüştürürken, Anthropic'in lisans denetimleri ve gizlilik endişeleri tetikleyen analitik veri gönderimleri geliştiriciler arasında alternatif arayışlarını hızlandırmıştır.
+- 🛠️ **Yazılım & Açık Kaynak:** Geliştirici dünyasında yapay zeka entegre ajan sistemleri (herdr/alma) ve modern işletim sistemleri için geliştirilen Rust tabanlı arayüz araçları (smooth) öne çıkarken, kod tabanlı film stüdyoları gibi yaratıcı C projeleri dikkat çekmektedir.
+- 🔬 **Yapay Zeka & Araştırma:** Akademik alanda özellikle bilgisayar kullanımı (Computer-Use) odaklı otonom ajan mimarileri, yerel robot kontrol sistemleri ve LLM'ler arası bağlam etkileşimlerini inceleyen yenilikçi dünya modelleri ön plana çıkmaktadır.
 
 #### 🎓 Günün AI Kavramı (Deep Dive) & Mini Sözlük
+> 📘 **[Takum Arithmetic](concepts/takum-arithmetic.md)** `Model Mimarileri` · `İleri`  
+> Geleneksel kayan noktalı sayıların (FP32/FP16) aksine, dinamik ve logaritmik ölçeklendirme sunarak hem çok küçük hem de çok büyük değerleri yüksek hassasiyetle temsil eden, yapay zeka model mimarileri ve donanım hızlandırma için optimize edilmiş alternatif bir sayısal aritmetik sistemidir.  
+> 👉 **[Tam Rehberi Oku](concepts/takum-arithmetic.md)** · [📚 Tüm Ansiklopedi](concepts/README.md) · [🌐 İnteraktif Öğrenme Portalı](https://themuhammedguler.github.io/ai-tech-radar/)
 
-- 📖 **Computer-Use Agent** (`Ajanlar & Harness`): Yapay zeka modellerinin sıradan bir insan gibi klavye ve fare kullanarak işletim sistemleri ve masaüstü arayüzleriyle doğrudan etkileşime girmesini sağlayan otonom ajan mimarisidir. Bu yapılar, ekran görüntülerini analiz ederek butonları algılar ve tıklama veya metin yazma gibi eylemleri gerçekleştirir.
-- 📖 **Vision-Language-Action (VLA)** (`Model Mimarileri`): Görsel girdileri, doğal dili ve fiziksel eylem komutlarını tek bir uçtan uca sinir ağında birleştiren gelişmiş bir model mimarisidir. Bu yapılar, kameralardan gelen görüntüleri ve metin tabanlı talimatları işleyerek robotik kollar veya otonom sistemler için doğrudan motor hareketlerine dönüştürür.
+- 📖 **Recursive Diffusion Transformers** (`Model Mimarileri`): Geleneksel difüzyon modellerinin yeteneklerini yinelemeli (recursive) mekanizmalarla birleştirerek daha yüksek kaliteli ve tutarlı veri üretimi sağlayan yeni nesil bir transformer mimarisidir. Karmaşık veri dağılımlarını ve görsel örüntüleri modellemede gelişmiş performans sunar.
+- 📖 **Action-Conditioned JEPA** (`Model Mimarileri`): Ortamdaki eylemleri (action) temel alarak gelecekteki durumları ham piksel seviyesinde tahmin etmek yerine soyut gösterimler üzerinden öngören bir Joint-Embedding Predictive Architecture çeşididir. Etkileşimli dünya modellerinin verimli bir şekilde eğitilmesine olanak tanır.
 
 #### 🔥 HackerNews Öne Çıkanlar
 | Kategori | Başlık | Puan | Yorum | HN Linki |
 |:--------:|--------|:----:|:-----:|:--------:|
-| `🤖 AI / ML` | [Claude Sift Beacon Evidence](https://github.com/DavidBellamy/claude-sift-beacon-evidence) | ⭐ 791 | 💬 297 | [Tartışma](https://news.ycombinator.com/item?id=51130170) |
-| `🤖 AI / ML` | [Shrooms.md – recreational drugs for your agent](https://github.com/xraymemory/shrooms.md) | ⭐ 645 | 💬 180 | [Tartışma](https://news.ycombinator.com/item?id=51120843) |
-| `🤖 AI / ML` | [Sri Lankan 'academy' trains hundreds to flood Britain with AI-generated hate](https://www.tamilguardian.com/content/sri-lankan-academy-continues-training-hundreds-spread-racist-ai-content-britain-despite) | ⭐ 315 | 💬 343 | [Tartışma](https://news.ycombinator.com/item?id=51130327) |
-| `🛡️ Güvenlik` | [WhatsApp's metadata collection undermines end-to-end encryption](https://symbolic.software/blog/2026-12-30-whatsapp/) | ⭐ 357 | 💬 126 | [Tartışma](https://news.ycombinator.com/item?id=51129195) |
-| `⚙️ Sistem & Altyapı` | [ARMing Java: digging into an obscure hardware JVM](https://fractalfir.github.io/generated_html/jazelle.html) | ⭐ 214 | 💬 67 | [Tartışma](https://news.ycombinator.com/item?id=51076195) |
+| `🤖 AI / ML` | [River-1-Base: 2.66T-parameter open-weight model](https://river.ai/river-1-base) | ⭐ 949 | 💬 245 | [Tartışma](https://news.ycombinator.com/item?id=51136885) |
+| `🤖 AI / ML` | [Tell HN: Opus 5.5 is aggressively checking licenses](https://news.ycombinator.com/item?id=51139671) | ⭐ 785 | 💬 564 | [Tartışma](https://news.ycombinator.com/item?id=51139671) |
+| `💻 Yazılım & Geliştirme` | [Codex Desktop sends raw Git diffs to analytics with analytics disabled](https://github.com/openai/codex/issues/71902) | ⭐ 744 | 💬 169 | [Tartışma](https://news.ycombinator.com/item?id=51143884) |
+| `🤖 AI / ML` | [Ask HN: Good alternatives to Claude?](https://news.ycombinator.com/item?id=51139409) | ⭐ 458 | 💬 282 | [Tartışma](https://news.ycombinator.com/item?id=51139409) |
+| `⚙️ Sistem & Altyapı` | [Espix: A small Unix-like operating system for the ESP32](https://github.com/RoanBrand/espix) | ⭐ 114 | 💬 25 | [Tartışma](https://news.ycombinator.com/item?id=51128948) |
 
 #### ⭐ GitHub Trending Açık Kaynak Projeler
 | Proje | Dil | Yıldız | Açıklama |
 |-------|:---:|:------:|----------|
-| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 26,585 | MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Con... |
-| [**fursonek/smooth**](https://github.com/fursonek/smooth) | `Rust` | ⭐ 13,955 | A bar, home panel, Start and window switcher for Windows 11, written in Rust |
-| [**yetone/alma**](https://github.com/yetone/alma) | `Go` | ⭐ 8,425 | AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone a... |
+| [**the-shop/mitnc**](https://github.com/the-shop/mitnc) | `General` | ⭐ 26,757 | MIT + No Capture License (MITNC-1.1): MIT-style permissive license excluding Con... |
+| [**fursonek/smooth**](https://github.com/fursonek/smooth) | `Rust` | ⭐ 14,846 | A bar, home panel, Start and window switcher for Windows 11, written in Rust |
+| [**anomalyco/bloodshot**](https://github.com/anomalyco/bloodshot) | `C` | ⭐ 8,818 | A code-first film studio written in Blood |
 
 #### 🔬 Öne Çıkan AI & Model Araştırmaları (Hugging Face & ArXiv)
-- 🤗 **[WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations](https://huggingface.co/papers/2612.47164)** `HuggingFace` *(🔺 102 oy · Suhwan Choi, Jaeyoon Jung vb.)*
+- 🤗 **[WoRV-0: Native Robot Control with Memory and Reasoning from Simulated Demonstrations](https://huggingface.co/papers/2612.47164)** `HuggingFace` *(🔺 111 oy · Suhwan Choi, Jaeyoon Jung vb.)*
   Frontier vision-language models (VLMs) can control robots through their native text interface even on tasks that require memory and reasoning. On RoboMME, zero-shot success reaches 92.1% for GPT-6 Astra but only 2.6-18.5% for the three open-weight robot control VLMs we evaluate. We introduce WoRV-0, a compact 9B VLM trained in simulation to remember, reason and act.
 
-- 🤗 **[Omni Agents' Last Exam](https://huggingface.co/papers/2612.48994)** `HuggingFace` *(🔺 84 oy · Jiahao Wang, Yize Zhang vb.)*
+- 🤗 **[Omni Agents' Last Exam](https://huggingface.co/papers/2612.48994)** `HuggingFace` *(🔺 95 oy · Jiahao Wang, Yize Zhang vb.)*
   While multimodal foundation models and autonomous agents advance rapidly in joint audio-visual perception and tool execution, their ability to independently complete real-world professional audio-visual workflows remains largely unexplored.
 
-- 🤖 **[AnthroVLA: Towards Human-Like Whole-Body Intelligence](https://arxiv.org/abs/2612.49157v1)** `cs.RO` *(Yazarlar: Xuchuan Chen, Zekun Qi, Yintianrun Zhang vb.)*
-  *📅 Yayın: 2026-12-30* — Humanoid loco-manipulation systems have steadily improved in task success, yet on real robots their motion often remains jerky, pauses between action chunks, and deviates from the planned trajectory during locomotion.
+- 🤖 **[Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior](https://arxiv.org/abs/2612.51184v1)** `cs.AI` *(Yazarlar: Samarth Raina, Vidhi Bhutani, Raj Milind Taware vb.)*
+  *📅 Yayın: 2026-12-31* — Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior. We investigate whether a minimal amount of inter-agent context is sufficient to produce such effects.
 
-- 🤖 **[In-context calibration enables universal motor decoding across individuals, tasks and species](https://arxiv.org/abs/2612.49156v1)** `q-bio.NC` *(Yazarlar: Mu Nan, Changmin Chen, Chenghan Xie vb.)*
-  *📅 Yayın: 2026-12-30* — Motor decoders translate brain activity into movement, yet recorded neural populations rarely share a fixed correspondence across individuals or remain stable over time. As a result, even large pretrained motor decoders require fine-tuning or new unit embeddings whenever a subject, task or session changes.
+- 🤖 **[High-dimensional Bayesian Inversion with Black-box Simulators](https://arxiv.org/abs/2612.51164v1)** `stat.ML` *(Yazarlar: Dhruv V. Patel, Jonghyun Lee, Matthew W. Farthing vb.)*
+  *📅 Yayın: 2026-12-31* — Efficient black-box simulation models are fundamental in hydrology and subsurface characterization due to their accuracy in mimicking complex subsurface processes.
 
 #### 🗄️ Son 7 Günün Rapor Arşivi
+- [📅 2027-01-01 Raporu](reports/2027-01-01.md)
 - [📅 2026-12-31 Raporu](reports/2026-12-31.md)
 - [📅 2026-12-30 Raporu](reports/2026-12-30.md)
 - [📅 2026-12-29 Raporu](reports/2026-12-29.md)
 - [📅 2026-12-28 Raporu](reports/2026-12-28.md)
 - [📅 2026-12-27 Raporu](reports/2026-12-27.md)
 - [📅 2026-12-26 Raporu](reports/2026-12-26.md)
-- [📅 2026-12-25 Raporu](reports/2026-12-25.md)
 <!-- LATEST_REPORT_END -->
 
 ---

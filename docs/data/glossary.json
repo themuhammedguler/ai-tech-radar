@@ -1,7 +1,23 @@
 {
-  "updated_at": "2026-12-31",
-  "total_terms": 44,
+  "updated_at": "2027-01-01",
+  "total_terms": 46,
   "terms": [
+    {
+      "term": "Recursive Diffusion Transformers",
+      "slug": "recursive-diffusion-transformers",
+      "category": "Model Mimarileri",
+      "definition": "Geleneksel difüzyon modellerinin yeteneklerini yinelemeli (recursive) mekanizmalarla birleştirerek daha yüksek kaliteli ve tutarlı veri üretimi sağlayan yeni nesil bir transformer mimarisidir. Karmaşık veri dağılımlarını ve görsel örüntüleri modellemede gelişmiş performans sunar.",
+      "example": "Araştırmacılar, yüksek çözünürlüklü görsel ve video sentezleme süreçlerinde kaliteyi artırmak için R-DiT mimarisini kullanmaktadır.",
+      "date_str": "2027-01-01"
+    },
+    {
+      "term": "Action-Conditioned JEPA",
+      "slug": "action-conditioned-jepa",
+      "category": "Model Mimarileri",
+      "definition": "Ortamdaki eylemleri (action) temel alarak gelecekteki durumları ham piksel seviyesinde tahmin etmek yerine soyut gösterimler üzerinden öngören bir Joint-Embedding Predictive Architecture çeşididir. Etkileşimli dünya modellerinin verimli bir şekilde eğitilmesine olanak tanır.",
+      "example": "Robotik ve otonom sistemlerde, ajanın yapacağı hamlelerin fiziksel dünyada ne tür sonuçlar doğuracağını simüle etmek için LaFree gibi etiket gerektirmeyen action-conditioned JEPA modelleri tercih edilir.",
+      "date_str": "2027-01-01"
+    },
     {
       "term": "Computer-Use Agent",
       "slug": "computer-use-agent",
